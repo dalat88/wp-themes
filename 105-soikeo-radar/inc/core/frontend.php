@@ -97,7 +97,7 @@ function skra_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '1729ab666785',
   'assets/css/admin.css' => 'ea810917af00',
-  'assets/css/app.css' => 'e702f0a2ab36',
+  'assets/css/app.css' => '0b38777f2fee',
   'assets/css/auth.css' => 'ee267a58aeba',
   'assets/css/fonts.css' => '3130f0867405',
   'assets/css/login.css' => 'c324459fe758',

@@ -97,7 +97,7 @@ function skpr_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '06333784a56c',
   'assets/css/admin.css' => '62ffb304d169',
-  'assets/css/app.css' => 'a3760f3c6544',
+  'assets/css/app.css' => 'b71148cf9e0a',
   'assets/css/auth.css' => '2dd124856a82',
   'assets/css/fonts.css' => '3130f0867405',
   'assets/css/login.css' => '862e8d9c7da3',

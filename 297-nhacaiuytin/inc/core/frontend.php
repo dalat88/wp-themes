@@ -97,7 +97,7 @@ function ncu_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '1159b250e6b4',
   'assets/css/admin.css' => 'f61327eae709',
-  'assets/css/app.css' => 'f70347b91df2',
+  'assets/css/app.css' => 'f34b11c0bfd7',
   'assets/css/auth.css' => 'e4add7581dc2',
   'assets/css/fonts.css' => 'b30d9c6892a0',
   'assets/css/login.css' => '900dd6d4034a',

@@ -97,7 +97,7 @@ function gosc_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '492683ad81a0',
   'assets/css/admin.css' => '108a3d6d7401',
-  'assets/css/app.css' => '1f5c9cdedfb9',
+  'assets/css/app.css' => 'e4e5d4c5d19c',
   'assets/css/auth.css' => '1a49134c335e',
   'assets/css/fonts.css' => 'a7478642cc8b',
   'assets/css/login.css' => '23c93d6e0769',

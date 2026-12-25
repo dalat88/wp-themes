@@ -97,7 +97,7 @@ function tlk_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'd5e9cd8a9cf0',
   'assets/css/admin.css' => '189e3685aa33',
-  'assets/css/app.css' => '61ac86100f53',
+  'assets/css/app.css' => '4030e9c90011',
   'assets/css/auth.css' => '34f0ab9ac373',
   'assets/css/fonts.css' => '300451d1210c',
   'assets/css/login.css' => '022ff3697dde',

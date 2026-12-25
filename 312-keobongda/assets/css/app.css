@@ -1911,7 +1911,7 @@ a.kbo-gamebox:hover {
     font-weight: 500;
     line-height: 1.3;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 .kbo-table td.kbo-at-team > span > * {
     overflow: hidden;
@@ -2004,6 +2004,8 @@ a.kbo-gamebox:hover {
     .kbo-table td.kbo-at-team,
     .kbo-table.kbo-at-compact td.kbo-at-team {
         min-width: 130px;
+        max-width: none;
+        white-space: nowrap;
     }
 }
 
@@ -4355,7 +4357,7 @@ html.kbo-at-locked {
 }
 .kbo-readbox > .kbo-table-outer:has(.kbo-factlist) {
     padding: 0;
-    overflow: hidden;
+    overflow: auto hidden;
 }
 .kbo-readbox .kbo-factlist {
     margin: 0;
@@ -4368,6 +4370,15 @@ html.kbo-at-locked {
 .kbo-readbox .kbo-factlist thead th {
     text-transform: none;
     letter-spacing: 0;
+}
+@media (max-width: 600px) {
+    .kbo-readbox .kbo-factlist {
+        table-layout: auto;
+    }
+    .kbo-readbox .kbo-factlist :is(th, td) {
+        padding-inline: 6px;
+        overflow-wrap: break-word;
+    }
 }
 
 .kbo-verdict {

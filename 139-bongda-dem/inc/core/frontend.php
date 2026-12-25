@@ -97,7 +97,7 @@ function bzde_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'b1249f3cc8c6',
   'assets/css/admin.css' => 'cea6ef60b832',
-  'assets/css/app.css' => '0559255da1d0',
+  'assets/css/app.css' => '20fd44900d1d',
   'assets/css/auth.css' => 'b5a12d17170a',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => '764abc4a8231',

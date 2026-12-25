@@ -1911,7 +1911,7 @@ a.utou-encounter:hover {
     font-weight: 500;
     line-height: 1.3;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 .utou-datagrid td.utou-be-team > span > * {
     overflow: hidden;
@@ -2004,6 +2004,8 @@ a.utou-encounter:hover {
     .utou-datagrid td.utou-be-team,
     .utou-datagrid.utou-be-compact td.utou-be-team {
         min-width: 130px;
+        max-width: none;
+        white-space: nowrap;
     }
 }
 
@@ -4355,7 +4357,7 @@ html.utou-be-locked {
 }
 .utou-textbox > .utou-datagrid-outer:has(.utou-matchfacts) {
     padding: 0;
-    overflow: hidden;
+    overflow: auto hidden;
 }
 .utou-textbox .utou-matchfacts {
     margin: 0;
@@ -4368,6 +4370,15 @@ html.utou-be-locked {
 .utou-textbox .utou-matchfacts thead th {
     text-transform: none;
     letter-spacing: 0;
+}
+@media (max-width: 600px) {
+    .utou-textbox .utou-matchfacts {
+        table-layout: auto;
+    }
+    .utou-textbox .utou-matchfacts :is(th, td) {
+        padding-inline: 6px;
+        overflow-wrap: break-word;
+    }
 }
 
 .utou-reviewbox {

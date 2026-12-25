@@ -1930,7 +1930,7 @@ a.gosc-encounter:hover {
     font-weight: 500;
     line-height: 1.3;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 .gosc-tableau td.gosc-sta-team > span > * {
     overflow: hidden;
@@ -2023,6 +2023,8 @@ a.gosc-encounter:hover {
     .gosc-tableau td.gosc-sta-team,
     .gosc-tableau.gosc-sta-compact td.gosc-sta-team {
         min-width: 130px;
+        max-width: none;
+        white-space: nowrap;
     }
 }
 
@@ -4374,7 +4376,7 @@ html.gosc-sta-locked {
 }
 .gosc-textbox > .gosc-tableau-envelope:has(.gosc-gamefacts) {
     padding: 0;
-    overflow: hidden;
+    overflow: auto hidden;
 }
 .gosc-textbox .gosc-gamefacts {
     margin: 0;
@@ -4387,6 +4389,15 @@ html.gosc-sta-locked {
 .gosc-textbox .gosc-gamefacts thead th {
     text-transform: none;
     letter-spacing: 0;
+}
+@media (max-width: 600px) {
+    .gosc-textbox .gosc-gamefacts {
+        table-layout: auto;
+    }
+    .gosc-textbox .gosc-gamefacts :is(th, td) {
+        padding-inline: 6px;
+        overflow-wrap: break-word;
+    }
 }
 
 .gosc-checkback {

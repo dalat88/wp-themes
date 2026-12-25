@@ -97,7 +97,7 @@ function md_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '4a173cad7133',
   'assets/css/admin.css' => '7642a2ec0c4f',
-  'assets/css/app.css' => '671acf02db71',
+  'assets/css/app.css' => '5579704095be',
   'assets/css/auth.css' => '7744ea63b0f0',
   'assets/css/fonts.css' => '7f72a16b78bf',
   'assets/css/login.css' => '41291631ec63',

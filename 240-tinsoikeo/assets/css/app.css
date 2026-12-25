@@ -1911,7 +1911,7 @@ a.tsk-fixture:hover {
     font-weight: 500;
     line-height: 1.3;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 .tsk-tableau td.tsk-as-team > span > * {
     overflow: hidden;
@@ -2004,6 +2004,8 @@ a.tsk-fixture:hover {
     .tsk-tableau td.tsk-as-team,
     .tsk-tableau.tsk-as-compact td.tsk-as-team {
         min-width: 130px;
+        max-width: none;
+        white-space: nowrap;
     }
 }
 
@@ -4355,7 +4357,7 @@ html.tsk-as-locked {
 }
 .tsk-postbox > .tsk-tableau-outer:has(.tsk-keyfacts) {
     padding: 0;
-    overflow: hidden;
+    overflow: auto hidden;
 }
 .tsk-postbox .tsk-keyfacts {
     margin: 0;
@@ -4368,6 +4370,15 @@ html.tsk-as-locked {
 .tsk-postbox .tsk-keyfacts thead th {
     text-transform: none;
     letter-spacing: 0;
+}
+@media (max-width: 600px) {
+    .tsk-postbox .tsk-keyfacts {
+        table-layout: auto;
+    }
+    .tsk-postbox .tsk-keyfacts :is(th, td) {
+        padding-inline: 6px;
+        overflow-wrap: break-word;
+    }
 }
 
 .tsk-reviewbox {

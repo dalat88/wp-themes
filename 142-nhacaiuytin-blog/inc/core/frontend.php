@@ -97,7 +97,7 @@ function ncb_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'ccb6a65f29c0',
   'assets/css/admin.css' => 'cd198c27df3e',
-  'assets/css/app.css' => 'b90117b8003f',
+  'assets/css/app.css' => 'c92ab10d5e68',
   'assets/css/auth.css' => '55392929358b',
   'assets/css/fonts.css' => 'ce4dfc1c255f',
   'assets/css/login.css' => 'b13c98348305',

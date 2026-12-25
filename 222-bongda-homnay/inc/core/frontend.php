@@ -97,7 +97,7 @@ function bdhn_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '8662196f52af',
   'assets/css/admin.css' => '5038002567a1',
-  'assets/css/app.css' => '0b2829b84c12',
+  'assets/css/app.css' => '14ecd12ed1c4',
   'assets/css/auth.css' => '47d84ac2e929',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => 'dfbc4898a78f',

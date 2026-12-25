@@ -97,7 +97,7 @@ function bdkq_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'f4c0e34f06b7',
   'assets/css/admin.css' => 'b26489e10782',
-  'assets/css/app.css' => '3c8b04dcedfe',
+  'assets/css/app.css' => 'f496510495b0',
   'assets/css/auth.css' => 'a64c46395cb1',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => '1274c325be2f',

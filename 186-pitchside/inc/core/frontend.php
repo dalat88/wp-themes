@@ -97,7 +97,7 @@ function ps_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'b553f025bae9',
   'assets/css/admin.css' => '4820c36dcc40',
-  'assets/css/app.css' => '7ab41d7bb968',
+  'assets/css/app.css' => '284451c77c32',
   'assets/css/auth.css' => '1c2b28c1cf60',
   'assets/css/fonts.css' => '9096522024ed',
   'assets/css/login.css' => '13a33e567c86',

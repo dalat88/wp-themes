@@ -97,7 +97,7 @@ function knli_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'e87b1d54e7b2',
   'assets/css/admin.css' => '1797b0a96f6b',
-  'assets/css/app.css' => 'de2dad7f95a8',
+  'assets/css/app.css' => '0d45b2c2ac46',
   'assets/css/auth.css' => '2ef8704dec0d',
   'assets/css/fonts.css' => 'fbf8d9927bae',
   'assets/css/keo.css' => 'dc54c450e0f0',

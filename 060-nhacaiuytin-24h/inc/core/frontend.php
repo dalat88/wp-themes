@@ -97,7 +97,7 @@ function nch_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'af347da5832d',
   'assets/css/admin.css' => '695ad3b2d6de',
-  'assets/css/app.css' => 'b629e16e8957',
+  'assets/css/app.css' => '5b87e6589a2f',
   'assets/css/auth.css' => '6003ca6899bd',
   'assets/css/fonts.css' => '2128f5c397d6',
   'assets/css/login.css' => '9e58b47da86d',

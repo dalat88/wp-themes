@@ -97,7 +97,7 @@ function bzke_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'a1aa80952fc1',
   'assets/css/admin.css' => '603ca3324ba8',
-  'assets/css/app.css' => '394df89440ea',
+  'assets/css/app.css' => 'b687e0faea51',
   'assets/css/auth.css' => 'ebd015863471',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => '782a0d326095',

@@ -1929,7 +1929,7 @@ a.knlv-encounter:hover {
     font-weight: 500;
     line-height: 1.3;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 .knlv-tableau td.knlv-so-team > span > * {
     overflow: hidden;
@@ -2022,6 +2022,8 @@ a.knlv-encounter:hover {
     .knlv-tableau td.knlv-so-team,
     .knlv-tableau.knlv-so-compact td.knlv-so-team {
         min-width: 130px;
+        max-width: none;
+        white-space: nowrap;
     }
 }
 
@@ -4373,7 +4375,7 @@ html.knlv-so-locked {
 }
 .knlv-textbox > .knlv-tableau-container:has(.knlv-matchfacts) {
     padding: 0;
-    overflow: hidden;
+    overflow: auto hidden;
 }
 .knlv-textbox .knlv-matchfacts {
     margin: 0;
@@ -4386,6 +4388,15 @@ html.knlv-so-locked {
 .knlv-textbox .knlv-matchfacts thead th {
     text-transform: none;
     letter-spacing: 0;
+}
+@media (max-width: 600px) {
+    .knlv-textbox .knlv-matchfacts {
+        table-layout: auto;
+    }
+    .knlv-textbox .knlv-matchfacts :is(th, td) {
+        padding-inline: 6px;
+        overflow-wrap: break-word;
+    }
 }
 
 .knlv-reviewbox {

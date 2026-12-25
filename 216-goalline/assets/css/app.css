@@ -2275,7 +2275,7 @@ a.gl-match:hover {
     font-weight: 500;
     line-height: 1.3;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 .gl-datagrid td.gl-can-team > span > * {
     overflow: hidden;
@@ -2368,6 +2368,8 @@ a.gl-match:hover {
     .gl-datagrid td.gl-can-team,
     .gl-datagrid.gl-can-compact td.gl-can-team {
         min-width: 130px;
+        max-width: none;
+        white-space: nowrap;
     }
 }
 
@@ -4719,7 +4721,7 @@ html.gl-can-locked {
 }
 .gl-articlebox > .gl-datagrid-holder:has(.gl-postfacts) {
     padding: 0;
-    overflow: hidden;
+    overflow: auto hidden;
 }
 .gl-articlebox .gl-postfacts {
     margin: 0;
@@ -4732,6 +4734,15 @@ html.gl-can-locked {
 .gl-articlebox .gl-postfacts thead th {
     text-transform: none;
     letter-spacing: 0;
+}
+@media (max-width: 600px) {
+    .gl-articlebox .gl-postfacts {
+        table-layout: auto;
+    }
+    .gl-articlebox .gl-postfacts :is(th, td) {
+        padding-inline: 6px;
+        overflow-wrap: break-word;
+    }
 }
 
 .gl-verdict {

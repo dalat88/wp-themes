@@ -1911,7 +1911,7 @@ a.tln-gamebox:hover {
     font-weight: 500;
     line-height: 1.3;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 .tln-tableau td.tln-so-team > span > * {
     overflow: hidden;
@@ -2004,6 +2004,8 @@ a.tln-gamebox:hover {
     .tln-tableau td.tln-so-team,
     .tln-tableau.tln-so-compact td.tln-so-team {
         min-width: 130px;
+        max-width: none;
+        white-space: nowrap;
     }
 }
 
@@ -4355,7 +4357,7 @@ html.tln-so-locked {
 }
 .tln-storybox > .tln-tableau-outer:has(.tln-factlist) {
     padding: 0;
-    overflow: hidden;
+    overflow: auto hidden;
 }
 .tln-storybox .tln-factlist {
     margin: 0;
@@ -4368,6 +4370,15 @@ html.tln-so-locked {
 .tln-storybox .tln-factlist thead th {
     text-transform: none;
     letter-spacing: 0;
+}
+@media (max-width: 600px) {
+    .tln-storybox .tln-factlist {
+        table-layout: auto;
+    }
+    .tln-storybox .tln-factlist :is(th, td) {
+        padding-inline: 6px;
+        overflow-wrap: break-word;
+    }
 }
 
 .tln-checkback {

@@ -97,7 +97,7 @@ function tnu_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'a7706b2f2baa',
   'assets/css/admin.css' => '956f8c20824b',
-  'assets/css/app.css' => 'de08f46c7bfd',
+  'assets/css/app.css' => '5d23d76bfa17',
   'assets/css/auth.css' => '17e541fe975b',
   'assets/css/fonts.css' => '9008abbe4ca5',
   'assets/css/login.css' => '90e63f42078e',

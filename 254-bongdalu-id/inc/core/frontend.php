@@ -97,7 +97,7 @@ function blu_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '604765483e78',
   'assets/css/admin.css' => 'd5ded0171147',
-  'assets/css/app.css' => '1ce139c0dc81',
+  'assets/css/app.css' => '235e8b94b41a',
   'assets/css/auth.css' => '3c0e028db2e7',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => '61dbd85fb2b8',

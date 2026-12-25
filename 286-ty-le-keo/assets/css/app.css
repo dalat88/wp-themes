@@ -1911,7 +1911,7 @@ a.tyl-matchrow:hover {
     font-weight: 500;
     line-height: 1.3;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 .tyl-ledger td.tyl-st-team > span > * {
     overflow: hidden;
@@ -2004,6 +2004,8 @@ a.tyl-matchrow:hover {
     .tyl-ledger td.tyl-st-team,
     .tyl-ledger.tyl-st-compact td.tyl-st-team {
         min-width: 130px;
+        max-width: none;
+        white-space: nowrap;
     }
 }
 
@@ -4355,7 +4357,7 @@ html.tyl-st-locked {
 }
 .tyl-matchbox > .tyl-ledger-holder:has(.tyl-gamefacts) {
     padding: 0;
-    overflow: hidden;
+    overflow: auto hidden;
 }
 .tyl-matchbox .tyl-gamefacts {
     margin: 0;
@@ -4368,6 +4370,15 @@ html.tyl-st-locked {
 .tyl-matchbox .tyl-gamefacts thead th {
     text-transform: none;
     letter-spacing: 0;
+}
+@media (max-width: 600px) {
+    .tyl-matchbox .tyl-gamefacts {
+        table-layout: auto;
+    }
+    .tyl-matchbox .tyl-gamefacts :is(th, td) {
+        padding-inline: 6px;
+        overflow-wrap: break-word;
+    }
 }
 
 .tyl-verdict {

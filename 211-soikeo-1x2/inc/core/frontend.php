@@ -97,7 +97,7 @@ function skmw_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '74c7001a2e5e',
   'assets/css/admin.css' => '5a6deea11ec6',
-  'assets/css/app.css' => '467a4e33a4a1',
+  'assets/css/app.css' => 'd6723fe46478',
   'assets/css/auth.css' => '8e2894e9784d',
   'assets/css/fonts.css' => '3130f0867405',
   'assets/css/login.css' => '8df31c18d74c',

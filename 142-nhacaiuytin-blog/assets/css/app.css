@@ -1911,7 +1911,7 @@ a.ncb-matchrow:hover {
     font-weight: 500;
     line-height: 1.3;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 .ncb-ledger td.ncb-so-team > span > * {
     overflow: hidden;
@@ -2004,6 +2004,8 @@ a.ncb-matchrow:hover {
     .ncb-ledger td.ncb-so-team,
     .ncb-ledger.ncb-so-compact td.ncb-so-team {
         min-width: 130px;
+        max-width: none;
+        white-space: nowrap;
     }
 }
 
@@ -4355,7 +4357,7 @@ html.ncb-so-locked {
 }
 .ncb-storybox > .ncb-ledger-holder:has(.ncb-matchfacts) {
     padding: 0;
-    overflow: hidden;
+    overflow: auto hidden;
 }
 .ncb-storybox .ncb-matchfacts {
     margin: 0;
@@ -4368,6 +4370,15 @@ html.ncb-so-locked {
 .ncb-storybox .ncb-matchfacts thead th {
     text-transform: none;
     letter-spacing: 0;
+}
+@media (max-width: 600px) {
+    .ncb-storybox .ncb-matchfacts {
+        table-layout: auto;
+    }
+    .ncb-storybox .ncb-matchfacts :is(th, td) {
+        padding-inline: 6px;
+        overflow-wrap: break-word;
+    }
 }
 
 .ncb-appraisal {

@@ -97,7 +97,7 @@ function goar_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'e1023ad5ba9f',
   'assets/css/admin.css' => '2f54af6e78fd',
-  'assets/css/app.css' => 'b90e29012501',
+  'assets/css/app.css' => '2f130f0fb535',
   'assets/css/auth.css' => '8c21e30d4b6d',
   'assets/css/fonts.css' => 'a7478642cc8b',
   'assets/css/login.css' => '6063e6a9f1ba',

@@ -97,7 +97,7 @@ function ccp_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '0340d0103de7',
   'assets/css/admin.css' => '7085ab5fd30a',
-  'assets/css/app.css' => '9a2395c848c5',
+  'assets/css/app.css' => 'dce226402576',
   'assets/css/auth.css' => 'b629af239621',
   'assets/css/fonts.css' => '69b1d9edf313',
   'assets/css/login.css' => 'ef35e0f795dd',

@@ -1911,7 +1911,7 @@ a.skgd-fixture:hover {
     font-weight: 500;
     line-height: 1.3;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 .skgd-table td.skgd-as-team > span > * {
     overflow: hidden;
@@ -2004,6 +2004,8 @@ a.skgd-fixture:hover {
     .skgd-table td.skgd-as-team,
     .skgd-table.skgd-as-compact td.skgd-as-team {
         min-width: 130px;
+        max-width: none;
+        white-space: nowrap;
     }
 }
 
@@ -4355,7 +4357,7 @@ html.skgd-as-locked {
 }
 .skgd-matchbox > .skgd-table-shellbox:has(.skgd-postfacts) {
     padding: 0;
-    overflow: hidden;
+    overflow: auto hidden;
 }
 .skgd-matchbox .skgd-postfacts {
     margin: 0;
@@ -4368,6 +4370,15 @@ html.skgd-as-locked {
 .skgd-matchbox .skgd-postfacts thead th {
     text-transform: none;
     letter-spacing: 0;
+}
+@media (max-width: 600px) {
+    .skgd-matchbox .skgd-postfacts {
+        table-layout: auto;
+    }
+    .skgd-matchbox .skgd-postfacts :is(th, td) {
+        padding-inline: 6px;
+        overflow-wrap: break-word;
+    }
 }
 
 .skgd-reviewbox {

@@ -97,7 +97,7 @@ function kni_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'e797ecc1a026',
   'assets/css/admin.css' => 'f0e686e5a034',
-  'assets/css/app.css' => '13e7e18ca247',
+  'assets/css/app.css' => '043aaf704abd',
   'assets/css/auth.css' => '18b649b788fe',
   'assets/css/fonts.css' => '2ea8a75cc85a',
   'assets/css/login.css' => '13445178b6cb',

@@ -97,7 +97,7 @@ function utli_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '4640db66d7f7',
   'assets/css/admin.css' => '75144bfbe3dd',
-  'assets/css/app.css' => '644b17b4f012',
+  'assets/css/app.css' => '285b9aa7ba6b',
   'assets/css/auth.css' => '2af95d54da09',
   'assets/css/fonts.css' => 'b30d9c6892a0',
   'assets/css/login.css' => 'e6c256585f0e',

@@ -97,7 +97,7 @@ function xlt_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '49ed58f73f50',
   'assets/css/admin.css' => 'ec241a6b2190',
-  'assets/css/app.css' => '25ac452c50dd',
+  'assets/css/app.css' => 'e5588dbe29bd',
   'assets/css/auth.css' => '4730271d4d08',
   'assets/css/fonts.css' => '7b517bca8edf',
   'assets/css/login.css' => '85b747f0ca18',

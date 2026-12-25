@@ -97,7 +97,7 @@ function bdtv_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'cd1cca28f5a2',
   'assets/css/admin.css' => '18f2e7179f5f',
-  'assets/css/app.css' => 'b5f82173c250',
+  'assets/css/app.css' => 'b260109e9f84',
   'assets/css/auth.css' => 'bcf5c082cd28',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => '2eadde27b21e',

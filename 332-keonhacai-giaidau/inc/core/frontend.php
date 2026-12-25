@@ -97,7 +97,7 @@ function kngd_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'a61ec305c1ce',
   'assets/css/admin.css' => 'e7b67e2bdcb7',
-  'assets/css/app.css' => 'dba65a93f752',
+  'assets/css/app.css' => '73a330beb6e5',
   'assets/css/auth.css' => '131f61d55feb',
   'assets/css/fonts.css' => 'fbf8d9927bae',
   'assets/css/keo.css' => '357daf19a0b1',

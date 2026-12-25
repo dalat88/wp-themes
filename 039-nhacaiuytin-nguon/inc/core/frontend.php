@@ -97,7 +97,7 @@ function utng_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '84a3499565a0',
   'assets/css/admin.css' => 'f946d01bfe69',
-  'assets/css/app.css' => '85d9c94a7c4a',
+  'assets/css/app.css' => '6528cdb196cd',
   'assets/css/auth.css' => '42eb54f27052',
   'assets/css/fonts.css' => 'b30d9c6892a0',
   'assets/css/login.css' => '943ddf8bd388',
