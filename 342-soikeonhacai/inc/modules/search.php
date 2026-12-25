@@ -280,10 +280,10 @@ function skn_search_body(string $q, string $type): string
         $counts[$k] = $found['total'];
         if ($type === 'tat-ca' && $found['total']) {
             $more = $found['total'] > count($found['items']) ? '<a class="skn-founds-rest" href="' . esc_url(skn_search_url($q, $k)) . '">Xem tất cả ' . $found['total'] . ' →</a>' : '';
-            $html .= '<section class="skn-unit skn-founds"><header class="skn-founds-toprow"><h3>' . esc_html(SKN_SEARCH_TYPES[$k]) . ' <span>' . $found['total'] . '</span></h3>' . $more . '</header>' . skn_search_render($k, $found, true) . '</section>';
+            $html .= '<section class="skn-module skn-founds"><header class="skn-founds-toprow"><h3>' . esc_html(SKN_SEARCH_TYPES[$k]) . ' <span>' . $found['total'] . '</span></h3>' . $more . '</header>' . skn_search_render($k, $found, true) . '</section>';
         } elseif ($k === $type) {
             $html = $found['total']
-                ? '<section class="skn-unit skn-founds skn-by-full">' . skn_search_render($k, $found) . '</section>'
+                ? '<section class="skn-module skn-founds skn-by-full">' . skn_search_render($k, $found) . '</section>'
                 : '';
         }
     }
@@ -294,7 +294,7 @@ function skn_search_body(string $q, string $type): string
     }
     $tabs .= '</nav>';
     if ($html === '') {
-        $html = '<section class="skn-unit">' . skn_empty($type === 'tat-ca'
+        $html = '<section class="skn-module">' . skn_empty($type === 'tat-ca'
             ? 'Không tìm thấy kết quả cho “' . $q . '”. Thử tên đội không dấu (ví dụ: ha noi, man city) hoặc tên giải.'
             : 'Không có ' . mb_strtolower(SKN_SEARCH_TYPES[$type]) . ' khớp “' . $q . '”. Xem các mục khác ở thanh lọc phía trên.') . '</section>';
     }

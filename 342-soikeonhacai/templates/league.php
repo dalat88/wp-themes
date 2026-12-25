@@ -22,7 +22,7 @@ $players = function (array $rows, string $sort = 'goals', int $limit = 0): strin
     if (!$rows) {
         return skn_empty('Chưa có dữ liệu.');
     }
-    $html = '<div class="skn-sheet-outer"><table class="skn-sheet"><thead><tr><th>#</th><th class="skn-by-team">Cầu thủ</th>'
+    $html = '<div class="skn-sheet-envelope"><table class="skn-sheet"><thead><tr><th>#</th><th class="skn-by-team">Cầu thủ</th>'
         . '<th>Trận</th><th class="skn-by-wide">Phút</th><th>Bàn</th><th>KT</th><th class="skn-by-wide">B+KT</th><th class="skn-by-wide">Phút/bàn</th></tr></thead><tbody>';
     foreach ($rows as $i => $p) {
         $goals = (int) $p['goals'];
@@ -62,8 +62,8 @@ $leaders = function (array $rows, string $key, string $unit): string {
 
 get_header();
 ?>
-<div class="skn-outer skn-mesh">
-    <div class="skn-listfeed">
+<div class="skn-envelope skn-matrix">
+    <div class="skn-newsline">
         <?php echo skn_breadcrumbs(array(array('Giải đấu', skn_url('leagues')), array($league['name']))); ?>
         <header class="skn-coverart">
             <?php echo skn_img('leagues', $league['logo'], 'Logo ' . $league['name'], 72, array('eager' => true)); ?>
@@ -109,7 +109,7 @@ get_header();
         ?>
 
         <?php if (is_wp_error($season)) : ?>
-            <section class="skn-unit"><?php echo skn_empty($season->get_error_message()); ?></section>
+            <section class="skn-module"><?php echo skn_empty($season->get_error_message()); ?></section>
         <?php else :
             $fixtures = $season['fixtures'];
             $upcoming = array_values(array_filter($fixtures, fn ($m) => in_array(skn_state($m), array('ns', 'live', 'ht'), true)));
@@ -155,7 +155,7 @@ get_header();
             }
 
             echo $open('bang-xep-hang');
-            echo '<section class="skn-unit"><header class="skn-unit-toprow"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="skn-unit-content">'
+            echo '<section class="skn-module"><header class="skn-module-toprow"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="skn-module-inner">'
                 . ($season['standings'] ? skn_tables($season['standings']) : skn_empty('Chưa có bảng xếp hạng.')) . '</div></section>';
             echo '</div>';
 
@@ -172,31 +172,31 @@ get_header();
                 echo skn_card('Nhiều bàn thắng nhất', $list($stats['highest'], 'Chưa có dữ liệu.'));
                 echo '</div>';
                 $few = count($stats['home']) > 100 ? array('limit' => 50) : array();
-                echo '<section class="skn-unit" data-tabs><header class="skn-unit-toprow"><h2>Thành tích sân nhà / sân khách</h2></header>'
+                echo '<section class="skn-module" data-tabs><header class="skn-module-toprow"><h2>Thành tích sân nhà / sân khách</h2></header>'
                     . '<div class="skn-tabstack" role="tablist" aria-label="Sân"><button type="button" role="tab" id="skn-tab-home" aria-controls="skn-bxh-home" aria-selected="true">Sân nhà</button>'
                     . '<button type="button" role="tab" id="skn-tab-away" aria-controls="skn-bxh-away" aria-selected="false" tabindex="-1">Sân khách</button></div>'
-                    . '<div class="skn-unit-content" role="tabpanel" id="skn-bxh-home" aria-labelledby="skn-tab-home">' . skn_table($stats['home'], $few) . '</div>'
-                    . '<div class="skn-unit-content" role="tabpanel" id="skn-bxh-away" aria-labelledby="skn-tab-away" hidden>' . skn_table($stats['away'], $few) . '</div></section>';
+                    . '<div class="skn-module-inner" role="tabpanel" id="skn-bxh-home" aria-labelledby="skn-tab-home">' . skn_table($stats['home'], $few) . '</div>'
+                    . '<div class="skn-module-inner" role="tabpanel" id="skn-bxh-away" aria-labelledby="skn-tab-away" hidden>' . skn_table($stats['away'], $few) . '</div></section>';
             } else {
                 echo skn_card('Thống kê mùa giải', skn_empty('Chưa có trận đấu nào kết thúc.'));
             }
             echo '</div>';
 
             echo $open('vua-pha-luoi');
-            echo '<section class="skn-unit" data-tabs><header class="skn-unit-toprow"><h2>Thống kê cầu thủ</h2></header>' . skn_scorers_note($season['scorers'], $season['standings'])
+            echo '<section class="skn-module" data-tabs><header class="skn-module-toprow"><h2>Thống kê cầu thủ</h2></header>' . skn_scorers_note($season['scorers'], $season['standings'])
                 . '<div class="skn-tabstack" role="tablist" aria-label="Xếp hạng cầu thủ">'
                 . '<button type="button" role="tab" id="skn-tab-goals" aria-controls="skn-players-goals" aria-selected="true">Vua phá lưới</button>'
                 . '<button type="button" role="tab" id="skn-tab-assists" aria-controls="skn-players-assists" aria-selected="false" tabindex="-1">Kiến tạo</button>'
                 . '<button type="button" role="tab" id="skn-tab-ga" aria-controls="skn-players-ga" aria-selected="false" tabindex="-1">Bàn + kiến tạo</button></div>'
-                . '<div class="skn-unit-content" role="tabpanel" id="skn-players-goals" aria-labelledby="skn-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
-                . '<div class="skn-unit-content" role="tabpanel" id="skn-players-assists" aria-labelledby="skn-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
-                . '<div class="skn-unit-content" role="tabpanel" id="skn-players-ga" aria-labelledby="skn-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
+                . '<div class="skn-module-inner" role="tabpanel" id="skn-players-goals" aria-labelledby="skn-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
+                . '<div class="skn-module-inner" role="tabpanel" id="skn-players-assists" aria-labelledby="skn-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
+                . '<div class="skn-module-inner" role="tabpanel" id="skn-players-ga" aria-labelledby="skn-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
             echo '</div>';
 
             echo '</div>';
         endif; ?>
     </div>
-    <aside class="skn-lane"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="skn-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

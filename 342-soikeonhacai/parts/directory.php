@@ -6,8 +6,8 @@ if (!$skn_groups) {
     return;
 }
 ?>
-<section class="skn-unit skn-countries" data-directory>
-    <header class="skn-unit-toprow">
+<section class="skn-module skn-countries" data-directory>
+    <header class="skn-module-toprow">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="skn-filterpane">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$skn_groups) {
             <input type="search" id="skn-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="skn-unit-content skn-countries-groups">
+    <div class="skn-module-inner skn-countries-groups">
         <?php foreach ($skn_groups as $g) : ?>
             <details class="skn-nationrow" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo skn_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

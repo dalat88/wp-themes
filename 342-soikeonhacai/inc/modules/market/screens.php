@@ -147,7 +147,7 @@ function skn_mk_board(string $date, bool $rest, callable $group, string $head = 
 {
     $odds = skn_odds(str_replace('-', '', $date));
     $note = is_wp_error($odds) ? $odds->get_error_message() : ($odds['groups'] ? '' : 'Chưa có tỷ lệ cho ngày này.');
-    $open = '<section class="skn-unit skn-panelboard" data-day-card="' . esc_attr($date) . '">';
+    $open = '<section class="skn-module skn-panelboard" data-day-card="' . esc_attr($date) . '">';
     if ($note !== '') {
         return $rest ? '' : $open . skn_empty($note) . '</section>';
     }
@@ -357,7 +357,7 @@ function skn_mk_extra_tabs(array $rows): string
     $panels .= '<div role="tabpanel" id="skn-pricelist-ty-so" aria-labelledby="skn-pricelist-ty-so-tab" hidden>'
         . ($scores ? skn_mk_table($scores, '<tr><th>Giờ</th><th>Trận đấu</th><th class="skn-pricelist-first" colspan="8">Tám tỷ số có giá thấp nhất</th></tr>', fn ($m) => '<tr><td class="skn-pricelist-time">' . skn_mk_when($m) . '</td><td class="skn-pricelist-match">' . skn_mk_teams($m) . '</td>'
             . implode('', array_map(fn ($c, $i) => '<td' . ($i ? '' : ' class="skn-pricelist-first"') . '><small>' . esc_html(str_replace(':', '-', (string) $c[0])) . '</small>' . esc_html((string) $c[1]) . '</td>', $m['odds']['cs'], array_keys($m['odds']['cs']))) . '</tr>') : skn_empty('Chưa có tỷ lệ cho thị trường này.')) . '</div>';
-    return '<section class="skn-unit" data-tabs><div class="skn-tabstack" role="tablist" aria-label="Thị trường">' . $tabs . '</div>' . $panels . '</section>';
+    return '<section class="skn-module" data-tabs><div class="skn-tabstack" role="tablist" aria-label="Thị trường">' . $tabs . '</div>' . $panels . '</section>';
 }
 
 add_filter('skn_match_sections', function (array $panels, array $d): array {
@@ -386,7 +386,7 @@ add_filter('skn_match_sections', function (array $panels, array $d): array {
             $rows .= '<tr><th scope="row">' . esc_html($label) . '</th><td><small>Mức</small>' . skn_odd($line, null, 'skn-by-line') . '</td><td><small>' . $sides[0] . '</small>' . skn_odd($a, $oa) . '</td><td><small>' . $sides[1] . '</small>' . skn_odd($b, $ob) . '</td></tr>';
         }
     }
-    $html = $rows === '' ? '' : '<div class="skn-sheet-outer"><table class="skn-jumbo"><tbody>' . $rows . '</tbody></table></div>';
+    $html = $rows === '' ? '' : '<div class="skn-sheet-envelope"><table class="skn-jumbo"><tbody>' . $rows . '</tbody></table></div>';
     foreach (array('h1_mw' => 'Kết quả hiệp 1', 'dc' => 'Cơ hội kép', 'btts' => 'Hai đội ghi bàn', 'oe' => 'Tổng bàn lẻ / chẵn', 'htft' => 'Hiệp 1 / cả trận', 'cs' => 'Tỷ số chính xác') as $mk => $label) {
         if (!empty($x[$mk])) {
             $html .= '<h3 class="skn-movebox-headtext">' . esc_html($label) . '</h3><ul class="skn-tipsbox">' . implode('', array_map(fn ($v, $p) => '<li><span>' . esc_html($name((string) $v)) . '</span>' . skn_odd($p[0], $p[1]) . '</li>', array_keys($x[$mk]), $x[$mk])) . '</ul>';
@@ -404,7 +404,7 @@ function skn_mk_scorers_table(array $rows, bool $league = false): string
             . '<span><b>' . esc_html((string) $p['name']) . '</b><small>' . skn_img('teams', $p['team_logo'] ?: $p['team_id'], 'Logo ' . $p['team_name'], 14) . esc_html((string) $p['team_name']) . ($league ? ' · ' . esc_html($p['league']['short']) : '') . '</small></span></td>'
             . '<td><b>' . $goals . '</b></td><td>' . (int) $p['assists'] . '</td><td>' . (int) $p['apps'] . '</td><td class="skn-by-wide">' . ($goals ? (int) round((int) $p['mins'] / $goals) . "'" : '–') . '</td></tr>';
     }
-    return '<div class="skn-sheet-outer"><table class="skn-sheet"><thead><tr><th>#</th><th class="skn-by-team">Cầu thủ</th><th>Bàn</th><th>KT</th><th>Trận</th><th class="skn-by-wide">Phút/bàn</th></tr></thead><tbody>' . $html . '</tbody></table></div>';
+    return '<div class="skn-sheet-envelope"><table class="skn-sheet"><thead><tr><th>#</th><th class="skn-by-team">Cầu thủ</th><th>Bàn</th><th>KT</th><th>Trận</th><th class="skn-by-wide">Phút/bàn</th></tr></thead><tbody>' . $html . '</tbody></table></div>';
 }
 
 function skn_mk_trends_table(int $limit = 0): string
@@ -420,7 +420,7 @@ function skn_mk_trends_table(int $limit = 0): string
             . '<td><b>' . esc_html(number_format($s['sum']['goals'] / $n, 2, ',', '')) . '</b></td>' . $bar($pct('over')) . $bar($pct('btts')) . $bar($pct('home')) . $bar($pct('draw')) . $bar($pct('away')) . '</tr>';
     }
     return $html === '' ? skn_empty('Chưa đủ trận đã đá để thống kê.')
-        : '<div class="skn-sheet-outer"><table class="skn-sheet skn-by-trends"><thead><tr><th class="skn-by-team">Giải</th><th>Bàn/trận</th><th>Trên 2,5</th><th>Hai đội ghi</th><th>Chủ thắng</th><th>Hòa</th><th>Khách thắng</th></tr></thead><tbody>' . $html . '</tbody></table></div>';
+        : '<div class="skn-sheet-envelope"><table class="skn-sheet skn-by-trends"><thead><tr><th class="skn-by-team">Giải</th><th>Bàn/trận</th><th>Trên 2,5</th><th>Hai đội ghi</th><th>Chủ thắng</th><th>Hòa</th><th>Khách thắng</th></tr></thead><tbody>' . $html . '</tbody></table></div>';
 }
 
 function skn_mk_duration(string $iso): string
@@ -462,7 +462,7 @@ function skn_mk_posts(string $title, int $limit = 6): string
     }
     wp_reset_postdata();
     $html = (string) ob_get_clean();
-    return $html === '' ? '' : skn_card($title, '<div class="skn-newsitems">' . $html . '</div>', skn_url('news'));
+    return $html === '' ? '' : skn_card($title, '<div class="skn-records">' . $html . '</div>', skn_url('news'));
 }
 
 add_action('wp_enqueue_scripts', function () {

@@ -49,3 +49,7 @@ $clips['items'] = array_slice($clips['items'], 0, 4);
 </div>
 <?php echo $clips['items'] ? s219_section('Xem lại', s219_video_grid($clips), s219_url('highlights'), 'Mọi highlight') : ''; ?>
 <?php echo s219_posts_zone('Chuyên mục', 4); ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s219-prose s219-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

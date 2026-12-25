@@ -56,7 +56,7 @@ function skn_shell_foot_cols(bool $icons = false): string
         foreach ($col['kids'] as $kid) {
             $links .= '<li><a href="' . esc_url($kid['url']) . '">' . ($icons ? skn_menu_icon($kid['url']) : '') . esc_html($kid['label']) . '</a></li>';
         }
-        $html .= $links === '' ? '' : '<nav class="skn-ending-lane" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
+        $html .= $links === '' ? '' : '<nav class="skn-ending-vertical" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
     }
     return $html;
 }
@@ -72,7 +72,7 @@ function skn_shell_social(): string
 
 function skn_shell_foot_bottom(): string
 {
-    return '<div class="skn-ending-bottom"><p class="skn-ending-passage">© ' . esc_html(skn_today('Y') . ' ' . skn_brand() . '. ' . skn_design('footer_note')) . '</p>'
+    return '<div class="skn-ending-bottom"><p class="skn-ending-writing">© ' . esc_html(skn_today('Y') . ' ' . skn_brand() . '. ' . skn_design('footer_note')) . '</p>'
         . '<nav class="skn-ending-terms" aria-label="Chính sách">' . skn_menu_links('legal') . '</nav>'
         . '<a class="skn-ending-grow" href="#main" aria-label="Lên đầu trang">' . skn_icon('up') . '</a></div>';
 }

@@ -5,7 +5,7 @@ $d = $ctx['data'];
 
 if (is_wp_error($d)) {
     get_header();
-    echo '<div class="skn-outer"><section class="skn-unit">' . skn_empty($d->get_error_message()) . '</section></div>';
+    echo '<div class="skn-envelope"><section class="skn-module">' . skn_empty($d->get_error_message()) . '</section></div>';
     get_footer();
     return;
 }
@@ -45,8 +45,8 @@ $poll = in_array($state, array('ns', 'live', 'ht'), true) && in_array($poll_date
 
 get_header();
 ?>
-<div class="skn-outer skn-mesh">
-    <div class="skn-listfeed">
+<div class="skn-envelope skn-matrix">
+    <div class="skn-newsline">
         <?php echo skn_breadcrumbs(array(array('Giải đấu', skn_url('leagues')), array($league['name'], skn_league_url($league)), array($m['home']['name'] . ' vs ' . $m['away']['name']))); ?>
         <section class="skn-scorepane skn-by-<?php echo esc_attr($state); ?>"<?php echo $poll ? ' data-live-date="' . esc_attr($poll_date) . '"' : ''; ?>>
             <p class="skn-scorepane-championship"><a href="<?php echo esc_url(skn_league_url($league)); ?>"><?php echo skn_img('leagues', $league['logo'], 'Logo ' . $league['name'], 20) . esc_html($league['name']); ?></a><?php echo $m['round'] ? ' · ' . esc_html(skn_round($m['round'])) : ''; ?></p>
@@ -80,14 +80,14 @@ get_header();
         $posts = skn_match_posts($m['league'], $m['id']);
         if ($posts) :
             ?>
-            <section class="skn-unit skn-mnews"><header class="skn-unit-toprow"><h2>Bài nhận định</h2></header><ul class="skn-mnews-items">
+            <section class="skn-module skn-mnews"><header class="skn-module-toprow"><h2>Bài nhận định</h2></header><ul class="skn-mnews-items">
                 <?php foreach ($posts as $p) : ?>
                     <li><a href="<?php echo esc_url(get_permalink($p)); ?>"><?php echo get_the_post_thumbnail($p, 'thumbnail', array('loading' => 'lazy')); ?><span><b><?php echo esc_html(get_the_title($p)); ?></b><time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM, $p)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y', $p)); ?></time></span></a></li>
                 <?php endforeach; ?>
             </ul></section>
         <?php endif; ?>
         <?php if ($panels) : ?>
-            <section class="skn-unit" data-tabs>
+            <section class="skn-module" data-tabs>
                 <div class="skn-tabstack" role="tablist" aria-label="Thông tin trận">
                     <?php $first = true;
                     foreach ($panels as $key => [$label]) : ?>
@@ -97,15 +97,15 @@ get_header();
                 </div>
                 <?php $first = true;
                 foreach ($panels as $key => [$label, $html]) : ?>
-                    <div class="skn-unit-content" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="skn-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
+                    <div class="skn-module-inner" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="skn-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
                 <?php $first = false;
                 endforeach; ?>
             </section>
         <?php else : ?>
-            <section class="skn-unit"><?php echo skn_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
+            <section class="skn-module"><?php echo skn_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
         <?php endif; ?>
     </div>
-    <aside class="skn-lane"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="skn-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

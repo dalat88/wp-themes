@@ -9,6 +9,9 @@ $lead = is_search() ? $wp_query->found_posts . ' bài khớp từ khoá.' : ($te
 <div class="s219-holder s219-sheetpage s219-sheetpage-list">
     <?php echo s219_page_head($title, $lead, is_search() ? s219_search_form() : ''); ?>
     <?php echo s219_cat_nav($term ? $term->slug : ''); ?>
+    <?php if (is_home() && !is_paged() && ($copy = get_post_field('post_content', (int) get_option('page_for_posts')))) : ?>
+        <div class="s219-prose"><?php echo apply_filters('the_content', $copy); ?></div>
+    <?php endif; ?>
     <?php if (have_posts()) : ?>
         <?php echo s219_post_grid(array_map('s219_post_item', $wp_query->posts)); ?>
         <?php echo s219_pages_links(); ?>

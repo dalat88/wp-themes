@@ -5,8 +5,8 @@ const S219_STORE = '340-lichbongdatv';
 const S219_SITE = array(
     'brand' => 'LichBongDaTV',
     'color' => '#d7263d',
-    'title' => 'Lịch phát sóng bóng đá tuần này | LichBongDaTV',
-    'desc' => 'Lịch phát sóng bóng đá in theo kiểu tạp chí truyền hình: bảy ngày, từng khung giờ, trận đáng xem khung giờ vàng và giờ bóng lăn theo giờ Việt Nam.',
+    'title' => 'Lịch bóng đá theo giờ Việt Nam | LichBongDaTV',
+    'desc' => 'Khoanh trận trong tuần, tìm giờ bóng lăn và kiểm tra nơi phát trước khi hẹn xem.',
     'about' => 'LichBongDaTV xếp giờ bóng lăn của cả tuần thành một tờ chương trình, khung tối từ 18 giờ tới nửa đêm in đậm nhất.',
     'load' => array(
         'helpers',
@@ -111,7 +111,7 @@ const S219_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '84b38e98d0ea',
+    'content' => '32832b03bf82',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

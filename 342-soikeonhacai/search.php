@@ -4,8 +4,8 @@ $skn_q = trim(get_search_query(false));
 $skn_type = skn_search_type();
 get_header();
 ?>
-<div class="skn-outer skn-mesh">
-    <div class="skn-listfeed">
+<div class="skn-envelope skn-matrix">
+    <div class="skn-newsline">
         <?php echo skn_page_top(
             array(array('Tìm kiếm')),
             $skn_q !== '' ? 'Kết quả tìm kiếm: ' . $skn_q : 'Tìm kiếm',
@@ -21,11 +21,11 @@ get_header();
         if ($skn_q !== '') {
             echo skn_search_body($skn_q, $skn_type);
         } else {
-            echo '<section class="skn-unit">' . skn_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
+            echo '<section class="skn-module">' . skn_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
         }
         ?>
     </div>
-    <aside class="skn-lane"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="skn-vertical"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

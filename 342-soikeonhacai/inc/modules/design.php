@@ -402,7 +402,7 @@ function skn_design_page(): void
                 <aside class="skn-office-preview" aria-label="Xem trước">
                     <div class="skn-outlook" data-preview data-radius-var="<?php echo esc_attr(SKN_CSS_VARS['radius']); ?>">
                         <div class="skn-outlook-toprow"><b><?php echo esc_html($d['logo_text']); ?><i><?php echo esc_html($d['logo_hi']); ?></i></b><span>Tỷ số</span><span class="skn-by-on">Trực tiếp</span><span>Lịch</span></div>
-                        <div class="skn-outlook-content">
+                        <div class="skn-outlook-inner">
                             <div class="skn-outlook-tablet">
                                 <div class="skn-outlook-listrow"><em>LIVE 67'</em><span>Arsenal</span><strong>2 - 1</strong><span>Chelsea</span></div>
                                 <div class="skn-outlook-listrow"><em class="skn-by-time">21:00</em><span>Real Madrid</span><strong class="skn-by-vs">vs</strong><span>Barcelona</span></div>

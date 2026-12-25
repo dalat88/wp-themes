@@ -4,7 +4,8 @@ get_header();
 ?>
 <div class="skn-outer skn-mesh">
     <div class="skn-listfeed">
-        <?php echo skn_page_top(array(array($args['title'])), $args['title'], $args['lead'] ?? ''); ?>
+        <?php echo skn_page_top(array(array($args['title'])), $args['title'], is_category() ? '' : ($args['lead'] ?? '')); ?>
+        <?php if (is_category() && !empty($args['lead'])) : ?><section class="skn-passage"><p><?php echo esc_html(trim($args['lead'])); ?></p></section><?php endif; ?>
         <?php if (have_posts()) : ?>
             <div class="skn-newsitems">
                 <?php while (have_posts()) {

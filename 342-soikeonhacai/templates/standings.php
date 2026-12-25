@@ -6,8 +6,8 @@ $league = $ctx['league'] ?? null;
 $is_index = get_query_var('skn_slug') === '';
 get_header();
 ?>
-<div class="skn-outer skn-mesh">
-    <div class="skn-listfeed">
+<div class="skn-envelope skn-matrix">
+    <div class="skn-newsline">
         <?php echo skn_page_top($is_index ? array(array('Bảng xếp hạng')) : array(array('Bảng xếp hạng', skn_url('standings')), array($league['name'])), $is_index ? 'Bảng xếp hạng bóng đá' : 'Bảng xếp hạng ' . $league['name'], skn_seo_text('standings', 'short')); ?>
         <nav class="skn-beads" aria-label="Giải nổi bật">
             <?php foreach (skn_featured() as $id => $l) :
@@ -18,11 +18,11 @@ get_header();
                     : '<span class="skn-roundtag" aria-disabled="true">' . skn_img('leagues', $id, 'Logo ' . $l['name'], 20) . esc_html($l['name']) . '</span>';
             endforeach; ?>
         </nav>
-        <section class="skn-unit">
+        <section class="skn-module">
             <?php if (is_wp_error($data)) : ?>
                 <?php echo skn_empty($data->get_error_message()); ?>
             <?php else : ?>
-                <header class="skn-unit-toprow skn-by-league">
+                <header class="skn-module-toprow skn-by-league">
                     <h2><?php echo skn_img('leagues', $data['league']['logo'], 'Logo ' . $data['league']['name'], 32) . esc_html($data['league']['name']); ?></h2>
                     <?php if (count($data['seasons']) > 1) : ?>
                         <form method="get" class="skn-selectbox" action="<?php echo esc_url($is_index ? skn_url('standings') : skn_standings_url($data['league'])); ?>">
@@ -36,8 +36,8 @@ get_header();
                         </form>
                     <?php endif; ?>
                 </header>
-                <div class="skn-unit-content"><?php echo skn_tables($data['groups']); ?></div>
-                <p class="skn-unit-ending"><a href="<?php echo esc_url(skn_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
+                <div class="skn-module-inner"><?php echo skn_tables($data['groups']); ?></div>
+                <p class="skn-module-ending"><a href="<?php echo esc_url(skn_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
             <?php endif; ?>
         </section>
         <?php
@@ -47,7 +47,7 @@ get_header();
         }
         ?>
     </div>
-    <aside class="skn-lane"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="skn-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

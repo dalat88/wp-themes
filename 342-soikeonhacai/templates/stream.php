@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="skn-outer">
+<div class="skn-envelope">
     <?php echo skn_page_top(
         $single ? array(array('Xem trực tiếp', skn_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo sknc_chat_box(skn_chat_room($current), (string) skn_ctx()['canonical']); ?>
     </section>
 
-    <section class="skn-unit">
-        <header class="skn-unit-toprow"><h2>Đang phát<span class="skn-broadcasting-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="skn-unit-content">
-            <div class="skn-broadcasting-mesh" data-stream-list>
+    <section class="skn-module">
+        <header class="skn-module-toprow"><h2>Đang phát<span class="skn-broadcasting-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="skn-module-inner">
+            <div class="skn-broadcasting-matrix" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => skn_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="skn-unit skn-primer" data-sched>
-        <header class="skn-unit-toprow">
+    <section class="skn-module skn-primer" data-sched>
+        <header class="skn-module-toprow">
             <h2>Lịch phát sóng<span class="skn-broadcasting-n skn-by-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="skn-primer-beam skn-sieve" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="skn-unit-content"><?php echo skn_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="skn-module-inner"><?php echo skn_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="skn-primer-items">
                 <?php

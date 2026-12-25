@@ -4,10 +4,10 @@ $ctx = skn_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="skn-outer">
+<div class="skn-envelope">
     <?php echo skn_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . skn_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="skn-unit"><?php echo skn_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="skn-module"><?php echo skn_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="skn-compgrid" aria-label="Giải đấu nổi bật">
             <?php foreach (skn_featured() as $id => $f) :

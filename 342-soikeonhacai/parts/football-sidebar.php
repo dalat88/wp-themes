@@ -46,7 +46,7 @@ if (!empty($skn_side['tables'])) :
         $first_name = $first_name ?: $l['name'];
         $first = false;
     }
-    echo '<section class="skn-unit skn-sidepart-bxh"><header class="skn-unit-toprow"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
-        . '<div class="skn-unit-content"><div data-tabs><div class="skn-badges" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
+    echo '<section class="skn-module skn-sidepart-bxh"><header class="skn-module-toprow"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
+        . '<div class="skn-module-inner"><div data-tabs><div class="skn-badges" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
 endif;
 

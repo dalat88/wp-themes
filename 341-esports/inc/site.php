@@ -5,8 +5,8 @@ const S181_STORE = '341-esports';
 const S181_SITE = array(
     'brand' => 'Tổng Đài Esports',
     'color' => '#0d0b1a',
-    'title' => 'Esports hôm nay: tỷ số 13 bộ môn | Tổng Đài Esports',
-    'desc' => 'Theo dõi esports trên một bức tường màn hình: CS2, Dota 2, Valorant, LMHT, MLBB và các game khác, kèm tỷ số, giờ đấu Việt Nam và kết quả vừa xong.',
+    'title' => 'Lịch và tỷ số từng ván | Tổng Đài Esports',
+    'desc' => 'Tra Evil gặp Team Secret và nhận ra ván đang chơi khi bảng vẫn ghi 0–0.',
     'about' => 'Mỗi bộ môn giữ một khung hình riêng. Khung nào không có trận sẽ ghi rõ là đang trống, không lấp bằng trận mẫu.',
     'load' => array(
         'helpers',
@@ -71,7 +71,7 @@ const S181_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '2dfac8111f95',
+    'content' => 'edac3314fc60',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',
