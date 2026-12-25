@@ -259,5 +259,5 @@ const TKX_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => 'a1daaa644f75',
+    'content' => '9cc376b7a1c6',
 );

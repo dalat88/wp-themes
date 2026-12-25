@@ -41,3 +41,18 @@ function tkx_footer(): void {
 	</footer>
 	<?php
 }
+
+function tkx_editorial_summary(): void {
+    if (!is_page() || defined('RANK_MATH_VERSION') || defined('WPSEO_VERSION') || defined('AIOSEO_VERSION')) return;
+    $page = get_queried_object();
+    if (!$page instanceof WP_Post) return;
+    $descriptions = [
+        'gioi-thieu' => 'Tách số lượt khỏi số ngày và kiểm tra các mẫu thống kê theo đài.',
+        'lien-he' => 'Gửi phép đếm cần đối chiếu cùng kỳ cuối và tên bảng.',
+        'dieu-khoan-su-dung' => 'Cách ghi nguồn khi chia sẻ số liệu và phân biệt kết quả thử.',
+        'chinh-sach-bao-mat' => 'Bảo vệ số vé khi dùng công cụ dò và bản in trên máy chung.',
+        'choi-co-trach-nhiem' => 'Nhận biết lúc cần dừng và giới hạn của bảng khoảng vắng.',
+    ];
+    if (isset($descriptions[$page->post_name])) echo '<meta name="description" content="' . esc_attr($descriptions[$page->post_name]) . '">' . PHP_EOL;
+}
+add_action('wp_head','tkx_editorial_summary',30);
