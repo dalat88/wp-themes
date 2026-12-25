@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 get_header();
 ?>
-<div class="tyl-container">
-    <section class="tyl-frame tyl-resetkey">
+<div class="tyl-holder">
+    <section class="tyl-unit tyl-resetkey">
         <p class="tyl-resetkey-figure">404</p>
         <h2>Không tìm thấy trang</h2>
         <p>Đường dẫn có thể đã thay đổi hoặc trận đấu/giải đấu không tồn tại.</p>

@@ -5,8 +5,8 @@ while (have_posts()) :
     the_post();
     $tyl_cat = get_the_category();
     ?>
-<div class="tyl-container tyl-gridbox">
-    <div class="tyl-flow">
+<div class="tyl-holder tyl-layout">
+    <div class="tyl-listfeed">
         <?php
         $crumbs = array(array('Tin tức', tyl_url('news')));
         if ($tyl_cat) {
@@ -15,11 +15,11 @@ while (have_posts()) :
         $crumbs[] = array(tyl_crumb_name());
         echo tyl_page_top($crumbs, get_the_title(), tyl_post_lead());
         ?>
-    <article <?php post_class('tyl-frame tyl-article'); ?>>
+    <article <?php post_class('tyl-unit tyl-article'); ?>>
         <?php if (has_post_thumbnail()) : ?>
             <figure class="tyl-article-front"><?php the_post_thumbnail('large', array('loading' => 'eager', 'fetchpriority' => 'high')); ?></figure>
         <?php endif; ?>
-        <div class="tyl-prose"><?php the_content(); ?></div>
+        <div class="tyl-wording"><?php the_content(); ?></div>
         <?php wp_link_pages(); ?>
         <?php echo tyl_post_match_strip(get_the_ID()); ?>
         <p class="tyl-article-about">Đăng <time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y')); ?></time> · <?php the_author(); ?><?php echo get_the_modified_date('U') > get_the_date('U') + HOUR_IN_SECONDS ? ' · Cập nhật ' . esc_html(get_the_modified_date('d/m/Y')) : ''; ?></p>
@@ -28,7 +28,7 @@ while (have_posts()) :
         <?php
         $related = new WP_Query(array('posts_per_page' => 4, 'post__not_in' => array(get_the_ID()), 'no_found_rows' => true, 'ignore_sticky_posts' => true, 'category__in' => wp_list_pluck($tyl_cat, 'term_id')));
         if ($related->have_posts()) :
-            echo '<h2 class="tyl-tagline">Bài viết liên quan</h2><div class="tyl-newsitems">';
+            echo '<h2 class="tyl-tagline">Bài viết liên quan</h2><div class="tyl-records">';
             while ($related->have_posts()) {
                 $related->the_post();
                 get_template_part('parts/post-card');
@@ -41,7 +41,7 @@ while (have_posts()) :
         }
         ?>
     </div>
-    <aside class="tyl-stackcol"><?php echo tyl_post_match_panel(get_the_ID()); ?><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="tyl-lane"><?php echo tyl_post_match_panel(get_the_ID()); ?><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
     <?php
 endwhile;

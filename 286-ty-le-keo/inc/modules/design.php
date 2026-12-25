@@ -402,7 +402,7 @@ function tyl_design_page(): void
                 <aside class="tyl-cockpit-preview" aria-label="Xem trước">
                     <div class="tyl-forecast" data-preview data-radius-var="<?php echo esc_attr(TYL_CSS_VARS['radius']); ?>">
                         <div class="tyl-forecast-capline"><b><?php echo esc_html($d['logo_text']); ?><i><?php echo esc_html($d['logo_hi']); ?></i></b><span>Tỷ số</span><span class="tyl-st-on">Trực tiếp</span><span>Lịch</span></div>
-                        <div class="tyl-forecast-middle">
+                        <div class="tyl-forecast-content">
                             <div class="tyl-forecast-plate">
                                 <div class="tyl-forecast-tier"><em>LIVE 67'</em><span>Arsenal</span><strong>2 - 1</strong><span>Chelsea</span></div>
                                 <div class="tyl-forecast-tier"><em class="tyl-st-time">21:00</em><span>Real Madrid</span><strong class="tyl-st-vs">vs</strong><span>Barcelona</span></div>

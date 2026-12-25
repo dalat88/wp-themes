@@ -90,7 +90,7 @@
                     panel.hidden = !on;
                 }
             });
-            var label = $('[data-side-league]', box.closest('.tyl-frame') || box);
+            var label = $('[data-side-league]', box.closest('.tyl-unit') || box);
             if (label && tab.title) {
                 label.textContent = tab.title;
             }
@@ -101,7 +101,7 @@
         tabs.forEach(function (tab, i) {
             tab.addEventListener('click', function () {
                 select(tab);
-                if (box.classList.contains('tyl-frame') && !box.closest('.tyl-cuppane') && history.replaceState) {
+                if (box.classList.contains('tyl-unit') && !box.closest('.tyl-cuppane') && history.replaceState) {
                     history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
                 }
             });

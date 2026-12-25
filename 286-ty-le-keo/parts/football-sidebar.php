@@ -46,7 +46,7 @@ if (!empty($tyl_side['tables'])) :
         $first_name = $first_name ?: $l['name'];
         $first = false;
     }
-    echo '<section class="tyl-frame tyl-sidepart-bxh"><header class="tyl-frame-capline"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
-        . '<div class="tyl-frame-middle"><div data-tabs><div class="tyl-insignias" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
+    echo '<section class="tyl-unit tyl-sidepart-bxh"><header class="tyl-unit-capline"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
+        . '<div class="tyl-unit-content"><div data-tabs><div class="tyl-insignias" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
 endif;
 

@@ -4,8 +4,8 @@ $tyl_q = trim(get_search_query(false));
 $tyl_type = tyl_search_type();
 get_header();
 ?>
-<div class="tyl-container tyl-gridbox">
-    <div class="tyl-flow">
+<div class="tyl-holder tyl-layout">
+    <div class="tyl-listfeed">
         <?php echo tyl_page_top(
             array(array('Tìm kiếm')),
             $tyl_q !== '' ? 'Kết quả tìm kiếm: ' . $tyl_q : 'Tìm kiếm',
@@ -21,11 +21,11 @@ get_header();
         if ($tyl_q !== '') {
             echo tyl_search_body($tyl_q, $tyl_type);
         } else {
-            echo '<section class="tyl-frame">' . tyl_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
+            echo '<section class="tyl-unit">' . tyl_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
         }
         ?>
     </div>
-    <aside class="tyl-stackcol"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="tyl-lane"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

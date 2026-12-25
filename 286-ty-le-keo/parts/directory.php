@@ -6,8 +6,8 @@ if (!$tyl_groups) {
     return;
 }
 ?>
-<section class="tyl-frame tyl-lands" data-directory>
-    <header class="tyl-frame-capline">
+<section class="tyl-unit tyl-lands" data-directory>
+    <header class="tyl-unit-capline">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="tyl-filterset">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$tyl_groups) {
             <input type="search" id="tyl-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="tyl-frame-middle tyl-lands-groups">
+    <div class="tyl-unit-content tyl-lands-groups">
         <?php foreach ($tyl_groups as $g) : ?>
             <details class="tyl-countrypart" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo tyl_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

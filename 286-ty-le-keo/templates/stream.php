@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="tyl-container">
+<div class="tyl-holder">
     <?php echo tyl_page_top(
         $single ? array(array('Xem trực tiếp', tyl_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo tylc_chat_box(tyl_chat_room($current), (string) tyl_ctx()['canonical']); ?>
     </section>
 
-    <section class="tyl-frame">
-        <header class="tyl-frame-capline"><h2>Đang phát<span class="tyl-airingnow-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="tyl-frame-middle">
-            <div class="tyl-airingnow-gridbox" data-stream-list>
+    <section class="tyl-unit">
+        <header class="tyl-unit-capline"><h2>Đang phát<span class="tyl-airingnow-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="tyl-unit-content">
+            <div class="tyl-airingnow-layout" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => tyl_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="tyl-frame tyl-tutor" data-sched>
-        <header class="tyl-frame-capline">
+    <section class="tyl-unit tyl-tutor" data-sched>
+        <header class="tyl-unit-capline">
             <h2>Lịch phát sóng<span class="tyl-airingnow-n tyl-st-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="tyl-tutor-plank tyl-strainer" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="tyl-frame-middle"><?php echo tyl_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="tyl-unit-content"><?php echo tyl_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="tyl-tutor-lineup">
                 <?php

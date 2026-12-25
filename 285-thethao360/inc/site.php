@@ -5,8 +5,8 @@ const S257_STORE = '285-thethao360';
 const S257_SITE = array(
     'brand' => 'TheThao360',
     'color' => '#1b4332',
-    'title' => 'Tin thể thao hôm nay: bóng đá trong lưới tổ ong',
-    'desc' => 'Tin thể thao xếp thành lưới sáu cạnh: trận đáng kể nhất nằm giữa, mười lăm ô xung quanh là kết quả, trận sắp đá và video. Giờ Việt Nam, số liệu tự cập nhật.',
+    'title' => 'TheThao360 | Tin thể thao, tỷ số và video theo sự kiện',
+    'desc' => 'Từ trận Athletic Club ngược dòng đến cách nhận biết thẻ phim.',
     'about' => 'TheThao360 xếp tin bóng đá vào lưới tổ ong để bạn nhìn một vòng là đủ chuyện trong ngày.',
     'load' => array(
         'helpers',
@@ -115,7 +115,7 @@ const S257_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'fa4061a48008',
+    'content' => '7c4b939fee43',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

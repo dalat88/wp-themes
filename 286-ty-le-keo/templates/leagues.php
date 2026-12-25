@@ -4,10 +4,10 @@ $ctx = tyl_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="tyl-container">
+<div class="tyl-holder">
     <?php echo tyl_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . tyl_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="tyl-frame"><?php echo tyl_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="tyl-unit"><?php echo tyl_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="tyl-tourneygrid" aria-label="Giải đấu nổi bật">
             <?php foreach (tyl_featured() as $id => $f) :

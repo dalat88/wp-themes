@@ -22,7 +22,7 @@ $players = function (array $rows, string $sort = 'goals', int $limit = 0): strin
     if (!$rows) {
         return tyl_empty('Chưa có dữ liệu.');
     }
-    $html = '<div class="tyl-ledger-container"><table class="tyl-ledger"><thead><tr><th>#</th><th class="tyl-st-team">Cầu thủ</th>'
+    $html = '<div class="tyl-ledger-holder"><table class="tyl-ledger"><thead><tr><th>#</th><th class="tyl-st-team">Cầu thủ</th>'
         . '<th>Trận</th><th class="tyl-st-wide">Phút</th><th>Bàn</th><th>KT</th><th class="tyl-st-wide">B+KT</th><th class="tyl-st-wide">Phút/bàn</th></tr></thead><tbody>';
     foreach ($rows as $i => $p) {
         $goals = (int) $p['goals'];
@@ -62,8 +62,8 @@ $leaders = function (array $rows, string $key, string $unit): string {
 
 get_header();
 ?>
-<div class="tyl-container tyl-gridbox">
-    <div class="tyl-flow">
+<div class="tyl-holder tyl-layout">
+    <div class="tyl-listfeed">
         <?php echo tyl_breadcrumbs(array(array('Giải đấu', tyl_url('leagues')), array($league['name']))); ?>
         <header class="tyl-front">
             <?php echo tyl_img('leagues', $league['logo'], 'Logo ' . $league['name'], 72, array('eager' => true)); ?>
@@ -109,7 +109,7 @@ get_header();
         ?>
 
         <?php if (is_wp_error($season)) : ?>
-            <section class="tyl-frame"><?php echo tyl_empty($season->get_error_message()); ?></section>
+            <section class="tyl-unit"><?php echo tyl_empty($season->get_error_message()); ?></section>
         <?php else :
             $fixtures = $season['fixtures'];
             $upcoming = array_values(array_filter($fixtures, fn ($m) => in_array(tyl_state($m), array('ns', 'live', 'ht'), true)));
@@ -155,7 +155,7 @@ get_header();
             }
 
             echo $open('bang-xep-hang');
-            echo '<section class="tyl-frame"><header class="tyl-frame-capline"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="tyl-frame-middle">'
+            echo '<section class="tyl-unit"><header class="tyl-unit-capline"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="tyl-unit-content">'
                 . ($season['standings'] ? tyl_tables($season['standings']) : tyl_empty('Chưa có bảng xếp hạng.')) . '</div></section>';
             echo '</div>';
 
@@ -172,31 +172,31 @@ get_header();
                 echo tyl_card('Nhiều bàn thắng nhất', $list($stats['highest'], 'Chưa có dữ liệu.'));
                 echo '</div>';
                 $few = count($stats['home']) > 100 ? array('limit' => 50) : array();
-                echo '<section class="tyl-frame" data-tabs><header class="tyl-frame-capline"><h2>Thành tích sân nhà / sân khách</h2></header>'
+                echo '<section class="tyl-unit" data-tabs><header class="tyl-unit-capline"><h2>Thành tích sân nhà / sân khách</h2></header>'
                     . '<div class="tyl-tabkit" role="tablist" aria-label="Sân"><button type="button" role="tab" id="tyl-tab-home" aria-controls="tyl-bxh-home" aria-selected="true">Sân nhà</button>'
                     . '<button type="button" role="tab" id="tyl-tab-away" aria-controls="tyl-bxh-away" aria-selected="false" tabindex="-1">Sân khách</button></div>'
-                    . '<div class="tyl-frame-middle" role="tabpanel" id="tyl-bxh-home" aria-labelledby="tyl-tab-home">' . tyl_table($stats['home'], $few) . '</div>'
-                    . '<div class="tyl-frame-middle" role="tabpanel" id="tyl-bxh-away" aria-labelledby="tyl-tab-away" hidden>' . tyl_table($stats['away'], $few) . '</div></section>';
+                    . '<div class="tyl-unit-content" role="tabpanel" id="tyl-bxh-home" aria-labelledby="tyl-tab-home">' . tyl_table($stats['home'], $few) . '</div>'
+                    . '<div class="tyl-unit-content" role="tabpanel" id="tyl-bxh-away" aria-labelledby="tyl-tab-away" hidden>' . tyl_table($stats['away'], $few) . '</div></section>';
             } else {
                 echo tyl_card('Thống kê mùa giải', tyl_empty('Chưa có trận đấu nào kết thúc.'));
             }
             echo '</div>';
 
             echo $open('vua-pha-luoi');
-            echo '<section class="tyl-frame" data-tabs><header class="tyl-frame-capline"><h2>Thống kê cầu thủ</h2></header>' . tyl_scorers_note($season['scorers'], $season['standings'])
+            echo '<section class="tyl-unit" data-tabs><header class="tyl-unit-capline"><h2>Thống kê cầu thủ</h2></header>' . tyl_scorers_note($season['scorers'], $season['standings'])
                 . '<div class="tyl-tabkit" role="tablist" aria-label="Xếp hạng cầu thủ">'
                 . '<button type="button" role="tab" id="tyl-tab-goals" aria-controls="tyl-players-goals" aria-selected="true">Vua phá lưới</button>'
                 . '<button type="button" role="tab" id="tyl-tab-assists" aria-controls="tyl-players-assists" aria-selected="false" tabindex="-1">Kiến tạo</button>'
                 . '<button type="button" role="tab" id="tyl-tab-ga" aria-controls="tyl-players-ga" aria-selected="false" tabindex="-1">Bàn + kiến tạo</button></div>'
-                . '<div class="tyl-frame-middle" role="tabpanel" id="tyl-players-goals" aria-labelledby="tyl-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
-                . '<div class="tyl-frame-middle" role="tabpanel" id="tyl-players-assists" aria-labelledby="tyl-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
-                . '<div class="tyl-frame-middle" role="tabpanel" id="tyl-players-ga" aria-labelledby="tyl-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
+                . '<div class="tyl-unit-content" role="tabpanel" id="tyl-players-goals" aria-labelledby="tyl-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
+                . '<div class="tyl-unit-content" role="tabpanel" id="tyl-players-assists" aria-labelledby="tyl-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
+                . '<div class="tyl-unit-content" role="tabpanel" id="tyl-players-ga" aria-labelledby="tyl-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
             echo '</div>';
 
             echo '</div>';
         endif; ?>
     </div>
-    <aside class="tyl-stackcol"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="tyl-lane"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

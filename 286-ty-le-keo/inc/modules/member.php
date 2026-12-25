@@ -100,7 +100,7 @@ function tyl_comment(WP_Comment $comment, array $args, int $depth): void
     $id = (int) $comment->comment_ID;
     ?>
     <li id="comment-<?php echo $id; ?>" <?php comment_class('tyl-opinion', $comment); ?>>
-        <article class="tyl-opinion-middle">
+        <article class="tyl-opinion-content">
             <span class="tyl-opinion-faceimg" aria-hidden="true"><?php echo tyl_member_face((int) $comment->user_id, (string) get_comment_author($comment), 36); ?></span>
             <div>
                 <p class="tyl-opinion-about"><b><?php echo esc_html(get_comment_author($comment)); ?></b>

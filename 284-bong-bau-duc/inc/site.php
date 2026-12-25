@@ -5,8 +5,8 @@ const S179_STORE = '284-bong-bau-duc';
 const S179_SITE = array(
     'brand' => 'Vạch Mười Thước',
     'color' => '#10331f',
-    'title' => 'Bóng bầu dục: lịch, tỷ số và luật ba môn | Vạch Mười Thước',
-    'desc' => 'Phân biệt bóng bầu dục Mỹ, rugby và bóng đá Úc qua kích thước sân, cách ghi điểm và số người; kèm lịch, tỷ số từng hiệp theo giờ Việt Nam.',
+    'title' => 'Vạch Mười Thước | Bóng bầu dục Mỹ, rugby và bóng đá Úc',
+    'desc' => 'Tìm đúng môn rồi đọc bốn phần điểm của Oregon State và Stanford.',
     'about' => 'Vạch Mười Thước đi dọc một sân bóng bầu dục, cứ mười yard là một phần: tỷ số, kích thước sân, cách tính điểm, bốn lần tấn công.',
     'load' => array(
         'helpers',
@@ -87,7 +87,7 @@ const S179_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'b1a7ac7b8c0e',
+    'content' => '4a6e81643c74',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

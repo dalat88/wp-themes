@@ -24,3 +24,7 @@ $games = $items
 <?php if ($posts) : ?>
     <?php echo s179_yard(50, 'Sổ chiến thuật', s179_post_grid($posts) . '<p class="s179-yard-more"><a href="' . esc_url((string) get_permalink((int) get_option('page_for_posts'))) . '">Mở cả cuốn sổ</a></p>', 'Đến giữa sân rồi, nghỉ chân đọc vài bài.'); ?>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s179-prose s179-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>
