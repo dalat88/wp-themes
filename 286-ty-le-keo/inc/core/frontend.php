@@ -97,7 +97,7 @@ function tyl_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '5295a16581f4',
   'assets/css/admin.css' => '085d70442db7',
-  'assets/css/app.css' => '0f3db13785a0',
+  'assets/css/app.css' => 'b469ff633d8b',
   'assets/css/auth.css' => '344cbe8d562f',
   'assets/css/fonts.css' => '29162c534cc2',
   'assets/css/login.css' => '29f621d8e835',

@@ -97,7 +97,7 @@ function tlh_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '0d57d7a7c400',
   'assets/css/admin.css' => '2079a5005c99',
-  'assets/css/app.css' => 'ec93a69c6a89',
+  'assets/css/app.css' => '63747339f707',
   'assets/css/auth.css' => 'adf26059257c',
   'assets/css/fonts.css' => 'e43f5a99f0ee',
   'assets/css/login.css' => '2c39b8b2ff16',

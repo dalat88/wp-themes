@@ -77,8 +77,8 @@ function ncc_intro(string $view): string
     if (!$page || $page->post_status !== 'publish' || trim($page->post_content) === '') {
         return '';
     }
-    $edit = current_user_can('edit_page', $page->ID) ? '<a class="ncc-wording-edit" href="' . esc_url(get_edit_post_link($page->ID)) . '">Sửa</a>' : '';
-    return '<section class="ncc-block ncc-wording">' . $edit . apply_filters('the_content', $page->post_content) . '</section>';
+    $edit = current_user_can('edit_page', $page->ID) ? '<a class="ncc-passage-edit" href="' . esc_url(get_edit_post_link($page->ID)) . '">Sửa</a>' : '';
+    return '<section class="ncc-pane ncc-passage">' . $edit . apply_filters('the_content', $page->post_content) . '</section>';
 }
 
 add_action('template_redirect', function () {

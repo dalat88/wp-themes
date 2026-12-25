@@ -6,8 +6,8 @@ if (!$ncc_groups) {
     return;
 }
 ?>
-<section class="ncc-block ncc-globe" data-directory>
-    <header class="ncc-block-heading">
+<section class="ncc-pane ncc-globe" data-directory>
+    <header class="ncc-pane-heading">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="ncc-narrowbox">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$ncc_groups) {
             <input type="search" id="ncc-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="ncc-block-content ncc-globe-groups">
+    <div class="ncc-pane-inner ncc-globe-groups">
         <?php foreach ($ncc_groups as $g) : ?>
             <details class="ncc-nationrow" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo ncc_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

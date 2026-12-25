@@ -4,10 +4,10 @@ $ctx = ncc_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="ncc-holder">
+<div class="ncc-shellbox">
     <?php echo ncc_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . ncc_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="ncc-block"><?php echo ncc_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="ncc-pane"><?php echo ncc_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="ncc-leaguemesh" aria-label="Giải đấu nổi bật">
             <?php foreach (ncc_featured() as $id => $f) :

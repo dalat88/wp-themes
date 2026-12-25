@@ -97,7 +97,7 @@ function skvd_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '717c16dadf0f',
   'assets/css/admin.css' => 'fcbe659a3a2b',
-  'assets/css/app.css' => 'e8f82d17b1a4',
+  'assets/css/app.css' => '198136a032c4',
   'assets/css/auth.css' => '0aee96a1c2f9',
   'assets/css/fonts.css' => '3130f0867405',
   'assets/css/login.css' => '03e81f5b7669',

@@ -125,11 +125,11 @@ function ncc_match_sections(array $d): array
             $tabs .= '<button type="button" role="tab" id="ncc-pt-' . $s . '-tab" aria-controls="ncc-pt-' . $s . '" aria-selected="' . ($first ? 'true' : 'false') . '"' . ($first ? '' : ' tabindex="-1"') . '>'
                 . ncc_img('teams', $m[$s]['logo'], 'Logo ' . $m[$s]['name'], 20) . '<span>' . esc_html($m[$s]['name']) . '</span></button>';
             $html .= '<div role="tabpanel" id="ncc-pt-' . $s . '" aria-labelledby="ncc-pt-' . $s . '-tab"' . ($first ? '' : ' hidden') . '>'
-                . '<div class="ncc-datagrid-holder"><table class="ncc-datagrid ncc-by-pstats"><thead><tr><th class="ncc-by-team">Cầu thủ</th><th>Điểm</th><th>Phút</th><th>Bàn</th><th>KT</th><th class="ncc-by-wide">Sút</th><th class="ncc-by-wide">Chuyền</th><th class="ncc-by-wide">Tắc</th><th class="ncc-by-wide">Thẻ</th></tr></thead><tbody>';
+                . '<div class="ncc-datagrid-shellbox"><table class="ncc-datagrid ncc-by-pstats"><thead><tr><th class="ncc-by-team">Cầu thủ</th><th>Điểm</th><th>Phút</th><th>Bàn</th><th>KT</th><th class="ncc-by-wide">Sút</th><th class="ncc-by-wide">Chuyền</th><th class="ncc-by-wide">Tắc</th><th class="ncc-by-wide">Thẻ</th></tr></thead><tbody>';
             foreach ($rows as $p) {
                 $rating = (float) $p['rating'];
                 $tone = $rating >= 7.5 ? 'hi' : ($rating >= 6.5 ? 'mid' : ($rating > 0 ? 'lo' : ''));
-                $cards = str_repeat('<i class="ncc-block-y"></i>', (int) $p['yellow']) . str_repeat('<i class="ncc-block-r"></i>', (int) $p['red']);
+                $cards = str_repeat('<i class="ncc-pane-y"></i>', (int) $p['yellow']) . str_repeat('<i class="ncc-pane-r"></i>', (int) $p['red']);
                 $html .= sprintf(
                     '<tr><td class="ncc-by-team">%s<span><b>%s</b><small>%s%s%s</small></span></td><td>%s</td><td>%d\'</td><td>%s</td><td>%s</td><td class="ncc-by-wide">%d<small>/%d</small></td><td class="ncc-by-wide">%d<small>/%d</small></td><td class="ncc-by-wide">%d</td><td class="ncc-by-wide">%s</td></tr>',
                     ncc_img('players', $p['photo'] ?: $p['pid'], 'Ảnh ' . $p['name'], 28),
@@ -223,7 +223,7 @@ function ncc_match_sections(array $d): array
                 . $row('Châu Á', $o['h1_ah'], $op['h1_ah'] ?? array(), array('Chủ', 'Khách'), true)
                 . $row('Tài xỉu', $o['h1_ou'], $op['h1_ou'] ?? array(), array('Tài', 'Xỉu'), true);
             $html .= '<h3 class="ncc-swingitem-headtext">' . (!empty($o['live']) ? 'Kèo trực tiếp <small>▲▼ so với lần cập nhật trước</small>' : 'Kèo chính' . ($o['book'] ? ' <small>' . esc_html($o['book']) . ' · ▲▼ so với giá mở cửa</small>' : '')) . '</h3>'
-                . '<div class="ncc-datagrid-holder"><table class="ncc-giant"><thead><tr><th>Thị trường</th><th>Kèo</th><th>Cửa trên</th><th>Hòa</th><th>Cửa dưới</th></tr></thead><tbody>'
+                . '<div class="ncc-datagrid-shellbox"><table class="ncc-giant"><thead><tr><th>Thị trường</th><th>Kèo</th><th>Cửa trên</th><th>Hòa</th><th>Cửa dưới</th></tr></thead><tbody>'
                 . ($full ? '<tr class="ncc-by-group"><th colspan="5">Cả trận</th></tr>' . $full : '')
                 . ($half ? '<tr class="ncc-by-group"><th colspan="5">Hiệp 1</th></tr>' . $half : '')
                 . '</tbody></table></div>';
@@ -234,7 +234,7 @@ function ncc_match_sections(array $d): array
                 $best[$i] = max(array_map(fn ($r) => (float) ($r['mw'][$i][0] ?? 0), $d['books']));
             }
             $html .= '<h3 class="ncc-swingitem-headtext">So sánh các nguồn giá <small>' . count($d['books']) . ' nguồn</small></h3>'
-                . '<div class="ncc-datagrid-holder"><table class="ncc-giant ncc-pricetable"><thead>'
+                . '<div class="ncc-datagrid-shellbox"><table class="ncc-giant ncc-pricetable"><thead>'
                 . '<tr><th rowspan="2" class="ncc-by-book">Nguồn</th><th colspan="3">1X2</th><th colspan="3">Châu Á</th><th colspan="3">Tài xỉu</th></tr>'
                 . '<tr><th>1</th><th>X</th><th>2</th><th>Kèo</th><th>Chủ</th><th>Khách</th><th>Kèo</th><th>Tài</th><th>Xỉu</th></tr></thead><tbody>';
             foreach ($d['books'] as $r) {
@@ -257,7 +257,7 @@ function ncc_match_sections(array $d): array
             $cs = array_slice($cs, 0, 12);
             $was = array_column(array_filter($op['cs'] ?? array(), 'is_array'), 1, 0);
             $html .= '<h3 class="ncc-swingitem-headtext">Tỷ số chính xác <small>' . esc_html($o['book']) . '</small></h3>'
-                . '<div class="ncc-datagrid-holder"><table class="ncc-giant ncc-by-cs"><tbody><tr><th scope="row">Tỷ số</th>'
+                . '<div class="ncc-datagrid-shellbox"><table class="ncc-giant ncc-by-cs"><tbody><tr><th scope="row">Tỷ số</th>'
                 . implode('', array_map(fn ($c) => '<td><b>' . esc_html(str_replace(':', '-', $c[0])) . '</b></td>', $cs))
                 . '</tr><tr><th scope="row">Tỷ lệ</th>'
                 . implode('', array_map(fn ($c) => '<td>' . ncc_odd($c[1], $was[$c[0]] ?? null) . '</td>', $cs))

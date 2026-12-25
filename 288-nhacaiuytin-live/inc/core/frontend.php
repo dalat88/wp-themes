@@ -97,7 +97,7 @@ function utlv_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'ae451071c42b',
   'assets/css/admin.css' => '44fb0092ecf1',
-  'assets/css/app.css' => '8f33802026c5',
+  'assets/css/app.css' => 'db9ddfd040b6',
   'assets/css/auth.css' => 'ef9d204213c2',
   'assets/css/fonts.css' => 'b30d9c6892a0',
   'assets/css/login.css' => 'd4a1d6c26441',

@@ -6,8 +6,8 @@ $league = $ctx['league'] ?? null;
 $is_index = get_query_var('ncc_slug') === '';
 get_header();
 ?>
-<div class="ncc-holder ncc-matrix">
-    <div class="ncc-roll">
+<div class="ncc-shellbox ncc-lattice">
+    <div class="ncc-flow">
         <?php echo ncc_page_top($is_index ? array(array('Bảng xếp hạng')) : array(array('Bảng xếp hạng', ncc_url('standings')), array($league['name'])), $is_index ? 'Bảng xếp hạng bóng đá' : 'Bảng xếp hạng ' . $league['name'], ncc_seo_text('standings', 'short')); ?>
         <nav class="ncc-capsules" aria-label="Giải nổi bật">
             <?php foreach (ncc_featured() as $id => $l) :
@@ -18,11 +18,11 @@ get_header();
                     : '<span class="ncc-bead" aria-disabled="true">' . ncc_img('leagues', $id, 'Logo ' . $l['name'], 20) . esc_html($l['name']) . '</span>';
             endforeach; ?>
         </nav>
-        <section class="ncc-block">
+        <section class="ncc-pane">
             <?php if (is_wp_error($data)) : ?>
                 <?php echo ncc_empty($data->get_error_message()); ?>
             <?php else : ?>
-                <header class="ncc-block-heading ncc-by-league">
+                <header class="ncc-pane-heading ncc-by-league">
                     <h2><?php echo ncc_img('leagues', $data['league']['logo'], 'Logo ' . $data['league']['name'], 32) . esc_html($data['league']['name']); ?></h2>
                     <?php if (count($data['seasons']) > 1) : ?>
                         <form method="get" class="ncc-chooseone" action="<?php echo esc_url($is_index ? ncc_url('standings') : ncc_standings_url($data['league'])); ?>">
@@ -36,8 +36,8 @@ get_header();
                         </form>
                     <?php endif; ?>
                 </header>
-                <div class="ncc-block-content"><?php echo ncc_tables($data['groups']); ?></div>
-                <p class="ncc-block-tailend"><a href="<?php echo esc_url(ncc_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
+                <div class="ncc-pane-inner"><?php echo ncc_tables($data['groups']); ?></div>
+                <p class="ncc-pane-tailend"><a href="<?php echo esc_url(ncc_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
             <?php endif; ?>
         </section>
         <?php
@@ -47,7 +47,7 @@ get_header();
         }
         ?>
     </div>
-    <aside class="ncc-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="ncc-stackcol"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

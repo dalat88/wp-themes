@@ -52,10 +52,76 @@ const GOCU_SITE = array(
     ),
     'seo' => array(
         'home' => array(
-            'title' => '1GOM Cup – Giải đấu 1GOM',
-            'desc' => 'Danh mục giải có trận và bộ lọc giải. Bóng đá, xổ số, esports và lịch trực tiếp.',
-            'short' => 'Danh mục giải có trận và bộ lọc giải',
-            'keys' => 'Giải đấu 1GOM',
+            'title' => '1GOM Cup chọn trận theo giải và giờ ra sân',
+            'desc' => 'Từ số trận của từng giải đến hai sân đá nối giờ trong buổi tối.',
+            'short' => 'Từ số trận của từng giải đến hai sân đá nối giờ trong buổi tối.',
+            'keys' => '1GOM Cup chọn trận theo giải và giờ ra sân',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số 1GOM theo trận đang đấu | 1GOM Cup',
+            'desc' => 'Nhận biết bảng đang hiện trận sắp đá qua giờ hẹn bên cạnh hai đội.',
+            'short' => 'Nhận biết bảng đang hiện trận sắp đá qua giờ hẹn bên cạnh hai đội.',
+            'keys' => 'Tỷ số 1GOM theo trận đang đấu',
+        ),
+        'stream' => array(
+            'title' => 'Phòng trực tiếp 1GOM | 1GOM Cup',
+            'desc' => 'Kiểm tra môn và cặp đấu trong phòng trước khi bật tiếng.',
+            'short' => 'Kiểm tra môn và cặp đấu trong phòng trước khi bật tiếng.',
+            'keys' => 'Phòng trực tiếp 1GOM',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch thi đấu theo từng ngày | 1GOM Cup',
+            'desc' => 'Ghi lại trận thứ hai khi trận thứ nhất đã lăn bóng.',
+            'short' => 'Ghi lại trận thứ hai khi trận thứ nhất đã lăn bóng.',
+            'keys' => 'Lịch thi đấu theo từng ngày',
+        ),
+        'results' => array(
+            'title' => 'Kết quả bóng đá và loạt sút quyết định | 1GOM Cup',
+            'desc' => 'Đọc riêng số bàn thi đấu và phần phân định thắng bại.',
+            'short' => 'Đọc riêng số bàn thi đấu và phần phân định thắng bại.',
+            'keys' => 'Kết quả bóng đá và loạt sút quyết định',
+        ),
+        'odds' => array(
+            'title' => 'Tỷ lệ theo từng hàng của trận | 1GOM Cup',
+            'desc' => 'Phân biệt hàng 1X2 có giá với ô chấp chưa có dữ liệu.',
+            'short' => 'Phân biệt hàng 1X2 có giá với ô chấp chưa có dữ liệu.',
+            'keys' => 'Tỷ lệ theo từng hàng của trận',
+        ),
+        'standings' => array(
+            'title' => 'Bảng điểm theo giải | 1GOM Cup',
+            'desc' => 'Đối chiếu số trận được tính điểm khi đội vừa đá cúp.',
+            'short' => 'Đối chiếu số trận được tính điểm khi đội vừa đá cúp.',
+            'keys' => 'Bảng điểm theo giải',
+        ),
+        'leagues' => array(
+            'title' => 'Giải quốc nội và cúp châu lục | 1GOM Cup',
+            'desc' => 'Xem khoảng nghỉ giữa hai lần ra sân ở hai đấu trường.',
+            'short' => 'Xem khoảng nghỉ giữa hai lần ra sân ở hai đấu trường.',
+            'keys' => 'Giải quốc nội và cúp châu lục',
+        ),
+        'lottery' => array(
+            'title' => 'Xổ số theo miền và đài | 1GOM Cup',
+            'desc' => 'Đọc đủ dãy số trên cột của đài đã chọn.',
+            'short' => 'Đọc đủ dãy số trên cột của đài đã chọn.',
+            'keys' => 'Xổ số theo miền và đài',
+        ),
+        'lotstats' => array(
+            'title' => 'Thống kê quãng nghỉ của từng cặp số | 1GOM Cup',
+            'desc' => 'Phân biệt số kỳ tính đến hôm xem và khoảng dài nhất đã ghi nhận.',
+            'short' => 'Phân biệt số kỳ tính đến hôm xem và khoảng dài nhất đã ghi nhận.',
+            'keys' => 'Thống kê quãng nghỉ của từng cặp số',
+        ),
+        'ticket' => array(
+            'title' => 'Dò vé số theo đài mở thưởng | 1GOM Cup',
+            'desc' => 'So tên đài trên vé trước khi nhập dãy số.',
+            'short' => 'So tên đài trên vé trước khi nhập dãy số.',
+            'keys' => 'Dò vé số theo đài mở thưởng',
+        ),
+        'esports' => array(
+            'title' => 'Esports theo trò chơi và giải | 1GOM Cup',
+            'desc' => 'Tìm đúng lần gặp của hai đội qua tên giải và giờ thi đấu.',
+            'short' => 'Tìm đúng lần gặp của hai đội qua tên giải và giờ thi đấu.',
+            'keys' => 'Esports theo trò chơi và giải',
         ),
     ),
     'palettes' => array(
@@ -350,5 +416,5 @@ const GOCU_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => 'f80f5b1cf8e7',
+    'content' => 'd8cba1a36a28',
 );

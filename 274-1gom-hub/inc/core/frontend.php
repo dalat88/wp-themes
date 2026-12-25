@@ -97,7 +97,7 @@ function gohu_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'ef203e5ef3b4',
   'assets/css/admin.css' => 'd73cd65b839c',
-  'assets/css/app.css' => '62ffc924676d',
+  'assets/css/app.css' => '222ab55bf71c',
   'assets/css/auth.css' => 'd5e906136217',
   'assets/css/fonts.css' => 'a7478642cc8b',
   'assets/css/login.css' => '8d21e8bc344e',

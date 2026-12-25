@@ -46,7 +46,7 @@ if (!empty($ncc_side['tables'])) :
         $first_name = $first_name ?: $l['name'];
         $first = false;
     }
-    echo '<section class="ncc-block ncc-beside-bxh"><header class="ncc-block-heading"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
-        . '<div class="ncc-block-content"><div data-tabs><div class="ncc-teamlogos" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
+    echo '<section class="ncc-pane ncc-beside-bxh"><header class="ncc-pane-heading"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
+        . '<div class="ncc-pane-inner"><div data-tabs><div class="ncc-teamlogos" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
 endif;
 

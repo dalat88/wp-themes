@@ -97,7 +97,7 @@ function knts_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '6f85b0d22985',
   'assets/css/admin.css' => 'c19b42b6929a',
-  'assets/css/app.css' => 'd8395070e442',
+  'assets/css/app.css' => '157e2b0684ab',
   'assets/css/auth.css' => '9170cfea7558',
   'assets/css/fonts.css' => 'fbf8d9927bae',
   'assets/css/keo.css' => 'ba68be7e8be6',

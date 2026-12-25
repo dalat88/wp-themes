@@ -97,7 +97,7 @@ function knbd_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'b1439ffb0bb0',
   'assets/css/admin.css' => 'c5d8bab43811',
-  'assets/css/app.css' => '7851a4fd2f75',
+  'assets/css/app.css' => '1fc19fd8705b',
   'assets/css/auth.css' => 'cd16a4c97936',
   'assets/css/fonts.css' => 'fbf8d9927bae',
   'assets/css/keo.css' => 'f5afb711a7c2',

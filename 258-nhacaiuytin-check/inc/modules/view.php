@@ -213,14 +213,14 @@ function ncc_odds_card(string $date, bool $rest = false): string
     if ($rest) {
         $html = '';
     } else {
-        $html = '<section class="ncc-block" data-day-card="' . esc_attr($date) . '">';
+        $html = '<section class="ncc-pane" data-day-card="' . esc_attr($date) . '">';
         if (is_wp_error($odds)) {
             return $html . ncc_empty($odds->get_error_message()) . '</section>';
         }
         if (!$odds['groups']) {
             return $html . ncc_empty('Chưa có tỷ lệ cho ngày này.') . '</section>';
         }
-        $html .= '<div class="ncc-block-content ncc-clusters"><div class="ncc-oddstop" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="ncc-oddstop-trading"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="ncc-oddstop-trading"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="ncc-oddstop-trading"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
+        $html .= '<div class="ncc-pane-inner ncc-clusters"><div class="ncc-oddstop" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="ncc-oddstop-trading"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="ncc-oddstop-trading"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="ncc-oddstop-trading"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
     }
     if (is_wp_error($odds)) {
         return $html;
@@ -263,14 +263,14 @@ function ncc_day_card(string $view, string $date): string
 {
     $feed = ncc_match_feed('fixtures/' . str_replace('-', '', $date) . '.json');
     $live = $date === ncc_today() || $date === ncc_today('Y-m-d', -1);
-    $html = '<section class="ncc-block" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
+    $html = '<section class="ncc-pane" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
     if (is_wp_error($feed)) {
         return $html . ncc_empty($feed->get_error_message()) . '</section>';
     }
     $results = $view === 'results';
     $matches = $results ? array_values(array_filter($feed['matches'], fn ($m) => in_array(ncc_state($m), array('done', 'off', 'live', 'ht'), true))) : $feed['matches'];
     return $html . ncc_filters(ncc_count_states($matches))
-        . '<div class="ncc-block-content ncc-clusters">' . ncc_match_groups(ncc_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
+        . '<div class="ncc-pane-inner ncc-clusters">' . ncc_match_groups(ncc_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
 }
 
 function ncc_date_label(string $ymd): string
@@ -389,7 +389,7 @@ function ncc_table(array $rows, array $opts = array()): string
             $cells
         );
     }
-    $html = '<div class="ncc-datagrid-holder"><table class="ncc-datagrid' . ($compact ? ' ncc-datagrid ncc-by-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
+    $html = '<div class="ncc-datagrid-shellbox"><table class="ncc-datagrid' . ($compact ? ' ncc-datagrid ncc-by-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
     return $html;
 }
 
@@ -481,9 +481,9 @@ function ncc_h1(): string
 
 function ncc_card(string $title, string $body, string $more_url = '', string $more = 'Xem tất cả', string $class = ''): string
 {
-    return '<section class="ncc-block' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="ncc-block-heading"><h2>' . esc_html($title) . '</h2>'
+    return '<section class="ncc-pane' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="ncc-pane-heading"><h2>' . esc_html($title) . '</h2>'
         . ($more_url ? '<a href="' . esc_url($more_url) . '">' . esc_html($more) . ' <span aria-hidden="true">→</span></a>' : '')
-        . '</header><div class="ncc-block-content">' . $body . '</div></section>';
+        . '</header><div class="ncc-pane-inner">' . $body . '</div></section>';
 }
 
 function ncc_match_list(array $matches, string $empty): string
@@ -531,7 +531,7 @@ function ncc_round_block(array $season, int $league_id, string $kind, ?int $pick
         array_push($names, ...array_map('strval', array_keys($labels, $round, true)));
     }
     if (!$names) {
-        return '<section class="ncc-block"><header class="ncc-block-heading"><h2>' . esc_html(NCC_LEAGUE_TABS[$kind]) . '</h2></header><div class="ncc-block-content">' . ncc_empty('Chưa có trận đấu.') . '</div></section>';
+        return '<section class="ncc-pane"><header class="ncc-pane-heading"><h2>' . esc_html(NCC_LEAGUE_TABS[$kind]) . '</h2></header><div class="ncc-pane-inner">' . ncc_empty('Chưa có trận đấu.') . '</div></section>';
     }
     $default = $schedule ? ($next ?? end($names)) : ($last ?? $names[0]);
     $index = $pick !== null && isset($names[$pick]) ? $pick : (int) array_search($default, $names, true);
@@ -550,9 +550,9 @@ function ncc_round_block(array $season, int $league_id, string $kind, ?int $pick
     $body = $pick === null && ($schedule ? $next === null : $last === null)
         ? ncc_empty($schedule ? 'Chưa có lịch thi đấu mới — chọn vòng ở trên để xem lại.' : 'Chưa có kết quả.')
         : ncc_match_list($schedule ? $matches : array_reverse($matches), 'Không có trận đấu.');
-    return '<section class="ncc-block" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
-        . '<header class="ncc-block-heading"><h2>' . esc_html(NCC_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
-        . '<div class="ncc-block-content">' . $body . '</div></section>';
+    return '<section class="ncc-pane" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
+        . '<header class="ncc-pane-heading"><h2>' . esc_html(NCC_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
+        . '<div class="ncc-pane-inner">' . $body . '</div></section>';
 }
 
 function ncc_icon(string $name): string

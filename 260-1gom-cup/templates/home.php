@@ -22,4 +22,4 @@ get_header();
 <?php gocu_board($matches,$leagues,'Trận theo giải đấu'); ?>
 
 </div>
-<?php get_footer();
+<?php echo gocu_intro('home'); get_footer();

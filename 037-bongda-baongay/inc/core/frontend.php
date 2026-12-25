@@ -97,7 +97,7 @@ function bzba_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '95fa5499a6de',
   'assets/css/admin.css' => '14c8d6a9fbf2',
-  'assets/css/app.css' => '9ff31256e9d8',
+  'assets/css/app.css' => '5abbdf9b1b7c',
   'assets/css/auth.css' => '1d32d51e15be',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => '66e7a0712d1a',

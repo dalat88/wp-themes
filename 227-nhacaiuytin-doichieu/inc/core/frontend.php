@@ -97,7 +97,7 @@ function utdc_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '5b38241a2307',
   'assets/css/admin.css' => '3510278aa0b6',
-  'assets/css/app.css' => 'd9950c2592e6',
+  'assets/css/app.css' => '5f538eefc556',
   'assets/css/auth.css' => '80e4c1903458',
   'assets/css/fonts.css' => 'b30d9c6892a0',
   'assets/css/login.css' => '92f474d652ab',

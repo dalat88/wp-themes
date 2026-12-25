@@ -97,7 +97,7 @@ function utra_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '07daeab4c837',
   'assets/css/admin.css' => '91116c8f0bbb',
-  'assets/css/app.css' => '95a7375d7d38',
+  'assets/css/app.css' => '1798158ec0af',
   'assets/css/auth.css' => 'c7c7bd1e0a88',
   'assets/css/fonts.css' => 'b30d9c6892a0',
   'assets/css/login.css' => '6871dc6a7462',

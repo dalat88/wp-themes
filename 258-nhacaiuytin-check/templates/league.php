@@ -22,7 +22,7 @@ $players = function (array $rows, string $sort = 'goals', int $limit = 0): strin
     if (!$rows) {
         return ncc_empty('Chưa có dữ liệu.');
     }
-    $html = '<div class="ncc-datagrid-holder"><table class="ncc-datagrid"><thead><tr><th>#</th><th class="ncc-by-team">Cầu thủ</th>'
+    $html = '<div class="ncc-datagrid-shellbox"><table class="ncc-datagrid"><thead><tr><th>#</th><th class="ncc-by-team">Cầu thủ</th>'
         . '<th>Trận</th><th class="ncc-by-wide">Phút</th><th>Bàn</th><th>KT</th><th class="ncc-by-wide">B+KT</th><th class="ncc-by-wide">Phút/bàn</th></tr></thead><tbody>';
     foreach ($rows as $i => $p) {
         $goals = (int) $p['goals'];
@@ -62,8 +62,8 @@ $leaders = function (array $rows, string $key, string $unit): string {
 
 get_header();
 ?>
-<div class="ncc-holder ncc-matrix">
-    <div class="ncc-roll">
+<div class="ncc-shellbox ncc-lattice">
+    <div class="ncc-flow">
         <?php echo ncc_breadcrumbs(array(array('Giải đấu', ncc_url('leagues')), array($league['name']))); ?>
         <header class="ncc-jacket">
             <?php echo ncc_img('leagues', $league['logo'], 'Logo ' . $league['name'], 72, array('eager' => true)); ?>
@@ -109,7 +109,7 @@ get_header();
         ?>
 
         <?php if (is_wp_error($season)) : ?>
-            <section class="ncc-block"><?php echo ncc_empty($season->get_error_message()); ?></section>
+            <section class="ncc-pane"><?php echo ncc_empty($season->get_error_message()); ?></section>
         <?php else :
             $fixtures = $season['fixtures'];
             $upcoming = array_values(array_filter($fixtures, fn ($m) => in_array(ncc_state($m), array('ns', 'live', 'ht'), true)));
@@ -155,7 +155,7 @@ get_header();
             }
 
             echo $open('bang-xep-hang');
-            echo '<section class="ncc-block"><header class="ncc-block-heading"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="ncc-block-content">'
+            echo '<section class="ncc-pane"><header class="ncc-pane-heading"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="ncc-pane-inner">'
                 . ($season['standings'] ? ncc_tables($season['standings']) : ncc_empty('Chưa có bảng xếp hạng.')) . '</div></section>';
             echo '</div>';
 
@@ -172,31 +172,31 @@ get_header();
                 echo ncc_card('Nhiều bàn thắng nhất', $list($stats['highest'], 'Chưa có dữ liệu.'));
                 echo '</div>';
                 $few = count($stats['home']) > 100 ? array('limit' => 50) : array();
-                echo '<section class="ncc-block" data-tabs><header class="ncc-block-heading"><h2>Thành tích sân nhà / sân khách</h2></header>'
+                echo '<section class="ncc-pane" data-tabs><header class="ncc-pane-heading"><h2>Thành tích sân nhà / sân khách</h2></header>'
                     . '<div class="ncc-tabgroup" role="tablist" aria-label="Sân"><button type="button" role="tab" id="ncc-tab-home" aria-controls="ncc-bxh-home" aria-selected="true">Sân nhà</button>'
                     . '<button type="button" role="tab" id="ncc-tab-away" aria-controls="ncc-bxh-away" aria-selected="false" tabindex="-1">Sân khách</button></div>'
-                    . '<div class="ncc-block-content" role="tabpanel" id="ncc-bxh-home" aria-labelledby="ncc-tab-home">' . ncc_table($stats['home'], $few) . '</div>'
-                    . '<div class="ncc-block-content" role="tabpanel" id="ncc-bxh-away" aria-labelledby="ncc-tab-away" hidden>' . ncc_table($stats['away'], $few) . '</div></section>';
+                    . '<div class="ncc-pane-inner" role="tabpanel" id="ncc-bxh-home" aria-labelledby="ncc-tab-home">' . ncc_table($stats['home'], $few) . '</div>'
+                    . '<div class="ncc-pane-inner" role="tabpanel" id="ncc-bxh-away" aria-labelledby="ncc-tab-away" hidden>' . ncc_table($stats['away'], $few) . '</div></section>';
             } else {
                 echo ncc_card('Thống kê mùa giải', ncc_empty('Chưa có trận đấu nào kết thúc.'));
             }
             echo '</div>';
 
             echo $open('vua-pha-luoi');
-            echo '<section class="ncc-block" data-tabs><header class="ncc-block-heading"><h2>Thống kê cầu thủ</h2></header>' . ncc_scorers_note($season['scorers'], $season['standings'])
+            echo '<section class="ncc-pane" data-tabs><header class="ncc-pane-heading"><h2>Thống kê cầu thủ</h2></header>' . ncc_scorers_note($season['scorers'], $season['standings'])
                 . '<div class="ncc-tabgroup" role="tablist" aria-label="Xếp hạng cầu thủ">'
                 . '<button type="button" role="tab" id="ncc-tab-goals" aria-controls="ncc-players-goals" aria-selected="true">Vua phá lưới</button>'
                 . '<button type="button" role="tab" id="ncc-tab-assists" aria-controls="ncc-players-assists" aria-selected="false" tabindex="-1">Kiến tạo</button>'
                 . '<button type="button" role="tab" id="ncc-tab-ga" aria-controls="ncc-players-ga" aria-selected="false" tabindex="-1">Bàn + kiến tạo</button></div>'
-                . '<div class="ncc-block-content" role="tabpanel" id="ncc-players-goals" aria-labelledby="ncc-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
-                . '<div class="ncc-block-content" role="tabpanel" id="ncc-players-assists" aria-labelledby="ncc-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
-                . '<div class="ncc-block-content" role="tabpanel" id="ncc-players-ga" aria-labelledby="ncc-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
+                . '<div class="ncc-pane-inner" role="tabpanel" id="ncc-players-goals" aria-labelledby="ncc-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
+                . '<div class="ncc-pane-inner" role="tabpanel" id="ncc-players-assists" aria-labelledby="ncc-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
+                . '<div class="ncc-pane-inner" role="tabpanel" id="ncc-players-ga" aria-labelledby="ncc-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
             echo '</div>';
 
             echo '</div>';
         endif; ?>
     </div>
-    <aside class="ncc-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="ncc-stackcol"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

@@ -97,7 +97,7 @@ function kql_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '1f888ee07e28',
   'assets/css/admin.css' => 'c4a811940b59',
-  'assets/css/app.css' => '827707895d8e',
+  'assets/css/app.css' => 'aacad8d8d0aa',
   'assets/css/auth.css' => '1a981536421f',
   'assets/css/fonts.css' => '0561f0cb43d5',
   'assets/css/login.css' => 'ca09723d5757',

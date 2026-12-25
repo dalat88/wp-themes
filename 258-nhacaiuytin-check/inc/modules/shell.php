@@ -56,7 +56,7 @@ function ncc_shell_foot_cols(bool $icons = false): string
         foreach ($col['kids'] as $kid) {
             $links .= '<li><a href="' . esc_url($kid['url']) . '">' . ($icons ? ncc_menu_icon($kid['url']) : '') . esc_html($kid['label']) . '</a></li>';
         }
-        $html .= $links === '' ? '' : '<nav class="ncc-tailend-pillar" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
+        $html .= $links === '' ? '' : '<nav class="ncc-tailend-stackcol" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
     }
     return $html;
 }
@@ -72,7 +72,7 @@ function ncc_shell_social(): string
 
 function ncc_shell_foot_bottom(): string
 {
-    return '<div class="ncc-tailend-bottom"><p class="ncc-tailend-wording">© ' . esc_html(ncc_today('Y') . ' ' . ncc_brand() . '. ' . ncc_design('footer_note')) . '</p>'
+    return '<div class="ncc-tailend-bottom"><p class="ncc-tailend-passage">© ' . esc_html(ncc_today('Y') . ' ' . ncc_brand() . '. ' . ncc_design('footer_note')) . '</p>'
         . '<nav class="ncc-tailend-lawful" aria-label="Chính sách">' . ncc_menu_links('legal') . '</nav>'
         . '<a class="ncc-tailend-climb" href="#main" aria-label="Lên đầu trang">' . ncc_icon('up') . '</a></div>';
 }

@@ -97,7 +97,7 @@ function ft_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'ed1e8ff21991',
   'assets/css/admin.css' => '2fd371a04424',
-  'assets/css/app.css' => '7e2c86f22024',
+  'assets/css/app.css' => 'f1fb345b1186',
   'assets/css/auth.css' => '58fcd2161dfe',
   'assets/css/fonts.css' => '4b5f6b154765',
   'assets/css/login.css' => '0b49ca2658e9',

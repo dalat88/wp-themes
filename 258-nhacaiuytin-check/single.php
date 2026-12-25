@@ -5,8 +5,8 @@ while (have_posts()) :
     the_post();
     $ncc_cat = get_the_category();
     ?>
-<div class="ncc-holder ncc-matrix">
-    <div class="ncc-roll">
+<div class="ncc-shellbox ncc-lattice">
+    <div class="ncc-flow">
         <?php
         $crumbs = array(array('Tin tức', ncc_url('news')));
         if ($ncc_cat) {
@@ -15,11 +15,11 @@ while (have_posts()) :
         $crumbs[] = array(ncc_crumb_name());
         echo ncc_page_top($crumbs, get_the_title(), ncc_post_lead());
         ?>
-    <article <?php post_class('ncc-block ncc-narrative'); ?>>
+    <article <?php post_class('ncc-pane ncc-narrative'); ?>>
         <?php if (has_post_thumbnail()) : ?>
             <figure class="ncc-narrative-jacket"><?php the_post_thumbnail('large', array('loading' => 'eager', 'fetchpriority' => 'high')); ?></figure>
         <?php endif; ?>
-        <div class="ncc-wording"><?php the_content(); ?></div>
+        <div class="ncc-passage"><?php the_content(); ?></div>
         <?php wp_link_pages(); ?>
         <?php echo ncc_post_match_strip(get_the_ID()); ?>
         <p class="ncc-narrative-facts">Đăng <time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y')); ?></time> · <?php the_author(); ?><?php echo get_the_modified_date('U') > get_the_date('U') + HOUR_IN_SECONDS ? ' · Cập nhật ' . esc_html(get_the_modified_date('d/m/Y')) : ''; ?></p>
@@ -28,7 +28,7 @@ while (have_posts()) :
         <?php
         $related = new WP_Query(array('posts_per_page' => 4, 'post__not_in' => array(get_the_ID()), 'no_found_rows' => true, 'ignore_sticky_posts' => true, 'category__in' => wp_list_pluck($ncc_cat, 'term_id')));
         if ($related->have_posts()) :
-            echo '<h2 class="ncc-subtopic">Bài viết liên quan</h2><div class="ncc-articles">';
+            echo '<h2 class="ncc-subtopic">Bài viết liên quan</h2><div class="ncc-pieces">';
             while ($related->have_posts()) {
                 $related->the_post();
                 get_template_part('parts/post-card');
@@ -41,7 +41,7 @@ while (have_posts()) :
         }
         ?>
     </div>
-    <aside class="ncc-pillar"><?php echo ncc_post_match_panel(get_the_ID()); ?><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="ncc-stackcol"><?php echo ncc_post_match_panel(get_the_ID()); ?><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
     <?php
 endwhile;

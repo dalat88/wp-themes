@@ -457,7 +457,7 @@ function ncc_post_match_panel(int $post_id): string
             $next .= ncc_match_html($up[0], array('date' => true));
         }
     }
-    return '<section class="ncc-block ncc-storyside"><header class="ncc-block-heading"><h2>Thông tin trận đấu</h2><a href="' . esc_url(ncc_match_url($m)) . '">Chi tiết <span aria-hidden="true">→</span></a></header><div class="ncc-block-content">'
+    return '<section class="ncc-pane ncc-storyside"><header class="ncc-pane-heading"><h2>Thông tin trận đấu</h2><a href="' . esc_url(ncc_match_url($m)) . '">Chi tiết <span aria-hidden="true">→</span></a></header><div class="ncc-pane-inner">'
         . ncc_post_overview($d) . '<dl class="ncc-storyside-summary">' . $dl . '</dl>'
         . ($next ? '<h3 class="ncc-storyside-minor">Trận tiếp theo cùng giải</h3><div class="ncc-bunch-items">' . $next . '</div>' : '') . '</div></section>';
 }

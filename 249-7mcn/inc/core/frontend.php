@@ -97,7 +97,7 @@ function mcn_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '830ad002e928',
   'assets/css/admin.css' => '0ffe05043e00',
-  'assets/css/app.css' => '717efe813241',
+  'assets/css/app.css' => 'fdca97180721',
   'assets/css/auth.css' => '07a4ce0826df',
   'assets/css/fonts.css' => '226c086db05b',
   'assets/css/login.css' => '58be11086c8d',

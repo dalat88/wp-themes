@@ -97,7 +97,7 @@ function knm_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'b2d3148c8b6c',
   'assets/css/admin.css' => 'e10c7ba980a2',
-  'assets/css/app.css' => '45dbd2e2b554',
+  'assets/css/app.css' => 'f64a871f57e4',
   'assets/css/auth.css' => 'ae081841556d',
   'assets/css/fonts.css' => '3b028cdafaad',
   'assets/css/login.css' => '9b5d6e84901e',

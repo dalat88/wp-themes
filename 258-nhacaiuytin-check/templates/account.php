@@ -14,7 +14,7 @@ wp_enqueue_script('ncc-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="ncc-holder ncc-profile" data-account data-api="<?php echo esc_url(rest_url('nccc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="ncc-shellbox ncc-profile" data-account data-api="<?php echo esc_url(rest_url('nccc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('nccc_account_crumbs', ''); ?>
 
     <section class="ncc-profile-hero">

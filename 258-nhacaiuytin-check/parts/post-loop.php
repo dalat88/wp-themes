@@ -4,7 +4,8 @@ get_header();
 ?>
 <div class="ncc-holder ncc-matrix">
     <div class="ncc-roll">
-        <?php echo ncc_page_top(array(array($args['title'])), $args['title'], $args['lead'] ?? ''); ?>
+        <?php echo ncc_page_top(array(array($args['title'])), $args['title'], is_category() ? '' : ($args['lead'] ?? '')); ?>
+        <?php if (is_category() && !empty($args['lead'])) : ?><section class="ncc-block ncc-wording"><p><?php echo esc_html(trim($args['lead'])); ?></p></section><?php endif; ?>
         <?php if (have_posts()) : ?>
             <div class="ncc-articles">
                 <?php while (have_posts()) {

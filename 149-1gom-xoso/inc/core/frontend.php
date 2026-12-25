@@ -97,7 +97,7 @@ function goxs_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'c95abb062a7b',
   'assets/css/admin.css' => 'aeac61aa8855',
-  'assets/css/app.css' => '4cbe65be80ea',
+  'assets/css/app.css' => '1301e3ef2a08',
   'assets/css/auth.css' => '6ff4ee4e95a0',
   'assets/css/fonts.css' => 'a7478642cc8b',
   'assets/css/login.css' => '90e37ff0241c',

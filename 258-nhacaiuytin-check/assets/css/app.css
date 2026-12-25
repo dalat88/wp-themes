@@ -92,8 +92,8 @@ body {
 img {
     max-width: 100%;
 }
-.ncc-wording img:not(.ncc-storybox *),
-.ncc-wording video {
+.ncc-passage img:not(.ncc-storybox *),
+.ncc-passage video {
     height: auto;
 }
 a {
@@ -623,6 +623,9 @@ html.ncc-sealed {
         top: 10px;
         margin: 0;
     }
+    .ncc-search:not(:focus-within) > .ncc-glyphbit {
+        color: inherit;
+    }
     .ncc-search input {
         position: absolute;
         inset: 0;
@@ -705,7 +708,7 @@ html.ncc-sealed {
     flex: 1;
     padding: 12px 24px 48px;
 }
-.ncc-holder {
+.ncc-shellbox {
     width: 100%;
     max-width: var(--ncc-container);
     margin: 0 auto;
@@ -727,20 +730,20 @@ html.ncc-sealed {
     }
 }
 
-.ncc-matrix {
+.ncc-lattice {
     display: grid;
     gap: 20px;
     grid-template-columns: minmax(0, 1fr) 320px;
     align-items: start;
 }
-.ncc-roll {
+.ncc-flow {
     min-width: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     align-content: start;
 }
-.ncc-pillar {
+.ncc-stackcol {
     display: grid;
     gap: 16px;
     min-width: 0;
@@ -748,15 +751,15 @@ html.ncc-sealed {
     top: calc(var(--ncc-stick) + 16px);
 }
 @media (max-width: 1279px) {
-    .ncc-matrix {
+    .ncc-lattice {
         grid-template-columns: minmax(0, 1fr) 290px;
     }
 }
 @media (max-width: 900px) {
-    .ncc-matrix {
+    .ncc-lattice {
         grid-template-columns: minmax(0, 1fr);
     }
-    .ncc-pillar {
+    .ncc-stackcol {
         position: static;
     }
 }
@@ -818,7 +821,7 @@ html.ncc-sealed {
     }
 }
 
-.ncc-block {
+.ncc-pane {
     background: var(--ncc-surface);
     border: 1px solid var(--ncc-line);
     border-radius: var(--ncc-radius);
@@ -826,7 +829,7 @@ html.ncc-sealed {
     overflow: clip;
     container-type: inline-size;
 }
-.ncc-block-heading {
+.ncc-pane-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -836,7 +839,7 @@ html.ncc-sealed {
     padding: 10px 16px;
     border-bottom: 1px solid var(--ncc-line);
 }
-.ncc-block-heading h2 {
+.ncc-pane-heading h2 {
     display: flex;
     align-items: baseline;
     gap: 10px;
@@ -844,12 +847,12 @@ html.ncc-sealed {
     font-size: 15px;
     font-weight: 700;
 }
-.ncc-block-heading h2 small {
+.ncc-pane-heading h2 small {
     font-size: 12px;
     font-weight: 500;
     color: var(--ncc-muted);
 }
-.ncc-block-heading > a {
+.ncc-pane-heading > a {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -861,31 +864,31 @@ html.ncc-sealed {
     font-weight: 600;
     color: var(--ncc-text);
 }
-.ncc-block-heading > a:hover {
+.ncc-pane-heading > a:hover {
     background: var(--ncc-ink);
     color: #fff;
 }
-.ncc-block-heading.ncc-by-league h2 {
+.ncc-pane-heading.ncc-by-league h2 {
     font-size: 16px;
 }
-.ncc-block-content {
+.ncc-pane-inner {
     padding: 14px 16px 16px;
 }
-.ncc-block-footnote {
+.ncc-pane-footnote {
     margin: 0;
     padding: 10px 16px;
     color: var(--ncc-muted);
     font-size: 13px;
     line-height: 1.5;
 }
-.ncc-block-tailend {
+.ncc-pane-tailend {
     margin: 0;
     padding: 12px 16px;
     border-top: 1px solid var(--ncc-line);
     font-weight: 600;
     font-size: 13px;
 }
-.ncc-block-tailend a {
+.ncc-pane-tailend a {
     color: var(--ncc-brand);
 }
 .ncc-subtopic {
@@ -898,20 +901,20 @@ html.ncc-sealed {
     font-weight: 700;
     margin-bottom: 10px;
 }
-.ncc-pillar .widget {
+.ncc-stackcol .widget {
     padding: 14px 16px;
     background: var(--ncc-surface);
     border: 1px solid var(--ncc-line);
     border-radius: var(--ncc-radius);
 }
-.ncc-pillar .widget :is(h2, h3, .wp-block-heading, .wp-block-search__label) {
+.ncc-stackcol .widget :is(h2, h3, .wp-block-heading, .wp-block-search__label) {
     font: inherit;
     font-size: 15px;
     font-weight: 700;
     margin: 0 0 8px;
     color: var(--ncc-text);
 }
-.ncc-pillar .widget :is(ul, ol) {
+.ncc-stackcol .widget :is(ul, ol) {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -919,17 +922,17 @@ html.ncc-sealed {
     gap: 6px;
     font-size: 13px;
 }
-.ncc-pillar .widget a {
+.ncc-stackcol .widget a {
     color: var(--ncc-text);
 }
-.ncc-pillar .widget a:hover {
+.ncc-stackcol .widget a:hover {
     color: var(--ncc-brand);
 }
-.ncc-pillar .wp-block-search__inside-wrapper {
+.ncc-stackcol .wp-block-search__inside-wrapper {
     display: flex;
     gap: 6px;
 }
-.ncc-pillar .wp-block-search__input {
+.ncc-stackcol .wp-block-search__input {
     flex: 1;
     min-width: 0;
     height: 38px;
@@ -940,7 +943,7 @@ html.ncc-sealed {
     color: var(--ncc-text);
     font-size: 13px;
 }
-.ncc-pillar .wp-block-search__button {
+.ncc-stackcol .wp-block-search__button {
     height: 38px;
     margin: 0;
     padding: 0 14px;
@@ -1262,7 +1265,7 @@ html.ncc-sealed {
 .ncc-leaguesets:not(:has(> .ncc-comppane:target)) > #tong-quan {
     display: block;
 }
-[data-round].ncc-by-loading .ncc-block-content,
+[data-round].ncc-by-loading .ncc-pane-inner,
 [data-day-card].ncc-by-loading {
     opacity: 0.45;
     transition: opacity 0.15s;
@@ -1426,7 +1429,7 @@ html.ncc-sealed {
 .ncc-clusters {
     display: block;
 }
-.ncc-block-content.ncc-clusters {
+.ncc-pane-inner.ncc-clusters {
     padding: 12px 0 0;
 }
 .ncc-bunch + .ncc-bunch {
@@ -1755,14 +1758,14 @@ a.ncc-tiebox:hover {
     }
 }
 
-.ncc-pillar .ncc-block-heading {
+.ncc-stackcol .ncc-pane-heading {
     min-height: 46px;
     padding: 8px 14px;
 }
-.ncc-pillar .ncc-block-heading h2 {
+.ncc-stackcol .ncc-pane-heading h2 {
     font-size: 14px;
 }
-.ncc-pillar .ncc-block-content {
+.ncc-stackcol .ncc-pane-inner {
     padding: 4px 14px 12px;
 }
 .ncc-beside-bxh h2 span {
@@ -1847,12 +1850,12 @@ a.ncc-tiebox:hover {
     width: 20px;
     height: 20px;
 }
-.ncc-pillar .ncc-datagrid td,
-.ncc-pillar .ncc-datagrid th {
+.ncc-stackcol .ncc-datagrid td,
+.ncc-stackcol .ncc-datagrid th {
     padding: 6px 4px;
 }
 
-.ncc-datagrid-holder {
+.ncc-datagrid-shellbox {
     overflow-x: auto;
 }
 .ncc-datagrid {
@@ -2939,7 +2942,7 @@ a.ncc-tiebox:hover {
     font-size: 14px;
 }
 
-.ncc-articles {
+.ncc-pieces {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 14px;
@@ -2955,7 +2958,7 @@ a.ncc-tiebox:hover {
         border-color 0.15s,
         transform 0.15s;
 }
-.ncc-block .ncc-record {
+.ncc-pane .ncc-record {
     box-shadow: none;
 }
 .ncc-record-thumbnail {
@@ -2984,7 +2987,7 @@ a.ncc-tiebox:hover {
     height: 40px;
     opacity: 0.4;
 }
-.ncc-record-content {
+.ncc-record-inner {
     padding: 12px 14px 14px;
     display: grid;
     gap: 6px;
@@ -3036,43 +3039,43 @@ a.ncc-tiebox:hover {
     font-size: 13px;
     margin: 10px 0 0;
 }
-.ncc-wording {
+.ncc-passage {
     line-height: 1.75;
     overflow-wrap: anywhere;
     position: relative;
     font-size: 15px;
 }
-.ncc-wording h2:not(.ncc-storybox *) {
+.ncc-passage h2:not(.ncc-storybox *) {
     margin: 1.6em 0 0.6em;
     font-size: 18px;
 }
-.ncc-wording h3:not(.ncc-storybox *) {
+.ncc-passage h3:not(.ncc-storybox *) {
     margin: 1.4em 0 0.5em;
     font-size: 16px;
 }
-.ncc-wording a:not(.ncc-storybox *, .ncc-toc *) {
+.ncc-passage a:not(.ncc-storybox *, .ncc-toc *) {
     color: var(--ncc-brand);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
-.ncc-wording img:not(.ncc-storybox *) {
+.ncc-passage img:not(.ncc-storybox *) {
     border-radius: var(--ncc-r-md);
 }
-.ncc-wording blockquote {
+.ncc-passage blockquote {
     margin: 1.4em 0;
     padding: 4px 18px;
     border-left: 4px solid var(--ncc-brand);
     background: var(--ncc-surface-2);
     border-radius: 0 var(--ncc-r-md) var(--ncc-r-md) 0;
 }
-.ncc-wording table:not(.ncc-storybox *) {
+.ncc-passage table:not(.ncc-storybox *) {
     width: 100%;
     border-collapse: collapse;
     font-size: 14px;
     display: block;
     overflow-x: auto;
 }
-.ncc-wording :is(th, td):not(.ncc-storybox *) {
+.ncc-passage :is(th, td):not(.ncc-storybox *) {
     overflow-wrap: break-word;
     border: 1px solid var(--ncc-line);
     padding: 8px 10px;
@@ -3083,42 +3086,42 @@ a.ncc-tiebox:hover {
     border: 1px solid var(--ncc-line);
     border-radius: var(--ncc-r-md);
 }
-.ncc-wording .ncc-tableholder table {
+.ncc-passage .ncc-tableholder table {
     display: table;
     margin: 0;
     min-width: 100%;
 }
-.ncc-wording .ncc-tableholder :is(th, td) {
+.ncc-passage .ncc-tableholder :is(th, td) {
     border-width: 0 0 1px;
     padding: 10px 14px;
     text-align: left;
 }
-.ncc-wording .ncc-tableholder th {
+.ncc-passage .ncc-tableholder th {
     background: var(--ncc-surface-2);
     font-weight: 700;
     font-size: 13px;
     white-space: nowrap;
 }
-.ncc-wording .ncc-tableholder tbody tr:last-child td {
+.ncc-passage .ncc-tableholder tbody tr:last-child td {
     border-bottom: 0;
 }
-.ncc-wording .ncc-tableholder tbody tr:nth-child(even) td {
+.ncc-passage .ncc-tableholder tbody tr:nth-child(even) td {
     background: color-mix(in srgb, var(--ncc-surface-2) 55%, transparent);
 }
-.ncc-wording .ncc-tableholder td:first-child {
+.ncc-passage .ncc-tableholder td:first-child {
     font-weight: 600;
 }
-.ncc-wording code {
+.ncc-passage code {
     padding: 1px 6px;
     border-radius: var(--ncc-r-sm);
     background: var(--ncc-surface-2);
     font-size: 0.9em;
     white-space: nowrap;
 }
-.ncc-wording figure {
+.ncc-passage figure {
     margin: 1.4em 0;
 }
-.ncc-wording figcaption {
+.ncc-passage figcaption {
     font-size: 13px;
     color: var(--ncc-muted);
     text-align: center;
@@ -3747,12 +3750,12 @@ html.ncc-by-locked {
     font-weight: 800;
     vertical-align: 2px;
 }
-.ncc-broadcasting-matrix {
+.ncc-broadcasting-lattice {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
     gap: 10px;
 }
-.ncc-broadcasting-matrix > .ncc-plainbox {
+.ncc-broadcasting-lattice > .ncc-plainbox {
     grid-column: 1 / -1;
 }
 .ncc-broadcast {
@@ -3889,7 +3892,7 @@ html.ncc-by-locked {
     color: var(--ncc-live-text);
 }
 
-.ncc-block + .ncc-lesson {
+.ncc-pane + .ncc-lesson {
     margin-top: 16px;
 }
 .ncc-lesson-ledge {
@@ -4185,8 +4188,8 @@ html.ncc-by-locked {
 .ncc-tempo.ncc-by-lo {
     background: var(--ncc-live-fill);
 }
-.ncc-block-y,
-.ncc-block-r {
+.ncc-pane-y,
+.ncc-pane-r {
     display: inline-block;
     width: 9px;
     height: 12px;
@@ -4195,7 +4198,7 @@ html.ncc-by-locked {
     margin-right: 2px;
     vertical-align: middle;
 }
-.ncc-block-r {
+.ncc-pane-r {
     background: var(--ncc-live);
 }
 .ncc-subtopic .ncc-image {
@@ -4247,7 +4250,7 @@ html.ncc-by-locked {
     margin-left: 6px;
 }
 
-.ncc-wording-edit {
+.ncc-passage-edit {
     position: absolute;
     top: 10px;
     right: 12px;
@@ -4266,7 +4269,7 @@ html.ncc-by-locked {
 }
 .ncc-storybox > .ncc-scores,
 .ncc-storybox > .ncc-bunch-items,
-.ncc-storybox > .ncc-datagrid-holder {
+.ncc-storybox > .ncc-datagrid-shellbox {
     border: 1px solid var(--ncc-line);
     border-radius: var(--ncc-r-md);
     padding: 6px 12px;
@@ -4340,10 +4343,10 @@ html.ncc-by-locked {
     font-size: 12px;
     color: var(--ncc-muted);
 }
-.ncc-storybox > .ncc-storycard + .ncc-datagrid-holder {
+.ncc-storybox > .ncc-storycard + .ncc-datagrid-shellbox {
     margin-top: 10px;
 }
-.ncc-storybox > .ncc-datagrid-holder:has(.ncc-factlist) {
+.ncc-storybox > .ncc-datagrid-shellbox:has(.ncc-factlist) {
     padding: 0;
     overflow: hidden;
 }
@@ -4649,7 +4652,7 @@ html.ncc-by-locked {
 .ncc-giant.ncc-by-cs td {
     min-width: 52px;
 }
-.ncc-swingitem .ncc-datagrid-holder {
+.ncc-swingitem .ncc-datagrid-shellbox {
     margin-bottom: 18px;
     border-radius: var(--ncc-r-md);
     border: 1px solid var(--ncc-line);
@@ -4797,7 +4800,7 @@ html.ncc-by-locked {
     background: var(--ncc-surface-3);
 }
 
-.ncc-holder > .ncc-steps {
+.ncc-shellbox > .ncc-steps {
     margin-bottom: 12px;
 }
 
@@ -4828,7 +4831,7 @@ html.ncc-by-locked {
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
-.ncc-holder > .ncc-pagehead {
+.ncc-shellbox > .ncc-pagehead {
     margin-bottom: 14px;
 }
 @media (max-width: 600px) {
@@ -4852,7 +4855,7 @@ html.ncc-by-locked {
     height: auto;
     border-radius: 0;
 }
-.ncc-narrative > .ncc-wording,
+.ncc-narrative > .ncc-passage,
 .ncc-narrative > .ncc-articlestrip,
 .ncc-narrative > .ncc-narrative-facts,
 .ncc-narrative > .ncc-keywords,
@@ -4860,7 +4863,7 @@ html.ncc-by-locked {
     margin-left: clamp(16px, 3vw, 28px);
     margin-right: clamp(16px, 3vw, 28px);
 }
-.ncc-narrative > .ncc-wording {
+.ncc-narrative > .ncc-passage {
     padding: 6px 0 4px;
 }
 .ncc-narrative > .ncc-narrative-facts {
@@ -5084,7 +5087,7 @@ html.ncc-by-locked {
     color: var(--ncc-live-text);
 }
 
-.ncc-block.ncc-wording {
+.ncc-pane.ncc-passage {
     padding: 0 10px;
 }
 .ncc-tabgroup,

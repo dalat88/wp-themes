@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="ncc-holder">
+<div class="ncc-shellbox">
     <?php echo ncc_page_top(
         $single ? array(array('Xem trực tiếp', ncc_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo nccc_chat_box(ncc_chat_room($current), (string) ncc_ctx()['canonical']); ?>
     </section>
 
-    <section class="ncc-block">
-        <header class="ncc-block-heading"><h2>Đang phát<span class="ncc-broadcasting-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="ncc-block-content">
-            <div class="ncc-broadcasting-matrix" data-stream-list>
+    <section class="ncc-pane">
+        <header class="ncc-pane-heading"><h2>Đang phát<span class="ncc-broadcasting-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="ncc-pane-inner">
+            <div class="ncc-broadcasting-lattice" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => ncc_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="ncc-block ncc-lesson" data-sched>
-        <header class="ncc-block-heading">
+    <section class="ncc-pane ncc-lesson" data-sched>
+        <header class="ncc-pane-heading">
             <h2>Lịch phát sóng<span class="ncc-broadcasting-n ncc-by-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="ncc-lesson-ledge ncc-sieve" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="ncc-block-content"><?php echo ncc_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="ncc-pane-inner"><?php echo ncc_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="ncc-lesson-items">
                 <?php

@@ -4,8 +4,8 @@ $ncc_q = trim(get_search_query(false));
 $ncc_type = ncc_search_type();
 get_header();
 ?>
-<div class="ncc-holder ncc-matrix">
-    <div class="ncc-roll">
+<div class="ncc-shellbox ncc-lattice">
+    <div class="ncc-flow">
         <?php echo ncc_page_top(
             array(array('Tìm kiếm')),
             $ncc_q !== '' ? 'Kết quả tìm kiếm: ' . $ncc_q : 'Tìm kiếm',
@@ -21,11 +21,11 @@ get_header();
         if ($ncc_q !== '') {
             echo ncc_search_body($ncc_q, $ncc_type);
         } else {
-            echo '<section class="ncc-block">' . ncc_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
+            echo '<section class="ncc-pane">' . ncc_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
         }
         ?>
     </div>
-    <aside class="ncc-pillar"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="ncc-stackcol"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

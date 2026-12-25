@@ -97,7 +97,7 @@ function kzca_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '28daf012917f',
   'assets/css/admin.css' => 'b26b98ea35fb',
-  'assets/css/app.css' => '60731082f016',
+  'assets/css/app.css' => '3a2063b7a711',
   'assets/css/auth.css' => '4f0a4bffe41b',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => 'afe97dd927e3',

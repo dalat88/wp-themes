@@ -7,7 +7,7 @@ $sample = array_values(array_filter($rows, fn ($m) => count(array_filter(array_c
 $inplay = ncc_mk_inplay();
 get_header();
 ?>
-<div class="ncc-holder ncc-roll">
+<div class="ncc-shellbox ncc-flow">
     <section class="ncc-utilities">
         <div class="ncc-tool">
             <h2>Mười câu trước khi tin một nhà cái</h2>
@@ -33,17 +33,17 @@ get_header();
             <?php endforeach; ?>
         </section>
     <?php endif; ?>
-    <div class="ncc-matrix">
-        <div class="ncc-roll">
-            <?php echo $sample ? '<section class="ncc-block"><header class="ncc-block-heading"><h2>Một trận, nhiều nguồn giá</h2><a href="' . esc_url(ncc_url('compare')) . '">Trận khác <span aria-hidden="true">→</span></a></header>' . ncc_mk_compare_card($sample) . '</section>' : ''; ?>
+    <div class="ncc-lattice">
+        <div class="ncc-flow">
+            <?php echo $sample ? '<section class="ncc-pane"><header class="ncc-pane-heading"><h2>Một trận, nhiều nguồn giá</h2><a href="' . esc_url(ncc_url('compare')) . '">Trận khác <span aria-hidden="true">→</span></a></header>' . ncc_mk_compare_card($sample) . '</section>' : ''; ?>
             <?php echo $rows ? ncc_card('Giá các trận sắp đá', ncc_mk_table(array_slice($rows, 0, 12), ncc_tool_head(), 'ncc_tool_row'), ncc_url('odds')) : ''; ?>
             <?php if ($inplay) : ?>
-                <section class="ncc-block"><header class="ncc-block-heading"><h2><?php echo esc_html(NCC_SEO_PAGES['inplay']['label']); ?> <small><span data-count-live><?php echo count($inplay); ?></span> trận đang đá</small></h2><a href="<?php echo esc_url(ncc_url('inplay')); ?>">Xem hết <span aria-hidden="true">→</span></a></header><div data-inplay="5"><?php echo ncc_mk_inplay_html(5); ?></div></section>
+                <section class="ncc-pane"><header class="ncc-pane-heading"><h2><?php echo esc_html(NCC_SEO_PAGES['inplay']['label']); ?> <small><span data-count-live><?php echo count($inplay); ?></span> trận đang đá</small></h2><a href="<?php echo esc_url(ncc_url('inplay')); ?>">Xem hết <span aria-hidden="true">→</span></a></header><div data-inplay="5"><?php echo ncc_mk_inplay_html(5); ?></div></section>
             <?php endif; ?>
             <?php echo ncc_mk_posts('Bài học mới'); ?>
             <?php echo ncc_intro('home'); ?>
         </div>
-        <aside class="ncc-pillar">
+        <aside class="ncc-stackcol">
             <?php echo ncc_card(NCC_SEO_PAGES['moves']['label'], ncc_mk_moves_list(array_slice(ncc_mk_moves(ncc_mk_followed($rows)), 0, 7)), ncc_url('moves')); ?>
             <?php get_template_part('parts/football-sidebar'); ?>
         </aside>

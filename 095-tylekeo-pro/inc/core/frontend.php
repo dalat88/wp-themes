@@ -97,7 +97,7 @@ function tlp_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '13b846dcbd7e',
   'assets/css/admin.css' => 'ef568052505a',
-  'assets/css/app.css' => '629446c07943',
+  'assets/css/app.css' => '17e276ffd896',
   'assets/css/auth.css' => '14a3e13dc20d',
   'assets/css/fonts.css' => 'cf1833ba7bb1',
   'assets/css/login.css' => '10f5d4d4ac08',

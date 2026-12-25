@@ -96,12 +96,12 @@ function svts_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => 'e5e106559790',
-  'assets/css/app.css' => '938f7f025f1d',
+  'assets/css/app.css' => 'd95dcbcd909b',
   'assets/css/auth.css' => 'af9a0ba6b21e',
   'assets/css/fonts.css' => 'dd0a0057ce9d',
   'assets/css/login.css' => '965e1a31e73e',
   'assets/css/member.css' => '748258ffc9c5',
-  'assets/css/skin.css' => '8759d1da87df',
+  'assets/css/skin.css' => '8b17a0dc3bfb',
   'assets/css/visits.css' => '9edf5cc303c7',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin-look.js' => '9c1a1f7022be',
