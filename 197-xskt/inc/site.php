@@ -12,7 +12,7 @@ const SKT_SITE = array(
         'modules/ui/kit',
     ),
     'face' => array(
-        'main' => '#e5311b',
+        'main' => '#d92c17',
         'accent' => '#ffd60a',
         'deep' => '#0a0a0a',
         'ink' => '#0a0a0a',
@@ -48,7 +48,7 @@ const SKT_SITE = array(
     ),
     'cover' => array(
         'header' => '#0a0a0a',
-        'bright' => '#e5311b',
+        'bright' => '#d92c17',
         'accent' => '#ffd60a',
         'tag' => 'Xổ số kiến thiết, chỉ những con số',
         'types' => array(

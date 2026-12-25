@@ -97,10 +97,10 @@ function knou_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'b4dac71b2f30',
   'assets/css/admin.css' => 'd35a452c73c4',
-  'assets/css/app.css' => '4fd16cc20d6c',
+  'assets/css/app.css' => 'af8d4e5340d6',
   'assets/css/auth.css' => '39e99818141b',
   'assets/css/fonts.css' => 'fbf8d9927bae',
-  'assets/css/keo.css' => 'a09afa4fcc1f',
+  'assets/css/keo.css' => '645a8d558ff9',
   'assets/css/login.css' => '56a37dbd912d',
   'assets/css/member.css' => 'cf9a18d66fee',
   'assets/css/shell.css' => 'b2b56b63f0b6',

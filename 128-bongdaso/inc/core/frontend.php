@@ -97,7 +97,7 @@ function bds_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'a5f203c34944',
   'assets/css/admin.css' => '0cdf4ac3131c',
-  'assets/css/app.css' => '85655ae838dc',
+  'assets/css/app.css' => '457cd5eb112b',
   'assets/css/auth.css' => '83c4373e36cc',
   'assets/css/fonts.css' => '491dbb3b6b68',
   'assets/css/login.css' => '12875c731980',

@@ -96,7 +96,7 @@ function kqx_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '82ec6a917256',
-  'assets/css/app.css' => 'bb310a27243c',
+  'assets/css/app.css' => '0b26ca46dc1f',
   'assets/css/auth.css' => 'f61d6f96741d',
   'assets/css/fonts.css' => 'd5e3921e4dca',
   'assets/css/login.css' => 'd99c97a852c4',

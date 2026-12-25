@@ -97,7 +97,7 @@ function ccb_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'f396b54add5c',
   'assets/css/admin.css' => '53c461158ed0',
-  'assets/css/app.css' => 'e18633422f61',
+  'assets/css/app.css' => 'b9a3feba22ad',
   'assets/css/auth.css' => '30bb6588f5fb',
   'assets/css/fonts.css' => '88b969e0b020',
   'assets/css/login.css' => '2a556326251c',

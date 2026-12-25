@@ -97,7 +97,7 @@ function tsk_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'aed8cf724e04',
   'assets/css/admin.css' => '9616609f6dfe',
-  'assets/css/app.css' => '1b856571a2ef',
+  'assets/css/app.css' => '9d6624240897',
   'assets/css/auth.css' => 'cee1c426a7d5',
   'assets/css/fonts.css' => '45f09de95123',
   'assets/css/login.css' => 'cd90a904807b',

@@ -97,10 +97,10 @@ function knmw_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'c70f712d31fa',
   'assets/css/admin.css' => 'a6c1ceff65f3',
-  'assets/css/app.css' => '03880e6e3683',
+  'assets/css/app.css' => '19db9233f426',
   'assets/css/auth.css' => '837a36fa4ebb',
   'assets/css/fonts.css' => 'fbf8d9927bae',
-  'assets/css/keo.css' => '73553edcd9d8',
+  'assets/css/keo.css' => 'f207d99dd2dd',
   'assets/css/login.css' => 'a3aea3234f33',
   'assets/css/member.css' => 'ad69ac2cecc2',
   'assets/css/shell.css' => '9e44f4d2d1fa',

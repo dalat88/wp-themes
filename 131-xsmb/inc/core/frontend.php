@@ -96,7 +96,7 @@ function smb_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '3fd7cbf1755c',
-  'assets/css/app.css' => '6dfc8b39b1ec',
+  'assets/css/app.css' => 'e2759352af4c',
   'assets/css/auth.css' => 'cb9dc8813bd3',
   'assets/css/fonts.css' => 'b96331a2a2d8',
   'assets/css/login.css' => '9a532c8db263',

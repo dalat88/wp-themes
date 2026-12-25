@@ -96,7 +96,7 @@ function skt_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => 'd8e8b9bb5c44',
-  'assets/css/app.css' => '0fc63b0d18f1',
+  'assets/css/app.css' => 'baca58030e19',
   'assets/css/auth.css' => 'a249d0470316',
   'assets/css/fonts.css' => '3a4cfb2242f3',
   'assets/css/login.css' => '7722e9bf9448',

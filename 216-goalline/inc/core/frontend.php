@@ -97,7 +97,7 @@ function gl_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '0fcbbd414863',
   'assets/css/admin.css' => 'fea28dc4990d',
-  'assets/css/app.css' => '2341d1a34cb4',
+  'assets/css/app.css' => 'b4114051a6c5',
   'assets/css/auth.css' => 'eb2970485a99',
   'assets/css/fonts.css' => '08eed08421c3',
   'assets/css/login.css' => '3683cf39b078',

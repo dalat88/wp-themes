@@ -96,7 +96,7 @@ function tkx_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '08af17a69925',
-  'assets/css/app.css' => '8ad508e01b27',
+  'assets/css/app.css' => '9f9bbb260b94',
   'assets/css/auth.css' => '249fe046014b',
   'assets/css/fonts.css' => 'b8f7f52a4083',
   'assets/css/login.css' => 'e37f8a8ee8ee',

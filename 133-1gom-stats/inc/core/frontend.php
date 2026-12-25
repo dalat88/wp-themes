@@ -97,7 +97,7 @@ function gost_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '0909aea37a35',
   'assets/css/admin.css' => '06d46323b4bd',
-  'assets/css/app.css' => '958a6dccdc67',
+  'assets/css/app.css' => 'a3df5cb6cec9',
   'assets/css/auth.css' => '35068fdb93a6',
   'assets/css/fonts.css' => 'a7478642cc8b',
   'assets/css/login.css' => '288a3b232691',

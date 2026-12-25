@@ -97,7 +97,7 @@ function utmw_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '590f45ae7ed3',
   'assets/css/admin.css' => '1d8788c83e5b',
-  'assets/css/app.css' => 'c579d2acab20',
+  'assets/css/app.css' => '9562192a6344',
   'assets/css/auth.css' => '99b45e074752',
   'assets/css/fonts.css' => 'b30d9c6892a0',
   'assets/css/login.css' => '1905c000fef7',

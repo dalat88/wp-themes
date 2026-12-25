@@ -97,10 +97,10 @@ function knlv_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'd28dc508ab53',
   'assets/css/admin.css' => '0e989d949f7f',
-  'assets/css/app.css' => '4289fbe38e49',
+  'assets/css/app.css' => 'd85c1e1781bf',
   'assets/css/auth.css' => '4a794fbfeeda',
   'assets/css/fonts.css' => 'fbf8d9927bae',
-  'assets/css/keo.css' => '01a941668dd6',
+  'assets/css/keo.css' => 'bfcd87f52269',
   'assets/css/login.css' => 'b92f7857650d',
   'assets/css/member.css' => '0c0e2eae6197',
   'assets/css/shell.css' => '1f7d4b7e0bfa',

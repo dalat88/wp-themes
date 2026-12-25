@@ -96,7 +96,7 @@ function dvs_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '54f64c8b4b95',
-  'assets/css/app.css' => '419185c8e4c3',
+  'assets/css/app.css' => 'b94401762002',
   'assets/css/auth.css' => 'c2ff91a76d7d',
   'assets/css/fonts.css' => 'd2227552c3ec',
   'assets/css/login.css' => '7d139c89dbf5',

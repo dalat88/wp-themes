@@ -97,7 +97,7 @@ function utts_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '8f47bddce9bf',
   'assets/css/admin.css' => '5b131f3cefef',
-  'assets/css/app.css' => 'fed5aed0d647',
+  'assets/css/app.css' => '6e5f3b1cb8a3',
   'assets/css/auth.css' => '90ff2fcac9aa',
   'assets/css/fonts.css' => 'b30d9c6892a0',
   'assets/css/login.css' => '03678b2654f4',

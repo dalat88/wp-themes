@@ -96,7 +96,7 @@ function svpl_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '89086cebc830',
-  'assets/css/app.css' => 'ba88dbf224f1',
+  'assets/css/app.css' => 'e9d5bac21c48',
   'assets/css/auth.css' => '3767e9fde92a',
   'assets/css/fonts.css' => 'dd0a0057ce9d',
   'assets/css/login.css' => '965e1a31e73e',

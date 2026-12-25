@@ -96,7 +96,7 @@ function xs_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '62fe0bc5ceb6',
-  'assets/css/app.css' => 'f0e05d72e84c',
+  'assets/css/app.css' => 'aeb427ee02ed',
   'assets/css/auth.css' => '0d0153df7f96',
   'assets/css/fonts.css' => '16293ae3a707',
   'assets/css/login.css' => '9809bcd874c7',

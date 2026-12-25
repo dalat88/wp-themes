@@ -96,7 +96,7 @@ function svbx_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '5148edb97af9',
-  'assets/css/app.css' => 'ad5059e40fd1',
+  'assets/css/app.css' => '57879f88940b',
   'assets/css/auth.css' => '18230594a339',
   'assets/css/fonts.css' => 'dd0a0057ce9d',
   'assets/css/login.css' => '965e1a31e73e',

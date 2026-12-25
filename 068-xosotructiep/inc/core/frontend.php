@@ -96,7 +96,7 @@ function xtt_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '9f1878e1d3a7',
-  'assets/css/app.css' => '8cfb635fc1f2',
+  'assets/css/app.css' => 'ba62eb67041c',
   'assets/css/auth.css' => 'c72bbbd68b28',
   'assets/css/fonts.css' => '36edff3c449d',
   'assets/css/login.css' => 'eb45199d70ce',

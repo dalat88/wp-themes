@@ -97,7 +97,7 @@ function tls_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '7a437337ec8e',
   'assets/css/admin.css' => '31e51ffebf60',
-  'assets/css/app.css' => '93cd8233b5e6',
+  'assets/css/app.css' => '59dca07e8d78',
   'assets/css/auth.css' => '4461467520dc',
   'assets/css/fonts.css' => '2a2158974025',
   'assets/css/login.css' => 'c6fa1c537d7a',

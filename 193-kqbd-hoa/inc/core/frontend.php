@@ -97,7 +97,7 @@ function kzho_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'e2a48d9ca02e',
   'assets/css/admin.css' => '2476eaa8e28e',
-  'assets/css/app.css' => '7e538873ce2c',
+  'assets/css/app.css' => 'b94c1e721956',
   'assets/css/auth.css' => 'ceecbe0d2dfe',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => 'c5e87987f186',

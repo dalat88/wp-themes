@@ -97,7 +97,7 @@ function bdp_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'e71b3eb1c939',
   'assets/css/admin.css' => '65328a1d10d8',
-  'assets/css/app.css' => '01adc71e70bd',
+  'assets/css/app.css' => 'ce7e28e94d10',
   'assets/css/auth.css' => '9e686e616593',
   'assets/css/fonts.css' => '31aa55ed2faa',
   'assets/css/login.css' => '1346649f4d47',
