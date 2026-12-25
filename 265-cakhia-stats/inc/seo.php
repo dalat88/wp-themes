@@ -16,20 +16,20 @@ function ckst_seo() {
 			if ( $m ) {
 				$vs = $m['home']['name'] . ' vs ' . $m['away']['name'];
 				$t  = 'Trực tiếp ' . $vs . ' ' . $m['time'] . ' ' . gmdate( 'd/m', $m['ts'] + 7 * 3600 ) . ' – ' . $m['league']['name'] . ' | ' . $brand;
-				$d  = 'Xem trực tiếp ' . $vs . ' lúc ' . $m['time'] . ' ngày ' . gmdate( 'd/m/Y', $m['ts'] + 7 * 3600 ) . ' (' . $m['league']['name'] . '). Link xem bóng đá ' . $brand . ' full HD, không giật lag, cập nhật tỉ số trực tiếp.';
+				$d  = 'Xem trực tiếp ' . $vs . ' lúc ' . $m['time'] . ' ngày ' . gmdate( 'd/m/Y', $m['ts'] + 7 * 3600 ) . ' (' . $m['league']['name'] . '). Kiểm tra lịch và trạng thái trận trên ' . $brand . '.';
 			}
 			break;
 		case 'live':
-			$t = 'Trực tiếp bóng đá hôm nay – Link xem bóng đá HD | ' . $brand;
-			$d = 'Danh sách các trận bóng đá đang diễn ra trực tiếp. Xem live bóng đá miễn phí, tốc độ cao, tỉ số cập nhật từng phút tại ' . $brand . '.';
+			$t = 'Đếm trận bóng đá đang diễn ra' . ' | ' . $brand;
+			$d = 'Phân biệt số phòng bình luận với số sân đang thi đấu.';
 			break;
 		case 'schedule':
-			$t = 'Lịch thi đấu bóng đá hôm nay, ngày mai mới nhất | ' . $brand;
-			$d = 'Lịch thi đấu bóng đá hôm nay và các ngày tới: Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Cúp C1, V-League… cập nhật liên tục.';
+			$t = 'Lịch đấu và số trận trong ngày' . ' | ' . $brand;
+			$d = 'Chọn đúng số trận khi tính bình quân sau loạt đấu tối.';
 			break;
 		case 'results':
-			$t = 'Kết quả bóng đá hôm nay mới nhất | ' . $brand;
-			$d = 'Kết quả bóng đá hôm nay, tỉ số các trận vừa kết thúc của tất cả giải đấu lớn nhỏ trên thế giới.';
+			$t = 'Tổng bàn và cách biệt từng trận' . ' | ' . $brand;
+			$d = 'Đọc hai phép tính khác nhau từ kết quả 2–5.';
 			break;
 		case 'standings':
 			$l = $ctx['league'] ?? null;
@@ -42,17 +42,17 @@ function ckst_seo() {
 			$d = 'Xem trực tiếp ' . $l['name'] . ', lịch thi đấu, kết quả và bảng xếp hạng ' . $l['name'] . ' mới nhất tại ' . $brand . '.';
 			break;
 		case 'video':
-			$t = 'Video bóng đá – Highlights, bản tin mới nhất | ' . $brand;
-			$d = 'Xem video highlights bóng đá, bàn thắng đẹp, bản tin thể thao mới nhất được cập nhật liên tục tại ' . $brand . '.';
+			$t = 'Kiểm lại bàn thắng qua video' . ' | ' . $brand;
+			$d = 'Nhận ra các góc quay lặp lại của cùng một tình huống.';
 			break;
 		case 'leagues':
-			$t = 'Tất cả giải đấu bóng đá | ' . $brand;
-			$d = 'Danh sách giải đấu bóng đá đang diễn ra trên ' . $brand . '.';
+			$t = 'Giải nào có nhiều trận từ năm bàn' . ' | ' . $brand;
+			$d = 'Đối chiếu số trận đã xong của từng giải trong cùng ngày.';
 			break;
 		default:
 			if ( is_front_page() ) {
-				$t = get_theme_mod( 'ckst_home_title', $brand . ' – Thống kê Cakhia' );
-				$d = get_theme_mod( 'ckst_home_desc', $brand . ' – lịch thi đấu, tỷ số và bảng xếp hạng theo giờ Việt Nam.' );
+				$t = 'CaKhia Stats và nhịp độ ghi bàn';
+				$d = 'Kiểm lại 59 bàn trong 17 trận và đọc nhóm từ năm bàn trở lên.';
 			}
 	}
 	return [ $t, $d ];

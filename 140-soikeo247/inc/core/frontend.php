@@ -96,7 +96,7 @@ function s221_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '6e8710dbc10c',
-  'assets/css/base.css' => '23e9899cdbd5',
+  'assets/css/base.css' => '0a36554b6b18',
   'assets/css/fonts.css' => '8150a1920051',
   'assets/css/theme.css' => '58297e1a2f8e',
   'assets/css/visits.css' => '6dea6343ad12',

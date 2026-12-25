@@ -98,9 +98,9 @@ function knc_keo_board(int $limit = 12): string
         return '<section class="knc-kb" aria-labelledby="keo-hot">' . $head . knc_empty('Chưa có tỷ lệ kèo cho các trận trong 24 giờ tới. Xem lịch thi đấu những ngày tới trên bảng tỷ lệ kèo.') . '</section>';
     }
     $cols = array(
-        'ah' => array('Châu Á', array('Kèo', 'Chủ', 'Khách')),
         'ou' => array('Tài xỉu', array('Kèo', 'Tài', 'Xỉu')),
         'mw' => array('1X2', array('1', 'X', '2')),
+        'ah' => array('Châu Á', array('Kèo', 'Chủ', 'Khách')),
     );
     $html = '<section class="knc-kb" aria-labelledby="keo-hot">' . $head . '<div class="knc-kb-mosaic" role="table" aria-label="Kèo hot hôm nay">'
         . '<div class="knc-kb-record knc-may-head" role="row"><span role="columnheader">Giờ</span><span role="columnheader">Trận đấu</span>';

@@ -100,7 +100,7 @@ function knts_asset_version(string $rel): string
   'assets/css/app.css' => '157e2b0684ab',
   'assets/css/auth.css' => '9170cfea7558',
   'assets/css/fonts.css' => 'fbf8d9927bae',
-  'assets/css/keo.css' => 'ba68be7e8be6',
+  'assets/css/keo.css' => 'a3b98221275b',
   'assets/css/login.css' => 'fdb3301abfaf',
   'assets/css/member.css' => '98528c5b6d62',
   'assets/css/shell.css' => '63e7f3b920c3',

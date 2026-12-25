@@ -48,7 +48,7 @@ function knbd_keo_spot(): string
         . '<span class="knbd-spot-middle"><time datetime="' . esc_attr(gmdate('c', (int) $m['ts'])) . '">' . esc_html(knbd_when((int) $m['ts'])) . '</time>'
         . '<span class="knbd-countdown" data-countdown="' . (int) $m['ts'] . '" aria-label="Thời gian đến giờ bóng lăn"></span></span>'
         . '<span class="knbd-spot-crew">' . knbd_img('teams', $m['away']['logo'], 'Logo ' . $m['away']['name'], 56) . '<b>' . esc_html($m['away']['name']) . '</b></span></a>'
-        . '<div class="knbd-spot-mks">' . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . '</div>'
+        . '<div class="knbd-spot-mks">' . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . '</div>'
         . '</article>';
 }
 
@@ -175,12 +175,12 @@ function knbd_league_odds(int $per = 8): string
         foreach (array_slice($rows, 0, $per) as $m) {
             $list .= '<a class="knbd-lo-lineitem" href="' . esc_url(knbd_match_url($m)) . '"><span class="knbd-lo-timing">' . esc_html(knbd_when((int) $m['ts'])) . '</span>'
                 . '<span class="knbd-lo-squads">' . knbd_side($m['home']) . knbd_side($m['away']) . '</span>'
-                . '<span class="knbd-lo-exchange" data-l="Châu Á">' . knbd_keo_market($m, 'ah') . '</span>'
                 . '<span class="knbd-lo-exchange" data-l="Tài xỉu">' . knbd_keo_market($m, 'ou') . '</span>'
-                . '<span class="knbd-lo-exchange" data-l="1X2">' . knbd_keo_market($m, 'mw') . '</span></a>';
+                . '<span class="knbd-lo-exchange" data-l="1X2">' . knbd_keo_market($m, 'mw') . '</span>'
+                . '<span class="knbd-lo-exchange" data-l="Châu Á">' . knbd_keo_market($m, 'ah') . '</span></a>';
         }
         $panes .= '<div class="knbd-lo-pane" role="tabpanel" id="knbd-pane-' . $key . '" aria-labelledby="knbd-tab-' . $key . '"' . ($first ? '' : ' hidden') . '>'
-            . '<div class="knbd-lo-crown" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Châu Á</span><span>Tài xỉu</span><span>1X2</span></div>' . $list
+            . '<div class="knbd-lo-crown" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Tài xỉu</span><span>1X2</span><span>Châu Á</span></div>' . $list
             . '<a class="knbd-lo-expand" href="' . esc_url(knbd_league_url($lg)) . '">Lịch, BXH, thống kê ' . esc_html($lg['name']) . ' →</a></div>';
         $first = false;
     }

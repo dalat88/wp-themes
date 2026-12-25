@@ -100,7 +100,7 @@ function knpr_asset_version(string $rel): string
   'assets/css/app.css' => '49bdae83132f',
   'assets/css/auth.css' => 'f422b0002677',
   'assets/css/fonts.css' => 'fbf8d9927bae',
-  'assets/css/keo.css' => '8ab002cfeb2f',
+  'assets/css/keo.css' => '723775ca2421',
   'assets/css/login.css' => 'b613025687e1',
   'assets/css/member.css' => 'bdf749a3f171',
   'assets/css/shell.css' => 'ce9107e927af',

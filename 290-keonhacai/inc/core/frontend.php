@@ -100,7 +100,7 @@ function knc_asset_version(string $rel): string
   'assets/css/app.css' => '7659fa038431',
   'assets/css/auth.css' => 'e611cc8e1743',
   'assets/css/fonts.css' => 'fbf8d9927bae',
-  'assets/css/keo.css' => 'edf2fa66694b',
+  'assets/css/keo.css' => 'e31c563046ac',
   'assets/css/login.css' => 'b2f19b84ac66',
   'assets/css/member.css' => 'b8398a990480',
   'assets/css/shell.css' => 'e161511b53d1',

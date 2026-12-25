@@ -96,7 +96,7 @@ function s264_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '28b3161086ce',
-  'assets/css/base.css' => 'd124b7087c92',
+  'assets/css/base.css' => 'a5b92b860a17',
   'assets/css/fonts.css' => '41b7459d68af',
   'assets/css/theme.css' => '2c11f9259f4a',
   'assets/css/visits.css' => 'acfbcb38a84d',

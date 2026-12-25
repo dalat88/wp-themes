@@ -96,9 +96,9 @@ function s235_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '466caa2b522f',
-  'assets/css/base.css' => 'a6ada6e1ee14',
+  'assets/css/base.css' => '92c288e9c8f4',
   'assets/css/fonts.css' => 'f167fc679404',
-  'assets/css/theme.css' => 'd3c18a4f2adf',
+  'assets/css/theme.css' => '1e306ae2c9c4',
   'assets/css/visits.css' => 'd5e948708dfd',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => '87f5dcf015e6',

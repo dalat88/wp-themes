@@ -48,7 +48,7 @@ function knmw_keo_spot(): string
         . '<span class="knmw-spot-inside"><time datetime="' . esc_attr(gmdate('c', (int) $m['ts'])) . '">' . esc_html(knmw_when((int) $m['ts'])) . '</time>'
         . '<span class="knmw-countdown" data-countdown="' . (int) $m['ts'] . '" aria-label="Thời gian đến giờ bóng lăn"></span></span>'
         . '<span class="knmw-spot-squad">' . knmw_img('teams', $m['away']['logo'], 'Logo ' . $m['away']['name'], 56) . '<b>' . esc_html($m['away']['name']) . '</b></span></a>'
-        . '<div class="knmw-spot-mks">' . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . '</div>'
+        . '<div class="knmw-spot-mks">' . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . '</div>'
         . '</article>';
 }
 
@@ -175,12 +175,12 @@ function knmw_league_odds(int $per = 8): string
         foreach (array_slice($rows, 0, $per) as $m) {
             $list .= '<a class="knmw-lo-strand" href="' . esc_url(knmw_match_url($m)) . '"><span class="knmw-lo-moment">' . esc_html(knmw_when((int) $m['ts'])) . '</span>'
                 . '<span class="knmw-lo-sides">' . knmw_side($m['home']) . knmw_side($m['away']) . '</span>'
-                . '<span class="knmw-lo-valuations" data-l="Châu Á">' . knmw_keo_market($m, 'ah') . '</span>'
                 . '<span class="knmw-lo-valuations" data-l="Tài xỉu">' . knmw_keo_market($m, 'ou') . '</span>'
-                . '<span class="knmw-lo-valuations" data-l="1X2">' . knmw_keo_market($m, 'mw') . '</span></a>';
+                . '<span class="knmw-lo-valuations" data-l="1X2">' . knmw_keo_market($m, 'mw') . '</span>'
+                . '<span class="knmw-lo-valuations" data-l="Châu Á">' . knmw_keo_market($m, 'ah') . '</span></a>';
         }
         $panes .= '<div class="knmw-lo-pane" role="tabpanel" id="knmw-pane-' . $key . '" aria-labelledby="knmw-tab-' . $key . '"' . ($first ? '' : ' hidden') . '>'
-            . '<div class="knmw-lo-titlebar" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Châu Á</span><span>Tài xỉu</span><span>1X2</span></div>' . $list
+            . '<div class="knmw-lo-titlebar" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Tài xỉu</span><span>1X2</span><span>Châu Á</span></div>' . $list
             . '<a class="knmw-lo-rest" href="' . esc_url(knmw_league_url($lg)) . '">Lịch, BXH, thống kê ' . esc_html($lg['name']) . ' →</a></div>';
         $first = false;
     }

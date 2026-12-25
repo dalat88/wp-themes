@@ -100,7 +100,7 @@ function knbd_asset_version(string $rel): string
   'assets/css/app.css' => '1fc19fd8705b',
   'assets/css/auth.css' => 'cd16a4c97936',
   'assets/css/fonts.css' => 'fbf8d9927bae',
-  'assets/css/keo.css' => 'f5afb711a7c2',
+  'assets/css/keo.css' => '717c04b18b1c',
   'assets/css/login.css' => 'fd3d12f38c66',
   'assets/css/member.css' => 'e46a24757541',
   'assets/css/shell.css' => '5cd21708dc8f',

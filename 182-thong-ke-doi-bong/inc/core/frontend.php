@@ -96,7 +96,7 @@ function s128_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '9cc432269786',
-  'assets/css/base.css' => 'e3bccded9533',
+  'assets/css/base.css' => '6b6ced075695',
   'assets/css/fonts.css' => '0d8753f8fcd1',
   'assets/css/theme.css' => '85d24754e4eb',
   'assets/css/visits.css' => 'f3c3d164d4d6',

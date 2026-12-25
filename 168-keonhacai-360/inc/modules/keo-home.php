@@ -48,7 +48,7 @@ function knts_keo_spot(): string
         . '<span class="knts-spot-middle"><time datetime="' . esc_attr(gmdate('c', (int) $m['ts'])) . '">' . esc_html(knts_when((int) $m['ts'])) . '</time>'
         . '<span class="knts-countdown" data-countdown="' . (int) $m['ts'] . '" aria-label="Thời gian đến giờ bóng lăn"></span></span>'
         . '<span class="knts-spot-eleven">' . knts_img('teams', $m['away']['logo'], 'Logo ' . $m['away']['name'], 56) . '<b>' . esc_html($m['away']['name']) . '</b></span></a>'
-        . '<div class="knts-spot-mks">' . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . '</div>'
+        . '<div class="knts-spot-mks">' . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . '</div>'
         . '</article>';
 }
 
@@ -175,12 +175,12 @@ function knts_league_odds(int $per = 8): string
         foreach (array_slice($rows, 0, $per) as $m) {
             $list .= '<a class="knts-lo-listrow" href="' . esc_url(knts_match_url($m)) . '"><span class="knts-lo-when">' . esc_html(knts_when((int) $m['ts'])) . '</span>'
                 . '<span class="knts-lo-pairs">' . knts_side($m['home']) . knts_side($m['away']) . '</span>'
-                . '<span class="knts-lo-tariff" data-l="Châu Á">' . knts_keo_market($m, 'ah') . '</span>'
                 . '<span class="knts-lo-tariff" data-l="Tài xỉu">' . knts_keo_market($m, 'ou') . '</span>'
-                . '<span class="knts-lo-tariff" data-l="1X2">' . knts_keo_market($m, 'mw') . '</span></a>';
+                . '<span class="knts-lo-tariff" data-l="1X2">' . knts_keo_market($m, 'mw') . '</span>'
+                . '<span class="knts-lo-tariff" data-l="Châu Á">' . knts_keo_market($m, 'ah') . '</span></a>';
         }
         $panes .= '<div class="knts-lo-pane" role="tabpanel" id="knts-pane-' . $key . '" aria-labelledby="knts-tab-' . $key . '"' . ($first ? '' : ' hidden') . '>'
-            . '<div class="knts-lo-toprow" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Châu Á</span><span>Tài xỉu</span><span>1X2</span></div>' . $list
+            . '<div class="knts-lo-toprow" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Tài xỉu</span><span>1X2</span><span>Châu Á</span></div>' . $list
             . '<a class="knts-lo-further" href="' . esc_url(knts_league_url($lg)) . '">Lịch, BXH, thống kê ' . esc_html($lg['name']) . ' →</a></div>';
         $first = false;
     }

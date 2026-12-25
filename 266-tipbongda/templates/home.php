@@ -66,3 +66,7 @@ $piles = s235_piles(s235_fb_chances($day, false)['items']);
     <?php echo s235_posts_zone('Thẻ đọc thêm', 3); ?>
     <?php echo s235_od_note(); ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s235-prose s235-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

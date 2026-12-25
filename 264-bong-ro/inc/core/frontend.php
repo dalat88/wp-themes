@@ -98,7 +98,7 @@ function s171_asset_version(string $rel): string
   'assets/css/admin.css' => '86c7e7087122',
   'assets/css/base.css' => 'd0cd5d2c9cfd',
   'assets/css/fonts.css' => 'f2a2043044c2',
-  'assets/css/theme.css' => '80e5e92c7c0e',
+  'assets/css/theme.css' => '864d6b46b23b',
   'assets/css/visits.css' => '38441330247f',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => 'f16799d5894c',

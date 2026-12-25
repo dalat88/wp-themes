@@ -100,7 +100,7 @@ function knah_asset_version(string $rel): string
   'assets/css/app.css' => '82ccc8d0127e',
   'assets/css/auth.css' => '345270742b3d',
   'assets/css/fonts.css' => 'fbf8d9927bae',
-  'assets/css/keo.css' => 'bcc5799767c9',
+  'assets/css/keo.css' => 'eb96adabd20e',
   'assets/css/login.css' => '860f2914707d',
   'assets/css/member.css' => '2bff4fa61275',
   'assets/css/shell.css' => '6d67d7cd8678',

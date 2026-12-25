@@ -48,7 +48,7 @@ function knkq_keo_spot(): string
         . '<span class="knkq-spot-halfway"><time datetime="' . esc_attr(gmdate('c', (int) $m['ts'])) . '">' . esc_html(knkq_when((int) $m['ts'])) . '</time>'
         . '<span class="knkq-countdown" data-countdown="' . (int) $m['ts'] . '" aria-label="Thời gian đến giờ bóng lăn"></span></span>'
         . '<span class="knkq-spot-squad">' . knkq_img('teams', $m['away']['logo'], 'Logo ' . $m['away']['name'], 56) . '<b>' . esc_html($m['away']['name']) . '</b></span></a>'
-        . '<div class="knkq-spot-mks">' . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . '</div>'
+        . '<div class="knkq-spot-mks">' . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . '</div>'
         . '</article>';
 }
 
@@ -175,12 +175,12 @@ function knkq_league_odds(int $per = 8): string
         foreach (array_slice($rows, 0, $per) as $m) {
             $list .= '<a class="knkq-lo-tier" href="' . esc_url(knkq_match_url($m)) . '"><span class="knkq-lo-hourmark">' . esc_html(knkq_when((int) $m['ts'])) . '</span>'
                 . '<span class="knkq-lo-squads">' . knkq_side($m['home']) . knkq_side($m['away']) . '</span>'
-                . '<span class="knkq-lo-market" data-l="Châu Á">' . knkq_keo_market($m, 'ah') . '</span>'
                 . '<span class="knkq-lo-market" data-l="Tài xỉu">' . knkq_keo_market($m, 'ou') . '</span>'
-                . '<span class="knkq-lo-market" data-l="1X2">' . knkq_keo_market($m, 'mw') . '</span></a>';
+                . '<span class="knkq-lo-market" data-l="1X2">' . knkq_keo_market($m, 'mw') . '</span>'
+                . '<span class="knkq-lo-market" data-l="Châu Á">' . knkq_keo_market($m, 'ah') . '</span></a>';
         }
         $panes .= '<div class="knkq-lo-pane" role="tabpanel" id="knkq-pane-' . $key . '" aria-labelledby="knkq-tab-' . $key . '"' . ($first ? '' : ' hidden') . '>'
-            . '<div class="knkq-lo-capline" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Châu Á</span><span>Tài xỉu</span><span>1X2</span></div>' . $list
+            . '<div class="knkq-lo-capline" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Tài xỉu</span><span>1X2</span><span>Châu Á</span></div>' . $list
             . '<a class="knkq-lo-further" href="' . esc_url(knkq_league_url($lg)) . '">Lịch, BXH, thống kê ' . esc_html($lg['name']) . ' →</a></div>';
         $first = false;
     }

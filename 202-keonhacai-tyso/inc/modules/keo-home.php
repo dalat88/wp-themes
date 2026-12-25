@@ -48,7 +48,7 @@ function knlv_keo_spot(): string
         . '<span class="knlv-spot-between"><time datetime="' . esc_attr(gmdate('c', (int) $m['ts'])) . '">' . esc_html(knlv_when((int) $m['ts'])) . '</time>'
         . '<span class="knlv-countdown" data-countdown="' . (int) $m['ts'] . '" aria-label="Thời gian đến giờ bóng lăn"></span></span>'
         . '<span class="knlv-spot-crew">' . knlv_img('teams', $m['away']['logo'], 'Logo ' . $m['away']['name'], 56) . '<b>' . esc_html($m['away']['name']) . '</b></span></a>'
-        . '<div class="knlv-spot-mks">' . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . '</div>'
+        . '<div class="knlv-spot-mks">' . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . '</div>'
         . '</article>';
 }
 
@@ -175,12 +175,12 @@ function knlv_league_odds(int $per = 8): string
         foreach (array_slice($rows, 0, $per) as $m) {
             $list .= '<a class="knlv-lo-record" href="' . esc_url(knlv_match_url($m)) . '"><span class="knlv-lo-hourmark">' . esc_html(knlv_when((int) $m['ts'])) . '</span>'
                 . '<span class="knlv-lo-pairs">' . knlv_side($m['home']) . knlv_side($m['away']) . '</span>'
-                . '<span class="knlv-lo-bazaar" data-l="Châu Á">' . knlv_keo_market($m, 'ah') . '</span>'
                 . '<span class="knlv-lo-bazaar" data-l="Tài xỉu">' . knlv_keo_market($m, 'ou') . '</span>'
-                . '<span class="knlv-lo-bazaar" data-l="1X2">' . knlv_keo_market($m, 'mw') . '</span></a>';
+                . '<span class="knlv-lo-bazaar" data-l="1X2">' . knlv_keo_market($m, 'mw') . '</span>'
+                . '<span class="knlv-lo-bazaar" data-l="Châu Á">' . knlv_keo_market($m, 'ah') . '</span></a>';
         }
         $panes .= '<div class="knlv-lo-pane" role="tabpanel" id="knlv-pane-' . $key . '" aria-labelledby="knlv-tab-' . $key . '"' . ($first ? '' : ' hidden') . '>'
-            . '<div class="knlv-lo-caption" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Châu Á</span><span>Tài xỉu</span><span>1X2</span></div>' . $list
+            . '<div class="knlv-lo-caption" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Tài xỉu</span><span>1X2</span><span>Châu Á</span></div>' . $list
             . '<a class="knlv-lo-rest" href="' . esc_url(knlv_league_url($lg)) . '">Lịch, BXH, thống kê ' . esc_html($lg['name']) . ' →</a></div>';
         $first = false;
     }

@@ -5,8 +5,8 @@ const S171_STORE = '264-bong-ro';
 const S171_SITE = array(
     'brand' => 'Sàn Gỗ',
     'color' => '#f3dfc1',
-    'title' => 'Bóng rổ hôm nay: lịch, tỷ số từng hiệp | Sàn Gỗ',
-    'desc' => 'Xem lịch bóng rổ hôm nay theo giờ Việt Nam, điểm từng hiệp của NBA, EuroLeague, NCAA và các giải khác, kèm bài giải thích luật cho người mới.',
+    'title' => 'Sàn Gỗ | Bóng rổ từng hiệp và giờ nhảy bóng',
+    'desc' => 'Tìm lại năm điểm cách biệt của Clippers hoặc xem đội nào sắp ra sân.',
     'about' => 'Sàn Gỗ ghi lại giờ bóng nảy, điểm từng hiệp và cách biệt của các trận bóng rổ quanh hôm nay.',
     'load' => array(
         'helpers',
@@ -78,7 +78,7 @@ const S171_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'df35f628a567',
+    'content' => '68f3cc0089df',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

@@ -2,6 +2,14 @@
 defined( 'ABSPATH' ) || exit;
 $ckst_tops = array_filter( array_map( 'ckst_league', array_slice( ckst_top_league_ids(), 0, 10 ) ) );
 ?>
+<?php
+if (is_front_page()) {
+    $copy = get_post_field('post_content',(int)get_option('page_on_front'));
+    if ($copy) echo '<section class="ckst-wrap ckst-page-copy"><div class="ckst-card ckst-prose">' . apply_filters('the_content',$copy) . '</div></section>';
+} else {
+    ckst_page_content_block();
+}
+?>
 </main>
 <footer class="ckst-ftr">
 	<div class="ckst-wrap">

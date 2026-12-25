@@ -100,7 +100,7 @@ function knlv_asset_version(string $rel): string
   'assets/css/app.css' => '4289fbe38e49',
   'assets/css/auth.css' => '4a794fbfeeda',
   'assets/css/fonts.css' => 'fbf8d9927bae',
-  'assets/css/keo.css' => '1ed00f60bd7b',
+  'assets/css/keo.css' => '01a941668dd6',
   'assets/css/login.css' => 'b92f7857650d',
   'assets/css/member.css' => '0c0e2eae6197',
   'assets/css/shell.css' => '1f7d4b7e0bfa',

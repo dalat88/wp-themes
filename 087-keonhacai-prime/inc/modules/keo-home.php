@@ -48,7 +48,7 @@ function knpr_keo_spot(): string
         . '<span class="knpr-spot-between"><time datetime="' . esc_attr(gmdate('c', (int) $m['ts'])) . '">' . esc_html(knpr_when((int) $m['ts'])) . '</time>'
         . '<span class="knpr-countdown" data-countdown="' . (int) $m['ts'] . '" aria-label="Thời gian đến giờ bóng lăn"></span></span>'
         . '<span class="knpr-spot-club">' . knpr_img('teams', $m['away']['logo'], 'Logo ' . $m['away']['name'], 56) . '<b>' . esc_html($m['away']['name']) . '</b></span></a>'
-        . '<div class="knpr-spot-mks">' . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . '</div>'
+        . '<div class="knpr-spot-mks">' . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . '</div>'
         . '</article>';
 }
 
@@ -175,12 +175,12 @@ function knpr_league_odds(int $per = 8): string
         foreach (array_slice($rows, 0, $per) as $m) {
             $list .= '<a class="knpr-lo-record" href="' . esc_url(knpr_match_url($m)) . '"><span class="knpr-lo-clock">' . esc_html(knpr_when((int) $m['ts'])) . '</span>'
                 . '<span class="knpr-lo-sides">' . knpr_side($m['home']) . knpr_side($m['away']) . '</span>'
-                . '<span class="knpr-lo-trading" data-l="Châu Á">' . knpr_keo_market($m, 'ah') . '</span>'
                 . '<span class="knpr-lo-trading" data-l="Tài xỉu">' . knpr_keo_market($m, 'ou') . '</span>'
-                . '<span class="knpr-lo-trading" data-l="1X2">' . knpr_keo_market($m, 'mw') . '</span></a>';
+                . '<span class="knpr-lo-trading" data-l="1X2">' . knpr_keo_market($m, 'mw') . '</span>'
+                . '<span class="knpr-lo-trading" data-l="Châu Á">' . knpr_keo_market($m, 'ah') . '</span></a>';
         }
         $panes .= '<div class="knpr-lo-pane" role="tabpanel" id="knpr-pane-' . $key . '" aria-labelledby="knpr-tab-' . $key . '"' . ($first ? '' : ' hidden') . '>'
-            . '<div class="knpr-lo-titlebar" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Châu Á</span><span>Tài xỉu</span><span>1X2</span></div>' . $list
+            . '<div class="knpr-lo-titlebar" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Tài xỉu</span><span>1X2</span><span>Châu Á</span></div>' . $list
             . '<a class="knpr-lo-expand" href="' . esc_url(knpr_league_url($lg)) . '">Lịch, BXH, thống kê ' . esc_html($lg['name']) . ' →</a></div>';
         $first = false;
     }

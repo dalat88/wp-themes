@@ -100,7 +100,7 @@ function knou_asset_version(string $rel): string
   'assets/css/app.css' => '4fd16cc20d6c',
   'assets/css/auth.css' => '39e99818141b',
   'assets/css/fonts.css' => 'fbf8d9927bae',
-  'assets/css/keo.css' => '6588dd3adb6c',
+  'assets/css/keo.css' => 'a09afa4fcc1f',
   'assets/css/login.css' => '56a37dbd912d',
   'assets/css/member.css' => 'cf9a18d66fee',
   'assets/css/shell.css' => 'b2b56b63f0b6',

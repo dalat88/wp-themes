@@ -206,5 +206,5 @@ const CKST_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '4e8d6a19531d',
+    'content' => '829811abe5a3',
 );

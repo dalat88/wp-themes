@@ -48,7 +48,7 @@ function kngd_keo_spot(): string
         . '<span class="kngd-spot-between"><time datetime="' . esc_attr(gmdate('c', (int) $m['ts'])) . '">' . esc_html(kngd_when((int) $m['ts'])) . '</time>'
         . '<span class="kngd-countdown" data-countdown="' . (int) $m['ts'] . '" aria-label="Thời gian đến giờ bóng lăn"></span></span>'
         . '<span class="kngd-spot-crew">' . kngd_img('teams', $m['away']['logo'], 'Logo ' . $m['away']['name'], 56) . '<b>' . esc_html($m['away']['name']) . '</b></span></a>'
-        . '<div class="kngd-spot-mks">' . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . '</div>'
+        . '<div class="kngd-spot-mks">' . $block('Tài xỉu', 'ou', array('Kèo', 'Tài', 'Xỉu')) . $block('1X2', 'mw', array('1', 'X', '2')) . $block('Châu Á', 'ah', array('Kèo', 'Chủ', 'Khách')) . '</div>'
         . '</article>';
 }
 
@@ -175,12 +175,12 @@ function kngd_league_odds(int $per = 8): string
         foreach (array_slice($rows, 0, $per) as $m) {
             $list .= '<a class="kngd-lo-strand" href="' . esc_url(kngd_match_url($m)) . '"><span class="kngd-lo-moment">' . esc_html(kngd_when((int) $m['ts'])) . '</span>'
                 . '<span class="kngd-lo-rivals">' . kngd_side($m['home']) . kngd_side($m['away']) . '</span>'
-                . '<span class="kngd-lo-trading" data-l="Châu Á">' . kngd_keo_market($m, 'ah') . '</span>'
                 . '<span class="kngd-lo-trading" data-l="Tài xỉu">' . kngd_keo_market($m, 'ou') . '</span>'
-                . '<span class="kngd-lo-trading" data-l="1X2">' . kngd_keo_market($m, 'mw') . '</span></a>';
+                . '<span class="kngd-lo-trading" data-l="1X2">' . kngd_keo_market($m, 'mw') . '</span>'
+                . '<span class="kngd-lo-trading" data-l="Châu Á">' . kngd_keo_market($m, 'ah') . '</span></a>';
         }
         $panes .= '<div class="kngd-lo-pane" role="tabpanel" id="kngd-pane-' . $key . '" aria-labelledby="kngd-tab-' . $key . '"' . ($first ? '' : ' hidden') . '>'
-            . '<div class="kngd-lo-lintel" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Châu Á</span><span>Tài xỉu</span><span>1X2</span></div>' . $list
+            . '<div class="kngd-lo-lintel" aria-hidden="true"><span>Giờ</span><span>Trận</span><span>Tài xỉu</span><span>1X2</span><span>Châu Á</span></div>' . $list
             . '<a class="kngd-lo-further" href="' . esc_url(kngd_league_url($lg)) . '">Lịch, BXH, thống kê ' . esc_html($lg['name']) . ' →</a></div>';
         $first = false;
     }

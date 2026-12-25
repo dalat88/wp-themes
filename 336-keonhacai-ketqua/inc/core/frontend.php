@@ -100,7 +100,7 @@ function knkq_asset_version(string $rel): string
   'assets/css/app.css' => '19180b5307ad',
   'assets/css/auth.css' => 'e456e953c0ec',
   'assets/css/fonts.css' => 'fbf8d9927bae',
-  'assets/css/keo.css' => '9411f6b72f55',
+  'assets/css/keo.css' => '97fce3be3376',
   'assets/css/login.css' => 'b8237d40abea',
   'assets/css/member.css' => '1acfadb63555',
   'assets/css/shell.css' => 'd8dc5fc96690',

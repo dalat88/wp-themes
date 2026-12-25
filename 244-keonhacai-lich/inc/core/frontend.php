@@ -100,7 +100,7 @@ function knli_asset_version(string $rel): string
   'assets/css/app.css' => 'd9825156c4a7',
   'assets/css/auth.css' => '2ef8704dec0d',
   'assets/css/fonts.css' => 'fbf8d9927bae',
-  'assets/css/keo.css' => '8b09ab5dde19',
+  'assets/css/keo.css' => 'e50fa4e57e94',
   'assets/css/login.css' => '8c0e0f2690d6',
   'assets/css/member.css' => '35957eac0d8e',
   'assets/css/shell.css' => '481a7c13bff3',

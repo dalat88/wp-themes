@@ -5,8 +5,8 @@ const S235_STORE = '266-tipbongda';
 const S235_SITE = array(
     'brand' => 'TipBongDa',
     'color' => '#064e4b',
-    'title' => 'Tip bóng đá hôm nay: hỏi mặt trước, số liệu mặt sau',
-    'desc' => 'Tip bóng đá viết thành thẻ lật: ai thắng, có quá mốc bàn không, hai đội cùng ghi không, tỷ số nào dễ gặp. Mặt sau là số liệu thật.',
+    'title' => 'TipBongDa | Lật thẻ đọc dự đoán trước trận',
+    'desc' => 'Xem câu hỏi về Aston Villa rồi thử cộng phần hòa với phần Leeds thắng.',
     'about' => 'TipBongDa chép các câu hỏi trước trận lên thẻ, mặt sau ghi xác suất và phong độ để bạn tự kiểm tra suy đoán của mình.',
     'load' => array(
         'helpers',
@@ -109,7 +109,7 @@ const S235_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '90848d611921',
+    'content' => '0b6e6d769883',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',
