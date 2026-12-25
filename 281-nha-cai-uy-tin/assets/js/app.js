@@ -90,7 +90,7 @@
                     panel.hidden = !on;
                 }
             });
-            var label = $('[data-side-league]', box.closest('.nct-module') || box);
+            var label = $('[data-side-league]', box.closest('.nct-tray') || box);
             if (label && tab.title) {
                 label.textContent = tab.title;
             }
@@ -101,7 +101,7 @@
         tabs.forEach(function (tab, i) {
             tab.addEventListener('click', function () {
                 select(tab);
-                if (box.classList.contains('nct-module') && !box.closest('.nct-leaguepane') && history.replaceState) {
+                if (box.classList.contains('nct-tray') && !box.closest('.nct-leaguepane') && history.replaceState) {
                     history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
                 }
             });

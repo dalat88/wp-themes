@@ -77,8 +77,8 @@ function nct_intro(string $view): string
     if (!$page || $page->post_status !== 'publish' || trim($page->post_content) === '') {
         return '';
     }
-    $edit = current_user_can('edit_page', $page->ID) ? '<a class="nct-wording-edit" href="' . esc_url(get_edit_post_link($page->ID)) . '">Sửa</a>' : '';
-    return '<section class="nct-module nct-wording">' . $edit . apply_filters('the_content', $page->post_content) . '</section>';
+    $edit = current_user_can('edit_page', $page->ID) ? '<a class="nct-passage-edit" href="' . esc_url(get_edit_post_link($page->ID)) . '">Sửa</a>' : '';
+    return '<section class="nct-tray nct-passage">' . $edit . apply_filters('the_content', $page->post_content) . '</section>';
 }
 
 add_action('template_redirect', function () {

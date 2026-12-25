@@ -4,8 +4,8 @@ $nct_q = trim(get_search_query(false));
 $nct_type = nct_search_type();
 get_header();
 ?>
-<div class="nct-envelope nct-mesh">
-    <div class="nct-channel">
+<div class="nct-casing nct-matrix">
+    <div class="nct-roll">
         <?php echo nct_page_top(
             array(array('Tìm kiếm')),
             $nct_q !== '' ? 'Kết quả tìm kiếm: ' . $nct_q : 'Tìm kiếm',
@@ -21,11 +21,11 @@ get_header();
         if ($nct_q !== '') {
             echo nct_search_body($nct_q, $nct_type);
         } else {
-            echo '<section class="nct-module">' . nct_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
+            echo '<section class="nct-tray">' . nct_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
         }
         ?>
     </div>
-    <aside class="nct-vertical"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="nct-colbox"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

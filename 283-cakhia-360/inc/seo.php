@@ -16,20 +16,20 @@ function ckts_seo() {
 			if ( $m ) {
 				$vs = $m['home']['name'] . ' vs ' . $m['away']['name'];
 				$t  = 'Trực tiếp ' . $vs . ' ' . $m['time'] . ' ' . gmdate( 'd/m', $m['ts'] + 7 * 3600 ) . ' – ' . $m['league']['name'] . ' | ' . $brand;
-				$d  = 'Xem trực tiếp ' . $vs . ' lúc ' . $m['time'] . ' ngày ' . gmdate( 'd/m/Y', $m['ts'] + 7 * 3600 ) . ' (' . $m['league']['name'] . '). Link xem bóng đá ' . $brand . ' full HD, không giật lag, cập nhật tỉ số trực tiếp.';
+				$d  = 'Xem trực tiếp ' . $vs . ' lúc ' . $m['time'] . ' ngày ' . gmdate( 'd/m/Y', $m['ts'] + 7 * 3600 ) . ' (' . $m['league']['name'] . '). Kiểm tra lịch và trạng thái trận trên ' . $brand . '.';
 			}
 			break;
 		case 'live':
-			$t = 'Trực tiếp bóng đá hôm nay – Link xem bóng đá HD | ' . $brand;
-			$d = 'Danh sách các trận bóng đá đang diễn ra trực tiếp. Xem live bóng đá miễn phí, tốc độ cao, tỉ số cập nhật từng phút tại ' . $brand . '.';
+			$t = 'Chọn phòng bình luận trực tiếp' . ' | ' . $brand;
+			$d = 'Đối chiếu tên đội và môn trên khung hình.';
 			break;
 		case 'schedule':
-			$t = 'Lịch thi đấu bóng đá hôm nay, ngày mai mới nhất | ' . $brand;
-			$d = 'Lịch thi đấu bóng đá hôm nay và các ngày tới: Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Cúp C1, V-League… cập nhật liên tục.';
+			$t = 'Lịch bóng đá theo cặp đấu' . ' | ' . $brand;
+			$d = 'Phân biệt hai đội có chữ Dhaka qua tên khách.';
 			break;
 		case 'results':
-			$t = 'Kết quả bóng đá hôm nay mới nhất | ' . $brand;
-			$d = 'Kết quả bóng đá hôm nay, tỉ số các trận vừa kết thúc của tất cả giải đấu lớn nhỏ trên thế giới.';
+			$t = 'Kết quả các sân cùng buổi' . ' | ' . $brand;
+			$d = 'Tìm lại phía sân nhà khi chỉ nhớ tên đội khách.';
 			break;
 		case 'standings':
 			$l = $ctx['league'] ?? null;
@@ -42,17 +42,17 @@ function ckts_seo() {
 			$d = 'Xem trực tiếp ' . $l['name'] . ', lịch thi đấu, kết quả và bảng xếp hạng ' . $l['name'] . ' mới nhất tại ' . $brand . '.';
 			break;
 		case 'video':
-			$t = 'Video bóng đá – Highlights, bản tin mới nhất | ' . $brand;
-			$d = 'Xem video highlights bóng đá, bàn thắng đẹp, bản tin thể thao mới nhất được cập nhật liên tục tại ' . $brand . '.';
+			$t = 'Video từng tình huống' . ' | ' . $brand;
+			$d = 'Xem tên đối thủ và thời lượng trước khi chọn clip.';
 			break;
 		case 'leagues':
-			$t = 'Tất cả giải đấu bóng đá | ' . $brand;
-			$d = 'Danh sách giải đấu bóng đá đang diễn ra trên ' . $brand . '.';
+			$t = 'Lịch theo giải và giờ bóng lăn' . ' | ' . $brand;
+			$d = 'Đếm những cặp thật sự cùng giờ trong một giải.';
 			break;
 		default:
 			if ( is_front_page() ) {
-				$t = get_theme_mod( 'ckts_home_title', $brand . ' – Cakhia 360' );
-				$d = get_theme_mod( 'ckts_home_desc', $brand . ' – lịch thi đấu, tỷ số và bảng xếp hạng theo giờ Việt Nam.' );
+				$t = 'CaKhia 360 và các sân cùng giờ';
+				$d = 'Tìm đúng đội Dhaka giữa ba trận cùng giờ ở Bangladesh.';
 			}
 	}
 	return [ $t, $d ];

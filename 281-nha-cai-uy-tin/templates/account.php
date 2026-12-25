@@ -14,7 +14,7 @@ wp_enqueue_script('nct-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="nct-envelope nct-owncorner" data-account data-api="<?php echo esc_url(rest_url('nctc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="nct-casing nct-owncorner" data-account data-api="<?php echo esc_url(rest_url('nctc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('nctc_account_crumbs', ''); ?>
 
     <section class="nct-owncorner-hero">

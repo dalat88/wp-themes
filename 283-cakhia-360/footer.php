@@ -2,6 +2,14 @@
 defined( 'ABSPATH' ) || exit;
 $ckts_tops = array_filter( array_map( 'ckts_league', array_slice( ckts_top_league_ids(), 0, 10 ) ) );
 ?>
+<?php
+if (is_front_page()) {
+    $copy = get_post_field('post_content',(int)get_option('page_on_front'));
+    if ($copy) echo '<section class="ckts-wrap ckts-page-copy"><div class="ckts-card ckts-prose">' . apply_filters('the_content',$copy) . '</div></section>';
+} else {
+    ckts_page_content_block();
+}
+?>
 </main>
 <footer class="ckts-ftr">
 	<div class="ckts-wrap">

@@ -402,7 +402,7 @@ function nct_design_page(): void
                 <aside class="nct-engine-preview" aria-label="Xem trước">
                     <div class="nct-forecast" data-preview data-radius-var="<?php echo esc_attr(NCT_CSS_VARS['radius']); ?>">
                         <div class="nct-forecast-caption"><b><?php echo esc_html($d['logo_text']); ?><i><?php echo esc_html($d['logo_hi']); ?></i></b><span>Tỷ số</span><span class="nct-can-on">Trực tiếp</span><span>Lịch</span></div>
-                        <div class="nct-forecast-content">
+                        <div class="nct-forecast-inner">
                             <div class="nct-forecast-ticketbox">
                                 <div class="nct-forecast-strand"><em>LIVE 67'</em><span>Arsenal</span><strong>2 - 1</strong><span>Chelsea</span></div>
                                 <div class="nct-forecast-strand"><em class="nct-can-time">21:00</em><span>Real Madrid</span><strong class="nct-can-vs">vs</strong><span>Barcelona</span></div>

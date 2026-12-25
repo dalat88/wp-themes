@@ -52,3 +52,7 @@ $stats = s161_vl_stats('power655', 100);
         <?php echo s161_section('Đọc trước khi mua vé Power', s161_post_grid($reads), (string) get_permalink((int) get_option('page_for_posts')), 'Vào góc đọc'); ?>
     </section>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s161-prose s161-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

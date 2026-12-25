@@ -6,8 +6,8 @@ if (!$nct_groups) {
     return;
 }
 ?>
-<section class="nct-module nct-nations" data-directory>
-    <header class="nct-module-caption">
+<section class="nct-tray nct-nations" data-directory>
+    <header class="nct-tray-caption">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="nct-filterset">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$nct_groups) {
             <input type="search" id="nct-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="nct-module-content nct-nations-groups">
+    <div class="nct-tray-inner nct-nations-groups">
         <?php foreach ($nct_groups as $g) : ?>
             <details class="nct-nationrow" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo nct_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

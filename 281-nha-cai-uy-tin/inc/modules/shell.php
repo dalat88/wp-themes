@@ -56,7 +56,7 @@ function nct_shell_foot_cols(bool $icons = false): string
         foreach ($col['kids'] as $kid) {
             $links .= '<li><a href="' . esc_url($kid['url']) . '">' . ($icons ? nct_menu_icon($kid['url']) : '') . esc_html($kid['label']) . '</a></li>';
         }
-        $html .= $links === '' ? '' : '<nav class="nct-bottomline-vertical" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
+        $html .= $links === '' ? '' : '<nav class="nct-bottomline-colbox" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
     }
     return $html;
 }
@@ -72,7 +72,7 @@ function nct_shell_social(): string
 
 function nct_shell_foot_bottom(): string
 {
-    return '<div class="nct-bottomline-bottom"><p class="nct-bottomline-wording">© ' . esc_html(nct_today('Y') . ' ' . nct_brand() . '. ' . nct_design('footer_note')) . '</p>'
+    return '<div class="nct-bottomline-bottom"><p class="nct-bottomline-passage">© ' . esc_html(nct_today('Y') . ' ' . nct_brand() . '. ' . nct_design('footer_note')) . '</p>'
         . '<nav class="nct-bottomline-notices" aria-label="Chính sách">' . nct_menu_links('legal') . '</nav>'
         . '<a class="nct-bottomline-gain" href="#main" aria-label="Lên đầu trang">' . nct_icon('up') . '</a></div>';
 }

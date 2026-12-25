@@ -22,7 +22,7 @@ $players = function (array $rows, string $sort = 'goals', int $limit = 0): strin
     if (!$rows) {
         return nct_empty('Chưa có dữ liệu.');
     }
-    $html = '<div class="nct-ledger-envelope"><table class="nct-ledger"><thead><tr><th>#</th><th class="nct-can-team">Cầu thủ</th>'
+    $html = '<div class="nct-ledger-casing"><table class="nct-ledger"><thead><tr><th>#</th><th class="nct-can-team">Cầu thủ</th>'
         . '<th>Trận</th><th class="nct-can-wide">Phút</th><th>Bàn</th><th>KT</th><th class="nct-can-wide">B+KT</th><th class="nct-can-wide">Phút/bàn</th></tr></thead><tbody>';
     foreach ($rows as $i => $p) {
         $goals = (int) $p['goals'];
@@ -62,8 +62,8 @@ $leaders = function (array $rows, string $key, string $unit): string {
 
 get_header();
 ?>
-<div class="nct-envelope nct-mesh">
-    <div class="nct-channel">
+<div class="nct-casing nct-matrix">
+    <div class="nct-roll">
         <?php echo nct_breadcrumbs(array(array('Giải đấu', nct_url('leagues')), array($league['name']))); ?>
         <header class="nct-front">
             <?php echo nct_img('leagues', $league['logo'], 'Logo ' . $league['name'], 72, array('eager' => true)); ?>
@@ -109,7 +109,7 @@ get_header();
         ?>
 
         <?php if (is_wp_error($season)) : ?>
-            <section class="nct-module"><?php echo nct_empty($season->get_error_message()); ?></section>
+            <section class="nct-tray"><?php echo nct_empty($season->get_error_message()); ?></section>
         <?php else :
             $fixtures = $season['fixtures'];
             $upcoming = array_values(array_filter($fixtures, fn ($m) => in_array(nct_state($m), array('ns', 'live', 'ht'), true)));
@@ -155,7 +155,7 @@ get_header();
             }
 
             echo $open('bang-xep-hang');
-            echo '<section class="nct-module"><header class="nct-module-caption"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="nct-module-content">'
+            echo '<section class="nct-tray"><header class="nct-tray-caption"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="nct-tray-inner">'
                 . ($season['standings'] ? nct_tables($season['standings']) : nct_empty('Chưa có bảng xếp hạng.')) . '</div></section>';
             echo '</div>';
 
@@ -172,31 +172,31 @@ get_header();
                 echo nct_card('Nhiều bàn thắng nhất', $list($stats['highest'], 'Chưa có dữ liệu.'));
                 echo '</div>';
                 $few = count($stats['home']) > 100 ? array('limit' => 50) : array();
-                echo '<section class="nct-module" data-tabs><header class="nct-module-caption"><h2>Thành tích sân nhà / sân khách</h2></header>'
+                echo '<section class="nct-tray" data-tabs><header class="nct-tray-caption"><h2>Thành tích sân nhà / sân khách</h2></header>'
                     . '<div class="nct-tabbox" role="tablist" aria-label="Sân"><button type="button" role="tab" id="nct-tab-home" aria-controls="nct-bxh-home" aria-selected="true">Sân nhà</button>'
                     . '<button type="button" role="tab" id="nct-tab-away" aria-controls="nct-bxh-away" aria-selected="false" tabindex="-1">Sân khách</button></div>'
-                    . '<div class="nct-module-content" role="tabpanel" id="nct-bxh-home" aria-labelledby="nct-tab-home">' . nct_table($stats['home'], $few) . '</div>'
-                    . '<div class="nct-module-content" role="tabpanel" id="nct-bxh-away" aria-labelledby="nct-tab-away" hidden>' . nct_table($stats['away'], $few) . '</div></section>';
+                    . '<div class="nct-tray-inner" role="tabpanel" id="nct-bxh-home" aria-labelledby="nct-tab-home">' . nct_table($stats['home'], $few) . '</div>'
+                    . '<div class="nct-tray-inner" role="tabpanel" id="nct-bxh-away" aria-labelledby="nct-tab-away" hidden>' . nct_table($stats['away'], $few) . '</div></section>';
             } else {
                 echo nct_card('Thống kê mùa giải', nct_empty('Chưa có trận đấu nào kết thúc.'));
             }
             echo '</div>';
 
             echo $open('vua-pha-luoi');
-            echo '<section class="nct-module" data-tabs><header class="nct-module-caption"><h2>Thống kê cầu thủ</h2></header>' . nct_scorers_note($season['scorers'], $season['standings'])
+            echo '<section class="nct-tray" data-tabs><header class="nct-tray-caption"><h2>Thống kê cầu thủ</h2></header>' . nct_scorers_note($season['scorers'], $season['standings'])
                 . '<div class="nct-tabbox" role="tablist" aria-label="Xếp hạng cầu thủ">'
                 . '<button type="button" role="tab" id="nct-tab-goals" aria-controls="nct-players-goals" aria-selected="true">Vua phá lưới</button>'
                 . '<button type="button" role="tab" id="nct-tab-assists" aria-controls="nct-players-assists" aria-selected="false" tabindex="-1">Kiến tạo</button>'
                 . '<button type="button" role="tab" id="nct-tab-ga" aria-controls="nct-players-ga" aria-selected="false" tabindex="-1">Bàn + kiến tạo</button></div>'
-                . '<div class="nct-module-content" role="tabpanel" id="nct-players-goals" aria-labelledby="nct-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
-                . '<div class="nct-module-content" role="tabpanel" id="nct-players-assists" aria-labelledby="nct-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
-                . '<div class="nct-module-content" role="tabpanel" id="nct-players-ga" aria-labelledby="nct-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
+                . '<div class="nct-tray-inner" role="tabpanel" id="nct-players-goals" aria-labelledby="nct-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
+                . '<div class="nct-tray-inner" role="tabpanel" id="nct-players-assists" aria-labelledby="nct-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
+                . '<div class="nct-tray-inner" role="tabpanel" id="nct-players-ga" aria-labelledby="nct-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
             echo '</div>';
 
             echo '</div>';
         endif; ?>
     </div>
-    <aside class="nct-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="nct-colbox"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

@@ -5,8 +5,8 @@ while (have_posts()) :
     the_post();
     $nct_cat = get_the_category();
     ?>
-<div class="nct-envelope nct-mesh">
-    <div class="nct-channel">
+<div class="nct-casing nct-matrix">
+    <div class="nct-roll">
         <?php
         $crumbs = array(array('Tin tức', nct_url('news')));
         if ($nct_cat) {
@@ -15,11 +15,11 @@ while (have_posts()) :
         $crumbs[] = array(nct_crumb_name());
         echo nct_page_top($crumbs, get_the_title(), nct_post_lead());
         ?>
-    <article <?php post_class('nct-module nct-narrative'); ?>>
+    <article <?php post_class('nct-tray nct-narrative'); ?>>
         <?php if (has_post_thumbnail()) : ?>
             <figure class="nct-narrative-front"><?php the_post_thumbnail('large', array('loading' => 'eager', 'fetchpriority' => 'high')); ?></figure>
         <?php endif; ?>
-        <div class="nct-wording"><?php the_content(); ?></div>
+        <div class="nct-passage"><?php the_content(); ?></div>
         <?php wp_link_pages(); ?>
         <?php echo nct_post_match_strip(get_the_ID()); ?>
         <p class="nct-narrative-data">Đăng <time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y')); ?></time> · <?php the_author(); ?><?php echo get_the_modified_date('U') > get_the_date('U') + HOUR_IN_SECONDS ? ' · Cập nhật ' . esc_html(get_the_modified_date('d/m/Y')) : ''; ?></p>
@@ -28,7 +28,7 @@ while (have_posts()) :
         <?php
         $related = new WP_Query(array('posts_per_page' => 4, 'post__not_in' => array(get_the_ID()), 'no_found_rows' => true, 'ignore_sticky_posts' => true, 'category__in' => wp_list_pluck($nct_cat, 'term_id')));
         if ($related->have_posts()) :
-            echo '<h2 class="nct-secondline">Bài viết liên quan</h2><div class="nct-writeups">';
+            echo '<h2 class="nct-secondline">Bài viết liên quan</h2><div class="nct-newsitems">';
             while ($related->have_posts()) {
                 $related->the_post();
                 get_template_part('parts/post-card');
@@ -41,7 +41,7 @@ while (have_posts()) :
         }
         ?>
     </div>
-    <aside class="nct-vertical"><?php echo nct_post_match_panel(get_the_ID()); ?><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="nct-colbox"><?php echo nct_post_match_panel(get_the_ID()); ?><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
     <?php
 endwhile;

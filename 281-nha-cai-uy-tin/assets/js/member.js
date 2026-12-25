@@ -118,7 +118,7 @@
             var x = el('button', 'nct-discuss-remove', '×');
             x.type = 'button';
             x.setAttribute('aria-label', 'Xoá tin nhắn');
-            $('.nct-discuss-content', li).appendChild(x);
+            $('.nct-discuss-inner', li).appendChild(x);
         };
         var add = function (m) {
             if ($('[data-id="' + m.id + '"]', log)) {
@@ -132,7 +132,7 @@
             li.dataset.id = m.id;
             li.dataset.u = m.u;
             li.dataset.at = m.at;
-            var body = el('div', 'nct-discuss-content');
+            var body = el('div', 'nct-discuss-inner');
             var meta = el('span', 'nct-discuss-data');
             var time = el('time', '', hhmm(m.at));
             time.dateTime = new Date(m.at * 1000).toISOString();

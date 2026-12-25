@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="nct-envelope">
+<div class="nct-casing">
     <?php echo nct_page_top(
         $single ? array(array('Xem trực tiếp', nct_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo nctc_chat_box(nct_chat_room($current), (string) nct_ctx()['canonical']); ?>
     </section>
 
-    <section class="nct-module">
-        <header class="nct-module-caption"><h2>Đang phát<span class="nct-airingnow-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="nct-module-content">
-            <div class="nct-airingnow-mesh" data-stream-list>
+    <section class="nct-tray">
+        <header class="nct-tray-caption"><h2>Đang phát<span class="nct-airingnow-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="nct-tray-inner">
+            <div class="nct-airingnow-matrix" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => nct_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="nct-module nct-howto" data-sched>
-        <header class="nct-module-caption">
+    <section class="nct-tray nct-howto" data-sched>
+        <header class="nct-tray-caption">
             <h2>Lịch phát sóng<span class="nct-airingnow-n nct-can-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="nct-howto-ledge nct-refine" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="nct-module-content"><?php echo nct_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="nct-tray-inner"><?php echo nct_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="nct-howto-roster">
                 <?php

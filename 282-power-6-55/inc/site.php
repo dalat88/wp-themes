@@ -5,8 +5,8 @@ const S161_STORE = '282-power-6-55';
 const S161_SITE = array(
     'brand' => 'Sáu Năm Lăm',
     'color' => '#14110f',
-    'title' => 'Power 6/55: hai mức Jackpot và kết quả mới nhất',
-    'desc' => 'Power 6/55 kỳ mới nhất: sáu số chính, số thứ bảy, số tiền Jackpot 1 và Jackpot 2 ghi đủ từng đồng. Xem đường tăng của Jackpot và số lần ra của 55 số.',
+    'title' => 'Sáu Năm Lăm | Dò Power 6/55 theo mã kỳ',
+    'desc' => 'Tìm số 18 ở hai vị trí khác nhau giữa kỳ 01440 và 01441.',
     'about' => 'Sáu Năm Lăm ghi lại số tiền của hai hũ Jackpot sau mỗi kỳ Power 6/55. Trang độc lập, không bán vé và không chọn số giúp ai.',
     'load' => array(
         'helpers',
@@ -73,7 +73,7 @@ const S161_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '7aedf8115a28',
+    'content' => 'f14d4745cd0d',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',
