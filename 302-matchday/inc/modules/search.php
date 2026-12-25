@@ -280,10 +280,10 @@ function md_search_body(string $q, string $type): string
         $counts[$k] = $found['total'];
         if ($type === 'tat-ca' && $found['total']) {
             $more = $found['total'] > count($found['items']) ? '<a class="md-returns-expand" href="' . esc_url(md_search_url($q, $k)) . '">Xem tất cả ' . $found['total'] . ' →</a>' : '';
-            $html .= '<section class="md-slab md-returns"><header class="md-returns-masthead"><h3>' . esc_html(MD_SEARCH_TYPES[$k]) . ' <span>' . $found['total'] . '</span></h3>' . $more . '</header>' . md_search_render($k, $found, true) . '</section>';
+            $html .= '<section class="md-frame md-returns"><header class="md-returns-masthead"><h3>' . esc_html(MD_SEARCH_TYPES[$k]) . ' <span>' . $found['total'] . '</span></h3>' . $more . '</header>' . md_search_render($k, $found, true) . '</section>';
         } elseif ($k === $type) {
             $html = $found['total']
-                ? '<section class="md-slab md-returns md-at-full">' . md_search_render($k, $found) . '</section>'
+                ? '<section class="md-frame md-returns md-at-full">' . md_search_render($k, $found) . '</section>'
                 : '';
         }
     }
@@ -294,7 +294,7 @@ function md_search_body(string $q, string $type): string
     }
     $tabs .= '</nav>';
     if ($html === '') {
-        $html = '<section class="md-slab">' . md_empty($type === 'tat-ca'
+        $html = '<section class="md-frame">' . md_empty($type === 'tat-ca'
             ? 'Không tìm thấy kết quả cho “' . $q . '”. Thử tên đội không dấu (ví dụ: ha noi, man city) hoặc tên giải.'
             : 'Không có ' . mb_strtolower(MD_SEARCH_TYPES[$type]) . ' khớp “' . $q . '”. Xem các mục khác ở thanh lọc phía trên.') . '</section>';
     }

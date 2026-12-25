@@ -233,7 +233,7 @@ function md_post_overview(array $d): string
     return '<a class="md-newsbox md-at-' . esc_attr($state) . '" href="' . esc_url(md_match_url($m)) . '">'
         . '<span class="md-newsbox-championship">' . md_img('leagues', $m['league_info']['logo'], 'Logo ' . $m['league_info']['name'], 20) . esc_html($m['league_info']['name']) . '</span>'
         . '<span class="md-newsbox-chief"><span>' . md_img('teams', $m['home']['logo'], 'Logo ' . $m['home']['name'], 48) . '<b>' . esc_html($m['home']['name']) . '</b></span>'
-        . '<span class="md-newsbox-middle">' . $mid . '</span>'
+        . '<span class="md-newsbox-between">' . $mid . '</span>'
         . '<span>' . md_img('teams', $m['away']['logo'], 'Logo ' . $m['away']['name'], 48) . '<b>' . esc_html($m['away']['name']) . '</b></span></span>'
         . ($meta ? '<span class="md-newsbox-data">' . esc_html(implode(' · ', $meta)) . '</span>' : '')
         . '</a>';
@@ -457,7 +457,7 @@ function md_post_match_panel(int $post_id): string
             $next .= md_match_html($up[0], array('date' => true));
         }
     }
-    return '<section class="md-slab md-readside"><header class="md-slab-masthead"><h2>Thông tin trận đấu</h2><a href="' . esc_url(md_match_url($m)) . '">Chi tiết <span aria-hidden="true">→</span></a></header><div class="md-slab-bulk">'
+    return '<section class="md-frame md-readside"><header class="md-frame-masthead"><h2>Thông tin trận đấu</h2><a href="' . esc_url(md_match_url($m)) . '">Chi tiết <span aria-hidden="true">→</span></a></header><div class="md-frame-middle">'
         . md_post_overview($d) . '<dl class="md-readside-infobox">' . $dl . '</dl>'
         . ($next ? '<h3 class="md-readside-below">Trận tiếp theo cùng giải</h3><div class="md-bundle-catalog">' . $next . '</div>' : '') . '</div></section>';
 }

@@ -4,8 +4,8 @@ $md_q = trim(get_search_query(false));
 $md_type = md_search_type();
 get_header();
 ?>
-<div class="md-outer md-layout">
-    <div class="md-flow">
+<div class="md-envelope md-mosaic">
+    <div class="md-listfeed">
         <?php echo md_page_top(
             array(array('Tìm kiếm')),
             $md_q !== '' ? 'Kết quả tìm kiếm: ' . $md_q : 'Tìm kiếm',
@@ -21,11 +21,11 @@ get_header();
         if ($md_q !== '') {
             echo md_search_body($md_q, $md_type);
         } else {
-            echo '<section class="md-slab">' . md_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
+            echo '<section class="md-frame">' . md_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
         }
         ?>
     </div>
-    <aside class="md-pillar"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="md-stackcol"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

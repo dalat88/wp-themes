@@ -5,8 +5,8 @@ const S201_STORE = '301-goalscore';
 const S201_SITE = array(
     'brand' => 'GoalScore',
     'color' => '#3b2417',
-    'title' => 'KQBD hôm nay: kết quả bóng đá theo từng giải | GoalScore',
-    'desc' => 'KQBD hôm nay và đêm qua xếp theo từng giải, có giờ bóng lăn, tỷ số chung cuộc, trận đang đá và bảng điểm. Đọc nhanh như đọc thực đơn quán cà phê.',
+    'title' => 'GoalScore | Kết quả bóng đá và tỷ số hiệp một',
+    'desc' => 'So hai trận cùng có đội dẫn 2–0 lúc nghỉ nhưng kết thúc khác nhau.',
     'about' => 'GoalScore chép tỷ số bóng đá lên một tấm bảng duy nhất, mỗi giải một mục, mỗi trận một dòng. Số liệu đọc từ api.383.im.',
     'load' => array(
         'helpers',
@@ -114,7 +114,7 @@ const S201_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '54f2c37ef10e',
+    'content' => '51ad7e40fee2',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

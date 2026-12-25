@@ -46,7 +46,7 @@ if (!empty($md_side['tables'])) :
         $first_name = $first_name ?: $l['name'];
         $first = false;
     }
-    echo '<section class="md-slab md-flank-bxh"><header class="md-slab-masthead"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
-        . '<div class="md-slab-bulk"><div data-tabs><div class="md-insignias" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
+    echo '<section class="md-frame md-flank-bxh"><header class="md-frame-masthead"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
+        . '<div class="md-frame-middle"><div data-tabs><div class="md-insignias" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
 endif;
 

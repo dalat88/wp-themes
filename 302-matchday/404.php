@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 get_header();
 ?>
-<div class="md-outer">
-    <section class="md-slab md-restore">
+<div class="md-envelope">
+    <section class="md-frame md-restore">
         <p class="md-restore-digits">404</p>
         <h2>Không tìm thấy trang</h2>
         <p>Đường dẫn có thể đã thay đổi hoặc trận đấu/giải đấu không tồn tại.</p>

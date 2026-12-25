@@ -5,8 +5,8 @@ const S114_STORE = '304-lich-thi-dau-quoc-te';
 const S114_SITE = array(
     'brand' => 'Đường Bay Cầu',
     'color' => '#0a2540',
-    'title' => 'Lịch thi đấu quốc tế: đội tuyển và cúp | Đường Bay Cầu',
-    'desc' => 'Lịch thi đấu quốc tế trên từng tấm vé: Asian Cup, Nations League, giao hữu đội tuyển và cúp châu lục, có ngày giờ Việt Nam và sân đấu.',
+    'title' => 'Đường Bay Cầu | Lịch quốc tế theo giờ Việt Nam',
+    'desc' => 'Xem trận Al-Nassr gặp Al-Wasl FC qua tên đội, giờ Việt Nam và sân ở Riyadh.',
     'about' => 'Đường Bay Cầu in mỗi trận quốc tế thành một tấm vé, gồm nơi đi, nơi đến, ngày và giờ Việt Nam. Vé chỉ để xem lịch, không dùng để vào sân.',
     'load' => array(
         'helpers',
@@ -101,7 +101,7 @@ const S114_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'fa9aba6a234d',
+    'content' => '543a6b5f8126',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

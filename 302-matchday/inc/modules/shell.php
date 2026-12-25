@@ -61,7 +61,7 @@ function md_shell_foot_cols(bool $icons = false): string
         foreach ($col['kids'] as $kid) {
             $links .= '<li><a href="' . esc_url($kid['url']) . '">' . ($icons ? md_menu_icon($kid['url']) : '') . esc_html($kid['label']) . '</a></li>';
         }
-        $html .= $links === '' ? '' : '<nav class="md-underside-pillar" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
+        $html .= $links === '' ? '' : '<nav class="md-underside-stackcol" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
     }
     return $html;
 }
@@ -77,7 +77,7 @@ function md_shell_social(): string
 
 function md_shell_foot_bottom(): string
 {
-    return '<div class="md-underside-bottom"><p class="md-underside-wording">© ' . esc_html(md_today('Y') . ' ' . md_brand() . '. ' . md_design('footer_note')) . '</p>'
+    return '<div class="md-underside-bottom"><p class="md-underside-content">© ' . esc_html(md_today('Y') . ' ' . md_brand() . '. ' . md_design('footer_note')) . '</p>'
         . '<nav class="md-underside-policy" aria-label="Chính sách">' . md_menu_links('legal') . '</nav>'
         . '<a class="md-underside-climb" href="#main" aria-label="Lên đầu trang">' . md_icon('up') . '</a></div>';
 }

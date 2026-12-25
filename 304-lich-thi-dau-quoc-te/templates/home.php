@@ -43,3 +43,7 @@ $sum = array_sum(array_column($trips, 'all'));
         </div>
     </section>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s114-prose s114-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

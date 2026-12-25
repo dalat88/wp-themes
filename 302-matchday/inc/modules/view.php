@@ -213,14 +213,14 @@ function md_odds_card(string $date, bool $rest = false): string
     if ($rest) {
         $html = '';
     } else {
-        $html = '<section class="md-slab" data-day-card="' . esc_attr($date) . '">';
+        $html = '<section class="md-frame" data-day-card="' . esc_attr($date) . '">';
         if (is_wp_error($odds)) {
             return $html . md_empty($odds->get_error_message()) . '</section>';
         }
         if (!$odds['groups']) {
             return $html . md_empty('Chưa có tỷ lệ cho ngày này.') . '</section>';
         }
-        $html .= '<div class="md-slab-bulk md-clusters"><div class="md-marketop" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="md-marketop-figures"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="md-marketop-figures"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="md-marketop-figures"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
+        $html .= '<div class="md-frame-middle md-clusters"><div class="md-marketop" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="md-marketop-figures"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="md-marketop-figures"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="md-marketop-figures"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
     }
     if (is_wp_error($odds)) {
         return $html;
@@ -263,14 +263,14 @@ function md_day_card(string $view, string $date): string
 {
     $feed = md_match_feed('fixtures/' . str_replace('-', '', $date) . '.json');
     $live = $date === md_today() || $date === md_today('Y-m-d', -1);
-    $html = '<section class="md-slab" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
+    $html = '<section class="md-frame" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
     if (is_wp_error($feed)) {
         return $html . md_empty($feed->get_error_message()) . '</section>';
     }
     $results = $view === 'results';
     $matches = $results ? array_values(array_filter($feed['matches'], fn ($m) => in_array(md_state($m), array('done', 'off', 'live', 'ht'), true))) : $feed['matches'];
     return $html . md_filters(md_count_states($matches))
-        . '<div class="md-slab-bulk md-clusters">' . md_match_groups(md_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
+        . '<div class="md-frame-middle md-clusters">' . md_match_groups(md_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
 }
 
 function md_date_label(string $ymd): string
@@ -389,7 +389,7 @@ function md_table(array $rows, array $opts = array()): string
             $cells
         );
     }
-    $html = '<div class="md-chart-outer"><table class="md-chart' . ($compact ? ' md-chart md-at-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
+    $html = '<div class="md-chart-envelope"><table class="md-chart' . ($compact ? ' md-chart md-at-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
     return $html;
 }
 
@@ -481,9 +481,9 @@ function md_h1(): string
 
 function md_card(string $title, string $body, string $more_url = '', string $more = 'Xem tất cả', string $class = ''): string
 {
-    return '<section class="md-slab' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="md-slab-masthead"><h2>' . esc_html($title) . '</h2>'
+    return '<section class="md-frame' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="md-frame-masthead"><h2>' . esc_html($title) . '</h2>'
         . ($more_url ? '<a href="' . esc_url($more_url) . '">' . esc_html($more) . ' <span aria-hidden="true">→</span></a>' : '')
-        . '</header><div class="md-slab-bulk">' . $body . '</div></section>';
+        . '</header><div class="md-frame-middle">' . $body . '</div></section>';
 }
 
 function md_match_list(array $matches, string $empty): string
@@ -531,7 +531,7 @@ function md_round_block(array $season, int $league_id, string $kind, ?int $pick 
         array_push($names, ...array_map('strval', array_keys($labels, $round, true)));
     }
     if (!$names) {
-        return '<section class="md-slab"><header class="md-slab-masthead"><h2>' . esc_html(MD_LEAGUE_TABS[$kind]) . '</h2></header><div class="md-slab-bulk">' . md_empty('Chưa có trận đấu.') . '</div></section>';
+        return '<section class="md-frame"><header class="md-frame-masthead"><h2>' . esc_html(MD_LEAGUE_TABS[$kind]) . '</h2></header><div class="md-frame-middle">' . md_empty('Chưa có trận đấu.') . '</div></section>';
     }
     $default = $schedule ? ($next ?? end($names)) : ($last ?? $names[0]);
     $index = $pick !== null && isset($names[$pick]) ? $pick : (int) array_search($default, $names, true);
@@ -550,9 +550,9 @@ function md_round_block(array $season, int $league_id, string $kind, ?int $pick 
     $body = $pick === null && ($schedule ? $next === null : $last === null)
         ? md_empty($schedule ? 'Chưa có lịch thi đấu mới — chọn vòng ở trên để xem lại.' : 'Chưa có kết quả.')
         : md_match_list($schedule ? $matches : array_reverse($matches), 'Không có trận đấu.');
-    return '<section class="md-slab" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
-        . '<header class="md-slab-masthead"><h2>' . esc_html(MD_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
-        . '<div class="md-slab-bulk">' . $body . '</div></section>';
+    return '<section class="md-frame" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
+        . '<header class="md-frame-masthead"><h2>' . esc_html(MD_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
+        . '<div class="md-frame-middle">' . $body . '</div></section>';
 }
 
 function md_spotlight(array $matches, array $leagues, string $live_date): string
@@ -568,7 +568,7 @@ function md_spotlight(array $matches, array $leagues, string $live_date): string
         $team = fn (array $t) => '<span class="md-bigcard-squad">' . md_img('teams', $t['logo'], 'Logo ' . $t['name'], 48) . '<span>' . esc_html($t['name']) . '</span></span>';
         $slides .= sprintf(
             '<a class="md-bigcard md-at-%1$s" href="%2$s" data-mid="%3$d" data-ts="%10$d" data-state="%1$s"><span class="md-bigcard-championship">%4$s%5$s</span>%6$s'
-            . '<span class="md-bigcard-middle"><b class="md-bigcard-goals" data-score>%7$s</b><small data-status>%8$s</small></span>%9$s</a>',
+            . '<span class="md-bigcard-between"><b class="md-bigcard-goals" data-score>%7$s</b><small data-status>%8$s</small></span>%9$s</a>',
             esc_attr($state),
             esc_url(md_match_url($m)),
             $m['id'],

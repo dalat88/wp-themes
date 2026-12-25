@@ -22,7 +22,7 @@ $players = function (array $rows, string $sort = 'goals', int $limit = 0): strin
     if (!$rows) {
         return md_empty('Chưa có dữ liệu.');
     }
-    $html = '<div class="md-chart-outer"><table class="md-chart"><thead><tr><th>#</th><th class="md-at-team">Cầu thủ</th>'
+    $html = '<div class="md-chart-envelope"><table class="md-chart"><thead><tr><th>#</th><th class="md-at-team">Cầu thủ</th>'
         . '<th>Trận</th><th class="md-at-wide">Phút</th><th>Bàn</th><th>KT</th><th class="md-at-wide">B+KT</th><th class="md-at-wide">Phút/bàn</th></tr></thead><tbody>';
     foreach ($rows as $i => $p) {
         $goals = (int) $p['goals'];
@@ -62,8 +62,8 @@ $leaders = function (array $rows, string $key, string $unit): string {
 
 get_header();
 ?>
-<div class="md-outer md-layout">
-    <div class="md-flow">
+<div class="md-envelope md-mosaic">
+    <div class="md-listfeed">
         <?php echo md_breadcrumbs(array(array('Giải đấu', md_url('leagues')), array($league['name']))); ?>
         <header class="md-front">
             <?php echo md_img('leagues', $league['logo'], 'Logo ' . $league['name'], 72, array('eager' => true)); ?>
@@ -109,7 +109,7 @@ get_header();
         ?>
 
         <?php if (is_wp_error($season)) : ?>
-            <section class="md-slab"><?php echo md_empty($season->get_error_message()); ?></section>
+            <section class="md-frame"><?php echo md_empty($season->get_error_message()); ?></section>
         <?php else :
             $fixtures = $season['fixtures'];
             $upcoming = array_values(array_filter($fixtures, fn ($m) => in_array(md_state($m), array('ns', 'live', 'ht'), true)));
@@ -155,7 +155,7 @@ get_header();
             }
 
             echo $open('bang-xep-hang');
-            echo '<section class="md-slab"><header class="md-slab-masthead"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="md-slab-bulk">'
+            echo '<section class="md-frame"><header class="md-frame-masthead"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="md-frame-middle">'
                 . ($season['standings'] ? md_tables($season['standings']) : md_empty('Chưa có bảng xếp hạng.')) . '</div></section>';
             echo '</div>';
 
@@ -172,31 +172,31 @@ get_header();
                 echo md_card('Nhiều bàn thắng nhất', $list($stats['highest'], 'Chưa có dữ liệu.'));
                 echo '</div>';
                 $few = count($stats['home']) > 100 ? array('limit' => 50) : array();
-                echo '<section class="md-slab" data-tabs><header class="md-slab-masthead"><h2>Thành tích sân nhà / sân khách</h2></header>'
+                echo '<section class="md-frame" data-tabs><header class="md-frame-masthead"><h2>Thành tích sân nhà / sân khách</h2></header>'
                     . '<div class="md-tabgroup" role="tablist" aria-label="Sân"><button type="button" role="tab" id="md-tab-home" aria-controls="md-bxh-home" aria-selected="true">Sân nhà</button>'
                     . '<button type="button" role="tab" id="md-tab-away" aria-controls="md-bxh-away" aria-selected="false" tabindex="-1">Sân khách</button></div>'
-                    . '<div class="md-slab-bulk" role="tabpanel" id="md-bxh-home" aria-labelledby="md-tab-home">' . md_table($stats['home'], $few) . '</div>'
-                    . '<div class="md-slab-bulk" role="tabpanel" id="md-bxh-away" aria-labelledby="md-tab-away" hidden>' . md_table($stats['away'], $few) . '</div></section>';
+                    . '<div class="md-frame-middle" role="tabpanel" id="md-bxh-home" aria-labelledby="md-tab-home">' . md_table($stats['home'], $few) . '</div>'
+                    . '<div class="md-frame-middle" role="tabpanel" id="md-bxh-away" aria-labelledby="md-tab-away" hidden>' . md_table($stats['away'], $few) . '</div></section>';
             } else {
                 echo md_card('Thống kê mùa giải', md_empty('Chưa có trận đấu nào kết thúc.'));
             }
             echo '</div>';
 
             echo $open('vua-pha-luoi');
-            echo '<section class="md-slab" data-tabs><header class="md-slab-masthead"><h2>Thống kê cầu thủ</h2></header>' . md_scorers_note($season['scorers'], $season['standings'])
+            echo '<section class="md-frame" data-tabs><header class="md-frame-masthead"><h2>Thống kê cầu thủ</h2></header>' . md_scorers_note($season['scorers'], $season['standings'])
                 . '<div class="md-tabgroup" role="tablist" aria-label="Xếp hạng cầu thủ">'
                 . '<button type="button" role="tab" id="md-tab-goals" aria-controls="md-players-goals" aria-selected="true">Vua phá lưới</button>'
                 . '<button type="button" role="tab" id="md-tab-assists" aria-controls="md-players-assists" aria-selected="false" tabindex="-1">Kiến tạo</button>'
                 . '<button type="button" role="tab" id="md-tab-ga" aria-controls="md-players-ga" aria-selected="false" tabindex="-1">Bàn + kiến tạo</button></div>'
-                . '<div class="md-slab-bulk" role="tabpanel" id="md-players-goals" aria-labelledby="md-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
-                . '<div class="md-slab-bulk" role="tabpanel" id="md-players-assists" aria-labelledby="md-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
-                . '<div class="md-slab-bulk" role="tabpanel" id="md-players-ga" aria-labelledby="md-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
+                . '<div class="md-frame-middle" role="tabpanel" id="md-players-goals" aria-labelledby="md-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
+                . '<div class="md-frame-middle" role="tabpanel" id="md-players-assists" aria-labelledby="md-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
+                . '<div class="md-frame-middle" role="tabpanel" id="md-players-ga" aria-labelledby="md-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
             echo '</div>';
 
             echo '</div>';
         endif; ?>
     </div>
-    <aside class="md-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="md-stackcol"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

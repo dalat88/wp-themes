@@ -14,7 +14,7 @@ wp_enqueue_script('md-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="md-outer md-private" data-account data-api="<?php echo esc_url(rest_url('mdc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="md-envelope md-private" data-account data-api="<?php echo esc_url(rest_url('mdc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('mdc_account_crumbs', ''); ?>
 
     <section class="md-private-hero">

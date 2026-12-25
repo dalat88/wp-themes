@@ -121,6 +121,62 @@ const MD_SITE = array(
         'live' => 'ty-so-matchday',
     ),
     'match_join' => 'gap',
+    'seo' => array(
+        'home' => array(
+            'title' => 'Matchday và lịch xem bóng trong ngày',
+            'desc' => 'Tìm trận theo giờ rảnh khi lịch có 99 trận nhưng chưa có cặp đang đá.',
+            'short' => 'Tìm trận theo giờ rảnh khi lịch có 99 trận nhưng chưa có cặp đang đá.',
+            'keys' => 'Matchday và lịch xem bóng trong ngày',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số Matchday giữa buổi xem',
+            'desc' => 'Đọc trạng thái trước tỷ số khi bạn đến muộn.',
+            'short' => 'Đọc trạng thái trước tỷ số khi bạn đến muộn.',
+            'keys' => 'Tỷ số Matchday giữa buổi xem',
+        ),
+        'stream' => array(
+            'title' => 'Xem Matchday cùng bạn bè',
+            'desc' => 'Xác nhận tên kênh, môn và sự kiện trước giờ hẹn.',
+            'short' => 'Xác nhận tên kênh, môn và sự kiện trước giờ hẹn.',
+            'keys' => 'Xem Matchday cùng bạn bè',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch thi đấu nối tiếp | Matchday',
+            'desc' => 'Chọn hai trận và tính khoảng đệm cho buổi xem.',
+            'short' => 'Chọn hai trận và tính khoảng đệm cho buổi xem.',
+            'keys' => 'Lịch thi đấu nối tiếp',
+        ),
+        'results' => array(
+            'title' => 'Kết quả sau khi rời sân | Matchday',
+            'desc' => 'Tìm lại tỷ số một lượt để gửi cho người về sớm.',
+            'short' => 'Tìm lại tỷ số một lượt để gửi cho người về sớm.',
+            'keys' => 'Kết quả sau khi rời sân',
+        ),
+        'odds' => array(
+            'title' => 'Tỷ lệ theo lịch ngày | Matchday',
+            'desc' => 'Giữ đúng nhãn cột khi gửi ảnh hai trận cùng tối.',
+            'short' => 'Giữ đúng nhãn cột khi gửi ảnh hai trận cùng tối.',
+            'keys' => 'Tỷ lệ theo lịch ngày',
+        ),
+        'standings' => array(
+            'title' => 'Bảng xếp hạng trước và sau lượt đấu | Matchday',
+            'desc' => 'Kiểm tra khoảng cách điểm và tiến độ thi đấu của hai đội.',
+            'short' => 'Kiểm tra khoảng cách điểm và tiến độ thi đấu của hai đội.',
+            'keys' => 'Bảng xếp hạng trước và sau lượt đấu',
+        ),
+        'leagues' => array(
+            'title' => 'Chọn giải cho buổi xem | Matchday',
+            'desc' => 'Phân biệt vòng đấu một trận với cặp còn lượt về.',
+            'short' => 'Phân biệt vòng đấu một trận với cặp còn lượt về.',
+            'keys' => 'Chọn giải cho buổi xem',
+        ),
+        'news' => array(
+            'title' => 'Tin tức trước ngày thi đấu | Matchday',
+            'desc' => 'Tìm bài theo tên đội và kiểm tra những trận ảnh hưởng tới thứ hạng.',
+            'short' => 'Tìm bài theo tên đội và kiểm tra những trận ảnh hưởng tới thứ hạng.',
+            'keys' => 'Tin tức trước ngày thi đấu',
+        ),
+    ),
     'og_size' => array(
         1200,
         630,
@@ -318,5 +374,5 @@ const MD_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '4839355a628b',
+    'content' => 'd6e7258c68ee',
 );

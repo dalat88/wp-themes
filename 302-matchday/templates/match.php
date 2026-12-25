@@ -5,7 +5,7 @@ $d = $ctx['data'];
 
 if (is_wp_error($d)) {
     get_header();
-    echo '<div class="md-outer"><section class="md-slab">' . md_empty($d->get_error_message()) . '</section></div>';
+    echo '<div class="md-envelope"><section class="md-frame">' . md_empty($d->get_error_message()) . '</section></div>';
     get_footer();
     return;
 }
@@ -45,14 +45,14 @@ $poll = in_array($state, array('ns', 'live', 'ht'), true) && in_array($poll_date
 
 get_header();
 ?>
-<div class="md-outer md-layout">
-    <div class="md-flow">
+<div class="md-envelope md-mosaic">
+    <div class="md-listfeed">
         <?php echo md_breadcrumbs(array(array('Giải đấu', md_url('leagues')), array($league['name'], md_league_url($league)), array($m['home']['name'] . ' vs ' . $m['away']['name']))); ?>
         <section class="md-resultbox md-at-<?php echo esc_attr($state); ?>"<?php echo $poll ? ' data-live-date="' . esc_attr($poll_date) . '"' : ''; ?>>
             <p class="md-resultbox-championship"><a href="<?php echo esc_url(md_league_url($league)); ?>"><?php echo md_img('leagues', $league['logo'], 'Logo ' . $league['name'], 20) . esc_html($league['name']); ?></a><?php echo $m['round'] ? ' · ' . esc_html(md_round($m['round'])) : ''; ?></p>
             <div class="md-resultbox-chief" data-mid="<?php echo (int) $m['id']; ?>" data-ts="<?php echo (int) $m['ts']; ?>" data-state="<?php echo esc_attr($state); ?>">
                 <div class="md-resultbox-squad"><?php echo md_img('teams', $m['home']['logo'], 'Logo ' . $m['home']['name'], 72, array('eager' => true)); ?><h2><?php echo esc_html($m['home']['name']); ?></h2></div>
-                <div class="md-resultbox-middle">
+                <div class="md-resultbox-between">
                     <div class="md-resultbox-goals" data-score><?php echo $score ? '<b>' . $score[0] . '</b><i>-</i><b>' . $score[1] . '</b>' : '<i class="md-encounter-facing">vs</i>'; ?></div>
                     <span class="md-resultbox-state" data-status><?php echo esc_html($state === 'ns' ? 'Chưa bắt đầu' : md_status_label($m)); ?></span>
                     <small data-extra><?php
@@ -80,14 +80,14 @@ get_header();
         $posts = md_match_posts($m['league'], $m['id']);
         if ($posts) :
             ?>
-            <section class="md-slab md-mnews"><header class="md-slab-masthead"><h2>Bài nhận định</h2></header><ul class="md-mnews-catalog">
+            <section class="md-frame md-mnews"><header class="md-frame-masthead"><h2>Bài nhận định</h2></header><ul class="md-mnews-catalog">
                 <?php foreach ($posts as $p) : ?>
                     <li><a href="<?php echo esc_url(get_permalink($p)); ?>"><?php echo get_the_post_thumbnail($p, 'thumbnail', array('loading' => 'lazy')); ?><span><b><?php echo esc_html(get_the_title($p)); ?></b><time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM, $p)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y', $p)); ?></time></span></a></li>
                 <?php endforeach; ?>
             </ul></section>
         <?php endif; ?>
         <?php if ($panels) : ?>
-            <section class="md-slab" data-tabs>
+            <section class="md-frame" data-tabs>
                 <div class="md-tabgroup" role="tablist" aria-label="Thông tin trận">
                     <?php $first = true;
                     foreach ($panels as $key => [$label]) : ?>
@@ -97,15 +97,15 @@ get_header();
                 </div>
                 <?php $first = true;
                 foreach ($panels as $key => [$label, $html]) : ?>
-                    <div class="md-slab-bulk" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="md-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
+                    <div class="md-frame-middle" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="md-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
                 <?php $first = false;
                 endforeach; ?>
             </section>
         <?php else : ?>
-            <section class="md-slab"><?php echo md_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
+            <section class="md-frame"><?php echo md_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
         <?php endif; ?>
     </div>
-    <aside class="md-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="md-stackcol"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

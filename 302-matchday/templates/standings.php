@@ -6,8 +6,8 @@ $league = $ctx['league'] ?? null;
 $is_index = get_query_var('md_slug') === '';
 get_header();
 ?>
-<div class="md-outer md-layout">
-    <div class="md-flow">
+<div class="md-envelope md-mosaic">
+    <div class="md-listfeed">
         <?php echo md_page_top($is_index ? array(array('Bảng xếp hạng')) : array(array('Bảng xếp hạng', md_url('standings')), array($league['name'])), $is_index ? 'Bảng xếp hạng bóng đá' : 'Bảng xếp hạng ' . $league['name'], md_seo_text('standings', 'short')); ?>
         <nav class="md-capsules" aria-label="Giải nổi bật">
             <?php foreach (md_featured() as $id => $l) :
@@ -18,11 +18,11 @@ get_header();
                     : '<span class="md-oval" aria-disabled="true">' . md_img('leagues', $id, 'Logo ' . $l['name'], 20) . esc_html($l['name']) . '</span>';
             endforeach; ?>
         </nav>
-        <section class="md-slab">
+        <section class="md-frame">
             <?php if (is_wp_error($data)) : ?>
                 <?php echo md_empty($data->get_error_message()); ?>
             <?php else : ?>
-                <header class="md-slab-masthead md-at-league">
+                <header class="md-frame-masthead md-at-league">
                     <h2><?php echo md_img('leagues', $data['league']['logo'], 'Logo ' . $data['league']['name'], 32) . esc_html($data['league']['name']); ?></h2>
                     <?php if (count($data['seasons']) > 1) : ?>
                         <form method="get" class="md-pulldown" action="<?php echo esc_url($is_index ? md_url('standings') : md_standings_url($data['league'])); ?>">
@@ -36,8 +36,8 @@ get_header();
                         </form>
                     <?php endif; ?>
                 </header>
-                <div class="md-slab-bulk"><?php echo md_tables($data['groups']); ?></div>
-                <p class="md-slab-underside"><a href="<?php echo esc_url(md_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
+                <div class="md-frame-middle"><?php echo md_tables($data['groups']); ?></div>
+                <p class="md-frame-underside"><a href="<?php echo esc_url(md_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
             <?php endif; ?>
         </section>
         <?php
@@ -47,7 +47,7 @@ get_header();
         }
         ?>
     </div>
-    <aside class="md-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="md-stackcol"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

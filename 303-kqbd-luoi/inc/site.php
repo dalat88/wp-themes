@@ -74,10 +74,52 @@ const KZLU_SITE = array(
     'match_join' => 'dau',
     'seo' => array(
         'home' => array(
-            'title' => 'KQBD Lưới — Kqbd nhiều bàn thắng',
-            'desc' => 'Xếp theo tổng số bàn với thanh so sánh. Tra cứu lịch, tỷ số và kết quả bóng đá theo giờ Việt Nam.',
-            'keys' => 'kqbd nhiều bàn thắng',
-            'short' => 'Xếp theo tổng số bàn với thanh so sánh',
+            'title' => 'KQBD Lưới và những trận nhiều bàn',
+            'desc' => 'Xem vì sao Puebla thua 4–5 đứng trên trận thắng 7–0 của Galatasaray.',
+            'keys' => 'KQBD Lưới và những trận nhiều bàn',
+            'short' => 'Xem vì sao Puebla thua 4–5 đứng trên trận thắng 7–0 của Galatasaray.',
+        ),
+        'standings' => array(
+            'title' => 'Bảng điểm và tổng bàn hai phía | KQBD Lưới',
+            'desc' => 'Dùng bàn thắng lẫn bàn thua để tính số bàn trung bình trong các trận của một đội.',
+            'short' => 'Dùng bàn thắng lẫn bàn thua để tính số bàn trung bình trong các trận của một đội.',
+            'keys' => 'Bảng điểm và tổng bàn hai phía',
+        ),
+        'leagues' => array(
+            'title' => 'Giải đấu có trận bảy bàn | KQBD Lưới',
+            'desc' => 'Tách một kết quả đặc biệt khỏi mặt bằng cả vòng.',
+            'short' => 'Tách một kết quả đặc biệt khỏi mặt bằng cả vòng.',
+            'keys' => 'Giải đấu có trận bảy bàn',
+        ),
+        'results' => array(
+            'title' => 'Kết quả theo tổng bàn | KQBD Lưới',
+            'desc' => 'Đối chiếu hai trận ở Jamaica cùng có sáu bàn theo hai cách khác nhau.',
+            'short' => 'Đối chiếu hai trận ở Jamaica cùng có sáu bàn theo hai cách khác nhau.',
+            'keys' => 'Kết quả theo tổng bàn',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch lượt tới của đội vừa đá giao hữu | KQBD Lưới',
+            'desc' => 'Tìm đúng đấu trường sau một trận có chín bàn.',
+            'short' => 'Tìm đúng đấu trường sau một trận có chín bàn.',
+            'keys' => 'Lịch lượt tới của đội vừa đá giao hữu',
+        ),
+        'odds' => array(
+            'title' => 'Tổng bàn và ngưỡng tài xỉu | KQBD Lưới',
+            'desc' => 'Phân biệt số bàn đã ghi với điều kiện ghi trên bảng giá.',
+            'short' => 'Phân biệt số bàn đã ghi với điều kiện ghi trên bảng giá.',
+            'keys' => 'Tổng bàn và ngưỡng tài xỉu',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số nhanh khi bóng còn lăn | KQBD Lưới',
+            'desc' => 'Theo dõi trận đã có nhiều bàn nhưng chưa khép lại.',
+            'short' => 'Theo dõi trận đã có nhiều bàn nhưng chưa khép lại.',
+            'keys' => 'Tỷ số nhanh khi bóng còn lăn',
+        ),
+        'stream' => array(
+            'title' => 'Khung phát và bảng bàn thắng | KQBD Lưới',
+            'desc' => 'Phân biệt điểm của trận bóng rổ với số bàn bóng đá trên trang chủ.',
+            'short' => 'Phân biệt điểm của trận bóng rổ với số bàn bóng đá trên trang chủ.',
+            'keys' => 'Khung phát và bảng bàn thắng',
         ),
     ),
     'og_size' => array(
@@ -277,5 +319,5 @@ const KZLU_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '62d6d42b3fa2',
+    'content' => '1986fd35c84c',
 );

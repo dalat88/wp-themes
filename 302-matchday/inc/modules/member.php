@@ -100,7 +100,7 @@ function md_comment(WP_Comment $comment, array $args, int $depth): void
     $id = (int) $comment->comment_ID;
     ?>
     <li id="comment-<?php echo $id; ?>" <?php comment_class('md-thought', $comment); ?>>
-        <article class="md-thought-bulk">
+        <article class="md-thought-middle">
             <span class="md-thought-portraitimg" aria-hidden="true"><?php echo md_member_face((int) $comment->user_id, (string) get_comment_author($comment), 36); ?></span>
             <div>
                 <p class="md-thought-data"><b><?php echo esc_html(get_comment_author($comment)); ?></b>

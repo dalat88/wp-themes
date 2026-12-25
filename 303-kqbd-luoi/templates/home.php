@@ -48,4 +48,4 @@ if(!$past)echo kzlu_empty('Chưa có kết quả trong hai ngày này.');
                 <?php echo kzlu_filters($count); ?>
                 <div class="kzlu-sheet-bulk kzlu-sets"><?php echo kzlu_match_groups(kzlu_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
             </section>
-<?php endif; ?></div><?php get_footer();
+<?php endif; ?></div><?php echo kzlu_intro('home'); get_footer();

@@ -26,8 +26,8 @@ $count = is_wp_error($feed) ? array('all' => 0, 'live' => 0, 'ns' => 0, 'done' =
     </div>
 </section>
 <?php endif; ?>
-<div class="md-outer md-layout">
-    <div class="md-flow">
+<div class="md-envelope md-mosaic">
+    <div class="md-listfeed">
         <?php if (is_wp_error($feed)) : ?>
             <?php echo md_card('Trận đấu hôm nay', md_empty($feed->get_error_message())); ?>
         <?php else :
@@ -39,8 +39,8 @@ $count = is_wp_error($feed) ? array('all' => 0, 'live' => 0, 'ns' => 0, 'done' =
             });
             echo md_design('home_slider') ? md_spotlight(array_slice($spot, 0, 9), $feed['leagues'], $today) : '';
             ?>
-            <section class="md-slab" data-live-date="<?php echo esc_attr($today); ?>" data-filterable>
-                <header class="md-slab-masthead">
+            <section class="md-frame" data-live-date="<?php echo esc_attr($today); ?>" data-filterable>
+                <header class="md-frame-masthead">
                     <h2>Trận đấu hôm nay <small><?php echo esc_html(md_date_label($ctx['date'])); ?></small></h2>
                     <nav class="md-dayjump" aria-label="Ngày khác">
                         <a href="<?php echo esc_url(md_url('results')); ?>">← Kết quả</a>
@@ -48,7 +48,7 @@ $count = is_wp_error($feed) ? array('all' => 0, 'live' => 0, 'ns' => 0, 'done' =
                     </nav>
                 </header>
                 <?php echo md_filters($count); ?>
-                <div class="md-slab-bulk md-clusters"><?php echo md_match_groups(md_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
+                <div class="md-frame-middle md-clusters"><?php echo md_match_groups(md_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
             </section>
         <?php endif; ?>
 
@@ -57,7 +57,7 @@ $count = is_wp_error($feed) ? array('all' => 0, 'live' => 0, 'ns' => 0, 'done' =
         update_post_thumbnail_cache($news);
         if ($news->have_posts()) :
             ob_start();
-            echo '<div class="md-newsitems">';
+            echo '<div class="md-records">';
             while ($news->have_posts()) {
                 $news->the_post();
                 get_template_part('parts/post-card');
@@ -69,7 +69,7 @@ $count = is_wp_error($feed) ? array('all' => 0, 'live' => 0, 'ns' => 0, 'done' =
         echo md_intro('home');
         ?>
     </div>
-    <aside class="md-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="md-stackcol"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

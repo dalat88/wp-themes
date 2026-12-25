@@ -6,8 +6,8 @@ if (!$md_groups) {
     return;
 }
 ?>
-<section class="md-slab md-nations" data-directory>
-    <header class="md-slab-masthead">
+<section class="md-frame md-nations" data-directory>
+    <header class="md-frame-masthead">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="md-filterpane">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$md_groups) {
             <input type="search" id="md-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="md-slab-bulk md-nations-groups">
+    <div class="md-frame-middle md-nations-groups">
         <?php foreach ($md_groups as $g) : ?>
             <details class="md-landname" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo md_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

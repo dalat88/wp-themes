@@ -4,10 +4,10 @@ $ctx = md_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="md-outer">
+<div class="md-envelope">
     <?php echo md_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . md_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="md-slab"><?php echo md_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="md-frame"><?php echo md_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="md-compgrid" aria-label="Giải đấu nổi bật">
             <?php foreach (md_featured() as $id => $f) :

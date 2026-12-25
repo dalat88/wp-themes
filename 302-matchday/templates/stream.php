@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="md-outer">
+<div class="md-envelope">
     <?php echo md_page_top(
         $single ? array(array('Xem trực tiếp', md_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo mdc_chat_box(md_chat_room($current), (string) md_ctx()['canonical']); ?>
     </section>
 
-    <section class="md-slab">
-        <header class="md-slab-masthead"><h2>Đang phát<span class="md-broadcasting-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="md-slab-bulk">
-            <div class="md-broadcasting-layout" data-stream-list>
+    <section class="md-frame">
+        <header class="md-frame-masthead"><h2>Đang phát<span class="md-broadcasting-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="md-frame-middle">
+            <div class="md-broadcasting-mosaic" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => md_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="md-slab md-manual" data-sched>
-        <header class="md-slab-masthead">
+    <section class="md-frame md-manual" data-sched>
+        <header class="md-frame-masthead">
             <h2>Lịch phát sóng<span class="md-broadcasting-n md-at-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="md-manual-beam md-sieve" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="md-slab-bulk"><?php echo md_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="md-frame-middle"><?php echo md_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="md-manual-catalog">
                 <?php

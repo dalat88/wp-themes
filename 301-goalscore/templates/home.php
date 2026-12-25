@@ -63,3 +63,7 @@ $clips = s201_clip_list('highlights?', 4);
     echo s201_posts_zone('Bài mới đăng', 4);
     ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s201-prose s201-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

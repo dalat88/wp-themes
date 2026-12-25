@@ -402,7 +402,7 @@ function md_design_page(): void
                 <aside class="md-workshop-preview" aria-label="Xem trước">
                     <div class="md-outlook" data-preview data-radius-var="<?php echo esc_attr(MD_CSS_VARS['radius']); ?>">
                         <div class="md-outlook-masthead"><b><?php echo esc_html($d['logo_text']); ?><i><?php echo esc_html($d['logo_hi']); ?></i></b><span>Tỷ số</span><span class="md-at-on">Trực tiếp</span><span>Lịch</span></div>
-                        <div class="md-outlook-bulk">
+                        <div class="md-outlook-middle">
                             <div class="md-outlook-tile">
                                 <div class="md-outlook-tier"><em>LIVE 67'</em><span>Arsenal</span><strong>2 - 1</strong><span>Chelsea</span></div>
                                 <div class="md-outlook-tier"><em class="md-at-time">21:00</em><span>Real Madrid</span><strong class="md-at-vs">vs</strong><span>Barcelona</span></div>
