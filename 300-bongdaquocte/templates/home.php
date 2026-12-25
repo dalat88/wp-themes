@@ -75,3 +75,7 @@ $clips = s258_clip_list('highlights?|thế giới ngoại hạng|quốc tế|cha
         </section>
     <?php endif; ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s258-prose s258-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

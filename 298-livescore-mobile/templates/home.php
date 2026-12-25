@@ -33,3 +33,7 @@ $table = s107_fb_table(S107_SITE['top_leagues'][0]);
         </aside>
     <?php endif; ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s107-prose s107-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

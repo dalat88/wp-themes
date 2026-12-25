@@ -13,4 +13,4 @@ get_header();
 <?php endforeach; ?></nav>
 <?php echo $rows?utgd_card('Bảng tỷ lệ trong 48 giờ tới',utgd_mk_table(array_slice($rows,0,12),utgd_price_head(),'utgd_price_row'),utgd_url('odds')):utgd_empty('Chưa có tỷ lệ trước trận.'); ?>
 </div>
-<?php get_footer();
+<?php echo utgd_intro('home'); get_footer();

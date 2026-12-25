@@ -5,8 +5,8 @@ const S258_STORE = '300-bongdaquocte';
 const S258_SITE = array(
     'brand' => 'BongDaQuocTe',
     'color' => '#2b2d42',
-    'title' => 'Bóng đá quốc tế theo giờ từng thành phố',
-    'desc' => 'Bóng đá quốc tế đọc theo múi giờ: sáu đồng hồ thành phố, tin chia theo London, Madrid, Riyadh, Tokyo, New York, kèm giờ Hà Nội của từng trận và bảng xếp hạng.',
+    'title' => 'BongDaQuocTe | Một trận bóng qua sáu múi giờ',
+    'desc' => 'Đọc giờ khai cuộc ở Hà Nội, Tokyo và New York trong cùng một bản tin.',
     'about' => 'BongDaQuocTe ghi mỗi trận bằng hai mốc giờ, giờ Hà Nội và giờ của thành phố lớn gần đó, để bạn khỏi nhẩm múi giờ.',
     'load' => array(
         'helpers',
@@ -140,7 +140,7 @@ const S258_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '5a752458ce11',
+    'content' => '6c1c61a751ad',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

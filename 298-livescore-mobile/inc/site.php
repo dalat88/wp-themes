@@ -5,8 +5,8 @@ const S107_STORE = '298-livescore-mobile';
 const S107_SITE = array(
     'brand' => 'Túi Tỷ Số',
     'color' => '#e11d68',
-    'title' => 'Livescore mobile: tỷ số gọn trong một tay | Túi Tỷ Số',
-    'desc' => 'Livescore mobile dựng như một ứng dụng: thanh tab dưới ngón cái, thẻ trận vuốt ngang, danh sách trận như hộp thư. Mở bằng trình duyệt, không cần cài.',
+    'title' => 'Túi Tỷ Số | Tra trận trên điện thoại',
+    'desc' => 'Vuốt dãy thẻ, phân biệt các trận trùng giờ và tìm kết quả đã xong.',
     'about' => 'Túi Tỷ Số làm cho người xem điểm bằng một tay: mọi nút hay dùng nằm ở nửa dưới màn hình.',
     'load' => array(
         'helpers',
@@ -89,7 +89,7 @@ const S107_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '6d4ea8cd828d',
+    'content' => 'cd1ce81e817a',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',
