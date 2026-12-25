@@ -46,7 +46,7 @@ if (!empty($blu_side['tables'])) :
         $first_name = $first_name ?: $l['name'];
         $first = false;
     }
-    echo '<section class="blu-unit blu-beside-bxh"><header class="blu-unit-frontline"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
-        . '<div class="blu-unit-content"><div data-tabs><div class="blu-teamlogos" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
+    echo '<section class="blu-module blu-beside-bxh"><header class="blu-module-frontline"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
+        . '<div class="blu-module-inner"><div data-tabs><div class="blu-teamlogos" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
 endif;
 

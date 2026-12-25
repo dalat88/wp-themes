@@ -243,7 +243,7 @@ function s204_fb_scorers(int $league): array
     usort($items, fn ($a, $b) => array((int) $b['goals'], (int) $b['assists'], (int) $a['mins']) <=> array((int) $a['goals'], (int) $a['assists'], (int) $b['mins']));
     $played = 0;
     foreach (s204_fb_table($league)['items'] as $g) {
-        $played = max($played, ...array_map('intval', array_column($g['rows'], 'pl')));
+        $played = max(array($played, ...array_map('intval', array_column($g['rows'], 'pl'))));
     }
     $seen = $items ? max(array_map('intval', array_column($items, 'apps'))) : 0;
     return s204_list($items, $feed) + array('season' => $season, 'apps' => $seen, 'late' => $seen && $played > $seen + 2 ? $played : 0, 'league' => s204_fb_table($league)['league']);

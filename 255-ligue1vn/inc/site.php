@@ -5,8 +5,8 @@ const S267_STORE = '255-ligue1vn';
 const S267_SITE = array(
     'brand' => 'Ligue1VN',
     'color' => '#0d2c54',
-    'title' => 'Ligue 1 2026/27: bảng xếp hạng, lịch thi đấu, kết quả',
-    'desc' => 'Ligue 1 bày trong tủ kính tiệm bánh Pháp: đội dự cúp ở tầng trên, đội lo trụ hạng ở tầng dưới. Có lịch giờ Việt Nam, kết quả và vua phá lưới.',
+    'title' => 'Ligue1VN | Ligue 1 theo tầng thứ hạng và vòng đấu',
+    'desc' => 'Tìm đối thủ ngay trên và dưới mỗi tầng của bảng điểm bóng đá Pháp.',
     'about' => 'Ligue1VN bày giải vô địch Pháp cho gọn mắt: nhìn tủ biết hạng, nhìn nhãn biết giờ đá.',
     'load' => array(
         'helpers',
@@ -133,7 +133,7 @@ const S267_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '5437fff987ab',
+    'content' => '275c2c04c2dd',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

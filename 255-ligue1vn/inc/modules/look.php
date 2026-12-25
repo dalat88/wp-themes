@@ -53,7 +53,7 @@ function s267_by_day(array $events, bool $back = false): string
 
 function s267_euro_end(array $rows): int
 {
-    return max(0, ...array_map(fn ($r) => $r['zone'][0] !== '' && (int) $r['rk'] <= count($rows) / 2 ? (int) $r['rk'] : 0, $rows));
+    return max(array(0, ...array_map(fn ($r) => $r['zone'][0] !== '' && (int) $r['rk'] <= count($rows) / 2 ? (int) $r['rk'] : 0, $rows)));
 }
 
 function s267_shelves(array $rows): array

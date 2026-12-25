@@ -223,7 +223,7 @@ function s202_od_matrix(array $e, int $size = 5): string
 
 function s202_od_best(array $rows, int $i): float
 {
-    return max(0, ...array_map(fn ($r) => (float) ($r[$i] ?? 0), $rows));
+    return max(array(0, ...array_map(fn ($r) => (float) ($r[$i] ?? 0), $rows)));
 }
 
 function s202_od_sources(array $e): string

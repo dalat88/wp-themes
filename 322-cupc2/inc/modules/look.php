@@ -36,7 +36,7 @@ function s263_heat_class(int $points, int $top): string
 function s263_rank_table(array $group, int $league, int $max = 0, bool $wide = true): string
 {
     $rows = '';
-    $top = max(1, ...array_map('intval', array_column($group['rows'], 'pts')));
+    $top = max(array(1, ...array_map('intval', array_column($group['rows'], 'pts'))));
     $cut = '';
     foreach ($max ? array_slice($group['rows'], 0, $max) : $group['rows'] as $i => $r) {
         $gd = (int) $r['gd'];

@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 function blu_shell_bar(): string
 {
-    return '<div class="blu-ledge"><div class="blu-ledge-inner"><span class="blu-ledge-daycell">' . esc_html(blu_date_label(blu_today())) . ' · GMT+7</span><nav class="blu-ledge-refs" aria-label="Liên kết nhanh">' . blu_menu_links('top') . '</nav></div></div>';
+    return '<div class="blu-ledge"><div class="blu-ledge-within"><span class="blu-ledge-daycell">' . esc_html(blu_date_label(blu_today())) . ' · GMT+7</span><nav class="blu-ledge-refs" aria-label="Liên kết nhanh">' . blu_menu_links('top') . '</nav></div></div>';
 }
 
 function blu_shell_leagues(): string
@@ -13,7 +13,7 @@ function blu_shell_leagues(): string
     foreach (blu_featured() as $id => $l) {
         $html .= '<a href="' . esc_url(blu_league_url($l)) . '"' . ($here === $id ? ' aria-current="page"' : '') . '>' . blu_img('leagues', $id, 'Logo ' . $l['name'], 18) . '<span>' . esc_html($l['name']) . '</span></a>';
     }
-    return '<nav class="blu-cups" aria-label="Giải đấu hàng đầu"><div class="blu-cups-inner">' . $html . '</div></nav>';
+    return '<nav class="blu-cups" aria-label="Giải đấu hàng đầu"><div class="blu-cups-within">' . $html . '</div></nav>';
 }
 
 function blu_shell_toggle(): string
@@ -71,7 +71,7 @@ function blu_shell_foot_cols(bool $icons = false): string
         foreach ($col['kids'] as $kid) {
             $links .= '<li><a href="' . esc_url($kid['url']) . '">' . ($icons ? blu_menu_icon($kid['url']) : '') . esc_html($kid['label']) . '</a></li>';
         }
-        $html .= $links === '' ? '' : '<nav class="blu-bottomline-column" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
+        $html .= $links === '' ? '' : '<nav class="blu-bottomline-pillar" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
     }
     return $html;
 }
@@ -87,7 +87,7 @@ function blu_shell_social(): string
 
 function blu_shell_foot_bottom(): string
 {
-    return '<div class="blu-bottomline-bottom"><p class="blu-bottomline-writing">© ' . esc_html(blu_today('Y') . ' ' . blu_brand() . '. ' . blu_design('footer_note')) . '</p>'
+    return '<div class="blu-bottomline-bottom"><p class="blu-bottomline-prose">© ' . esc_html(blu_today('Y') . ' ' . blu_brand() . '. ' . blu_design('footer_note')) . '</p>'
         . '<nav class="blu-bottomline-rules" aria-label="Chính sách">' . blu_menu_links('legal') . '</nav>'
         . '<a class="blu-bottomline-grow" href="#main" aria-label="Lên đầu trang">' . blu_icon('up') . '</a></div>';
 }

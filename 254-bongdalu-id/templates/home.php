@@ -26,8 +26,8 @@ $count = is_wp_error($feed) ? array('all' => 0, 'live' => 0, 'ns' => 0, 'done' =
     </div>
 </section>
 <?php endif; ?>
-<div class="blu-outer blu-lattice">
-    <div class="blu-flow">
+<div class="blu-envelope blu-gridbox">
+    <div class="blu-listfeed">
         <?php if (is_wp_error($feed)) : ?>
             <?php echo blu_card('Trận đấu hôm nay', blu_empty($feed->get_error_message())); ?>
         <?php else :
@@ -39,8 +39,8 @@ $count = is_wp_error($feed) ? array('all' => 0, 'live' => 0, 'ns' => 0, 'done' =
             });
             echo blu_design('home_slider') ? blu_spotlight(array_slice($spot, 0, 9), $feed['leagues'], $today) : '';
             ?>
-            <section class="blu-unit" data-live-date="<?php echo esc_attr($today); ?>" data-filterable>
-                <header class="blu-unit-frontline">
+            <section class="blu-module" data-live-date="<?php echo esc_attr($today); ?>" data-filterable>
+                <header class="blu-module-frontline">
                     <h2>Trận đấu hôm nay <small><?php echo esc_html(blu_date_label($ctx['date'])); ?></small></h2>
                     <nav class="blu-dayjump" aria-label="Ngày khác">
                         <a href="<?php echo esc_url(blu_url('results')); ?>">← Kết quả</a>
@@ -48,7 +48,7 @@ $count = is_wp_error($feed) ? array('all' => 0, 'live' => 0, 'ns' => 0, 'done' =
                     </nav>
                 </header>
                 <?php echo blu_filters($count); ?>
-                <div class="blu-unit-content blu-bunches"><?php echo blu_match_groups(blu_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
+                <div class="blu-module-inner blu-bunches"><?php echo blu_match_groups(blu_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
             </section>
         <?php endif; ?>
 
@@ -57,7 +57,7 @@ $count = is_wp_error($feed) ? array('all' => 0, 'live' => 0, 'ns' => 0, 'done' =
         update_post_thumbnail_cache($news);
         if ($news->have_posts()) :
             ob_start();
-            echo '<div class="blu-items">';
+            echo '<div class="blu-articles">';
             while ($news->have_posts()) {
                 $news->the_post();
                 get_template_part('parts/post-card');
@@ -69,7 +69,7 @@ $count = is_wp_error($feed) ? array('all' => 0, 'live' => 0, 'ns' => 0, 'done' =
         echo blu_intro('home');
         ?>
     </div>
-    <aside class="blu-column"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="blu-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

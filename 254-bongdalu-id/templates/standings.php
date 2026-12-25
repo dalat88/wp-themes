@@ -6,8 +6,8 @@ $league = $ctx['league'] ?? null;
 $is_index = get_query_var('blu_slug') === '';
 get_header();
 ?>
-<div class="blu-outer blu-lattice">
-    <div class="blu-flow">
+<div class="blu-envelope blu-gridbox">
+    <div class="blu-listfeed">
         <?php echo blu_page_top($is_index ? array(array('Bảng xếp hạng')) : array(array('Bảng xếp hạng', blu_url('standings')), array($league['name'])), $is_index ? 'Bảng xếp hạng bóng đá' : 'Bảng xếp hạng ' . $league['name'], blu_seo_text('standings', 'short')); ?>
         <nav class="blu-beads" aria-label="Giải nổi bật">
             <?php foreach (blu_featured() as $id => $l) :
@@ -18,11 +18,11 @@ get_header();
                     : '<span class="blu-tablet" aria-disabled="true">' . blu_img('leagues', $id, 'Logo ' . $l['name'], 20) . esc_html($l['name']) . '</span>';
             endforeach; ?>
         </nav>
-        <section class="blu-unit">
+        <section class="blu-module">
             <?php if (is_wp_error($data)) : ?>
                 <?php echo blu_empty($data->get_error_message()); ?>
             <?php else : ?>
-                <header class="blu-unit-frontline blu-be-league">
+                <header class="blu-module-frontline blu-be-league">
                     <h2><?php echo blu_img('leagues', $data['league']['logo'], 'Logo ' . $data['league']['name'], 32) . esc_html($data['league']['name']); ?></h2>
                     <?php if (count($data['seasons']) > 1) : ?>
                         <form method="get" class="blu-chooseone" action="<?php echo esc_url($is_index ? blu_url('standings') : blu_standings_url($data['league'])); ?>">
@@ -36,8 +36,8 @@ get_header();
                         </form>
                     <?php endif; ?>
                 </header>
-                <div class="blu-unit-content"><?php echo blu_tables($data['groups']); ?></div>
-                <p class="blu-unit-bottomline"><a href="<?php echo esc_url(blu_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
+                <div class="blu-module-inner"><?php echo blu_tables($data['groups']); ?></div>
+                <p class="blu-module-bottomline"><a href="<?php echo esc_url(blu_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
             <?php endif; ?>
         </section>
         <?php
@@ -47,7 +47,7 @@ get_header();
         }
         ?>
     </div>
-    <aside class="blu-column"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="blu-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

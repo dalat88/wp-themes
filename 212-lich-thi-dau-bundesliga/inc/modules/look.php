@@ -52,7 +52,7 @@ function s119_field(array $items): string
 
 function s119_gauge(array $rows): string
 {
-    $top = max(1, ...array_map(fn ($r) => (int) $r['pts'], $rows));
+    $top = max(array(1, ...array_map(fn ($r) => (int) $r['pts'], $rows)));
     $html = '';
     foreach ($rows as $r) {
         $html .= '<li' . ($r['zone'][0] !== '' ? ' class="s119-gauge-' . esc_attr($r['zone'][0]) . '"' : '') . '><span>' . (int) $r['rk'] . '</span>' . s119_who($r['team']) . '<progress max="' . $top . '" value="' . max(0, (int) $r['pts']) . '" aria-label="' . esc_attr($r['team']['name']) . '"></progress><b>' . (int) $r['pts'] . '</b></li>';

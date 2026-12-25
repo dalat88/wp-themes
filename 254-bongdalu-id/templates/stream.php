@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="blu-outer">
+<div class="blu-envelope">
     <?php echo blu_page_top(
         $single ? array(array('Xem trực tiếp', blu_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo bluc_chat_box(blu_chat_room($current), (string) blu_ctx()['canonical']); ?>
     </section>
 
-    <section class="blu-unit">
-        <header class="blu-unit-frontline"><h2>Đang phát<span class="blu-airingnow-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="blu-unit-content">
-            <div class="blu-airingnow-lattice" data-stream-list>
+    <section class="blu-module">
+        <header class="blu-module-frontline"><h2>Đang phát<span class="blu-airingnow-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="blu-module-inner">
+            <div class="blu-airingnow-gridbox" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => blu_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="blu-unit blu-tutor" data-sched>
-        <header class="blu-unit-frontline">
+    <section class="blu-module blu-tutor" data-sched>
+        <header class="blu-module-frontline">
             <h2>Lịch phát sóng<span class="blu-airingnow-n blu-be-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="blu-tutor-ledge blu-refine" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="blu-unit-content"><?php echo blu_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="blu-module-inner"><?php echo blu_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="blu-tutor-roster">
                 <?php

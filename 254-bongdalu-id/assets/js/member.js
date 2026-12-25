@@ -118,7 +118,7 @@
             var x = el('button', 'blu-voice-trash', '×');
             x.type = 'button';
             x.setAttribute('aria-label', 'Xoá tin nhắn');
-            $('.blu-voice-content', li).appendChild(x);
+            $('.blu-voice-inner', li).appendChild(x);
         };
         var add = function (m) {
             if ($('[data-id="' + m.id + '"]', log)) {
@@ -132,7 +132,7 @@
             li.dataset.id = m.id;
             li.dataset.u = m.u;
             li.dataset.at = m.at;
-            var body = el('div', 'blu-voice-content');
+            var body = el('div', 'blu-voice-inner');
             var meta = el('span', 'blu-voice-data');
             var time = el('time', '', hhmm(m.at));
             time.dateTime = new Date(m.at * 1000).toISOString();

@@ -43,7 +43,7 @@ function s172_gap_bars(array $e): string
         $sum += $a - $b;
         $steps[] = array($name, $sum);
     }
-    $top = max(12, ...array_map(fn ($s) => abs($s[1]), $steps));
+    $top = max(array(12, ...array_map(fn ($s) => abs($s[1]), $steps)));
     $slot = 240 / count($steps);
     $html = '<line class="s172-gap-zero" x1="0" x2="240" y1="34" y2="34"/>';
     foreach ($steps as $i => [$name, $gap]) {

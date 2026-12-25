@@ -14,7 +14,7 @@ wp_enqueue_script('blu-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="blu-outer blu-homebase" data-account data-api="<?php echo esc_url(rest_url('bluc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="blu-envelope blu-homebase" data-account data-api="<?php echo esc_url(rest_url('bluc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('bluc_account_crumbs', ''); ?>
 
     <section class="blu-homebase-hero">

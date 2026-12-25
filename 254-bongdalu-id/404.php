@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 get_header();
 ?>
-<div class="blu-outer">
-    <section class="blu-unit blu-rescue">
+<div class="blu-envelope">
+    <section class="blu-module blu-rescue">
         <p class="blu-rescue-passcode">404</p>
         <h2>Không tìm thấy trang</h2>
         <p>Đường dẫn có thể đã thay đổi hoặc trận đấu/giải đấu không tồn tại.</p>

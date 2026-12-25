@@ -62,7 +62,7 @@ function s273_clock(int $ts): string
 function s273_shots(array $events): string
 {
     $html = '';
-    $top = max(3, ...array_map(fn ($e) => max((int) $e[$e['side']]['score'], (int) s273_visitor($e)['score']), $events));
+    $top = max(array(3, ...array_map(fn ($e) => max((int) $e[$e['side']]['score'], (int) s273_visitor($e)['score']), $events)));
     foreach ($events as $e) {
         $foe = s273_visitor($e);
         $us = (int) $e[$e['side']]['score'];

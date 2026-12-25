@@ -22,7 +22,7 @@ $players = function (array $rows, string $sort = 'goals', int $limit = 0): strin
     if (!$rows) {
         return blu_empty('Chưa có dữ liệu.');
     }
-    $html = '<div class="blu-table-outer"><table class="blu-table"><thead><tr><th>#</th><th class="blu-be-team">Cầu thủ</th>'
+    $html = '<div class="blu-table-envelope"><table class="blu-table"><thead><tr><th>#</th><th class="blu-be-team">Cầu thủ</th>'
         . '<th>Trận</th><th class="blu-be-wide">Phút</th><th>Bàn</th><th>KT</th><th class="blu-be-wide">B+KT</th><th class="blu-be-wide">Phút/bàn</th></tr></thead><tbody>';
     foreach ($rows as $i => $p) {
         $goals = (int) $p['goals'];
@@ -62,8 +62,8 @@ $leaders = function (array $rows, string $key, string $unit): string {
 
 get_header();
 ?>
-<div class="blu-outer blu-lattice">
-    <div class="blu-flow">
+<div class="blu-envelope blu-gridbox">
+    <div class="blu-listfeed">
         <?php echo blu_breadcrumbs(array(array('Giải đấu', blu_url('leagues')), array($league['name']))); ?>
         <header class="blu-jacket">
             <?php echo blu_img('leagues', $league['logo'], 'Logo ' . $league['name'], 72, array('eager' => true)); ?>
@@ -109,7 +109,7 @@ get_header();
         ?>
 
         <?php if (is_wp_error($season)) : ?>
-            <section class="blu-unit"><?php echo blu_empty($season->get_error_message()); ?></section>
+            <section class="blu-module"><?php echo blu_empty($season->get_error_message()); ?></section>
         <?php else :
             $fixtures = $season['fixtures'];
             $upcoming = array_values(array_filter($fixtures, fn ($m) => in_array(blu_state($m), array('ns', 'live', 'ht'), true)));
@@ -155,7 +155,7 @@ get_header();
             }
 
             echo $open('bang-xep-hang');
-            echo '<section class="blu-unit"><header class="blu-unit-frontline"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="blu-unit-content">'
+            echo '<section class="blu-module"><header class="blu-module-frontline"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="blu-module-inner">'
                 . ($season['standings'] ? blu_tables($season['standings']) : blu_empty('Chưa có bảng xếp hạng.')) . '</div></section>';
             echo '</div>';
 
@@ -172,31 +172,31 @@ get_header();
                 echo blu_card('Nhiều bàn thắng nhất', $list($stats['highest'], 'Chưa có dữ liệu.'));
                 echo '</div>';
                 $few = count($stats['home']) > 100 ? array('limit' => 50) : array();
-                echo '<section class="blu-unit" data-tabs><header class="blu-unit-frontline"><h2>Thành tích sân nhà / sân khách</h2></header>'
+                echo '<section class="blu-module" data-tabs><header class="blu-module-frontline"><h2>Thành tích sân nhà / sân khách</h2></header>'
                     . '<div class="blu-tablist" role="tablist" aria-label="Sân"><button type="button" role="tab" id="blu-tab-home" aria-controls="blu-bxh-home" aria-selected="true">Sân nhà</button>'
                     . '<button type="button" role="tab" id="blu-tab-away" aria-controls="blu-bxh-away" aria-selected="false" tabindex="-1">Sân khách</button></div>'
-                    . '<div class="blu-unit-content" role="tabpanel" id="blu-bxh-home" aria-labelledby="blu-tab-home">' . blu_table($stats['home'], $few) . '</div>'
-                    . '<div class="blu-unit-content" role="tabpanel" id="blu-bxh-away" aria-labelledby="blu-tab-away" hidden>' . blu_table($stats['away'], $few) . '</div></section>';
+                    . '<div class="blu-module-inner" role="tabpanel" id="blu-bxh-home" aria-labelledby="blu-tab-home">' . blu_table($stats['home'], $few) . '</div>'
+                    . '<div class="blu-module-inner" role="tabpanel" id="blu-bxh-away" aria-labelledby="blu-tab-away" hidden>' . blu_table($stats['away'], $few) . '</div></section>';
             } else {
                 echo blu_card('Thống kê mùa giải', blu_empty('Chưa có trận đấu nào kết thúc.'));
             }
             echo '</div>';
 
             echo $open('vua-pha-luoi');
-            echo '<section class="blu-unit" data-tabs><header class="blu-unit-frontline"><h2>Thống kê cầu thủ</h2></header>' . blu_scorers_note($season['scorers'], $season['standings'])
+            echo '<section class="blu-module" data-tabs><header class="blu-module-frontline"><h2>Thống kê cầu thủ</h2></header>' . blu_scorers_note($season['scorers'], $season['standings'])
                 . '<div class="blu-tablist" role="tablist" aria-label="Xếp hạng cầu thủ">'
                 . '<button type="button" role="tab" id="blu-tab-goals" aria-controls="blu-players-goals" aria-selected="true">Vua phá lưới</button>'
                 . '<button type="button" role="tab" id="blu-tab-assists" aria-controls="blu-players-assists" aria-selected="false" tabindex="-1">Kiến tạo</button>'
                 . '<button type="button" role="tab" id="blu-tab-ga" aria-controls="blu-players-ga" aria-selected="false" tabindex="-1">Bàn + kiến tạo</button></div>'
-                . '<div class="blu-unit-content" role="tabpanel" id="blu-players-goals" aria-labelledby="blu-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
-                . '<div class="blu-unit-content" role="tabpanel" id="blu-players-assists" aria-labelledby="blu-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
-                . '<div class="blu-unit-content" role="tabpanel" id="blu-players-ga" aria-labelledby="blu-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
+                . '<div class="blu-module-inner" role="tabpanel" id="blu-players-goals" aria-labelledby="blu-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
+                . '<div class="blu-module-inner" role="tabpanel" id="blu-players-assists" aria-labelledby="blu-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
+                . '<div class="blu-module-inner" role="tabpanel" id="blu-players-ga" aria-labelledby="blu-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
             echo '</div>';
 
             echo '</div>';
         endif; ?>
     </div>
-    <aside class="blu-column"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="blu-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

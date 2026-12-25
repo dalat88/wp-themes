@@ -1,5 +1,5 @@
 <?php
 defined('ABSPATH') || exit;
 get_header();
-echo '<div class="blu-outer"><section class="blu-unit">' . blu_empty('Dữ liệu tạm thời gián đoạn, vui lòng tải lại sau ít phút.') . '</section></div>';
+echo '<div class="blu-envelope"><section class="blu-module">' . blu_empty('Dữ liệu tạm thời gián đoạn, vui lòng tải lại sau ít phút.') . '</section></div>';
 get_footer();

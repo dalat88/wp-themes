@@ -5,7 +5,7 @@ $d = $ctx['data'];
 
 if (is_wp_error($d)) {
     get_header();
-    echo '<div class="blu-outer"><section class="blu-unit">' . blu_empty($d->get_error_message()) . '</section></div>';
+    echo '<div class="blu-envelope"><section class="blu-module">' . blu_empty($d->get_error_message()) . '</section></div>';
     get_footer();
     return;
 }
@@ -45,8 +45,8 @@ $poll = in_array($state, array('ns', 'live', 'ht'), true) && in_array($poll_date
 
 get_header();
 ?>
-<div class="blu-outer blu-lattice">
-    <div class="blu-flow">
+<div class="blu-envelope blu-gridbox">
+    <div class="blu-listfeed">
         <?php echo blu_breadcrumbs(array(array('Giải đấu', blu_url('leagues')), array($league['name'], blu_league_url($league)), array($m['home']['name'] . ' vs ' . $m['away']['name']))); ?>
         <section class="blu-scorewin blu-be-<?php echo esc_attr($state); ?>"<?php echo $poll ? ' data-live-date="' . esc_attr($poll_date) . '"' : ''; ?>>
             <p class="blu-scorewin-contest"><a href="<?php echo esc_url(blu_league_url($league)); ?>"><?php echo blu_img('leagues', $league['logo'], 'Logo ' . $league['name'], 20) . esc_html($league['name']); ?></a><?php echo $m['round'] ? ' · ' . esc_html(blu_round($m['round'])) : ''; ?></p>
@@ -80,14 +80,14 @@ get_header();
         $posts = blu_match_posts($m['league'], $m['id']);
         if ($posts) :
             ?>
-            <section class="blu-unit blu-mnews"><header class="blu-unit-frontline"><h2>Bài nhận định</h2></header><ul class="blu-mnews-roster">
+            <section class="blu-module blu-mnews"><header class="blu-module-frontline"><h2>Bài nhận định</h2></header><ul class="blu-mnews-roster">
                 <?php foreach ($posts as $p) : ?>
                     <li><a href="<?php echo esc_url(get_permalink($p)); ?>"><?php echo get_the_post_thumbnail($p, 'thumbnail', array('loading' => 'lazy')); ?><span><b><?php echo esc_html(get_the_title($p)); ?></b><time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM, $p)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y', $p)); ?></time></span></a></li>
                 <?php endforeach; ?>
             </ul></section>
         <?php endif; ?>
         <?php if ($panels) : ?>
-            <section class="blu-unit" data-tabs>
+            <section class="blu-module" data-tabs>
                 <div class="blu-tablist" role="tablist" aria-label="Thông tin trận">
                     <?php $first = true;
                     foreach ($panels as $key => [$label]) : ?>
@@ -97,15 +97,15 @@ get_header();
                 </div>
                 <?php $first = true;
                 foreach ($panels as $key => [$label, $html]) : ?>
-                    <div class="blu-unit-content" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="blu-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
+                    <div class="blu-module-inner" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="blu-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
                 <?php $first = false;
                 endforeach; ?>
             </section>
         <?php else : ?>
-            <section class="blu-unit"><?php echo blu_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
+            <section class="blu-module"><?php echo blu_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
         <?php endif; ?>
     </div>
-    <aside class="blu-column"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="blu-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

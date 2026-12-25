@@ -125,11 +125,11 @@ function blu_match_sections(array $d): array
             $tabs .= '<button type="button" role="tab" id="blu-pt-' . $s . '-tab" aria-controls="blu-pt-' . $s . '" aria-selected="' . ($first ? 'true' : 'false') . '"' . ($first ? '' : ' tabindex="-1"') . '>'
                 . blu_img('teams', $m[$s]['logo'], 'Logo ' . $m[$s]['name'], 20) . '<span>' . esc_html($m[$s]['name']) . '</span></button>';
             $html .= '<div role="tabpanel" id="blu-pt-' . $s . '" aria-labelledby="blu-pt-' . $s . '-tab"' . ($first ? '' : ' hidden') . '>'
-                . '<div class="blu-table-outer"><table class="blu-table blu-be-pstats"><thead><tr><th class="blu-be-team">Cầu thủ</th><th>Điểm</th><th>Phút</th><th>Bàn</th><th>KT</th><th class="blu-be-wide">Sút</th><th class="blu-be-wide">Chuyền</th><th class="blu-be-wide">Tắc</th><th class="blu-be-wide">Thẻ</th></tr></thead><tbody>';
+                . '<div class="blu-table-envelope"><table class="blu-table blu-be-pstats"><thead><tr><th class="blu-be-team">Cầu thủ</th><th>Điểm</th><th>Phút</th><th>Bàn</th><th>KT</th><th class="blu-be-wide">Sút</th><th class="blu-be-wide">Chuyền</th><th class="blu-be-wide">Tắc</th><th class="blu-be-wide">Thẻ</th></tr></thead><tbody>';
             foreach ($rows as $p) {
                 $rating = (float) $p['rating'];
                 $tone = $rating >= 7.5 ? 'hi' : ($rating >= 6.5 ? 'mid' : ($rating > 0 ? 'lo' : ''));
-                $cards = str_repeat('<i class="blu-unit-y"></i>', (int) $p['yellow']) . str_repeat('<i class="blu-unit-r"></i>', (int) $p['red']);
+                $cards = str_repeat('<i class="blu-module-y"></i>', (int) $p['yellow']) . str_repeat('<i class="blu-module-r"></i>', (int) $p['red']);
                 $html .= sprintf(
                     '<tr><td class="blu-be-team">%s<span><b>%s</b><small>%s%s%s</small></span></td><td>%s</td><td>%d\'</td><td>%s</td><td>%s</td><td class="blu-be-wide">%d<small>/%d</small></td><td class="blu-be-wide">%d<small>/%d</small></td><td class="blu-be-wide">%d</td><td class="blu-be-wide">%s</td></tr>',
                     blu_img('players', $p['photo'] ?: $p['pid'], 'Ảnh ' . $p['name'], 28),
@@ -223,7 +223,7 @@ function blu_match_sections(array $d): array
                 . $row('Châu Á', $o['h1_ah'], $op['h1_ah'] ?? array(), array('Chủ', 'Khách'), true)
                 . $row('Tài xỉu', $o['h1_ou'], $op['h1_ou'] ?? array(), array('Tài', 'Xỉu'), true);
             $html .= '<h3 class="blu-mover-headtext">' . (!empty($o['live']) ? 'Kèo trực tiếp <small>▲▼ so với lần cập nhật trước</small>' : 'Kèo chính' . ($o['book'] ? ' <small>' . esc_html($o['book']) . ' · ▲▼ so với giá mở cửa</small>' : '')) . '</h3>'
-                . '<div class="blu-table-outer"><table class="blu-massive"><thead><tr><th>Thị trường</th><th>Kèo</th><th>Cửa trên</th><th>Hòa</th><th>Cửa dưới</th></tr></thead><tbody>'
+                . '<div class="blu-table-envelope"><table class="blu-massive"><thead><tr><th>Thị trường</th><th>Kèo</th><th>Cửa trên</th><th>Hòa</th><th>Cửa dưới</th></tr></thead><tbody>'
                 . ($full ? '<tr class="blu-be-group"><th colspan="5">Cả trận</th></tr>' . $full : '')
                 . ($half ? '<tr class="blu-be-group"><th colspan="5">Hiệp 1</th></tr>' . $half : '')
                 . '</tbody></table></div>';
@@ -234,7 +234,7 @@ function blu_match_sections(array $d): array
                 $best[$i] = max(array_map(fn ($r) => (float) ($r['mw'][$i][0] ?? 0), $d['books']));
             }
             $html .= '<h3 class="blu-mover-headtext">So sánh các nguồn giá <small>' . count($d['books']) . ' nguồn</small></h3>'
-                . '<div class="blu-table-outer"><table class="blu-massive blu-quotetable"><thead>'
+                . '<div class="blu-table-envelope"><table class="blu-massive blu-quotetable"><thead>'
                 . '<tr><th rowspan="2" class="blu-be-book">Nguồn</th><th colspan="3">1X2</th><th colspan="3">Châu Á</th><th colspan="3">Tài xỉu</th></tr>'
                 . '<tr><th>1</th><th>X</th><th>2</th><th>Kèo</th><th>Chủ</th><th>Khách</th><th>Kèo</th><th>Tài</th><th>Xỉu</th></tr></thead><tbody>';
             foreach ($d['books'] as $r) {
@@ -257,7 +257,7 @@ function blu_match_sections(array $d): array
             $cs = array_slice($cs, 0, 12);
             $was = array_column(array_filter($op['cs'] ?? array(), 'is_array'), 1, 0);
             $html .= '<h3 class="blu-mover-headtext">Tỷ số chính xác <small>' . esc_html($o['book']) . '</small></h3>'
-                . '<div class="blu-table-outer"><table class="blu-massive blu-be-cs"><tbody><tr><th scope="row">Tỷ số</th>'
+                . '<div class="blu-table-envelope"><table class="blu-massive blu-be-cs"><tbody><tr><th scope="row">Tỷ số</th>'
                 . implode('', array_map(fn ($c) => '<td><b>' . esc_html(str_replace(':', '-', $c[0])) . '</b></td>', $cs))
                 . '</tr><tr><th scope="row">Tỷ lệ</th>'
                 . implode('', array_map(fn ($c) => '<td>' . blu_odd($c[1], $was[$c[0]] ?? null) . '</td>', $cs))

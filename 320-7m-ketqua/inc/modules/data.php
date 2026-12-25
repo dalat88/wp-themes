@@ -79,7 +79,7 @@ function svkq_feed_live(): ?array {
 
 function svkq_scorers_note(array $ctx): string {
     $seen = $ctx['scorers'] ? max(array_map(static fn ($p) => (int) $p['apps'], $ctx['scorers'])) : 0;
-    $played = max(0, ...array_map(static fn ($g) => $g['rows'] ? max(array_map('intval', array_column($g['rows'], 'pl'))) : 0, array_values($ctx['standings'])));
+    $played = max(array(0, ...array_map(static fn ($g) => $g['rows'] ? max(array_map('intval', array_column($g['rows'], 'pl'))) : 0, array_values($ctx['standings']))));
     return $seen && $played > $seen + 2
         ? '<p class="m7-panel-note">' . esc_html("Nguồn mới chốt số bàn của cầu thủ sau $seen trận, các đội đã đá tới $played trận. Số bàn hiện tại có thể cao hơn.") . '</p>'
         : '';

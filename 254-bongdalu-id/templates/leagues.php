@@ -4,10 +4,10 @@ $ctx = blu_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="blu-outer">
+<div class="blu-envelope">
     <?php echo blu_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . blu_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="blu-unit"><?php echo blu_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="blu-module"><?php echo blu_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="blu-cupgrid" aria-label="Giải đấu nổi bật">
             <?php foreach (blu_featured() as $id => $f) :

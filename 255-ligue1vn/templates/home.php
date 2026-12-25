@@ -84,3 +84,7 @@ $clips = s267_clip_list('ligue ?1|psg|paris saint|marseille|monaco', 4, 'nữ|wo
     <?php endif; ?>
     <?php echo s267_posts_zone('Sổ tay người thợ', 4); ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s267-prose s267-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

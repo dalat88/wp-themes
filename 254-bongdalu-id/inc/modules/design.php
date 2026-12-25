@@ -402,7 +402,7 @@ function blu_design_page(): void
                 <aside class="blu-manage-preview" aria-label="Xem trước">
                     <div class="blu-foresight" data-preview data-radius-var="<?php echo esc_attr(BLU_CSS_VARS['radius']); ?>">
                         <div class="blu-foresight-frontline"><b><?php echo esc_html($d['logo_text']); ?><i><?php echo esc_html($d['logo_hi']); ?></i></b><span>Tỷ số</span><span class="blu-be-on">Trực tiếp</span><span>Lịch</span></div>
-                        <div class="blu-foresight-content">
+                        <div class="blu-foresight-inner">
                             <div class="blu-foresight-tile">
                                 <div class="blu-foresight-tier"><em>LIVE 67'</em><span>Arsenal</span><strong>2 - 1</strong><span>Chelsea</span></div>
                                 <div class="blu-foresight-tier"><em class="blu-be-time">21:00</em><span>Real Madrid</span><strong class="blu-be-vs">vs</strong><span>Barcelona</span></div>

@@ -4,8 +4,8 @@ $blu_q = trim(get_search_query(false));
 $blu_type = blu_search_type();
 get_header();
 ?>
-<div class="blu-outer blu-lattice">
-    <div class="blu-flow">
+<div class="blu-envelope blu-gridbox">
+    <div class="blu-listfeed">
         <?php echo blu_page_top(
             array(array('Tìm kiếm')),
             $blu_q !== '' ? 'Kết quả tìm kiếm: ' . $blu_q : 'Tìm kiếm',
@@ -21,11 +21,11 @@ get_header();
         if ($blu_q !== '') {
             echo blu_search_body($blu_q, $blu_type);
         } else {
-            echo '<section class="blu-unit">' . blu_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
+            echo '<section class="blu-module">' . blu_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
         }
         ?>
     </div>
-    <aside class="blu-column"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="blu-pillar"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

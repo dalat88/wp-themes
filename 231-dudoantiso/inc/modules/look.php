@@ -110,7 +110,7 @@ function s232_chance(array $percent, array $names): string
 function s232_came(array $scores): string
 {
     $set = array_slice($scores, 0, 8, true);
-    $top = max(1, ...array_values($set));
+    $top = max(array(1, ...array_values($set)));
     $html = '';
     foreach ($set as $score => $n) {
         $html .= '<li><svg viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="' . round(120 - 120 * $n / $top) . '" width="40" height="' . round(120 * $n / $top) . '"/></svg><b>' . esc_html((string) $score) . '</b><span>' . $n . ' trận</span></li>';

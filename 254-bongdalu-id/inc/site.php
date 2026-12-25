@@ -121,6 +121,62 @@ const BLU_SITE = array(
         'live' => 'ty-so-nhanh-bdl',
     ),
     'match_join' => 'dau',
+    'seo' => array(
+        'standings' => array(
+            'title' => 'Bảng xếp hạng và hiệu số | Bongdalu.id',
+            'desc' => 'Tính cách biệt từ tổng bàn ghi được và số bàn thua.',
+            'short' => 'Tính cách biệt từ tổng bàn ghi được và số bàn thua.',
+            'keys' => 'Bảng xếp hạng và hiệu số',
+        ),
+        'leagues' => array(
+            'title' => 'Giải đấu theo quốc gia | Bongdalu.id',
+            'desc' => 'Phân biệt trận cúp với giải trong nước của cùng đội.',
+            'short' => 'Phân biệt trận cúp với giải trong nước của cùng đội.',
+            'keys' => 'Giải đấu theo quốc gia',
+        ),
+        'results' => array(
+            'title' => 'Kết quả bóng đá theo trận | Bongdalu.id',
+            'desc' => 'Tìm trận hòa hoặc tính cách biệt của một cặp đã xong.',
+            'short' => 'Tìm trận hòa hoặc tính cách biệt của một cặp đã xong.',
+            'keys' => 'Kết quả bóng đá theo trận',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch thi đấu theo giờ | Bongdalu.id',
+            'desc' => 'Tìm đúng đối thủ khi các đội cùng thành phố ra sân.',
+            'short' => 'Tìm đúng đối thủ khi các đội cùng thành phố ra sân.',
+            'keys' => 'Lịch thi đấu theo giờ',
+        ),
+        'news' => array(
+            'title' => 'Tin tức bóng đá | Bongdalu.id',
+            'desc' => 'Tìm bài theo cặp và kiểm tra kết quả ở bảng theo ngày.',
+            'short' => 'Tìm bài theo cặp và kiểm tra kết quả ở bảng theo ngày.',
+            'keys' => 'Tin tức bóng đá',
+        ),
+        'home' => array(
+            'title' => 'Bongdalu.id và lịch bóng đá trực tuyến',
+            'desc' => 'Tra giờ, tỷ số và kết quả của các sân cùng khung giờ.',
+            'short' => 'Tra giờ, tỷ số và kết quả của các sân cùng khung giờ.',
+            'keys' => 'Bongdalu.id và lịch bóng đá trực tuyến',
+        ),
+        'odds' => array(
+            'title' => 'Tỷ lệ kèo theo cặp đấu | Bongdalu.id',
+            'desc' => 'Đọc đúng thứ tự giá 1X2 và nhóm chấp châu Á.',
+            'short' => 'Đọc đúng thứ tự giá 1X2 và nhóm chấp châu Á.',
+            'keys' => 'Tỷ lệ kèo theo cặp đấu',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số nhanh Bongdalu.id',
+            'desc' => 'Theo dõi sân còn đá và kiểm tra khi trận vừa rời bảng.',
+            'short' => 'Theo dõi sân còn đá và kiểm tra khi trận vừa rời bảng.',
+            'keys' => 'Tỷ số nhanh Bongdalu.id',
+        ),
+        'stream' => array(
+            'title' => 'Xem bóng đá theo phòng | Bongdalu.id',
+            'desc' => 'Kiểm tra tên hai đội và tình trạng trận trước khi bật tiếng.',
+            'short' => 'Kiểm tra tên hai đội và tình trạng trận trước khi bật tiếng.',
+            'keys' => 'Xem bóng đá theo phòng',
+        ),
+    ),
     'og_size' => array(
         1200,
         630,
@@ -318,5 +374,5 @@ const BLU_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '53062fad72a3',
+    'content' => 'bf1f199b26c2',
 );

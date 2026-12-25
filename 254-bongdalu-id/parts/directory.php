@@ -6,8 +6,8 @@ if (!$blu_groups) {
     return;
 }
 ?>
-<section class="blu-unit blu-countries" data-directory>
-    <header class="blu-unit-frontline">
+<section class="blu-module blu-countries" data-directory>
+    <header class="blu-module-frontline">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="blu-sievebox">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$blu_groups) {
             <input type="search" id="blu-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="blu-unit-content blu-countries-groups">
+    <div class="blu-module-inner blu-countries-groups">
         <?php foreach ($blu_groups as $g) : ?>
             <details class="blu-peoples" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo blu_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

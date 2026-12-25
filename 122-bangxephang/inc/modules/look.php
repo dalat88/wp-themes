@@ -49,8 +49,8 @@ function s286_tower(array $t): string
 
 function s286_tower_skyline(array $t): string
 {
-    $up = max(1, ...array_map('intval', array_column($t['rows'], 'gf')));
-    $down = max(1, ...array_map('intval', array_column($t['rows'], 'ga')));
+    $up = max(array(1, ...array_map('intval', array_column($t['rows'], 'gf'))));
+    $down = max(array(1, ...array_map('intval', array_column($t['rows'], 'ga'))));
     $k = 7.2;
     $ground = 30 + $k * $up;
     $wide = 1080 / count($t['rows']);
@@ -107,7 +107,7 @@ function s286_rank_table(array $group, int $league, int $max = 0, bool $wide = t
         return '';
     }
     $rows = $max ? array_slice($group['rows'], 0, $max) : $group['rows'];
-    $top = max(1, ...array_map('intval', array_column($rows, 'pl')));
+    $top = max(array(1, ...array_map('intval', array_column($rows, 'pl'))));
     $html = '';
     foreach ($rows as $r) {
         $gd = (int) $r['gd'];

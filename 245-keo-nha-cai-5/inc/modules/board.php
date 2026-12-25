@@ -3,13 +3,13 @@ defined( 'ABSPATH' ) || exit;
 
 function kni_price_row( array $m ): string {
 	return '<tr><td class="kni-tariff-time">' . kni_mk_when( $m ) . '</td><td class="kni-tariff-match">' . kni_mk_teams( $m )
-		. '</td>' . kni_mk_tds( $m, 'ah' ) . kni_mk_tds( $m, 'ou' ) . kni_mk_tds( $m, 'mw' ) . '</tr>';
+		. '</td>' . kni_mk_tds( $m, 'ou' ) . kni_mk_tds( $m, 'mw' ) . kni_mk_tds( $m, 'ah' ) . '</tr>';
 }
 
 function kni_price_table( array $rows ): string {
 	return kni_mk_table(
 		$rows,
-		kni_mk_head( array( 'Giờ', 'Trận đấu' ), array( 'ah', 'ou', 'mw' ) ),
+		kni_mk_head( array( 'Giờ', 'Trận đấu' ), array( 'ou', 'mw', 'ah' ) ),
 		'kni_price_row',
 		'',
 		11
@@ -28,7 +28,7 @@ add_filter(
 		);
 		return kni_mk_board( $date, $rest, $group, kni_mk_table(
 			array(),
-			kni_mk_head( array( 'Giờ', 'Trận đấu' ), array( 'ah', 'ou', 'mw' ) ),
+			kni_mk_head( array( 'Giờ', 'Trận đấu' ), array( 'ou', 'mw', 'ah' ) ),
 			'kni_price_row',
 			'kni-so-head',
 			11
