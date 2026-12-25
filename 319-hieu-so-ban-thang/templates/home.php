@@ -69,3 +69,7 @@ $posts = s130_posts(6);
         </section>
     <?php endif; ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s130-prose s130-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

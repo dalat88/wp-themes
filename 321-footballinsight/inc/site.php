@@ -5,8 +5,8 @@ const S240_STORE = '321-footballinsight';
 const S240_SITE = array(
     'brand' => 'FootballInsight',
     'color' => '#0b4f6c',
-    'title' => 'Phân tích bóng đá: báo cáo số liệu từng giải',
-    'desc' => 'Phân tích bóng đá bằng hình và bảng có đánh số: so bàn thắng giữa các giải, bàn ghi và bàn thủng của từng đội, đội nào đang lên hay xuống.',
+    'title' => 'FootballInsight | Biểu đồ phong độ và số liệu trận đấu',
+    'desc' => 'Đọc thay đổi điểm mỗi trận của Hull City qua chấm đặc và chấm rỗng rồi kiểm tra sáu kết quả gần đây.',
     'about' => 'Báo cáo số liệu bóng đá cập nhật theo từng vòng đấu, có hình, bảng và ghi chú cách tính.',
     'load' => array(
         'helpers',
@@ -115,7 +115,7 @@ const S240_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'd968c844562b',
+    'content' => 'ad12e54d08c1',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

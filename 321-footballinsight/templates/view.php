@@ -9,7 +9,7 @@ $post = get_post();
     <div class="s240-document-body">
         <?php echo $view['html']; ?>
     </div>
-    <?php if (!get_query_var('s240_tail') && trim($post->post_content) !== '') : ?>
-        <div class="s240-prose"><?php the_content(); ?></div>
+    <?php if ((!get_query_var('s240_tail') || in_array($view['view'], array('team', 'match', 'league', 'es-match'), true)) && trim($post->post_content) !== '') : ?>
+        <div class="s240-prose"><?php echo apply_filters('the_content', $post->post_content); ?></div>
     <?php endif; ?>
 </div>

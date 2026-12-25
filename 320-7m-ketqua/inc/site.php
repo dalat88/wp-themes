@@ -242,5 +242,5 @@ const SVKQ_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => 'fe029a47fb48',
+    'content' => 'd172f497e887',
 );

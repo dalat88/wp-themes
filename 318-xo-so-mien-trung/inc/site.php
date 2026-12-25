@@ -5,8 +5,8 @@ const S155_STORE = '318-xo-so-mien-trung';
 const S155_SITE = array(
     'brand' => 'Số Dải Cát',
     'color' => '#fdf3e1',
-    'title' => 'Số Dải Cát: kết quả xổ số miền Trung hôm nay',
-    'desc' => 'Xổ số miền Trung quay 17:15. Mỗi đài một dải kết quả đủ 18 số, kèm bản đồ các đài từ Quảng Bình vào Ninh Thuận và lên Tây Nguyên theo thứ quay.',
+    'title' => 'Kết quả xổ số miền Trung theo đài | Số Dải Cát',
+    'desc' => 'Đọc đúng ngày quay của từng đài miền Trung và kiểm tra vé có chữ số 0 ở đầu.',
     'about' => 'Số Dải Cát đi dọc miền Trung và Tây Nguyên, ghi lại kết quả từng đài theo đúng ngày mở thưởng.',
     'load' => array(
         'helpers',
@@ -86,7 +86,7 @@ const S155_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'd564999c5bcb',
+    'content' => '7c853424eee3',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

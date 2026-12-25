@@ -98,7 +98,7 @@ function s130_asset_version(string $rel): string
   'assets/css/admin.css' => '1dcab7bae5b5',
   'assets/css/base.css' => 'b99e39fc44e1',
   'assets/css/fonts.css' => '7f5d8aa32d90',
-  'assets/css/theme.css' => '560ff48e65cb',
+  'assets/css/theme.css' => 'd8f093be1f14',
   'assets/css/visits.css' => 'c6140f7f5b34',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => 'f57db8b55a55',

@@ -5,8 +5,8 @@ const S130_STORE = '319-hieu-so-ban-thang';
 const S130_SITE = array(
     'brand' => 'Cộng Trừ',
     'color' => '#1d4ed8',
-    'title' => 'Cộng Trừ: hiệu số bàn thắng của từng đội, từng giải',
-    'desc' => 'Hiệu số bàn thắng vẽ quanh một trục số: đội ghi nhiều hơn thủng vươn sang phải, đội thủng nhiều hơn lùi sang trái. Cập nhật theo tám giải đấu.',
+    'title' => 'Hiệu số bàn thắng theo giải | Cộng Trừ',
+    'desc' => 'Đọc thanh hiệu số âm dương và so vị trí theo điểm của Brighton, Arsenal cùng các đội Ngoại hạng Anh.',
     'about' => 'Cộng Trừ chỉ làm một phép tính: lấy bàn ghi trừ bàn thua, rồi đặt từng đội lên trục số để thấy ai dư, ai thiếu.',
     'load' => array(
         'helpers',
@@ -101,7 +101,7 @@ const S130_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'e9f9881be62a',
+    'content' => 'd48cf95610fc',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

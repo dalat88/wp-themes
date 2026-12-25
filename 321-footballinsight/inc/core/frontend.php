@@ -98,7 +98,7 @@ function s240_asset_version(string $rel): string
   'assets/css/admin.css' => '2eddaecb346c',
   'assets/css/base.css' => 'f844eed76262',
   'assets/css/fonts.css' => '21e1175071fd',
-  'assets/css/theme.css' => '8fef35991a9a',
+  'assets/css/theme.css' => 'a555958c7dbf',
   'assets/css/visits.css' => 'b4e87a15a060',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => 'cb32995f1db9',

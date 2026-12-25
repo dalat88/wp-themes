@@ -96,3 +96,7 @@ $goals = array_sum(array_column($leagues, 'goals'));
     <?php endif; ?>
     <?php echo s240_posts_zone('Bài phân tích', 4); ?>
 </article>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s240-prose s240-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>
