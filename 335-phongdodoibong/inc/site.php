@@ -5,8 +5,8 @@ const S289_STORE = '335-phongdodoibong';
 const S289_SITE = array(
     'brand' => 'PhongDoDoiBong',
     'color' => '#111111',
-    'title' => 'Phong độ đội bóng: sáu trận gần nhất, sân nhà, sân khách',
-    'desc' => 'Phong độ đội bóng vẽ thành đường kim đo: thắng nhảy lên, thua tụt xuống, kèm tỷ số từng trận. Xem đội nào đang lên, đội nào đang tụt ở các giải lớn.',
+    'title' => 'PhongDoDoiBong | Đường phong độ qua từng trận',
+    'desc' => 'Đọc giới hạn bốn bàn của kim, so hai trận thắng Brighton và tra tỷ số cạnh từng đỉnh.',
     'about' => 'PhongDoDoiBong vẽ kết quả từng trận thành đường kim đo để thấy đội bóng đang lên hay xuống. Tỷ số đọc từ api.383.im.',
     'load' => array(
         'helpers',
@@ -110,7 +110,7 @@ const S289_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '9e9db0af25a3',
+    'content' => '2d0357c3fffd',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

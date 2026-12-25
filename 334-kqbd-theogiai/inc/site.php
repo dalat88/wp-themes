@@ -74,10 +74,52 @@ const KZTG_SITE = array(
     'match_join' => 'dau',
     'seo' => array(
         'home' => array(
-            'title' => 'KQBD Theo Giải — Kqbd theo giải',
-            'desc' => 'Danh sách giải mở rộng để xem tỷ số. Tra cứu lịch, tỷ số và kết quả bóng đá theo giờ Việt Nam.',
-            'keys' => 'kqbd theo giải',
-            'short' => 'Danh sách giải mở rộng để xem tỷ số',
+            'title' => 'KQBD Theo Giải qua từng ngày thi đấu',
+            'desc' => 'Tách bảy trận Jamaica qua hai ngày và đếm bàn đúng nhóm 03 giờ ngày 25/12.',
+            'keys' => 'KQBD Theo Giải qua từng ngày thi đấu',
+            'short' => 'Tách bảy trận Jamaica qua hai ngày và đếm bàn đúng nhóm 03 giờ ngày 25/12.',
+        ),
+        'standings' => array(
+            'title' => 'Bảng xếp hạng mùa giải | KQBD Theo Giải',
+            'desc' => 'Đối chiếu số trận cả mùa với nhóm kết quả gần đây.',
+            'short' => 'Đối chiếu số trận cả mùa với nhóm kết quả gần đây.',
+            'keys' => 'Bảng xếp hạng mùa giải',
+        ),
+        'leagues' => array(
+            'title' => 'Tra giải bóng đá theo quốc gia | KQBD Theo Giải',
+            'desc' => 'Phân biệt kết quả ở cúp với giải vô địch trong cùng nước.',
+            'short' => 'Phân biệt kết quả ở cúp với giải vô địch trong cùng nước.',
+            'keys' => 'Tra giải bóng đá theo quốc gia',
+        ),
+        'results' => array(
+            'title' => 'Kết quả bóng đá từng ngày | KQBD Theo Giải',
+            'desc' => 'Tìm hai nhóm kết quả Jamaica có tên đội gần giống nhau.',
+            'short' => 'Tìm hai nhóm kết quả Jamaica có tên đội gần giống nhau.',
+            'keys' => 'Kết quả bóng đá từng ngày',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch bóng đá theo lượt | KQBD Theo Giải',
+            'desc' => 'Tra một vòng có giờ khai cuộc trải qua nửa đêm.',
+            'short' => 'Tra một vòng có giờ khai cuộc trải qua nửa đêm.',
+            'keys' => 'Lịch bóng đá theo lượt',
+        ),
+        'odds' => array(
+            'title' => 'Tỷ lệ kèo theo cặp đấu | KQBD Theo Giải',
+            'desc' => 'Khớp ngày đá trước khi đối chiếu với kết quả đã có.',
+            'short' => 'Khớp ngày đá trước khi đối chiếu với kết quả đã có.',
+            'keys' => 'Tỷ lệ kèo theo cặp đấu',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số nhanh theo giải | KQBD Theo Giải',
+            'desc' => 'Kiểm tra phút thi đấu trước khi tính số trận hòa.',
+            'short' => 'Kiểm tra phút thi đấu trước khi tính số trận hòa.',
+            'keys' => 'Tỷ số nhanh theo giải',
+        ),
+        'stream' => array(
+            'title' => 'Xem bóng đá theo tên giải | KQBD Theo Giải',
+            'desc' => 'Xác định đúng môn của luồng trước khi so tỷ số.',
+            'short' => 'Xác định đúng môn của luồng trước khi so tỷ số.',
+            'keys' => 'Xem bóng đá theo tên giải',
         ),
     ),
     'og_size' => array(
@@ -277,5 +319,5 @@ const KZTG_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '15d58a570cfa',
+    'content' => '4328a8f9bba3',
 );

@@ -10,4 +10,4 @@ get_header();
 <?php echo knkq_keo_board(8); ?>
 
 </div>
-<?php get_footer();
+<?php echo knkq_intro('home'); get_footer();

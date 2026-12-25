@@ -16,7 +16,7 @@ get_header();
         </div>
         <?php echo knkq_day_nav('odds', $date, $from, $to, $default); ?>
         <?php echo knkq_odds_card($date); ?>
-        <?php echo knkq_notice(); ?>
+        <?php echo knkq_notice(); echo knkq_intro('odds'); ?>
     </div>
     <aside class="knkq-colbox">
         <?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?>

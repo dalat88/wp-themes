@@ -48,4 +48,4 @@ if(!$past)echo kztg_empty('Chưa có kết quả trong hai ngày này.');
                 <?php echo kztg_filters($count); ?>
                 <div class="kztg-pane-inner kztg-sets"><?php echo kztg_match_groups(kztg_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
             </section>
-<?php endif; ?></div><?php get_footer();
+<?php endif; ?></div><?php echo kztg_intro('home'); get_footer();

@@ -59,3 +59,7 @@ $next = s289_fb_hot(6, array_map('intval', S289_SITE['top_leagues']));
     </section>
 <?php endif; ?>
 <?php echo s289_posts_zone('Sổ trực trạm', 3); ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s289-prose s289-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>
