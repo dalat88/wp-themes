@@ -97,7 +97,7 @@ function skts_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '91bf206464e2',
   'assets/css/admin.css' => '4dfc0463266c',
-  'assets/css/app.css' => 'e3d970dc477c',
+  'assets/css/app.css' => '7264a1e34b7b',
   'assets/css/auth.css' => '2df03d59c92f',
   'assets/css/fonts.css' => '3130f0867405',
   'assets/css/login.css' => '699d362fed03',

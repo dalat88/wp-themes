@@ -97,7 +97,7 @@ function gokq_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'f2090e080503',
   'assets/css/admin.css' => '6326d92aed5a',
-  'assets/css/app.css' => '1bde3d00d70c',
+  'assets/css/app.css' => 'f8932a3babe8',
   'assets/css/auth.css' => '74bebd72b250',
   'assets/css/fonts.css' => 'a7478642cc8b',
   'assets/css/login.css' => '8cacdd357df5',

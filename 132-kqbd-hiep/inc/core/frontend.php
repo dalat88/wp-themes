@@ -97,7 +97,7 @@ function kzhi_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'b8c9c1238211',
   'assets/css/admin.css' => '3892505e2399',
-  'assets/css/app.css' => 'cf773b81ffbd',
+  'assets/css/app.css' => '4ecdf2c0e94d',
   'assets/css/auth.css' => 'ab6c1b59c7c7',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => 'f22e10916324',

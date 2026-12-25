@@ -97,7 +97,7 @@ function utou_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '5e761327a444',
   'assets/css/admin.css' => '331c1e056c37',
-  'assets/css/app.css' => 'dbb2f95eea4d',
+  'assets/css/app.css' => 'c6ab4cfe5f69',
   'assets/css/auth.css' => 'da8ad5ca47c6',
   'assets/css/fonts.css' => 'b30d9c6892a0',
   'assets/css/login.css' => '127c2f3a121c',

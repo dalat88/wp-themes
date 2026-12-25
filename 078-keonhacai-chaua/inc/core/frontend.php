@@ -97,7 +97,7 @@ function knah_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '0633e22d211c',
   'assets/css/admin.css' => 'a23e700b9749',
-  'assets/css/app.css' => '3dbceb7815a6',
+  'assets/css/app.css' => '19537e3b83d8',
   'assets/css/auth.css' => '345270742b3d',
   'assets/css/fonts.css' => 'fbf8d9927bae',
   'assets/css/keo.css' => 'bcc5799767c9',

@@ -97,7 +97,7 @@ function sklv_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '84b7343ff986',
   'assets/css/admin.css' => '5035bc2b82e5',
-  'assets/css/app.css' => '7f20d4071ed6',
+  'assets/css/app.css' => 'df99937edb00',
   'assets/css/auth.css' => 'ccca39c791ea',
   'assets/css/fonts.css' => '3130f0867405',
   'assets/css/login.css' => 'e3f9f8e36344',

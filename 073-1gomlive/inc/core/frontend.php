@@ -97,7 +97,7 @@ function gml_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'e73d324de686',
   'assets/css/admin.css' => 'bd4ea2c132dc',
-  'assets/css/app.css' => 'd9d9a75df911',
+  'assets/css/app.css' => '0ee0b9854e1c',
   'assets/css/auth.css' => '07d4ccfc8855',
   'assets/css/fonts.css' => 'a3a02ec39b1d',
   'assets/css/login.css' => '97a0021a40d7',

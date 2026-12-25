@@ -97,7 +97,7 @@ function kbh_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '29e345112268',
   'assets/css/admin.css' => '386c5f08283e',
-  'assets/css/app.css' => '4fca407445f9',
+  'assets/css/app.css' => '9052942c6d8c',
   'assets/css/auth.css' => '6206f684af1c',
   'assets/css/fonts.css' => '3bc8ab0a61f0',
   'assets/css/login.css' => '63c1e5c23a51',

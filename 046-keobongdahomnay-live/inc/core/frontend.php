@@ -97,7 +97,7 @@ function kbl_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'f45dabcbe2c8',
   'assets/css/admin.css' => '346ca4e2599b',
-  'assets/css/app.css' => '3a077a15cdba',
+  'assets/css/app.css' => 'a02ff61707d8',
   'assets/css/auth.css' => '72938c050698',
   'assets/css/fonts.css' => '453f7c27b38f',
   'assets/css/login.css' => '9069d7342060',

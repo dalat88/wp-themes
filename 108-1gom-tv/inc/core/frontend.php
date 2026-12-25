@@ -97,7 +97,7 @@ function gotv_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '71033522d702',
   'assets/css/admin.css' => 'a2ffc8b091ea',
-  'assets/css/app.css' => '077a915c14e9',
+  'assets/css/app.css' => 'b32967aef4a2',
   'assets/css/auth.css' => 'e8b48920f204',
   'assets/css/fonts.css' => 'a7478642cc8b',
   'assets/css/login.css' => '08c479591f58',

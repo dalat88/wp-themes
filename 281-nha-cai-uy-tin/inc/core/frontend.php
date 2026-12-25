@@ -97,7 +97,7 @@ function nct_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'd04a89bf96ac',
   'assets/css/admin.css' => '1d347ab84382',
-  'assets/css/app.css' => 'ff23cd741985',
+  'assets/css/app.css' => 'd8750d971ab5',
   'assets/css/auth.css' => '6b124d1cac42',
   'assets/css/fonts.css' => '5d93c90eae03',
   'assets/css/login.css' => 'df0ff3c64811',

@@ -97,7 +97,7 @@ function gocu_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '8f32cd264188',
   'assets/css/admin.css' => 'c956e465333e',
-  'assets/css/app.css' => 'a1e2754d6227',
+  'assets/css/app.css' => '56f734632ced',
   'assets/css/auth.css' => 'ca08156ffa26',
   'assets/css/fonts.css' => 'a7478642cc8b',
   'assets/css/login.css' => '59cf17c5c3f8',

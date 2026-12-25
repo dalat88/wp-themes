@@ -97,7 +97,7 @@ function bzar_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '7f99081744a2',
   'assets/css/admin.css' => 'f24d0c0ce54c',
-  'assets/css/app.css' => '2678d352b267',
+  'assets/css/app.css' => '7d203b7e0d58',
   'assets/css/auth.css' => 'f7b95f3b4c11',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => '7353ee6cdfe2',

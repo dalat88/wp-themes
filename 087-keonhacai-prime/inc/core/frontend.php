@@ -97,7 +97,7 @@ function knpr_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '1a727aa9c1cc',
   'assets/css/admin.css' => '483736e4ea09',
-  'assets/css/app.css' => '102ed7471c40',
+  'assets/css/app.css' => 'bedc7b9e5a09',
   'assets/css/auth.css' => 'f422b0002677',
   'assets/css/fonts.css' => 'fbf8d9927bae',
   'assets/css/keo.css' => '8ab002cfeb2f',

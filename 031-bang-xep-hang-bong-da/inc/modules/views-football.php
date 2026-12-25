@@ -175,7 +175,7 @@ function s121_view_league(array $args, string $tail): ?array
     $more = s121_url('standings', array($id, $name));
     $rank = $more !== '' ? s121_rank_table($table['items'][0] ?? array('rows' => array(), 'name' => ''), $id, 10, false) : implode('', array_map(fn ($group) => s121_rank_table($group, $id, 0, false), $table['items']));
     return array(
-        'html' => $links . s121_state($season, '') . ($n['done'] ? s121_numbers(array(array('Mùa', $year), array('Trận đã đá', $n['done']), array('Bàn thắng', $n['goals']), array('Bàn mỗi trận', s121_number($n['goals'] / $n['done'], 2)))) : '') . s121_fb_open($season['items'])
+        'html' => $links . s121_state($season, '') . ($n['done'] ? s121_numbers(array(array('Mùa', preg_replace('/^20(?=\d\d\/)/', '', $year)), array('Trận đã đá', $n['done']), array('Bàn thắng', $n['goals']), array('Bàn mỗi trận', s121_number($n['goals'] / $n['done'], 2)))) : '') . s121_fb_open($season['items'])
             . '<div class="s121-two"><div>' . ($live ? s121_section('Đang đá', s121_by_day($live)) : '') . s121_section('Sắp tới', $next ? s121_by_day($next) : s121_none($season, 'Giải chưa có trận nào sắp diễn ra.'), s121_url('rounds', array($id, $name)), 'Từng vòng') . s121_section('Vừa xong', $done ? s121_by_day($done, true) : '') . '</div><div>'
             . s121_section('Bảng xếp hạng', $table['items'] ? $rank : s121_state($table, 'Giải này không có bảng xếp hạng.'), $more, 'Đầy đủ') . '</div></div>',
         'index' => (bool) ($season['items'] || $table['items']),

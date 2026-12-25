@@ -138,7 +138,7 @@ function s296_view_league(array $args, string $tail): ?array
     $more = s296_url('standings', array($id, $name));
     $rank = $more !== '' ? s296_rank_table($table['items'][0] ?? array('rows' => array(), 'name' => ''), $id, 10, false) : implode('', array_map(fn ($group) => s296_rank_table($group, $id, 0, false), $table['items']));
     return array(
-        'html' => $links . s296_state($season, '') . ($n['done'] ? s296_numbers(array(array('Mùa', $year), array('Trận đã đá', $n['done']), array('Bàn thắng', $n['goals']), array('Bàn mỗi trận', s296_number($n['goals'] / $n['done'], 2)))) : '') . s296_fb_open($season['items'])
+        'html' => $links . s296_state($season, '') . ($n['done'] ? s296_numbers(array(array('Mùa', preg_replace('/^20(?=\d\d\/)/', '', $year)), array('Trận đã đá', $n['done']), array('Bàn thắng', $n['goals']), array('Bàn mỗi trận', s296_number($n['goals'] / $n['done'], 2)))) : '') . s296_fb_open($season['items'])
             . '<div class="s296-two"><div>' . ($live ? s296_section('Đang đá', s296_by_day($live)) : '') . s296_section('Sắp tới', $next ? s296_by_day($next) : s296_none($season, 'Giải chưa có trận nào sắp diễn ra.'), s296_url('rounds', array($id, $name)), 'Từng vòng') . s296_section('Vừa xong', $done ? s296_by_day($done, true) : '') . '</div><div>'
             . s296_section('Bảng xếp hạng', $table['items'] ? $rank : s296_state($table, 'Giải này không có bảng xếp hạng.'), $more, 'Đầy đủ') . '</div></div>',
         'index' => (bool) ($season['items'] || $table['items']),

@@ -97,7 +97,7 @@ function skgd_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'e826c539c217',
   'assets/css/admin.css' => 'c9f7ee5ccf66',
-  'assets/css/app.css' => '82aa3e259efb',
+  'assets/css/app.css' => '66d1ca66118e',
   'assets/css/auth.css' => '7a6c18264e3d',
   'assets/css/fonts.css' => '3130f0867405',
   'assets/css/login.css' => 'c709daa4ed74',

@@ -5,8 +5,8 @@ const S229_STORE = '257-oddscompare';
 const S229_SITE = array(
     'brand' => 'OddsCompare',
     'color' => '#35246b',
-    'title' => 'So sánh tỷ lệ kèo giữa các nguồn hôm nay',
-    'desc' => 'So sánh tỷ lệ kèo của từng trận giữa nhiều nguồn giá đặt cạnh nhau. Ô cao nhất được khoanh lại, kèm giá lúc mở bảng và giá hiện tại.',
+    'title' => 'OddsCompare | Đối chiếu tỷ lệ bóng đá giữa các nguồn',
+    'desc' => 'Chọn một cặp, tìm hai giá cùng hàng và kiểm tra mức lệch trên thẻ.',
     'about' => 'OddsCompare đặt hai con số cạnh nhau để thấy chỗ lệch: nguồn này với nguồn kia, lúc mở với bây giờ. Chúng tôi không nhận cược.',
     'load' => array(
         'helpers',
@@ -109,7 +109,7 @@ const S229_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'ddf008f6cb0d',
+    'content' => 'ee2254a1cd57',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

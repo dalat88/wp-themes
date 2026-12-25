@@ -5,8 +5,8 @@ const S193_STORE = '256-du-lieu-livescore';
 const S193_SITE = array(
     'brand' => 'Luồng Tỷ Số',
     'color' => '#0b1020',
-    'title' => 'Dữ liệu livescore đi từ nguồn tới màn hình | Luồng Tỷ Số',
-    'desc' => 'Xem dữ liệu livescore chảy từ tệp nguồn qua từng trạng thái trận tới bảng tỷ số: trận đang chạy, trận vừa chốt, đường dẫn và nghĩa từng trường.',
+    'title' => 'Luồng Tỷ Số | Từ tệp bóng đá tới bảng livescore',
+    'desc' => 'Đọc bốn nhánh trạng thái trận và kiểm tra mốc cập nhật của từng tệp bóng đá.',
     'about' => 'Luồng Tỷ Số vẽ lại quãng đường của một tỷ số, từ tệp JSON tới dòng chữ bạn đọc trên màn hình.',
     'load' => array(
         'helpers',
@@ -86,7 +86,7 @@ const S193_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '64be5542caf2',
+    'content' => 'b73093121f6f',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

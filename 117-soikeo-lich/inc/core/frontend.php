@@ -97,7 +97,7 @@ function skli_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'fed56460956f',
   'assets/css/admin.css' => '7abe500a866a',
-  'assets/css/app.css' => 'c904f9ba2763',
+  'assets/css/app.css' => '314046b5b64a',
   'assets/css/auth.css' => '2b289a0d9b1d',
   'assets/css/fonts.css' => '3130f0867405',
   'assets/css/login.css' => '0d08ac1dc42f',

@@ -69,3 +69,7 @@ $top = array_map('strval', (array) ($draw['sets']['db'] ?? array()));
         <a class="s165-section-link" href="<?php echo esc_url((string) get_permalink((int) get_option('page_for_posts'))); ?>">Tất cả bài viết về Pro<?php echo s165_icon('go', 16); ?></a>
     </section>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s165-prose s165-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

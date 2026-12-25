@@ -97,7 +97,7 @@ function utgd_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '6c3b5c5af4de',
   'assets/css/admin.css' => '22b82e712207',
-  'assets/css/app.css' => '0c03bb559ab0',
+  'assets/css/app.css' => 'fe042d1141f6',
   'assets/css/auth.css' => '2374c13830b3',
   'assets/css/fonts.css' => 'b30d9c6892a0',
   'assets/css/login.css' => 'd2c48e8be882',

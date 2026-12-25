@@ -97,7 +97,7 @@ function gom_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '4ff67a9bb06c',
   'assets/css/admin.css' => '1c16ee5c9a44',
-  'assets/css/app.css' => 'cc0af6d66286',
+  'assets/css/app.css' => 'fda5d4094810',
   'assets/css/auth.css' => '089fd31e4d7e',
   'assets/css/fonts.css' => 'a7478642cc8b',
   'assets/css/login.css' => 'c807e9bd6824',

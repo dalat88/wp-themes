@@ -97,7 +97,7 @@ function lde_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'af1643a286aa',
   'assets/css/admin.css' => 'ff1db2036cab',
-  'assets/css/app.css' => '6bb119d6c886',
+  'assets/css/app.css' => '8458fd257c1c',
   'assets/css/auth.css' => '7d641b08b8c6',
   'assets/css/fonts.css' => '30f32805e43f',
   'assets/css/login.css' => 'd15884d513cb',

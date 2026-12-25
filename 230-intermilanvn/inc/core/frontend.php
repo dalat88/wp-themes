@@ -98,7 +98,7 @@ function s280_asset_version(string $rel): string
   'assets/css/admin.css' => '26cda706101e',
   'assets/css/base.css' => '7a509fcbe895',
   'assets/css/fonts.css' => '149089748fe1',
-  'assets/css/theme.css' => '8508e65449fc',
+  'assets/css/theme.css' => '32cada8fd8b1',
   'assets/css/visits.css' => '0869f89c6a66',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => 'b517448d75af',

@@ -97,7 +97,7 @@ function kzlu_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'f505a4e13f03',
   'assets/css/admin.css' => '071dce73085e',
-  'assets/css/app.css' => '30b6ee82e9e2',
+  'assets/css/app.css' => '475301826691',
   'assets/css/auth.css' => '92a9467638dc',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => 'b995276ebb39',

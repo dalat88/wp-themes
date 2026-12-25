@@ -97,7 +97,7 @@ function tll_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '7c785ab71bab',
   'assets/css/admin.css' => '1f380ce2f0e6',
-  'assets/css/app.css' => '34d56a930324',
+  'assets/css/app.css' => '30316bf43576',
   'assets/css/auth.css' => '7a15b9af0b69',
   'assets/css/fonts.css' => '29162c534cc2',
   'assets/css/login.css' => '3f6a988588e8',

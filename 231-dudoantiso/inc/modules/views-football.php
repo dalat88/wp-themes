@@ -154,7 +154,7 @@ function s232_view_league(array $args, string $tail): ?array
     $more = s232_url('standings', array($id, $name));
     $rank = $more !== '' ? s232_rank_table($table['items'][0] ?? array('rows' => array(), 'name' => ''), $id, 10, false) : implode('', array_map(fn ($group) => s232_rank_table($group, $id, 0, false), $table['items']));
     return array(
-        'html' => $links . s232_state($season, '') . ($n['done'] ? s232_numbers(array(array('Mùa', $year), array('Trận đã đá', $n['done']), array('Bàn thắng', $n['goals']), array('Bàn mỗi trận', s232_number($n['goals'] / $n['done'], 2)))) : '') . s232_fb_open($season['items'])
+        'html' => $links . s232_state($season, '') . ($n['done'] ? s232_numbers(array(array('Mùa', preg_replace('/^20(?=\d\d\/)/', '', $year)), array('Trận đã đá', $n['done']), array('Bàn thắng', $n['goals']), array('Bàn mỗi trận', s232_number($n['goals'] / $n['done'], 2)))) : '') . s232_fb_open($season['items'])
             . '<div class="s232-two"><div>' . ($live ? s232_section('Đang đá', s232_by_day($live)) : '') . s232_section('Sắp tới', $next ? s232_by_day($next) : s232_none($season, 'Giải chưa có trận nào sắp diễn ra.'), s232_url('rounds', array($id, $name)), 'Từng vòng') . s232_section('Vừa xong', $done ? s232_by_day($done, true) : '') . '</div><div>'
             . s232_section('Bảng xếp hạng', $table['items'] ? $rank : s232_state($table, 'Giải này không có bảng xếp hạng.'), $more, 'Đầy đủ') . '</div></div>',
         'index' => (bool) ($season['items'] || $table['items']),

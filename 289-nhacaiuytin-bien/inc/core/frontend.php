@@ -97,7 +97,7 @@ function utbi_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '975937bab3ad',
   'assets/css/admin.css' => '70f6c1aa8a6c',
-  'assets/css/app.css' => '7721d21d7687',
+  'assets/css/app.css' => '1eb6a9277473',
   'assets/css/auth.css' => '4185e0f90aa3',
   'assets/css/fonts.css' => 'b30d9c6892a0',
   'assets/css/login.css' => 'b5ae4df04905',

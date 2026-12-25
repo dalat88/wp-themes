@@ -192,7 +192,7 @@ function s138_view_league(array $args, string $tail): ?array
     $more = s138_url('standings', array($id, $name));
     $rank = $more !== '' ? s138_rank_table($table['items'][0] ?? array('rows' => array(), 'name' => ''), $id, 10, false) : implode('', array_map(fn ($group) => s138_rank_table($group, $id, 0, false), $table['items']));
     return array(
-        'html' => $links . s138_state($season, '') . ($n['done'] ? s138_numbers(array(array('Mùa', $year), array('Trận đã đá', $n['done']), array('Bàn thắng', $n['goals']), array('Bàn mỗi trận', s138_number($n['goals'] / $n['done'], 2)))) : '') . s138_fb_open($season['items'])
+        'html' => $links . s138_state($season, '') . ($n['done'] ? s138_numbers(array(array('Mùa', preg_replace('/^20(?=\d\d\/)/', '', $year)), array('Trận đã đá', $n['done']), array('Bàn thắng', $n['goals']), array('Bàn mỗi trận', s138_number($n['goals'] / $n['done'], 2)))) : '') . s138_fb_open($season['items'])
             . '<div class="s138-two"><div>' . ($live ? s138_section('Đang đá', s138_by_day($live)) : '') . s138_section('Sắp tới', $next ? s138_by_day($next) : s138_none($season, 'Giải chưa có trận nào sắp diễn ra.'), s138_url('rounds', array($id, $name)), 'Từng vòng') . s138_section('Vừa xong', $done ? s138_by_day($done, true) : '') . '</div><div>'
             . s138_section('Bảng xếp hạng', $table['items'] ? $rank : s138_state($table, 'Giải này không có bảng xếp hạng.'), $more, 'Đầy đủ') . '</div></div>',
         'index' => (bool) ($season['items'] || $table['items']),

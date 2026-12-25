@@ -128,7 +128,7 @@ function s194_view_league(array $args, string $tail): ?array
     $more = s194_url('standings', array($id, $name));
     $rank = $more !== '' ? s194_rank_table($table['items'][0] ?? array('rows' => array(), 'name' => ''), $id, 10, false) : implode('', array_map(fn ($group) => s194_rank_table($group, $id, 0, false), $table['items']));
     return array(
-        'html' => $links . s194_state($season, '') . ($n['done'] ? s194_numbers(array(array('Mùa', $year), array('Trận đã đá', $n['done']), array('Bàn thắng', $n['goals']), array('Bàn mỗi trận', s194_number($n['goals'] / $n['done'], 2)))) : '') . s194_fb_open($season['items'])
+        'html' => $links . s194_state($season, '') . ($n['done'] ? s194_numbers(array(array('Mùa', preg_replace('/^20(?=\d\d\/)/', '', $year)), array('Trận đã đá', $n['done']), array('Bàn thắng', $n['goals']), array('Bàn mỗi trận', s194_number($n['goals'] / $n['done'], 2)))) : '') . s194_fb_open($season['items'])
             . '<div class="s194-two"><div>' . ($live ? s194_section('Đang đá', s194_by_day($live)) : '') . s194_section('Sắp tới', $next ? s194_by_day($next) : s194_none($season, 'Giải chưa có trận nào sắp diễn ra.'), s194_url('rounds', array($id, $name)), 'Từng vòng') . s194_section('Vừa xong', $done ? s194_by_day($done, true) : '') . '</div><div>'
             . s194_section('Bảng xếp hạng', $table['items'] ? $rank : s194_state($table, 'Giải này không có bảng xếp hạng.'), $more, 'Đầy đủ') . '</div></div>',
         'index' => (bool) ($season['items'] || $table['items']),

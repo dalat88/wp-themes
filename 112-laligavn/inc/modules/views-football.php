@@ -135,7 +135,7 @@ function s264_view_league(array $args, string $tail): ?array
     $more = s264_url('standings', array($id, $name));
     $rank = $more !== '' ? s264_rank_table($table['items'][0] ?? array('rows' => array(), 'name' => ''), $id, 10, false) : implode('', array_map(fn ($group) => s264_rank_table($group, $id, 0, false), $table['items']));
     return array(
-        'html' => $links . s264_state($season, '') . ($n['done'] ? s264_numbers(array(array('Mùa', $year), array('Trận đã đá', $n['done']), array('Bàn thắng', $n['goals']), array('Bàn mỗi trận', s264_number($n['goals'] / $n['done'], 2)))) : '') . s264_fb_open($season['items'])
+        'html' => $links . s264_state($season, '') . ($n['done'] ? s264_numbers(array(array('Mùa', preg_replace('/^20(?=\d\d\/)/', '', $year)), array('Trận đã đá', $n['done']), array('Bàn thắng', $n['goals']), array('Bàn mỗi trận', s264_number($n['goals'] / $n['done'], 2)))) : '') . s264_fb_open($season['items'])
             . '<div class="s264-two"><div>' . ($live ? s264_section('Đang đá', s264_by_day($live)) : '') . s264_section('Sắp tới', $next ? s264_by_day($next) : s264_none($season, 'Giải chưa có trận nào sắp diễn ra.'), s264_url('rounds', array($id, $name)), 'Từng vòng') . s264_section('Vừa xong', $done ? s264_by_day($done, true) : '') . '</div><div>'
             . s264_section('Bảng xếp hạng', $table['items'] ? $rank : s264_state($table, 'Giải này không có bảng xếp hạng.'), $more, 'Đầy đủ') . '</div></div>',
         'index' => (bool) ($season['items'] || $table['items']),

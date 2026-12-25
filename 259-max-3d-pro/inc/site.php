@@ -5,8 +5,8 @@ const S165_STORE = '259-max-3d-pro';
 const S165_SITE = array(
     'brand' => 'Cặp Ba Số',
     'color' => '#f6f6fb',
-    'title' => 'Max 3D Pro: kết quả theo cặp hai bộ ba chữ số',
-    'desc' => 'Max 3D Pro kỳ mới nhất, viết theo từng cặp hai bộ ba chữ số như trên vé. Có giải Đặc biệt, Nhất, Nhì, Ba, số người trúng và các cặp Đặc biệt của 40 kỳ.',
+    'title' => 'Cặp Ba Số | Dò Max 3D Pro theo từng kỳ',
+    'desc' => 'Đọc từng cặp trên bảng giải, giữ số 0 đầu bộ và tra lại theo ngày quay.',
     'about' => 'Cặp Ba Số viết kết quả Max 3D Pro thành từng đôi, vì vé Pro luôn gồm hai bộ số. Chúng tôi không bán vé, không gợi ý cặp nào nên mua.',
     'load' => array(
         'helpers',
@@ -73,7 +73,7 @@ const S165_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'e62c1be626b2',
+    'content' => 'd685101ca5b7',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

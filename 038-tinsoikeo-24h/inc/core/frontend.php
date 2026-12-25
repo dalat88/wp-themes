@@ -97,7 +97,7 @@ function tsh_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '10b7fe2f84c5',
   'assets/css/admin.css' => '9ebe3e102249',
-  'assets/css/app.css' => '126d00b68384',
+  'assets/css/app.css' => 'de47388f2e23',
   'assets/css/auth.css' => '33746f44afec',
   'assets/css/fonts.css' => 'e92d530c689a',
   'assets/css/login.css' => '040144866e0c',

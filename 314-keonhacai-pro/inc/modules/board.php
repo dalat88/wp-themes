@@ -4,6 +4,9 @@ defined('ABSPATH') || exit;
 function knp_card_market(array $m, string $mk): string
 {
     $cells = knp_mk_cells($m, $mk);
+    if (!$cells && $mk === 'ah') {
+        return '';
+    }
     [$label, $sides, $line] = KNP_MK_MARKETS[$mk];
     $names = $line ? array_merge(array('Kèo'), $sides) : $sides;
     $short = fn (string $n) => $n === 'Kèo' ? '' : '<small>' . esc_html(mb_substr($n, 0, 1)) . '</small>';
@@ -13,7 +16,7 @@ function knp_card_market(array $m, string $mk): string
 function knp_deal(array $m): string
 {
     return '<article class="knp-deal"><header>' . knp_mk_when($m) . knp_mk_chance($m) . '</header>' . knp_mk_teams($m, 24)
-        . implode('', array_map(fn ($mk) => knp_card_market($m, $mk), array('ah', 'ou', 'mw'))) . '</article>';
+        . implode('', array_map(fn ($mk) => knp_card_market($m, $mk), array('ou', 'mw', 'ah'))) . '</article>';
 }
 
 function knp_deals(array $league, array $matches): string

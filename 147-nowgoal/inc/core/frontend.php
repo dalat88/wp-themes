@@ -97,7 +97,7 @@ function nwg_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '27952e8f7708',
   'assets/css/admin.css' => 'ee2bb5315937',
-  'assets/css/app.css' => 'e4838a123ff0',
+  'assets/css/app.css' => 'c9ac1d8d84d8',
   'assets/css/auth.css' => '0c84d3dc4bc0',
   'assets/css/fonts.css' => 'a7478642cc8b',
   'assets/css/login.css' => 'f601e8adcb9b',
