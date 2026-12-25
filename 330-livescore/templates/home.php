@@ -45,3 +45,7 @@ $n = s101_event_counts($day['items']);
         <?php echo s101_section('Đọc bảng tỷ số cho đúng', s101_post_grid($reads), (string) get_permalink((int) get_option('page_for_posts')), 'Mọi bài'); ?>
     </div>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s101-prose s101-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

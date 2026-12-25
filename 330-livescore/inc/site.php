@@ -5,8 +5,8 @@ const S101_STORE = '330-livescore';
 const S101_SITE = array(
     'brand' => 'Nhịp Sân',
     'color' => '#0b1512',
-    'title' => 'Livescore bóng đá: tỷ số từng phút | Nhịp Sân',
-    'desc' => 'Nhịp Sân gom tỷ số các trận đang đá, lịch hôm nay, kết quả và bảng xếp hạng trên một màn hình, tự làm mới theo giờ Việt Nam.',
+    'title' => 'Nhịp Sân | Livescore bóng đá theo phút',
+    'desc' => 'Theo dõi một trận chuyển từ lịch chờ sang bảng đang đá, đọc phút và tỷ số trước khi có bàn.',
     'about' => 'Bảng livescore xếp theo giải, làm mới liên tục khi bóng còn lăn.',
     'load' => array(
         'helpers',
@@ -89,7 +89,7 @@ const S101_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '20c5270498d1',
+    'content' => '041da5e6acf6',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

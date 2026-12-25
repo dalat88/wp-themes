@@ -22,4 +22,4 @@ get_header();
 <?php endforeach; ?>
 <?php echo $rows?utli_card('Bảng tỷ lệ trong 48 giờ tới',utli_mk_table(array_slice($rows,0,12),utli_price_head(),'utli_price_row'),utli_url('odds')):utli_empty('Chưa có tỷ lệ trước trận.'); ?>
 </div>
-<?php get_footer();
+<?php echo utli_intro('home'); get_footer();

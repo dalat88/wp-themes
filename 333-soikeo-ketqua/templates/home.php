@@ -25,4 +25,4 @@ usort($past,fn($a,$b)=>$b['ts']<=>$a['ts']);
 <section class="skkq-slab skkq-matchboard"><header class="skkq-slab-masthead"><h2>Bảng giá trước trận · 48 giờ tới</h2><a href="<?php echo esc_url(skkq_url('odds')); ?>">Xem theo ngày →</a></header>
 <?php echo $rows?skkq_price_table(array_slice($rows,0,12)):skkq_empty('Chưa có tỷ lệ trước trận.'); ?></section>
 </div>
-<?php get_footer();
+<?php echo skkq_intro('home'); get_footer();

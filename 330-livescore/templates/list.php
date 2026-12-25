@@ -9,6 +9,9 @@ $lead = is_search() ? $wp_query->found_posts . ' bài khớp từ khoá.' : ($te
 <div class="s101-container s101-folio s101-folio-list">
     <?php echo s101_page_head($title, $lead, is_search() ? s101_search_form() : ''); ?>
     <?php echo s101_cat_nav($term ? $term->slug : ''); ?>
+    <?php if (is_home() && !is_paged() && ($copy = get_post_field('post_content', (int) get_option('page_for_posts')))) : ?>
+        <div class="s101-prose"><?php echo apply_filters('the_content', $copy); ?></div>
+    <?php endif; ?>
     <?php if (have_posts()) : ?>
         <?php echo s101_post_grid(array_map('s101_post_item', $wp_query->posts)); ?>
         <?php echo s101_pages_links(); ?>

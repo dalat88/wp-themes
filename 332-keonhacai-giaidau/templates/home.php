@@ -13,4 +13,4 @@ get_header();
 <?php echo kngd_league_odds()?:kngd_keo_board(); ?>
 
 </div>
-<?php get_footer();
+<?php echo kngd_intro('home'); get_footer();

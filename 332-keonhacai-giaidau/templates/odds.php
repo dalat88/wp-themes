@@ -16,7 +16,7 @@ get_header();
         </div>
         <?php echo kngd_day_nav('odds', $date, $from, $to, $default); ?>
         <?php echo kngd_odds_card($date); ?>
-        <?php echo kngd_notice(); ?>
+        <?php echo kngd_notice(); echo kngd_intro('odds'); ?>
     </div>
     <aside class="kngd-stackcol">
         <?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?>
