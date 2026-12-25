@@ -5,8 +5,8 @@ const S194_STORE = '280-du-lieu-giai-dau';
 const S194_SITE = array(
     'brand' => 'Danh Bạ Giải',
     'color' => '#fab005',
-    'title' => 'Dữ liệu giải đấu bóng đá xếp theo vần | Danh Bạ Giải',
-    'desc' => 'Tra dữ liệu giải đấu bóng đá như tra danh bạ: chọn chữ cái, chọn nước, mở giải để xem mã giải, lịch, bảng điểm, chân sút và số liệu cả mùa.',
+    'title' => 'Danh Bạ Giải | Tra mã giải bóng đá theo vần',
+    'desc' => 'Phân biệt sổ đầy đủ và danh sách có trận trong ngày.',
     'about' => 'Danh Bạ Giải xếp mọi giải có trong nguồn theo quốc gia và chữ cái đầu, mỗi giải một dòng, một mã.',
     'load' => array(
         'helpers',
@@ -100,7 +100,7 @@ const S194_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '7bba4251c563',
+    'content' => 'e16b48e45c00',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

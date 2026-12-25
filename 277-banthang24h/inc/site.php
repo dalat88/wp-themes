@@ -5,8 +5,8 @@ const S246_STORE = '277-banthang24h';
 const S246_SITE = array(
     'brand' => 'BanThang24h',
     'color' => '#0353a4',
-    'title' => 'Bàn thắng đẹp: video bàn thắng hôm nay, ai ghi phút mấy',
-    'desc' => 'Bàn thắng đẹp và video bàn thắng hôm nay treo trên một tấm lưới: chọn quả bóng để xem clip, dò vạch phút để biết ai vừa ghi bàn.',
+    'title' => 'BanThang24h | Chọn bàn thắng đẹp trên lưới video',
+    'desc' => 'Tìm clip theo thời lượng và tra trận có hai người cùng lập cú đúp.',
     'about' => 'BanThang24h chỉ quan tâm tới khoảnh khắc bóng chạm lưới: ai sút, phút bao nhiêu, có clip hay không.',
     'load' => array(
         'helpers',
@@ -117,7 +117,7 @@ const S246_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'e9b4170c3540',
+    'content' => 'd2b405b285be',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

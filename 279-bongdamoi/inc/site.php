@@ -5,8 +5,8 @@ const S252_STORE = '279-bongdamoi';
 const S252_SITE = array(
     'brand' => 'BongDaMoi',
     'color' => '#f6f8fc',
-    'title' => 'Bóng đá mới nhất, hộp tin kết quả và video',
-    'desc' => 'Bóng đá mới nhất xếp như hộp thư: tin từ trận vừa xong ở bên trái, tỷ số và chi tiết ở bên phải. Có video kênh chính chủ và lịch sắp đá, giờ Việt Nam.',
+    'title' => 'BongDaMoi | Bản tin theo giờ đăng và trận theo ngày',
+    'desc' => 'Tìm video tối qua và những trận nhiều bàn sau nửa đêm.',
     'about' => 'BongDaMoi xếp tin bóng đá theo giờ, trận mới nhất nằm trên cùng. Tin lấy từ tỷ số đã chốt và video của kênh chính chủ.',
     'load' => array(
         'helpers',
@@ -111,7 +111,7 @@ const S252_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '98cbd66d3f13',
+    'content' => 'b09c31470220',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

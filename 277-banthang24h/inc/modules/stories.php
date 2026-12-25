@@ -59,5 +59,5 @@ function s246_story(array $s, string $class = ''): string
 {
     $e = $s['event'];
     $title = $e['url'] !== '' ? '<a href="' . esc_url($e['url']) . '">' . esc_html($s['title']) . '</a>' : esc_html($s['title']);
-    return '<article class="s246-reading' . ($class !== '' ? ' ' . esc_attr($class) : '') . '"><p class="s246-reading-kind"><span>' . esc_html($s['kind']) . '</span><time datetime="' . esc_attr(s246_time('c', $e['ts'])) . '">' . s246_time('H:i d/m', $e['ts']) . '</time></p><h3 class="s246-reading-title">' . $title . '</h3><p class="s246-reading-text">' . esc_html($s['text']) . '</p><p class="s246-reading-teams">' . s246_logo($e['home'], 28) . '<b>' . esc_html(s246_event_score($e)) . '</b>' . s246_logo($e['away'], 28) . '</p></article>';
+    return '<article class="s246-longread' . ($class !== '' ? ' ' . esc_attr($class) : '') . '"><p class="s246-longread-kind"><span>' . esc_html($s['kind']) . '</span><time datetime="' . esc_attr(s246_time('c', $e['ts'])) . '">' . s246_time('H:i d/m', $e['ts']) . '</time></p><h3 class="s246-longread-title">' . $title . '</h3><p class="s246-longread-text">' . esc_html($s['text']) . '</p><p class="s246-longread-teams">' . s246_logo($e['home'], 28) . '<b>' . esc_html(s246_event_score($e)) . '</b>' . s246_logo($e['away'], 28) . '</p></article>';
 }

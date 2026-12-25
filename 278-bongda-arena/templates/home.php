@@ -45,4 +45,4 @@ $scope=bzar_date_label($today);
                 <?php echo bzar_filters($count); ?>
                 <div class="bzar-pane-bulk bzar-sets"><?php echo bzar_match_groups(bzar_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
             </section>
-<?php endif; ?></div><?php get_footer();
+<?php endif; ?></div><?php echo bzar_intro('home'); get_footer();

@@ -28,3 +28,7 @@ $total = s246_fb_totals($days['items']);
     <?php echo s246_section('Những trận nhiều bàn', $days['rich'] ? '<div class="s246-assembly-list">' . implode('', array_map('s246_ui_event', $days['rich'])) . '</div>' : '', s246_url('records'), 'Kỷ lục mùa giải'); ?>
     <?php echo s246_posts_zone('Quanh khung thành', 4); ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s246-prose s246-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

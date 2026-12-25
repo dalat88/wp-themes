@@ -48,3 +48,7 @@ $tables = array_filter(array_map('s252_fb_table', array(39, 340)), fn ($t) => $t
     </div>
 </div>
 <?php echo s252_posts_zone('Thư của ban biên tập', 4); ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s252-prose s252-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

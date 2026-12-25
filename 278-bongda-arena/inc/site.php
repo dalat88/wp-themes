@@ -74,10 +74,52 @@ const BZAR_SITE = array(
     'match_join' => 'dau',
     'seo' => array(
         'home' => array(
-            'title' => 'Bóng Đá Arena — Bóng đá nổi bật',
-            'desc' => 'Trận tâm điểm và bốn cặp đấu kế tiếp. Tra cứu lịch, tỷ số và kết quả bóng đá theo giờ Việt Nam.',
-            'keys' => 'bóng đá nổi bật',
-            'short' => 'Trận tâm điểm và bốn cặp đấu kế tiếp',
+            'title' => 'Bóng Đá Arena và các sân nổi bật',
+            'desc' => 'Từ hai trận ở Ai Cập tới ba sân tại Jamaica trong buổi sáng.',
+            'keys' => 'Bóng Đá Arena và các sân nổi bật',
+            'short' => 'Từ hai trận ở Ai Cập tới ba sân tại Jamaica trong buổi sáng.',
+        ),
+        'standings' => array(
+            'title' => 'Bảng điểm và hiệu số sau trận | Bóng Đá Arena',
+            'desc' => 'So tác động của chiến thắng một bàn với ba bàn.',
+            'short' => 'So tác động của chiến thắng một bàn với ba bàn.',
+            'keys' => 'Bảng điểm và hiệu số sau trận',
+        ),
+        'leagues' => array(
+            'title' => 'Chọn giải của trận nổi bật | Bóng Đá Arena',
+            'desc' => 'Tìm đúng hạng đấu qua quốc gia và đối thủ.',
+            'short' => 'Tìm đúng hạng đấu qua quốc gia và đối thủ.',
+            'keys' => 'Chọn giải của trận nổi bật',
+        ),
+        'results' => array(
+            'title' => 'Đọc kết quả theo phía đội thắng | Bóng Đá Arena',
+            'desc' => 'Phân biệt hai trận một bàn khi cuộn qua nhiều sân.',
+            'short' => 'Phân biệt hai trận một bàn khi cuộn qua nhiều sân.',
+            'keys' => 'Đọc kết quả theo phía đội thắng',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch bóng đá còn lại trong ngày | Bóng Đá Arena',
+            'desc' => 'Chọn nhóm sắp đá để bỏ qua các trận từ rạng sáng.',
+            'short' => 'Chọn nhóm sắp đá để bỏ qua các trận từ rạng sáng.',
+            'keys' => 'Lịch bóng đá còn lại trong ngày',
+        ),
+        'odds' => array(
+            'title' => 'Ba vị trí của hàng 1X2 | Bóng Đá Arena',
+            'desc' => 'Nhìn lại kết quả hòa 2–2 qua vị trí ở giữa.',
+            'short' => 'Nhìn lại kết quả hòa 2–2 qua vị trí ở giữa.',
+            'keys' => 'Ba vị trí của hàng 1X2',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số nhanh và giờ hẹn | Bóng Đá Arena',
+            'desc' => 'Phân biệt giờ khai cuộc của Eastern với trận đã kết thúc.',
+            'short' => 'Phân biệt giờ khai cuộc của Eastern với trận đã kết thúc.',
+            'keys' => 'Tỷ số nhanh và giờ hẹn',
+        ),
+        'stream' => array(
+            'title' => 'Phòng trực tiếp theo môn | Bóng Đá Arena',
+            'desc' => 'Kiểm tra cặp đội khi khung mở bóng rổ Hàn Quốc.',
+            'short' => 'Kiểm tra cặp đội khi khung mở bóng rổ Hàn Quốc.',
+            'keys' => 'Phòng trực tiếp theo môn',
         ),
     ),
     'og_size' => array(
@@ -277,5 +319,5 @@ const BZAR_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => 'f326bb38e0c4',
+    'content' => '02d84ae61809',
 );

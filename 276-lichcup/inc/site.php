@@ -5,8 +5,8 @@ const S215_STORE = '276-lichcup';
 const S215_SITE = array(
     'brand' => 'LichCup',
     'color' => '#0c1f3f',
-    'title' => 'Lịch thi đấu cúp C1, C2, C3 và nhánh đấu | LichCup',
-    'desc' => 'Lịch thi đấu cúp C1 theo từng lượt, giờ Việt Nam, kèm nhánh đấu ghép theo thứ hạng hiện tại. Có lịch Europa League và Conference League.',
+    'title' => 'LichCup | Lịch C1, C2, C3 và nhánh theo thứ hạng',
+    'desc' => 'Phân biệt phương án ghép vị trí 16–17 với trận đã được xếp giờ.',
     'about' => 'LichCup theo ba cúp châu Âu: Champions League, Europa League và Conference League, từ vòng phân hạng tới trận chung kết.',
     'load' => array(
         'helpers',
@@ -118,7 +118,7 @@ const S215_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'b3b3e2cf6e40',
+    'content' => 'bd2c2e644b48',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',
