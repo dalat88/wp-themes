@@ -148,6 +148,22 @@ function ckar_ld( $node = null ) {
 }
 add_action( 'wp_footer', function () {
 	$nodes = ckar_ld();
+	if ( is_front_page() && ! defined( 'RANK_MATH_VERSION' ) && ! defined( 'WPSEO_VERSION' ) && ! defined( 'AIOSEO_VERSION' ) ) {
+		$url     = home_url( '/' );
+		$nodes[] = [
+			'@type'      => 'WebSite',
+			'@id'        => $url . '#website',
+			'name'       => ckar_brand(),
+			'url'        => $url,
+			'inLanguage' => get_bloginfo( 'language' ),
+		];
+		$nodes[] = [
+			'@type'    => 'WebPage',
+			'name'     => wp_get_document_title(),
+			'url'      => $url,
+			'isPartOf' => [ '@id' => $url . '#website' ],
+		];
+	}
 	if ( defined( 'RANK_MATH_VERSION' ) ) {
 		$nodes = array_values( array_filter( $nodes, fn ( $n ) => 'BreadcrumbList' !== ( $n['@type'] ?? '' ) ) );
 	}

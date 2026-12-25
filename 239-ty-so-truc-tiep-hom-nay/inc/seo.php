@@ -77,7 +77,14 @@ remove_action('wp_head', 'rel_canonical');
 add_filter('wp_robots', function (array $robots): array {
     if (!s104_seo()['index']) {
         unset($robots['max-image-preview']);
-        return array('noindex' => true, 'follow' => true) + $robots;
+        unset($robots['index']);
+        $robots['noindex'] = true;
+        if (empty($robots['nofollow'])) {
+            $robots['follow'] = true;
+        } else {
+            unset($robots['follow']);
+        }
+        return $robots;
     }
     return $robots;
 }, 20);

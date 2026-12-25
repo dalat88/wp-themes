@@ -155,6 +155,22 @@ function ckbx_ld( $node = null ) {
 }
 add_action( 'wp_footer', function () {
 	$nodes = ckbx_ld();
+	if ( is_front_page() && ! defined( 'RANK_MATH_VERSION' ) && ! defined( 'WPSEO_VERSION' ) && ! defined( 'AIOSEO_VERSION' ) ) {
+		$url     = home_url( '/' );
+		$nodes[] = [
+			'@type'      => 'WebSite',
+			'@id'        => $url . '#website',
+			'name'       => ckbx_brand(),
+			'url'        => $url,
+			'inLanguage' => get_bloginfo( 'language' ),
+		];
+		$nodes[] = [
+			'@type'    => 'WebPage',
+			'name'     => wp_get_document_title(),
+			'url'      => $url,
+			'isPartOf' => [ '@id' => $url . '#website' ],
+		];
+	}
 	if ( defined( 'RANK_MATH_VERSION' ) ) {
 		$nodes = array_values( array_filter( $nodes, fn ( $n ) => 'BreadcrumbList' !== ( $n['@type'] ?? '' ) ) );
 	}

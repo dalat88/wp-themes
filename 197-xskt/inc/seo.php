@@ -42,6 +42,13 @@ function skt_document_title(): string {
 }
 
 function skt_robots( array $robots ): array {
+	if ( ! get_option( 'blog_public' ) ) {
+		return array( 'noindex' => true, 'nofollow' => true );
+	}
+	if ( ! empty( $robots['noindex'] ) ) {
+		unset( $robots['index'] );
+		return $robots;
+	}
 	if ( (bool) skt_seo( 'noindex', false ) || is_404() ) {
 		return array(
 			'noindex' => true,
@@ -189,7 +196,33 @@ add_action(
 add_action(
 	'wp_head',
 	static function (): void {
-		if ( ! skt_is_news() || defined( 'RANK_MATH_VERSION' ) || defined( 'WPSEO_VERSION' ) ) {
+		if ( defined( 'RANK_MATH_VERSION' ) || defined( 'WPSEO_VERSION' ) || defined( 'AIOSEO_VERSION' ) ) {
+			return;
+		}
+		// Ordinary WordPress pages already have a canonical link and a description.
+		if ( is_page() && ! skt_is_news() && ! has_action( 'wp_head', 'skt_print_head' ) && ! is_404() ) {
+			$title = wp_get_document_title();
+			$url   = get_permalink( get_queried_object_id() );
+			$desc  = skt_trim( wp_strip_all_tags( get_the_excerpt( get_queried_object_id() ) ), 165 );
+			if ( ! $url || post_password_required() ) {
+				return;
+			}
+			foreach ( array(
+				'og:type'        => 'website',
+				'og:site_name'   => get_bloginfo( 'name' ),
+				'og:title'       => $title,
+				'og:url'         => $url,
+				'og:description' => $desc,
+			) as $key => $value ) {
+				if ( '' !== $value ) {
+					printf( '<meta property="%s" content="%s">' . "\n", $key, esc_attr( $value ) );
+				}
+			}
+			skt_share_tags( $title, $desc );
+			skt_public_page_schema( 'WebPage', $title, $url );
+			return;
+		}
+		if ( ! skt_is_news() ) {
 			return;
 		}
 		$post  = is_singular() ? get_queried_object() : null;
@@ -215,6 +248,7 @@ add_action(
 		skt_share_tags( $title, $desc );
 		if ( ! $post ) {
 			if ( '' !== $url ) {
+				skt_public_page_schema( 'CollectionPage', $title, $url );
 				echo '<link rel="canonical" href="' . esc_url( $url ) . '">' . "\n";
 			}
 			return;
@@ -252,3 +286,14 @@ add_action(
 	},
 	2
 );
+
+function skt_public_page_schema( string $type, string $title, string $url ): void {
+	$node = array(
+		'@context'   => 'https://schema.org',
+		'@type'      => $type,
+		'name'       => $title,
+		'url'        => $url,
+		'inLanguage' => get_bloginfo( 'language' ),
+	);
+	echo '<script type="application/ld+json">' . wp_json_encode( $node, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . '</script>' . "\n";
+}

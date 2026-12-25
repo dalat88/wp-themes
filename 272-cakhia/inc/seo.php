@@ -155,6 +155,26 @@ function ck_ld( $node = null ) {
 }
 add_action( 'wp_footer', function () {
 	$nodes = ck_ld();
+	if ( ! defined( 'RANK_MATH_VERSION' ) && ! defined( 'WPSEO_VERSION' ) && ! defined( 'AIOSEO_VERSION' ) ) {
+		if ( is_front_page() ) {
+			$nodes[] = [
+				'@type'      => 'WebSite',
+				'url'        => home_url( '/' ),
+				'name'       => ck_brand(),
+				'inLanguage' => get_bloginfo( 'language' ),
+			];
+		} elseif ( is_category() ) {
+			$url = is_paged() ? get_pagenum_link( get_query_var( 'paged' ), false ) : get_category_link( get_queried_object_id() );
+			if ( $url && ! is_wp_error( $url ) ) {
+				$nodes[] = [
+					'@type'      => 'CollectionPage',
+					'name'       => wp_get_document_title(),
+					'url'        => $url,
+					'inLanguage' => get_bloginfo( 'language' ),
+				];
+			}
+		}
+	}
 	if ( defined( 'RANK_MATH_VERSION' ) ) {
 		$nodes = array_values( array_filter( $nodes, fn ( $n ) => 'BreadcrumbList' !== ( $n['@type'] ?? '' ) ) );
 	}
