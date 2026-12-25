@@ -22,7 +22,7 @@ $players = function (array $rows, string $sort = 'goals', int $limit = 0): strin
     if (!$rows) {
         return knc_empty('Chưa có dữ liệu.');
     }
-    $html = '<div class="knc-sheet-holder"><table class="knc-sheet"><thead><tr><th>#</th><th class="knc-may-team">Cầu thủ</th>'
+    $html = '<div class="knc-sheet-shellbox"><table class="knc-sheet"><thead><tr><th>#</th><th class="knc-may-team">Cầu thủ</th>'
         . '<th>Trận</th><th class="knc-may-wide">Phút</th><th>Bàn</th><th>KT</th><th class="knc-may-wide">B+KT</th><th class="knc-may-wide">Phút/bàn</th></tr></thead><tbody>';
     foreach ($rows as $i => $p) {
         $goals = (int) $p['goals'];
@@ -62,8 +62,8 @@ $leaders = function (array $rows, string $key, string $unit): string {
 
 get_header();
 ?>
-<div class="knc-holder knc-mosaic">
-    <div class="knc-roll">
+<div class="knc-shellbox knc-mesh">
+    <div class="knc-flow">
         <?php echo knc_breadcrumbs(array(array('Giải đấu', knc_url('leagues')), array($league['name']))); ?>
         <header class="knc-front">
             <?php echo knc_img('leagues', $league['logo'], 'Logo ' . $league['name'], 72, array('eager' => true)); ?>
@@ -109,7 +109,7 @@ get_header();
         ?>
 
         <?php if (is_wp_error($season)) : ?>
-            <section class="knc-bay"><?php echo knc_empty($season->get_error_message()); ?></section>
+            <section class="knc-compartment"><?php echo knc_empty($season->get_error_message()); ?></section>
         <?php else :
             $fixtures = $season['fixtures'];
             $upcoming = array_values(array_filter($fixtures, fn ($m) => in_array(knc_state($m), array('ns', 'live', 'ht'), true)));
@@ -155,7 +155,7 @@ get_header();
             }
 
             echo $open('bang-xep-hang');
-            echo '<section class="knc-bay"><header class="knc-bay-crown"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="knc-bay-middle">'
+            echo '<section class="knc-compartment"><header class="knc-compartment-crown"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="knc-compartment-content">'
                 . ($season['standings'] ? knc_tables($season['standings']) : knc_empty('Chưa có bảng xếp hạng.')) . '</div></section>';
             echo '</div>';
 
@@ -172,31 +172,31 @@ get_header();
                 echo knc_card('Nhiều bàn thắng nhất', $list($stats['highest'], 'Chưa có dữ liệu.'));
                 echo '</div>';
                 $few = count($stats['home']) > 100 ? array('limit' => 50) : array();
-                echo '<section class="knc-bay" data-tabs><header class="knc-bay-crown"><h2>Thành tích sân nhà / sân khách</h2></header>'
+                echo '<section class="knc-compartment" data-tabs><header class="knc-compartment-crown"><h2>Thành tích sân nhà / sân khách</h2></header>'
                     . '<div class="knc-tabkit" role="tablist" aria-label="Sân"><button type="button" role="tab" id="knc-tab-home" aria-controls="knc-bxh-home" aria-selected="true">Sân nhà</button>'
                     . '<button type="button" role="tab" id="knc-tab-away" aria-controls="knc-bxh-away" aria-selected="false" tabindex="-1">Sân khách</button></div>'
-                    . '<div class="knc-bay-middle" role="tabpanel" id="knc-bxh-home" aria-labelledby="knc-tab-home">' . knc_table($stats['home'], $few) . '</div>'
-                    . '<div class="knc-bay-middle" role="tabpanel" id="knc-bxh-away" aria-labelledby="knc-tab-away" hidden>' . knc_table($stats['away'], $few) . '</div></section>';
+                    . '<div class="knc-compartment-content" role="tabpanel" id="knc-bxh-home" aria-labelledby="knc-tab-home">' . knc_table($stats['home'], $few) . '</div>'
+                    . '<div class="knc-compartment-content" role="tabpanel" id="knc-bxh-away" aria-labelledby="knc-tab-away" hidden>' . knc_table($stats['away'], $few) . '</div></section>';
             } else {
                 echo knc_card('Thống kê mùa giải', knc_empty('Chưa có trận đấu nào kết thúc.'));
             }
             echo '</div>';
 
             echo $open('vua-pha-luoi');
-            echo '<section class="knc-bay" data-tabs><header class="knc-bay-crown"><h2>Thống kê cầu thủ</h2></header>' . knc_scorers_note($season['scorers'], $season['standings'])
+            echo '<section class="knc-compartment" data-tabs><header class="knc-compartment-crown"><h2>Thống kê cầu thủ</h2></header>' . knc_scorers_note($season['scorers'], $season['standings'])
                 . '<div class="knc-tabkit" role="tablist" aria-label="Xếp hạng cầu thủ">'
                 . '<button type="button" role="tab" id="knc-tab-goals" aria-controls="knc-players-goals" aria-selected="true">Vua phá lưới</button>'
                 . '<button type="button" role="tab" id="knc-tab-assists" aria-controls="knc-players-assists" aria-selected="false" tabindex="-1">Kiến tạo</button>'
                 . '<button type="button" role="tab" id="knc-tab-ga" aria-controls="knc-players-ga" aria-selected="false" tabindex="-1">Bàn + kiến tạo</button></div>'
-                . '<div class="knc-bay-middle" role="tabpanel" id="knc-players-goals" aria-labelledby="knc-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
-                . '<div class="knc-bay-middle" role="tabpanel" id="knc-players-assists" aria-labelledby="knc-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
-                . '<div class="knc-bay-middle" role="tabpanel" id="knc-players-ga" aria-labelledby="knc-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
+                . '<div class="knc-compartment-content" role="tabpanel" id="knc-players-goals" aria-labelledby="knc-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
+                . '<div class="knc-compartment-content" role="tabpanel" id="knc-players-assists" aria-labelledby="knc-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
+                . '<div class="knc-compartment-content" role="tabpanel" id="knc-players-ga" aria-labelledby="knc-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
             echo '</div>';
 
             echo '</div>';
         endif; ?>
     </div>
-    <aside class="knc-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="knc-stackcol"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

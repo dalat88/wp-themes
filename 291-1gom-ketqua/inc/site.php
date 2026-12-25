@@ -52,10 +52,76 @@ const GOKQ_SITE = array(
     ),
     'seo' => array(
         'home' => array(
-            'title' => '1GOM Kết Quả – Kết quả 1GOM',
-            'desc' => 'Thẻ tỷ số cuối trận và kết quả theo giải. Bóng đá, xổ số, esports và lịch trực tiếp.',
-            'short' => 'Thẻ tỷ số cuối trận và kết quả theo giải',
-            'keys' => 'Kết quả 1GOM',
+            'title' => 'Kết quả bóng đá theo giải tại 1GOM | 1GOM Kết Quả',
+            'desc' => 'Đọc tỷ số lúc nghỉ và khi hết trận trên cùng một hàng, tìm lại ngày thi đấu trước.',
+            'short' => 'Đọc tỷ số lúc nghỉ và khi hết trận trên cùng một hàng, tìm lại ngày thi đấu trước.',
+            'keys' => 'Kết quả bóng đá theo giải tại 1GOM',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số 1GOM khi trận chưa kết thúc | 1GOM Kết Quả',
+            'desc' => 'Phân biệt đội đang dẫn lúc nghỉ và đội đã giành chiến thắng.',
+            'short' => 'Phân biệt đội đang dẫn lúc nghỉ và đội đã giành chiến thắng.',
+            'keys' => 'Tỷ số 1GOM khi trận chưa kết thúc',
+        ),
+        'stream' => array(
+            'title' => 'Xem trực tiếp 1GOM theo sự kiện | 1GOM Kết Quả',
+            'desc' => 'Kiểm tra môn đang phát để chọn đúng bảng tra kết quả.',
+            'short' => 'Kiểm tra môn đang phát để chọn đúng bảng tra kết quả.',
+            'keys' => 'Xem trực tiếp 1GOM theo sự kiện',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch thi đấu theo lượt | 1GOM Kết Quả',
+            'desc' => 'Dò trận kế tiếp của đội vừa đá xong bằng tên giải và ngày.',
+            'short' => 'Dò trận kế tiếp của đội vừa đá xong bằng tên giải và ngày.',
+            'keys' => 'Lịch thi đấu theo lượt',
+        ),
+        'results' => array(
+            'title' => 'Kết quả bóng đá và cách biệt | 1GOM Kết Quả',
+            'desc' => 'So hai trận giải Jamaica cùng cách biệt một bàn nhưng khác hẳn tổng bàn.',
+            'short' => 'So hai trận giải Jamaica cùng cách biệt một bàn nhưng khác hẳn tổng bàn.',
+            'keys' => 'Kết quả bóng đá và cách biệt',
+        ),
+        'odds' => array(
+            'title' => 'Tỷ lệ theo thứ tự đội | 1GOM Kết Quả',
+            'desc' => 'Tìm lại cột giá đội khách sau khi đã biết kết quả.',
+            'short' => 'Tìm lại cột giá đội khách sau khi đã biết kết quả.',
+            'keys' => 'Tỷ lệ theo thứ tự đội',
+        ),
+        'standings' => array(
+            'title' => 'Bảng điểm sau một trận hòa | 1GOM Kết Quả',
+            'desc' => 'Kiểm tra số trận và hai cột bàn khi hiệu số giữ nguyên.',
+            'short' => 'Kiểm tra số trận và hai cột bàn khi hiệu số giữ nguyên.',
+            'keys' => 'Bảng điểm sau một trận hòa',
+        ),
+        'leagues' => array(
+            'title' => 'Danh sách giải theo quốc gia | 1GOM Kết Quả',
+            'desc' => 'Tách kết quả ở các giải khác nhau có cùng giờ thi đấu.',
+            'short' => 'Tách kết quả ở các giải khác nhau có cùng giờ thi đấu.',
+            'keys' => 'Danh sách giải theo quốc gia',
+        ),
+        'lottery' => array(
+            'title' => 'Xổ số theo đài và hạng giải | 1GOM Kết Quả',
+            'desc' => 'Đọc liền dãy giải đặc biệt và giữ số 0 đầu khi đối chiếu.',
+            'short' => 'Đọc liền dãy giải đặc biệt và giữ số 0 đầu khi đối chiếu.',
+            'keys' => 'Xổ số theo đài và hạng giải',
+        ),
+        'lotstats' => array(
+            'title' => 'Thống kê số kỳ chưa về | 1GOM Kết Quả',
+            'desc' => 'Phân biệt khoảng vắng hiện tại và khoảng dài nhất đã ghi của cặp 80.',
+            'short' => 'Phân biệt khoảng vắng hiện tại và khoảng dài nhất đã ghi của cặp 80.',
+            'keys' => 'Thống kê số kỳ chưa về',
+        ),
+        'ticket' => array(
+            'title' => 'Dò vé số theo đài | 1GOM Kết Quả',
+            'desc' => 'Chọn đúng đài và ngày khi nhiều nơi mở thưởng cùng buổi.',
+            'short' => 'Chọn đúng đài và ngày khi nhiều nơi mở thưởng cùng buổi.',
+            'keys' => 'Dò vé số theo đài',
+        ),
+        'esports' => array(
+            'title' => 'Kết quả esports theo trò chơi | 1GOM Kết Quả',
+            'desc' => 'Tìm đúng giải của PRO Esports và kiểm tra trạng thái khi tỷ số còn 0–0.',
+            'short' => 'Tìm đúng giải của PRO Esports và kiểm tra trạng thái khi tỷ số còn 0–0.',
+            'keys' => 'Kết quả esports theo trò chơi',
         ),
     ),
     'palettes' => array(
@@ -350,5 +416,5 @@ const GOKQ_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '2c55f9cb804a',
+    'content' => 'c496cfe16e22',
 );

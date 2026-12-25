@@ -102,7 +102,7 @@ function knc_keo_board(int $limit = 12): string
         'mw' => array('1X2', array('1', 'X', '2')),
         'ah' => array('Châu Á', array('Kèo', 'Chủ', 'Khách')),
     );
-    $html = '<section class="knc-kb" aria-labelledby="keo-hot">' . $head . '<div class="knc-kb-mosaic" role="table" aria-label="Kèo hot hôm nay">'
+    $html = '<section class="knc-kb" aria-labelledby="keo-hot">' . $head . '<div class="knc-kb-mesh" role="table" aria-label="Kèo hot hôm nay">'
         . '<div class="knc-kb-record knc-may-head" role="row"><span role="columnheader">Giờ</span><span role="columnheader">Trận đấu</span>';
     foreach ($cols as [$label, $subs]) {
         $html .= '<span class="knc-kb-valuations knc-may-head" role="columnheader"><b>' . esc_html($label) . '</b>' . implode('', array_map(fn ($l) => '<i>' . esc_html($l) . '</i>', $subs)) . '</span>';
@@ -138,7 +138,7 @@ function knc_ticker(): string
             . $line('ah') . $line('ou') . '</a>';
     }
     return '<div class="knc-tick" role="region" aria-label="Kèo sắp diễn ra"><a class="knc-tick-token" href="' . esc_url(knc_url('odds')) . '">Kèo sắp đá</a>'
-        . '<div class="knc-tick-view"><div class="knc-tick-track">' . $cells . '<span class="knc-tick-prose" aria-hidden="true">' . str_replace('<a ', '<a tabindex="-1" ', $cells) . '</span></div></div></div>';
+        . '<div class="knc-tick-view"><div class="knc-tick-track">' . $cells . '<span class="knc-tick-wording" aria-hidden="true">' . str_replace('<a ', '<a tabindex="-1" ', $cells) . '</span></div></div></div>';
 }
 
 function knc_keo_hub(string $title = 'Kiến thức kèo nhà cái'): string
@@ -158,7 +158,7 @@ function knc_keo_hub(string $title = 'Kiến thức kèo nhà cái'): string
                 . '<span class="knc-hub-caption">' . esc_html($label) . '</span><span class="knc-hub-script">' . esc_html($text) . '</span></a>';
         }
     }
-    return '<section class="knc-hub" aria-labelledby="knc-hub-h"><h2 id="knc-hub-h">' . esc_html($title) . '</h2><div class="knc-hub-mosaic">' . $html . '</div></section>';
+    return '<section class="knc-hub" aria-labelledby="knc-hub-h"><h2 id="knc-hub-h">' . esc_html($title) . '</h2><div class="knc-hub-mesh">' . $html . '</div></section>';
 }
 
 function knc_notice(string $class = ''): string
@@ -239,9 +239,9 @@ add_filter('the_content', function ($content) {
     if (is_wp_error($feed)) {
         return $content;
     }
-    $list = '<section class="knc-bay knc-contestbox-dir" data-live-date="' . esc_attr(knc_today('Ymd')) . '" data-filterable>'
+    $list = '<section class="knc-compartment knc-contestbox-dir" data-live-date="' . esc_attr(knc_today('Ymd')) . '" data-filterable>'
         . knc_filters(knc_count_states($feed['matches']))
-        . '<div class="knc-bay-middle knc-batches">' . knc_match_groups(knc_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')) . '</div></section>';
+        . '<div class="knc-compartment-content knc-batches">' . knc_match_groups(knc_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')) . '</div></section>';
     return $list . $content;
 }, 20);
 

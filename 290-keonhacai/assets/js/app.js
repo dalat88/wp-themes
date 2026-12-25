@@ -90,7 +90,7 @@
                     panel.hidden = !on;
                 }
             });
-            var label = $('[data-side-league]', box.closest('.knc-bay') || box);
+            var label = $('[data-side-league]', box.closest('.knc-compartment') || box);
             if (label && tab.title) {
                 label.textContent = tab.title;
             }
@@ -101,7 +101,7 @@
         tabs.forEach(function (tab, i) {
             tab.addEventListener('click', function () {
                 select(tab);
-                if (box.classList.contains('knc-bay') && !box.closest('.knc-cupset') && history.replaceState) {
+                if (box.classList.contains('knc-compartment') && !box.closest('.knc-cupset') && history.replaceState) {
                     history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
                 }
             });

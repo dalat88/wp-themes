@@ -402,7 +402,7 @@ function knc_design_page(): void
                 <aside class="knc-studio-preview" aria-label="Xem trước">
                     <div class="knc-brief" data-preview data-radius-var="<?php echo esc_attr(KNC_CSS_VARS['radius']); ?>">
                         <div class="knc-brief-crown"><b><?php echo esc_html($d['logo_text']); ?><i><?php echo esc_html($d['logo_hi']); ?></i></b><span>Tỷ số</span><span class="knc-may-on">Trực tiếp</span><span>Lịch</span></div>
-                        <div class="knc-brief-middle">
+                        <div class="knc-brief-content">
                             <div class="knc-brief-ticketbox">
                                 <div class="knc-brief-record"><em>LIVE 67'</em><span>Arsenal</span><strong>2 - 1</strong><span>Chelsea</span></div>
                                 <div class="knc-brief-record"><em class="knc-may-time">21:00</em><span>Real Madrid</span><strong class="knc-may-vs">vs</strong><span>Barcelona</span></div>

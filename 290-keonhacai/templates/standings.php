@@ -6,8 +6,8 @@ $league = $ctx['league'] ?? null;
 $is_index = get_query_var('knc_slug') === '';
 get_header();
 ?>
-<div class="knc-holder knc-mosaic">
-    <div class="knc-roll">
+<div class="knc-shellbox knc-mesh">
+    <div class="knc-flow">
         <?php echo knc_page_top($is_index ? array(array('Bảng xếp hạng')) : array(array('Bảng xếp hạng', knc_url('standings')), array($league['name'])), $is_index ? 'Bảng xếp hạng bóng đá' : 'Bảng xếp hạng ' . $league['name'], knc_seo_text('standings', 'short')); ?>
         <nav class="knc-beads" aria-label="Giải nổi bật">
             <?php foreach (knc_featured() as $id => $l) :
@@ -18,11 +18,11 @@ get_header();
                     : '<span class="knc-oval" aria-disabled="true">' . knc_img('leagues', $id, 'Logo ' . $l['name'], 20) . esc_html($l['name']) . '</span>';
             endforeach; ?>
         </nav>
-        <section class="knc-bay">
+        <section class="knc-compartment">
             <?php if (is_wp_error($data)) : ?>
                 <?php echo knc_empty($data->get_error_message()); ?>
             <?php else : ?>
-                <header class="knc-bay-crown knc-may-league">
+                <header class="knc-compartment-crown knc-may-league">
                     <h2><?php echo knc_img('leagues', $data['league']['logo'], 'Logo ' . $data['league']['name'], 32) . esc_html($data['league']['name']); ?></h2>
                     <?php if (count($data['seasons']) > 1) : ?>
                         <form method="get" class="knc-selectbox" action="<?php echo esc_url($is_index ? knc_url('standings') : knc_standings_url($data['league'])); ?>">
@@ -36,8 +36,8 @@ get_header();
                         </form>
                     <?php endif; ?>
                 </header>
-                <div class="knc-bay-middle"><?php echo knc_tables($data['groups']); ?></div>
-                <p class="knc-bay-closing"><a href="<?php echo esc_url(knc_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
+                <div class="knc-compartment-content"><?php echo knc_tables($data['groups']); ?></div>
+                <p class="knc-compartment-closing"><a href="<?php echo esc_url(knc_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
             <?php endif; ?>
         </section>
         <?php
@@ -47,7 +47,7 @@ get_header();
         }
         ?>
     </div>
-    <aside class="knc-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="knc-stackcol"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

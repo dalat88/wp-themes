@@ -29,16 +29,16 @@ get_header();
 
 <?php echo knc_live_strip(); ?>
 
-<div class="knc-holder knc-mosaic">
-    <div class="knc-roll">
+<div class="knc-shellbox knc-mesh">
+    <div class="knc-flow">
         <?php echo knc_keo_board(14); ?>
         <?php echo knc_insights(); ?>
         <?php echo knc_league_odds(); ?>
         <?php echo knc_keo_results(); ?>
 
         <?php if (!is_wp_error($feed)) : ?>
-            <section class="knc-bay" data-live-date="<?php echo esc_attr($today); ?>" data-filterable>
-                <header class="knc-bay-crown">
+            <section class="knc-compartment" data-live-date="<?php echo esc_attr($today); ?>" data-filterable>
+                <header class="knc-compartment-crown">
                     <h2>Trận đấu hôm nay <small><?php echo esc_html(knc_date_label($ctx['date'])); ?></small></h2>
                     <nav class="knc-dayjump" aria-label="Ngày khác">
                         <a href="<?php echo esc_url(knc_url('results')); ?>">← Kết quả</a>
@@ -46,7 +46,7 @@ get_header();
                     </nav>
                 </header>
                 <?php echo knc_filters($count); ?>
-                <div class="knc-bay-middle knc-batches"><?php echo knc_match_groups(knc_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
+                <div class="knc-compartment-content knc-batches"><?php echo knc_match_groups(knc_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
             </section>
         <?php endif; ?>
 
@@ -55,7 +55,7 @@ get_header();
         <?php echo knc_notice(); ?>
         <?php echo knc_intro_faq('home'); ?>
     </div>
-    <aside class="knc-pillar">
+    <aside class="knc-stackcol">
         <?php echo knc_bookmaker_card(); ?>
         <?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?>
     </aside>

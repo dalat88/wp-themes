@@ -6,8 +6,8 @@ if (!$knc_groups) {
     return;
 }
 ?>
-<section class="knc-bay knc-countries" data-directory>
-    <header class="knc-bay-crown">
+<section class="knc-compartment knc-countries" data-directory>
+    <header class="knc-compartment-crown">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="knc-siftbox">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$knc_groups) {
             <input type="search" id="knc-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="knc-bay-middle knc-countries-groups">
+    <div class="knc-compartment-content knc-countries-groups">
         <?php foreach ($knc_groups as $g) : ?>
             <details class="knc-landname" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo knc_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

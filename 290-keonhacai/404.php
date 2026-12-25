@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 get_header();
 ?>
-<div class="knc-holder">
-    <section class="knc-bay knc-forgot">
+<div class="knc-shellbox">
+    <section class="knc-compartment knc-forgot">
         <p class="knc-forgot-cipher">404</p>
         <h2>Không tìm thấy trang</h2>
         <p>Đường dẫn có thể đã thay đổi hoặc trận đấu/giải đấu không tồn tại.</p>

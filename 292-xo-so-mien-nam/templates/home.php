@@ -62,3 +62,7 @@ $top = max(1, (int) max($stats['hot'] ?: array(1)));
         <p><a href="<?php echo esc_url((string) get_permalink((int) get_option('page_for_posts'))); ?>">Đọc thêm bài khác</a></p>
     </section>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s154-prose s154-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

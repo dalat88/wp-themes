@@ -5,8 +5,8 @@ while (have_posts()) :
     the_post();
     $knc_cat = get_the_category();
     ?>
-<div class="knc-holder knc-mosaic">
-    <div class="knc-roll">
+<div class="knc-shellbox knc-mesh">
+    <div class="knc-flow">
         <?php
         $crumbs = array(array('Tin tức', knc_url('news')));
         if ($knc_cat) {
@@ -15,11 +15,11 @@ while (have_posts()) :
         $crumbs[] = array(knc_crumb_name());
         echo knc_page_top($crumbs, get_the_title(), knc_post_lead());
         ?>
-    <article <?php post_class('knc-bay knc-reading'); ?>>
+    <article <?php post_class('knc-compartment knc-reading'); ?>>
         <?php if (has_post_thumbnail()) : ?>
             <figure class="knc-reading-front"><?php the_post_thumbnail('large', array('loading' => 'eager', 'fetchpriority' => 'high')); ?></figure>
         <?php endif; ?>
-        <div class="knc-prose"><?php the_content(); ?></div>
+        <div class="knc-wording"><?php the_content(); ?></div>
         <?php wp_link_pages(); ?>
         <?php echo knc_post_match_strip(get_the_ID()); ?>
         <p class="knc-reading-particulars">Đăng <time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y')); ?></time> · <?php the_author(); ?><?php echo get_the_modified_date('U') > get_the_date('U') + HOUR_IN_SECONDS ? ' · Cập nhật ' . esc_html(get_the_modified_date('d/m/Y')) : ''; ?></p>
@@ -28,7 +28,7 @@ while (have_posts()) :
         <?php
         $related = new WP_Query(array('posts_per_page' => 4, 'post__not_in' => array(get_the_ID()), 'no_found_rows' => true, 'ignore_sticky_posts' => true, 'category__in' => wp_list_pluck($knc_cat, 'term_id')));
         if ($related->have_posts()) :
-            echo '<h2 class="knc-subtopic">Bài viết liên quan</h2><div class="knc-newsitems">';
+            echo '<h2 class="knc-subtopic">Bài viết liên quan</h2><div class="knc-records">';
             while ($related->have_posts()) {
                 $related->the_post();
                 get_template_part('parts/post-card');
@@ -41,7 +41,7 @@ while (have_posts()) :
         }
         ?>
     </div>
-    <aside class="knc-pillar"><?php echo knc_post_match_panel(get_the_ID()); ?><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="knc-stackcol"><?php echo knc_post_match_panel(get_the_ID()); ?><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
     <?php
 endwhile;

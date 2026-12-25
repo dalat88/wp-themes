@@ -5,8 +5,8 @@ const S154_STORE = '292-xo-so-mien-nam';
 const S154_SITE = array(
     'brand' => 'Số Miệt Vườn',
     'color' => '#bfe9ef',
-    'title' => 'Số Miệt Vườn: xổ số miền Nam, kết quả từng đài',
-    'desc' => 'Xổ số miền Nam quay 16:15 mỗi ngày. Mỗi đài một chiếc ghe, tên đài treo trên cây bẹo, đủ 18 số từ giải tám tới giải đặc biệt, kèm ô dò vé.',
+    'title' => 'Số Miệt Vườn | Dò kết quả xổ số miền Nam theo đài',
+    'desc' => 'Tìm đúng cột trong buổi quay Tây Ninh, An Giang và Bình Thuận.',
     'about' => 'Số Miệt Vườn gom kết quả các đài từ Đà Lạt, Đông Nam Bộ tới Cà Mau về một bến, ngày nào đài nào thì ghe đài đó ghé.',
     'load' => array(
         'helpers',
@@ -86,7 +86,7 @@ const S154_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '7c38bae6b696',
+    'content' => '34fd38343ad2',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

@@ -14,7 +14,7 @@ wp_enqueue_script('knc-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="knc-holder knc-selfarea" data-account data-api="<?php echo esc_url(rest_url('kncc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="knc-shellbox knc-selfarea" data-account data-api="<?php echo esc_url(rest_url('kncc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('kncc_account_crumbs', ''); ?>
 
     <section class="knc-selfarea-hero">

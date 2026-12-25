@@ -4,8 +4,8 @@ $knc_q = trim(get_search_query(false));
 $knc_type = knc_search_type();
 get_header();
 ?>
-<div class="knc-holder knc-mosaic">
-    <div class="knc-roll">
+<div class="knc-shellbox knc-mesh">
+    <div class="knc-flow">
         <?php echo knc_page_top(
             array(array('Tìm kiếm')),
             $knc_q !== '' ? 'Kết quả tìm kiếm: ' . $knc_q : 'Tìm kiếm',
@@ -21,11 +21,11 @@ get_header();
         if ($knc_q !== '') {
             echo knc_search_body($knc_q, $knc_type);
         } else {
-            echo '<section class="knc-bay">' . knc_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
+            echo '<section class="knc-compartment">' . knc_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
         }
         ?>
     </div>
-    <aside class="knc-pillar"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="knc-stackcol"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

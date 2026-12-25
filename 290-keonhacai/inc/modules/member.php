@@ -100,7 +100,7 @@ function knc_comment(WP_Comment $comment, array $args, int $depth): void
     $id = (int) $comment->comment_ID;
     ?>
     <li id="comment-<?php echo $id; ?>" <?php comment_class('knc-speech', $comment); ?>>
-        <article class="knc-speech-middle">
+        <article class="knc-speech-content">
             <span class="knc-speech-portraitimg" aria-hidden="true"><?php echo knc_member_face((int) $comment->user_id, (string) get_comment_author($comment), 36); ?></span>
             <div>
                 <p class="knc-speech-particulars"><b><?php echo esc_html(get_comment_author($comment)); ?></b>

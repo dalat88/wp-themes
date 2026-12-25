@@ -258,7 +258,7 @@ function knc_keo_results(int $max = 12): string
         . '<li><b>' . $pct($sum['fw'], $fav_n) . '%</b><span>Cửa trên thắng (' . $sum['fw'] . '/' . $fav_n . ')</span><i style="--w:' . $pct($sum['fw'], $fav_n) . '%"></i></li></ul>';
     return '<section class="knc-kr knc-ticketbox-exit" aria-labelledby="knc-kr-h"><header class="knc-section-crown"><div><span class="knc-eyebrow">' . esc_html(knc_date_label(knc_today('Y-m-d', -1))) . '</span>'
         . '<h2 id="knc-kr-h">Kết quả đối chiếu kèo hôm qua</h2></div><a class="knc-section-showall" href="' . esc_url(knc_url('results')) . '">Tất cả kết quả →</a></header>' . $stats
-        . '<div class="knc-kr-holder"><table class="knc-kr-table"><thead><tr><th>Giờ</th><th>Trận</th><th>Tỷ số</th><th>Tài xỉu</th><th>Cửa trên 1X2</th></tr></thead><tbody>' . $tr . '</tbody></table></div>'
+        . '<div class="knc-kr-shellbox"><table class="knc-kr-table"><thead><tr><th>Giờ</th><th>Trận</th><th>Tỷ số</th><th>Tài xỉu</th><th>Cửa trên 1X2</th></tr></thead><tbody>' . $tr . '</tbody></table></div>'
         . '<p class="knc-kr-remark">Đối chiếu tỷ số với đường tài xỉu và đội có giá 1X2 thấp hơn lúc đóng kèo. Dữ liệu thống kê, không phải gợi ý cá cược.</p></section>';
 }
 
@@ -278,12 +278,12 @@ function knc_post_magazine(int $n = 5): string
         $thumb = has_post_thumbnail() ? get_the_post_thumbnail(null, $i === 0 ? 'large' : 'medium', array('loading' => 'lazy', 'alt' => get_the_title())) : '';
         $html .= '<a class="knc-mag-item' . ($i === 0 ? ' knc-may-lead' : '') . '" href="' . esc_url(get_permalink()) . '">'
             . ($thumb ? '<span class="knc-mag-img">' . $thumb . '</span>' : '')
-            . '<span class="knc-mag-middle">' . ($label ? '<span class="knc-eyebrow">' . esc_html($label) . '</span>' : '')
+            . '<span class="knc-mag-content">' . ($label ? '<span class="knc-eyebrow">' . esc_html($label) . '</span>' : '')
             . '<b>' . esc_html(get_the_title()) . '</b>' . ($i === 0 ? '<span class="knc-mag-ex">' . esc_html(wp_trim_words(get_the_excerpt(), 26)) . '</span>' : '')
             . '<time datetime="' . esc_attr(get_the_date('c')) . '">' . esc_html(get_the_date('d/m/Y')) . '</time></span></a>';
         $i++;
     }
     wp_reset_postdata();
     return '<section class="knc-mag knc-ticketbox-exit" aria-labelledby="knc-mag-h"><header class="knc-section-crown"><div><span class="knc-eyebrow">Phân tích</span><h2 id="knc-mag-h">Nhận định &amp; soi kèo mới</h2></div>'
-        . '<a class="knc-section-showall" href="' . esc_url(knc_url('news')) . '">Tất cả bài viết →</a></header><div class="knc-mag-mosaic">' . $html . '</div></section>';
+        . '<a class="knc-section-showall" href="' . esc_url(knc_url('news')) . '">Tất cả bài viết →</a></header><div class="knc-mag-mesh">' . $html . '</div></section>';
 }

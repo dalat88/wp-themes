@@ -125,11 +125,11 @@ function knc_match_sections(array $d): array
             $tabs .= '<button type="button" role="tab" id="knc-pt-' . $s . '-tab" aria-controls="knc-pt-' . $s . '" aria-selected="' . ($first ? 'true' : 'false') . '"' . ($first ? '' : ' tabindex="-1"') . '>'
                 . knc_img('teams', $m[$s]['logo'], 'Logo ' . $m[$s]['name'], 20) . '<span>' . esc_html($m[$s]['name']) . '</span></button>';
             $html .= '<div role="tabpanel" id="knc-pt-' . $s . '" aria-labelledby="knc-pt-' . $s . '-tab"' . ($first ? '' : ' hidden') . '>'
-                . '<div class="knc-sheet-holder"><table class="knc-sheet knc-may-pstats"><thead><tr><th class="knc-may-team">Cầu thủ</th><th>Điểm</th><th>Phút</th><th>Bàn</th><th>KT</th><th class="knc-may-wide">Sút</th><th class="knc-may-wide">Chuyền</th><th class="knc-may-wide">Tắc</th><th class="knc-may-wide">Thẻ</th></tr></thead><tbody>';
+                . '<div class="knc-sheet-shellbox"><table class="knc-sheet knc-may-pstats"><thead><tr><th class="knc-may-team">Cầu thủ</th><th>Điểm</th><th>Phút</th><th>Bàn</th><th>KT</th><th class="knc-may-wide">Sút</th><th class="knc-may-wide">Chuyền</th><th class="knc-may-wide">Tắc</th><th class="knc-may-wide">Thẻ</th></tr></thead><tbody>';
             foreach ($rows as $p) {
                 $rating = (float) $p['rating'];
                 $tone = $rating >= 7.5 ? 'hi' : ($rating >= 6.5 ? 'mid' : ($rating > 0 ? 'lo' : ''));
-                $cards = str_repeat('<i class="knc-bay-y"></i>', (int) $p['yellow']) . str_repeat('<i class="knc-bay-r"></i>', (int) $p['red']);
+                $cards = str_repeat('<i class="knc-compartment-y"></i>', (int) $p['yellow']) . str_repeat('<i class="knc-compartment-r"></i>', (int) $p['red']);
                 $html .= sprintf(
                     '<tr><td class="knc-may-team">%s<span><b>%s</b><small>%s%s%s</small></span></td><td>%s</td><td>%d\'</td><td>%s</td><td>%s</td><td class="knc-may-wide">%d<small>/%d</small></td><td class="knc-may-wide">%d<small>/%d</small></td><td class="knc-may-wide">%d</td><td class="knc-may-wide">%s</td></tr>',
                     knc_img('players', $p['photo'] ?: $p['pid'], 'Ảnh ' . $p['name'], 28),
@@ -223,7 +223,7 @@ function knc_match_sections(array $d): array
                 . $row('Châu Á', $o['h1_ah'], $op['h1_ah'] ?? array(), array('Chủ', 'Khách'), true)
                 . $row('Tài xỉu', $o['h1_ou'], $op['h1_ou'] ?? array(), array('Tài', 'Xỉu'), true);
             $html .= '<h3 class="knc-movebox-caption">' . (!empty($o['live']) ? 'Kèo trực tiếp <small>▲▼ so với lần cập nhật trước</small>' : 'Kèo chính' . ($o['book'] ? ' <small>' . esc_html($o['book']) . ' · ▲▼ so với giá mở cửa</small>' : '')) . '</h3>'
-                . '<div class="knc-sheet-holder"><table class="knc-biggest"><thead><tr><th>Thị trường</th><th>Kèo</th><th>Cửa trên</th><th>Hòa</th><th>Cửa dưới</th></tr></thead><tbody>'
+                . '<div class="knc-sheet-shellbox"><table class="knc-biggest"><thead><tr><th>Thị trường</th><th>Kèo</th><th>Cửa trên</th><th>Hòa</th><th>Cửa dưới</th></tr></thead><tbody>'
                 . ($full ? '<tr class="knc-may-group"><th colspan="5">Cả trận</th></tr>' . $full : '')
                 . ($half ? '<tr class="knc-may-group"><th colspan="5">Hiệp 1</th></tr>' . $half : '')
                 . '</tbody></table></div>';
@@ -234,7 +234,7 @@ function knc_match_sections(array $d): array
                 $best[$i] = max(array_map(fn ($r) => (float) ($r['mw'][$i][0] ?? 0), $d['books']));
             }
             $html .= '<h3 class="knc-movebox-caption">So sánh các nguồn giá <small>' . count($d['books']) . ' nguồn</small></h3>'
-                . '<div class="knc-sheet-holder"><table class="knc-biggest knc-markettable"><thead>'
+                . '<div class="knc-sheet-shellbox"><table class="knc-biggest knc-markettable"><thead>'
                 . '<tr><th rowspan="2" class="knc-may-book">Nguồn</th><th colspan="3">1X2</th><th colspan="3">Châu Á</th><th colspan="3">Tài xỉu</th></tr>'
                 . '<tr><th>1</th><th>X</th><th>2</th><th>Kèo</th><th>Chủ</th><th>Khách</th><th>Kèo</th><th>Tài</th><th>Xỉu</th></tr></thead><tbody>';
             foreach ($d['books'] as $r) {
@@ -257,7 +257,7 @@ function knc_match_sections(array $d): array
             $cs = array_slice($cs, 0, 12);
             $was = array_column(array_filter($op['cs'] ?? array(), 'is_array'), 1, 0);
             $html .= '<h3 class="knc-movebox-caption">Tỷ số chính xác <small>' . esc_html($o['book']) . '</small></h3>'
-                . '<div class="knc-sheet-holder"><table class="knc-biggest knc-may-cs"><tbody><tr><th scope="row">Tỷ số</th>'
+                . '<div class="knc-sheet-shellbox"><table class="knc-biggest knc-may-cs"><tbody><tr><th scope="row">Tỷ số</th>'
                 . implode('', array_map(fn ($c) => '<td><b>' . esc_html(str_replace(':', '-', $c[0])) . '</b></td>', $cs))
                 . '</tr><tr><th scope="row">Tỷ lệ</th>'
                 . implode('', array_map(fn ($c) => '<td>' . knc_odd($c[1], $was[$c[0]] ?? null) . '</td>', $cs))

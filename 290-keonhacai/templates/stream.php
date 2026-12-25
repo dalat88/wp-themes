@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="knc-holder">
+<div class="knc-shellbox">
     <?php echo knc_page_top(
         $single ? array(array('Xem trực tiếp', knc_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo kncc_chat_box(knc_chat_room($current), (string) knc_ctx()['canonical']); ?>
     </section>
 
-    <section class="knc-bay">
-        <header class="knc-bay-crown"><h2>Đang phát<span class="knc-onshow-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="knc-bay-middle">
-            <div class="knc-onshow-mosaic" data-stream-list>
+    <section class="knc-compartment">
+        <header class="knc-compartment-crown"><h2>Đang phát<span class="knc-onshow-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="knc-compartment-content">
+            <div class="knc-onshow-mesh" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => knc_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="knc-bay knc-handbook" data-sched>
-        <header class="knc-bay-crown">
+    <section class="knc-compartment knc-handbook" data-sched>
+        <header class="knc-compartment-crown">
             <h2>Lịch phát sóng<span class="knc-onshow-n knc-may-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="knc-handbook-ledge knc-sifter" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="knc-bay-middle"><?php echo knc_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="knc-compartment-content"><?php echo knc_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="knc-handbook-roster">
                 <?php

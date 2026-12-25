@@ -19,4 +19,4 @@ get_header();
 <?php gokq_board($done,$leagues,'Kết quả theo giải'); ?>
 
 </div>
-<?php get_footer();
+<?php echo gokq_intro('home'); get_footer();

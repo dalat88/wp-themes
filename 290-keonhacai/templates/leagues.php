@@ -4,10 +4,10 @@ $ctx = knc_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="knc-holder">
+<div class="knc-shellbox">
     <?php echo knc_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . knc_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="knc-bay"><?php echo knc_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="knc-compartment"><?php echo knc_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="knc-tourneygrid" aria-label="Giải đấu nổi bật">
             <?php foreach (knc_featured() as $id => $f) :
