@@ -5,8 +5,8 @@ const S153_STORE = '293-xo-so-mien-bac';
 const S153_SITE = array(
     'brand' => 'Số Thủ Đô',
     'color' => '#8c2f1b',
-    'title' => 'Số Thủ Đô: kết quả xổ số miền Bắc hằng ngày',
-    'desc' => 'Kết quả xổ số miền Bắc quay lúc 18:15 mỗi ngày, trình bày như câu đối dọc: giải đặc biệt trên hoành phi, 26 số còn lại treo theo từng giải.',
+    'title' => 'Số Thủ Đô | Kết quả miền Bắc từng tối',
+    'desc' => 'Lần lại hai đuôi 60 trong bảng Hà Nội và tra giải đặc biệt của mười hai tối.',
     'about' => 'Số Thủ Đô theo dõi xổ số miền Bắc mỗi tối và giữ lại các kỳ cũ để bạn đối chiếu khi cần.',
     'load' => array(
         'helpers',
@@ -86,7 +86,7 @@ const S153_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '6e8aae35a844',
+    'content' => '2f04d424da27',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

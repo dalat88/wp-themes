@@ -72,3 +72,7 @@ $others = array('mt', 'mn');
         </section>
     <?php endif; ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s153-prose s153-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

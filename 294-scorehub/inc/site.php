@@ -5,8 +5,8 @@ const S207_STORE = '294-scorehub';
 const S207_SITE = array(
     'brand' => 'ScoreHub',
     'color' => '#24527a',
-    'title' => 'Kết quả bóng đá quốc tế: tỷ số theo từng nước | ScoreHub',
-    'desc' => 'Kết quả bóng đá quốc tế dán theo từng nước như một trang tem: tỷ số các giải đấu hôm nay và những ngày trước, bảng xếp hạng, thống kê, lịch đấu tới.',
+    'title' => 'ScoreHub | Kết quả bóng đá quốc tế theo giờ và giải',
+    'desc' => 'Tìm đủ bốn trận Jamaica từ dòng tóm tắt trên trang đầu.',
     'about' => 'ScoreHub gom kết quả theo quốc gia. Mỗi nước một con tem in cờ, tỷ số và dấu bưu điện ghi giờ đá. Dữ liệu lấy từ api.383.im.',
     'load' => array(
         'helpers',
@@ -115,7 +115,7 @@ const S207_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '454ba4ba292f',
+    'content' => '07a9f4724180',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',
