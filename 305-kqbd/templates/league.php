@@ -22,7 +22,7 @@ $players = function (array $rows, string $sort = 'goals', int $limit = 0): strin
     if (!$rows) {
         return kqb_empty('Chưa có dữ liệu.');
     }
-    $html = '<div class="kqb-chart-shellbox"><table class="kqb-chart"><thead><tr><th>#</th><th class="kqb-sta-team">Cầu thủ</th>'
+    $html = '<div class="kqb-chart-outer"><table class="kqb-chart"><thead><tr><th>#</th><th class="kqb-sta-team">Cầu thủ</th>'
         . '<th>Trận</th><th class="kqb-sta-wide">Phút</th><th>Bàn</th><th>KT</th><th class="kqb-sta-wide">B+KT</th><th class="kqb-sta-wide">Phút/bàn</th></tr></thead><tbody>';
     foreach ($rows as $i => $p) {
         $goals = (int) $p['goals'];
@@ -62,8 +62,8 @@ $leaders = function (array $rows, string $key, string $unit): string {
 
 get_header();
 ?>
-<div class="kqb-shellbox kqb-lattice">
-    <div class="kqb-roll">
+<div class="kqb-outer kqb-gridbox">
+    <div class="kqb-flow">
         <?php echo kqb_breadcrumbs(array(array('Giải đấu', kqb_url('leagues')), array($league['name']))); ?>
         <header class="kqb-front">
             <?php echo kqb_img('leagues', $league['logo'], 'Logo ' . $league['name'], 72, array('eager' => true)); ?>
@@ -109,7 +109,7 @@ get_header();
         ?>
 
         <?php if (is_wp_error($season)) : ?>
-            <section class="kqb-shelf"><?php echo kqb_empty($season->get_error_message()); ?></section>
+            <section class="kqb-bay"><?php echo kqb_empty($season->get_error_message()); ?></section>
         <?php else :
             $fixtures = $season['fixtures'];
             $upcoming = array_values(array_filter($fixtures, fn ($m) => in_array(kqb_state($m), array('ns', 'live', 'ht'), true)));
@@ -155,7 +155,7 @@ get_header();
             }
 
             echo $open('bang-xep-hang');
-            echo '<section class="kqb-shelf"><header class="kqb-shelf-masthead"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="kqb-shelf-content">'
+            echo '<section class="kqb-bay"><header class="kqb-bay-masthead"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="kqb-bay-inner">'
                 . ($season['standings'] ? kqb_tables($season['standings']) : kqb_empty('Chưa có bảng xếp hạng.')) . '</div></section>';
             echo '</div>';
 
@@ -172,31 +172,31 @@ get_header();
                 echo kqb_card('Nhiều bàn thắng nhất', $list($stats['highest'], 'Chưa có dữ liệu.'));
                 echo '</div>';
                 $few = count($stats['home']) > 100 ? array('limit' => 50) : array();
-                echo '<section class="kqb-shelf" data-tabs><header class="kqb-shelf-masthead"><h2>Thành tích sân nhà / sân khách</h2></header>'
+                echo '<section class="kqb-bay" data-tabs><header class="kqb-bay-masthead"><h2>Thành tích sân nhà / sân khách</h2></header>'
                     . '<div class="kqb-tabbox" role="tablist" aria-label="Sân"><button type="button" role="tab" id="kqb-tab-home" aria-controls="kqb-bxh-home" aria-selected="true">Sân nhà</button>'
                     . '<button type="button" role="tab" id="kqb-tab-away" aria-controls="kqb-bxh-away" aria-selected="false" tabindex="-1">Sân khách</button></div>'
-                    . '<div class="kqb-shelf-content" role="tabpanel" id="kqb-bxh-home" aria-labelledby="kqb-tab-home">' . kqb_table($stats['home'], $few) . '</div>'
-                    . '<div class="kqb-shelf-content" role="tabpanel" id="kqb-bxh-away" aria-labelledby="kqb-tab-away" hidden>' . kqb_table($stats['away'], $few) . '</div></section>';
+                    . '<div class="kqb-bay-inner" role="tabpanel" id="kqb-bxh-home" aria-labelledby="kqb-tab-home">' . kqb_table($stats['home'], $few) . '</div>'
+                    . '<div class="kqb-bay-inner" role="tabpanel" id="kqb-bxh-away" aria-labelledby="kqb-tab-away" hidden>' . kqb_table($stats['away'], $few) . '</div></section>';
             } else {
                 echo kqb_card('Thống kê mùa giải', kqb_empty('Chưa có trận đấu nào kết thúc.'));
             }
             echo '</div>';
 
             echo $open('vua-pha-luoi');
-            echo '<section class="kqb-shelf" data-tabs><header class="kqb-shelf-masthead"><h2>Thống kê cầu thủ</h2></header>' . kqb_scorers_note($season['scorers'], $season['standings'])
+            echo '<section class="kqb-bay" data-tabs><header class="kqb-bay-masthead"><h2>Thống kê cầu thủ</h2></header>' . kqb_scorers_note($season['scorers'], $season['standings'])
                 . '<div class="kqb-tabbox" role="tablist" aria-label="Xếp hạng cầu thủ">'
                 . '<button type="button" role="tab" id="kqb-tab-goals" aria-controls="kqb-players-goals" aria-selected="true">Vua phá lưới</button>'
                 . '<button type="button" role="tab" id="kqb-tab-assists" aria-controls="kqb-players-assists" aria-selected="false" tabindex="-1">Kiến tạo</button>'
                 . '<button type="button" role="tab" id="kqb-tab-ga" aria-controls="kqb-players-ga" aria-selected="false" tabindex="-1">Bàn + kiến tạo</button></div>'
-                . '<div class="kqb-shelf-content" role="tabpanel" id="kqb-players-goals" aria-labelledby="kqb-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
-                . '<div class="kqb-shelf-content" role="tabpanel" id="kqb-players-assists" aria-labelledby="kqb-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
-                . '<div class="kqb-shelf-content" role="tabpanel" id="kqb-players-ga" aria-labelledby="kqb-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
+                . '<div class="kqb-bay-inner" role="tabpanel" id="kqb-players-goals" aria-labelledby="kqb-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
+                . '<div class="kqb-bay-inner" role="tabpanel" id="kqb-players-assists" aria-labelledby="kqb-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
+                . '<div class="kqb-bay-inner" role="tabpanel" id="kqb-players-ga" aria-labelledby="kqb-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
             echo '</div>';
 
             echo '</div>';
         endif; ?>
     </div>
-    <aside class="kqb-colbox"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="kqb-column"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

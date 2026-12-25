@@ -147,7 +147,7 @@ function kqb_mk_board(string $date, bool $rest, callable $group, string $head = 
 {
     $odds = kqb_odds(str_replace('-', '', $date));
     $note = is_wp_error($odds) ? $odds->get_error_message() : ($odds['groups'] ? '' : 'Chưa có tỷ lệ cho ngày này.');
-    $open = '<section class="kqb-shelf kqb-scoreboard" data-day-card="' . esc_attr($date) . '">';
+    $open = '<section class="kqb-bay kqb-scoreboard" data-day-card="' . esc_attr($date) . '">';
     if ($note !== '') {
         return $rest ? '' : $open . kqb_empty($note) . '</section>';
     }
@@ -357,7 +357,7 @@ function kqb_mk_extra_tabs(array $rows): string
     $panels .= '<div role="tabpanel" id="kqb-figures-ty-so" aria-labelledby="kqb-figures-ty-so-tab" hidden>'
         . ($scores ? kqb_mk_table($scores, '<tr><th>Giờ</th><th>Trận đấu</th><th class="kqb-figures-first" colspan="8">Tám tỷ số có giá thấp nhất</th></tr>', fn ($m) => '<tr><td class="kqb-figures-time">' . kqb_mk_when($m) . '</td><td class="kqb-figures-match">' . kqb_mk_teams($m) . '</td>'
             . implode('', array_map(fn ($c, $i) => '<td' . ($i ? '' : ' class="kqb-figures-first"') . '><small>' . esc_html(str_replace(':', '-', (string) $c[0])) . '</small>' . esc_html((string) $c[1]) . '</td>', $m['odds']['cs'], array_keys($m['odds']['cs']))) . '</tr>') : kqb_empty('Chưa có tỷ lệ cho thị trường này.')) . '</div>';
-    return '<section class="kqb-shelf" data-tabs><div class="kqb-tabbox" role="tablist" aria-label="Thị trường">' . $tabs . '</div>' . $panels . '</section>';
+    return '<section class="kqb-bay" data-tabs><div class="kqb-tabbox" role="tablist" aria-label="Thị trường">' . $tabs . '</div>' . $panels . '</section>';
 }
 
 add_filter('kqb_match_sections', function (array $panels, array $d): array {
@@ -386,7 +386,7 @@ add_filter('kqb_match_sections', function (array $panels, array $d): array {
             $rows .= '<tr><th scope="row">' . esc_html($label) . '</th><td><small>Mức</small>' . kqb_odd($line, null, 'kqb-sta-line') . '</td><td><small>' . $sides[0] . '</small>' . kqb_odd($a, $oa) . '</td><td><small>' . $sides[1] . '</small>' . kqb_odd($b, $ob) . '</td></tr>';
         }
     }
-    $html = $rows === '' ? '' : '<div class="kqb-chart-shellbox"><table class="kqb-huge"><tbody>' . $rows . '</tbody></table></div>';
+    $html = $rows === '' ? '' : '<div class="kqb-chart-outer"><table class="kqb-huge"><tbody>' . $rows . '</tbody></table></div>';
     foreach (array('h1_mw' => 'Kết quả hiệp 1', 'dc' => 'Cơ hội kép', 'btts' => 'Hai đội ghi bàn', 'oe' => 'Tổng bàn lẻ / chẵn', 'htft' => 'Hiệp 1 / cả trận', 'cs' => 'Tỷ số chính xác') as $mk => $label) {
         if (!empty($x[$mk])) {
             $html .= '<h3 class="kqb-mover-caption">' . esc_html($label) . '</h3><ul class="kqb-favourites">' . implode('', array_map(fn ($v, $p) => '<li><span>' . esc_html($name((string) $v)) . '</span>' . kqb_odd($p[0], $p[1]) . '</li>', array_keys($x[$mk]), $x[$mk])) . '</ul>';
@@ -404,7 +404,7 @@ function kqb_mk_scorers_table(array $rows, bool $league = false): string
             . '<span><b>' . esc_html((string) $p['name']) . '</b><small>' . kqb_img('teams', $p['team_logo'] ?: $p['team_id'], 'Logo ' . $p['team_name'], 14) . esc_html((string) $p['team_name']) . ($league ? ' · ' . esc_html($p['league']['short']) : '') . '</small></span></td>'
             . '<td><b>' . $goals . '</b></td><td>' . (int) $p['assists'] . '</td><td>' . (int) $p['apps'] . '</td><td class="kqb-sta-wide">' . ($goals ? (int) round((int) $p['mins'] / $goals) . "'" : '–') . '</td></tr>';
     }
-    return '<div class="kqb-chart-shellbox"><table class="kqb-chart"><thead><tr><th>#</th><th class="kqb-sta-team">Cầu thủ</th><th>Bàn</th><th>KT</th><th>Trận</th><th class="kqb-sta-wide">Phút/bàn</th></tr></thead><tbody>' . $html . '</tbody></table></div>';
+    return '<div class="kqb-chart-outer"><table class="kqb-chart"><thead><tr><th>#</th><th class="kqb-sta-team">Cầu thủ</th><th>Bàn</th><th>KT</th><th>Trận</th><th class="kqb-sta-wide">Phút/bàn</th></tr></thead><tbody>' . $html . '</tbody></table></div>';
 }
 
 function kqb_mk_trends_table(int $limit = 0): string
@@ -420,7 +420,7 @@ function kqb_mk_trends_table(int $limit = 0): string
             . '<td><b>' . esc_html(number_format($s['sum']['goals'] / $n, 2, ',', '')) . '</b></td>' . $bar($pct('over')) . $bar($pct('btts')) . $bar($pct('home')) . $bar($pct('draw')) . $bar($pct('away')) . '</tr>';
     }
     return $html === '' ? kqb_empty('Chưa đủ trận đã đá để thống kê.')
-        : '<div class="kqb-chart-shellbox"><table class="kqb-chart kqb-sta-trends"><thead><tr><th class="kqb-sta-team">Giải</th><th>Bàn/trận</th><th>Trên 2,5</th><th>Hai đội ghi</th><th>Chủ thắng</th><th>Hòa</th><th>Khách thắng</th></tr></thead><tbody>' . $html . '</tbody></table></div>';
+        : '<div class="kqb-chart-outer"><table class="kqb-chart kqb-sta-trends"><thead><tr><th class="kqb-sta-team">Giải</th><th>Bàn/trận</th><th>Trên 2,5</th><th>Hai đội ghi</th><th>Chủ thắng</th><th>Hòa</th><th>Khách thắng</th></tr></thead><tbody>' . $html . '</tbody></table></div>';
 }
 
 function kqb_mk_duration(string $iso): string
@@ -456,7 +456,7 @@ function kqb_mk_posts(string $title, int $limit = 6): string
     }
     wp_reset_postdata();
     $html = (string) ob_get_clean();
-    return $html === '' ? '' : kqb_card($title, '<div class="kqb-writeups">' . $html . '</div>', kqb_url('news'));
+    return $html === '' ? '' : kqb_card($title, '<div class="kqb-newsitems">' . $html . '</div>', kqb_url('news'));
 }
 
 function kqb_mk_scorers_list(int $limit = 8): string

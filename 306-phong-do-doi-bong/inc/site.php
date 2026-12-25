@@ -5,8 +5,8 @@ const S138_STORE = '306-phong-do-doi-bong';
 const S138_SITE = array(
     'brand' => 'Chuỗi Trận',
     'color' => '#5a4fcf',
-    'title' => 'Phong độ đội bóng qua mười trận gần nhất | Chuỗi Trận',
-    'desc' => 'Phong độ đội bóng xâu thành chuỗi hạt: thắng nằm cao, hoà ở giữa, thua xuống thấp. Xem mười trận gần nhất, chuỗi đang dài nhất và lịch sắp đá.',
+    'title' => 'Chuỗi Trận | Đọc phong độ đội bóng qua mười trận',
+    'desc' => 'Tính lại 21 điểm của Arsenal từ sáu thắng, ba hòa và một thua.',
     'about' => 'Chuỗi Trận xâu kết quả của từng đội lên một sợi dây. Hạt to là trận cách biệt, hạt thấp là trận thua, nhìn qua là thấy đội đang lên hay xuống.',
     'load' => array(
         'helpers',
@@ -94,7 +94,7 @@ const S138_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'ce9ff45a388c',
+    'content' => 'c57d2e8e31c8',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

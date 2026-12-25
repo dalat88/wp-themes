@@ -14,7 +14,7 @@ wp_enqueue_script('kqb-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="kqb-shellbox kqb-myself" data-account data-api="<?php echo esc_url(rest_url('kqbc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="kqb-outer kqb-myself" data-account data-api="<?php echo esc_url(rest_url('kqbc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('kqbc_account_crumbs', ''); ?>
 
     <section class="kqb-myself-hero">

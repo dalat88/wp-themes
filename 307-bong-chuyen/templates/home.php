@@ -60,3 +60,7 @@ $cats = s177_post_cats();
         <?php echo s177_section('Bài nên đọc', s177_post_grid(array_merge(...array_map(fn ($c) => s177_posts(1, $c['slug'], 1), array_slice($cats, 0, 5)), ...array(s177_posts(1)))), (string) get_permalink((int) get_option('page_for_posts')), 'Kho bài viết'); ?>
     </div>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s177-prose s177-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

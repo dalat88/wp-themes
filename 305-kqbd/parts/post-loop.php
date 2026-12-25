@@ -4,7 +4,8 @@ get_header();
 ?>
 <div class="kqb-shellbox kqb-lattice">
     <div class="kqb-roll">
-        <?php echo kqb_page_top(array(array($args['title'])), $args['title'], $args['lead'] ?? ''); ?>
+        <?php echo kqb_page_top(array(array($args['title'])), $args['title'], is_category() ? '' : ($args['lead'] ?? '')); ?>
+        <?php if (is_category() && !empty($args['lead'])) : ?><section class="kqb-prose"><p><?php echo esc_html(trim($args['lead'])); ?></p></section><?php endif; ?>
         <?php if (have_posts()) : ?>
             <div class="kqb-writeups">
                 <?php while (have_posts()) {

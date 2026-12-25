@@ -402,7 +402,7 @@ function kqb_design_page(): void
                 <aside class="kqb-workshop-preview" aria-label="Xem trước">
                     <div class="kqb-brief" data-preview data-radius-var="<?php echo esc_attr(KQB_CSS_VARS['radius']); ?>">
                         <div class="kqb-brief-masthead"><b><?php echo esc_html($d['logo_text']); ?><i><?php echo esc_html($d['logo_hi']); ?></i></b><span>Tỷ số</span><span class="kqb-sta-on">Trực tiếp</span><span>Lịch</span></div>
-                        <div class="kqb-brief-content">
+                        <div class="kqb-brief-inner">
                             <div class="kqb-brief-tablet">
                                 <div class="kqb-brief-tier"><em>LIVE 67'</em><span>Arsenal</span><strong>2 - 1</strong><span>Chelsea</span></div>
                                 <div class="kqb-brief-tier"><em class="kqb-sta-time">21:00</em><span>Real Madrid</span><strong class="kqb-sta-vs">vs</strong><span>Barcelona</span></div>

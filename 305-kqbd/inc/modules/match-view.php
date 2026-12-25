@@ -125,11 +125,11 @@ function kqb_match_sections(array $d): array
             $tabs .= '<button type="button" role="tab" id="kqb-pt-' . $s . '-tab" aria-controls="kqb-pt-' . $s . '" aria-selected="' . ($first ? 'true' : 'false') . '"' . ($first ? '' : ' tabindex="-1"') . '>'
                 . kqb_img('teams', $m[$s]['logo'], 'Logo ' . $m[$s]['name'], 20) . '<span>' . esc_html($m[$s]['name']) . '</span></button>';
             $html .= '<div role="tabpanel" id="kqb-pt-' . $s . '" aria-labelledby="kqb-pt-' . $s . '-tab"' . ($first ? '' : ' hidden') . '>'
-                . '<div class="kqb-chart-shellbox"><table class="kqb-chart kqb-sta-pstats"><thead><tr><th class="kqb-sta-team">Cầu thủ</th><th>Điểm</th><th>Phút</th><th>Bàn</th><th>KT</th><th class="kqb-sta-wide">Sút</th><th class="kqb-sta-wide">Chuyền</th><th class="kqb-sta-wide">Tắc</th><th class="kqb-sta-wide">Thẻ</th></tr></thead><tbody>';
+                . '<div class="kqb-chart-outer"><table class="kqb-chart kqb-sta-pstats"><thead><tr><th class="kqb-sta-team">Cầu thủ</th><th>Điểm</th><th>Phút</th><th>Bàn</th><th>KT</th><th class="kqb-sta-wide">Sút</th><th class="kqb-sta-wide">Chuyền</th><th class="kqb-sta-wide">Tắc</th><th class="kqb-sta-wide">Thẻ</th></tr></thead><tbody>';
             foreach ($rows as $p) {
                 $rating = (float) $p['rating'];
                 $tone = $rating >= 7.5 ? 'hi' : ($rating >= 6.5 ? 'mid' : ($rating > 0 ? 'lo' : ''));
-                $cards = str_repeat('<i class="kqb-shelf-y"></i>', (int) $p['yellow']) . str_repeat('<i class="kqb-shelf-r"></i>', (int) $p['red']);
+                $cards = str_repeat('<i class="kqb-bay-y"></i>', (int) $p['yellow']) . str_repeat('<i class="kqb-bay-r"></i>', (int) $p['red']);
                 $html .= sprintf(
                     '<tr><td class="kqb-sta-team">%s<span><b>%s</b><small>%s%s%s</small></span></td><td>%s</td><td>%d\'</td><td>%s</td><td>%s</td><td class="kqb-sta-wide">%d<small>/%d</small></td><td class="kqb-sta-wide">%d<small>/%d</small></td><td class="kqb-sta-wide">%d</td><td class="kqb-sta-wide">%s</td></tr>',
                     kqb_img('players', $p['photo'] ?: $p['pid'], 'Ảnh ' . $p['name'], 28),
@@ -223,7 +223,7 @@ function kqb_match_sections(array $d): array
                 . $row('Châu Á', $o['h1_ah'], $op['h1_ah'] ?? array(), array('Chủ', 'Khách'), true)
                 . $row('Tài xỉu', $o['h1_ou'], $op['h1_ou'] ?? array(), array('Tài', 'Xỉu'), true);
             $html .= '<h3 class="kqb-mover-caption">' . (!empty($o['live']) ? 'Kèo trực tiếp <small>▲▼ so với lần cập nhật trước</small>' : 'Kèo chính' . ($o['book'] ? ' <small>' . esc_html($o['book']) . ' · ▲▼ so với giá mở cửa</small>' : '')) . '</h3>'
-                . '<div class="kqb-chart-shellbox"><table class="kqb-huge"><thead><tr><th>Thị trường</th><th>Kèo</th><th>Cửa trên</th><th>Hòa</th><th>Cửa dưới</th></tr></thead><tbody>'
+                . '<div class="kqb-chart-outer"><table class="kqb-huge"><thead><tr><th>Thị trường</th><th>Kèo</th><th>Cửa trên</th><th>Hòa</th><th>Cửa dưới</th></tr></thead><tbody>'
                 . ($full ? '<tr class="kqb-sta-group"><th colspan="5">Cả trận</th></tr>' . $full : '')
                 . ($half ? '<tr class="kqb-sta-group"><th colspan="5">Hiệp 1</th></tr>' . $half : '')
                 . '</tbody></table></div>';
@@ -234,7 +234,7 @@ function kqb_match_sections(array $d): array
                 $best[$i] = max(array_map(fn ($r) => (float) ($r['mw'][$i][0] ?? 0), $d['books']));
             }
             $html .= '<h3 class="kqb-mover-caption">So sánh các nguồn giá <small>' . count($d['books']) . ' nguồn</small></h3>'
-                . '<div class="kqb-chart-shellbox"><table class="kqb-huge kqb-markettable"><thead>'
+                . '<div class="kqb-chart-outer"><table class="kqb-huge kqb-markettable"><thead>'
                 . '<tr><th rowspan="2" class="kqb-sta-book">Nguồn</th><th colspan="3">1X2</th><th colspan="3">Châu Á</th><th colspan="3">Tài xỉu</th></tr>'
                 . '<tr><th>1</th><th>X</th><th>2</th><th>Kèo</th><th>Chủ</th><th>Khách</th><th>Kèo</th><th>Tài</th><th>Xỉu</th></tr></thead><tbody>';
             foreach ($d['books'] as $r) {
@@ -257,7 +257,7 @@ function kqb_match_sections(array $d): array
             $cs = array_slice($cs, 0, 12);
             $was = array_column(array_filter($op['cs'] ?? array(), 'is_array'), 1, 0);
             $html .= '<h3 class="kqb-mover-caption">Tỷ số chính xác <small>' . esc_html($o['book']) . '</small></h3>'
-                . '<div class="kqb-chart-shellbox"><table class="kqb-huge kqb-sta-cs"><tbody><tr><th scope="row">Tỷ số</th>'
+                . '<div class="kqb-chart-outer"><table class="kqb-huge kqb-sta-cs"><tbody><tr><th scope="row">Tỷ số</th>'
                 . implode('', array_map(fn ($c) => '<td><b>' . esc_html(str_replace(':', '-', $c[0])) . '</b></td>', $cs))
                 . '</tr><tr><th scope="row">Tỷ lệ</th>'
                 . implode('', array_map(fn ($c) => '<td>' . kqb_odd($c[1], $was[$c[0]] ?? null) . '</td>', $cs))

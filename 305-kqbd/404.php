@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 get_header();
 ?>
-<div class="kqb-shellbox">
-    <section class="kqb-shelf kqb-resetkey">
+<div class="kqb-outer">
+    <section class="kqb-bay kqb-resetkey">
         <p class="kqb-resetkey-sixer">404</p>
         <h2>Không tìm thấy trang</h2>
         <p>Đường dẫn có thể đã thay đổi hoặc trận đấu/giải đấu không tồn tại.</p>

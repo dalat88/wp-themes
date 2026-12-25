@@ -46,7 +46,7 @@ if (!empty($kqb_side['tables'])) :
         $first_name = $first_name ?: $l['name'];
         $first = false;
     }
-    echo '<section class="kqb-shelf kqb-lateral-bxh"><header class="kqb-shelf-masthead"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
-        . '<div class="kqb-shelf-content"><div data-tabs><div class="kqb-badges" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
+    echo '<section class="kqb-bay kqb-lateral-bxh"><header class="kqb-bay-masthead"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
+        . '<div class="kqb-bay-inner"><div data-tabs><div class="kqb-badges" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
 endif;
 

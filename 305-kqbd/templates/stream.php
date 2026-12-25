@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="kqb-shellbox">
+<div class="kqb-outer">
     <?php echo kqb_page_top(
         $single ? array(array('Xem trực tiếp', kqb_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo kqbc_chat_box(kqb_chat_room($current), (string) kqb_ctx()['canonical']); ?>
     </section>
 
-    <section class="kqb-shelf">
-        <header class="kqb-shelf-masthead"><h2>Đang phát<span class="kqb-nowplaying-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="kqb-shelf-content">
-            <div class="kqb-nowplaying-lattice" data-stream-list>
+    <section class="kqb-bay">
+        <header class="kqb-bay-masthead"><h2>Đang phát<span class="kqb-nowplaying-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="kqb-bay-inner">
+            <div class="kqb-nowplaying-gridbox" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => kqb_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="kqb-shelf kqb-primer" data-sched>
-        <header class="kqb-shelf-masthead">
+    <section class="kqb-bay kqb-primer" data-sched>
+        <header class="kqb-bay-masthead">
             <h2>Lịch phát sóng<span class="kqb-nowplaying-n kqb-sta-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="kqb-primer-rod kqb-narrow" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="kqb-shelf-content"><?php echo kqb_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="kqb-bay-inner"><?php echo kqb_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="kqb-primer-catalog">
                 <?php

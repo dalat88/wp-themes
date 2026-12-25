@@ -50,3 +50,7 @@ $done = array_slice(array_reverse(s138_event_pick(s138_fb_league((int) $own[0])[
         </section>
     <?php endif; ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s138-prose s138-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

@@ -4,8 +4,8 @@ $kqb_q = trim(get_search_query(false));
 $kqb_type = kqb_search_type();
 get_header();
 ?>
-<div class="kqb-shellbox kqb-lattice">
-    <div class="kqb-roll">
+<div class="kqb-outer kqb-gridbox">
+    <div class="kqb-flow">
         <?php echo kqb_page_top(
             array(array('Tìm kiếm')),
             $kqb_q !== '' ? 'Kết quả tìm kiếm: ' . $kqb_q : 'Tìm kiếm',
@@ -21,11 +21,11 @@ get_header();
         if ($kqb_q !== '') {
             echo kqb_search_body($kqb_q, $kqb_type);
         } else {
-            echo '<section class="kqb-shelf">' . kqb_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
+            echo '<section class="kqb-bay">' . kqb_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
         }
         ?>
     </div>
-    <aside class="kqb-colbox"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="kqb-column"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

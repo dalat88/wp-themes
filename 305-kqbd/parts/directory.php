@@ -6,8 +6,8 @@ if (!$kqb_groups) {
     return;
 }
 ?>
-<section class="kqb-shelf kqb-lands" data-directory>
-    <header class="kqb-shelf-masthead">
+<section class="kqb-bay kqb-lands" data-directory>
+    <header class="kqb-bay-masthead">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="kqb-filterpane">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$kqb_groups) {
             <input type="search" id="kqb-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="kqb-shelf-content kqb-lands-groups">
+    <div class="kqb-bay-inner kqb-lands-groups">
         <?php foreach ($kqb_groups as $g) : ?>
             <details class="kqb-countrypart" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo kqb_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

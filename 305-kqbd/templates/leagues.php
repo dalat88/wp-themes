@@ -4,10 +4,10 @@ $ctx = kqb_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="kqb-shellbox">
+<div class="kqb-outer">
     <?php echo kqb_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . kqb_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="kqb-shelf"><?php echo kqb_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="kqb-bay"><?php echo kqb_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="kqb-cupgrid" aria-label="Giải đấu nổi bật">
             <?php foreach (kqb_featured() as $id => $f) :

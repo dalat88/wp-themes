@@ -100,7 +100,7 @@ function kqb_comment(WP_Comment $comment, array $args, int $depth): void
     $id = (int) $comment->comment_ID;
     ?>
     <li id="comment-<?php echo $id; ?>" <?php comment_class('kqb-voicing', $comment); ?>>
-        <article class="kqb-voicing-content">
+        <article class="kqb-voicing-inner">
             <span class="kqb-voicing-faceimg" aria-hidden="true"><?php echo kqb_member_face((int) $comment->user_id, (string) get_comment_author($comment), 36); ?></span>
             <div>
                 <p class="kqb-voicing-particulars"><b><?php echo esc_html(get_comment_author($comment)); ?></b>

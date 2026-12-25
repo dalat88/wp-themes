@@ -5,8 +5,8 @@ const S177_STORE = '307-bong-chuyen';
 const S177_SITE = array(
     'brand' => 'Chắn Lưới',
     'color' => '#1864ab',
-    'title' => 'Bóng chuyền hôm nay: lịch, tỷ số theo set | Chắn Lưới',
-    'desc' => 'Lịch bóng chuyền hôm nay theo giờ Việt Nam, tỷ số set của các giải câu lạc bộ, đếm trận 3-0, 3-1, 3-2 và bài giải thích luật, vị trí, kỹ thuật.',
+    'title' => 'Chắn Lưới | Bóng chuyền theo set và giờ thi đấu',
+    'desc' => 'Nhìn qua lưới để đọc số set của Busan OK và KAL Jumbos.',
     'about' => 'Chắn Lưới xếp mỗi trận bóng chuyền lên hai phía của một tấm lưới: đội chủ nhà ở trên, đội khách ở dưới, số set nằm sát mép băng.',
     'load' => array(
         'helpers',
@@ -78,7 +78,7 @@ const S177_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'ee9b9be19471',
+    'content' => '44bc3ce743a4',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',
