@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="tlh-envelope">
+<div class="tlh-casing">
     <?php echo tlh_page_top(
         $single ? array(array('Xem trực tiếp', tlh_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo tlhc_chat_box(tlh_chat_room($current), (string) tlh_ctx()['canonical']); ?>
     </section>
 
-    <section class="tlh-tray">
-        <header class="tlh-tray-masthead"><h2>Đang phát<span class="tlh-liveon-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="tlh-tray-inner">
-            <div class="tlh-liveon-matrix" data-stream-list>
+    <section class="tlh-section">
+        <header class="tlh-section-masthead"><h2>Đang phát<span class="tlh-liveon-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="tlh-section-core">
+            <div class="tlh-liveon-lattice" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => tlh_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="tlh-tray tlh-manual" data-sched>
-        <header class="tlh-tray-masthead">
+    <section class="tlh-section tlh-manual" data-sched>
+        <header class="tlh-section-masthead">
             <h2>Lịch phát sóng<span class="tlh-liveon-n tlh-as-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="tlh-manual-ledge tlh-refine" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="tlh-tray-inner"><?php echo tlh_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="tlh-section-core"><?php echo tlh_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="tlh-manual-lineup">
                 <?php

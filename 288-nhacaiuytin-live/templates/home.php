@@ -11,4 +11,4 @@ get_header();
 <section><h3>Tiếp theo</h3><div class="utlv-sheet"><?php $soon=$rows;usort($soon,fn($a,$b)=>$a['ts']<=>$b['ts']);utlv_tiles($soon,'mw',3); ?></div></section>
 <?php echo $rows?utlv_card('Bảng tỷ lệ trong 48 giờ tới',utlv_mk_table(array_slice($rows,0,12),utlv_price_head(),'utlv_price_row'),utlv_url('odds')):utlv_empty('Chưa có tỷ lệ trước trận.'); ?>
 </div>
-<?php get_footer();
+<?php echo utlv_intro('home'); get_footer();

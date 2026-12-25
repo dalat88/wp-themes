@@ -1,5 +1,5 @@
 <?php
 defined('ABSPATH') || exit;
 get_header();
-echo '<div class="tlh-envelope"><section class="tlh-tray">' . tlh_empty('Dữ liệu tạm thời gián đoạn, vui lòng tải lại sau ít phút.') . '</section></div>';
+echo '<div class="tlh-casing"><section class="tlh-section">' . tlh_empty('Dữ liệu tạm thời gián đoạn, vui lòng tải lại sau ít phút.') . '</section></div>';
 get_footer();

@@ -15,4 +15,4 @@ get_header();
 <div class="utbi-sheet"><?php utbi_tiles($rows,'mw',3); ?></div>
 <?php echo $rows?utbi_card('Bảng tỷ lệ trong 48 giờ tới',utbi_mk_table(array_slice($rows,0,12),utbi_price_head(),'utbi_price_row'),utbi_url('odds')):utbi_empty('Chưa có tỷ lệ trước trận.'); ?>
 </div>
-<?php get_footer();
+<?php echo utbi_intro('home'); get_footer();

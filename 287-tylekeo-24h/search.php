@@ -4,8 +4,8 @@ $tlh_q = trim(get_search_query(false));
 $tlh_type = tlh_search_type();
 get_header();
 ?>
-<div class="tlh-envelope tlh-matrix">
-    <div class="tlh-roll">
+<div class="tlh-casing tlh-lattice">
+    <div class="tlh-flow">
         <?php echo tlh_page_top(
             array(array('Tìm kiếm')),
             $tlh_q !== '' ? 'Kết quả tìm kiếm: ' . $tlh_q : 'Tìm kiếm',
@@ -21,11 +21,11 @@ get_header();
         if ($tlh_q !== '') {
             echo tlh_search_body($tlh_q, $tlh_type);
         } else {
-            echo '<section class="tlh-tray">' . tlh_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
+            echo '<section class="tlh-section">' . tlh_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
         }
         ?>
     </div>
-    <aside class="tlh-lane"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="tlh-vertical"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

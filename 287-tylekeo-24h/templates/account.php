@@ -14,7 +14,7 @@ wp_enqueue_script('tlh-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="tlh-envelope tlh-holder" data-account data-api="<?php echo esc_url(rest_url('tlhc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="tlh-casing tlh-holder" data-account data-api="<?php echo esc_url(rest_url('tlhc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('tlhc_account_crumbs', ''); ?>
 
     <section class="tlh-holder-hero">

@@ -15,7 +15,7 @@ add_action('wp_enqueue_scripts', function () {
     }
     wp_enqueue_style('tlh-fonts', tlh_asset_url('css/fonts.css'), array(), null);
     wp_enqueue_style('tlh-app', tlh_asset_url('css/app.css'), array('tlh-fonts'), null);
-    is_readable(get_stylesheet_directory() . '/assets/css/shell.css') && wp_enqueue_style('tlh-casing', tlh_asset_url('css/shell.css'), array('tlh-app'), null);
+    is_readable(get_stylesheet_directory() . '/assets/css/shell.css') && wp_enqueue_style('tlh-skeleton', tlh_asset_url('css/shell.css'), array('tlh-app'), null);
     wp_enqueue_script('tlh-app', tlh_asset_url('js/app.js'), array(), null, array('in_footer' => true, 'strategy' => 'defer'));
     $cfg = array('rest' => esc_url_raw(rest_url('tlh/v1/scores')), 'api' => esc_url_raw(rest_url('tlh/v1/')), 'interval' => 30000);
     if (tlh_ctx()['view'] === 'stream') {

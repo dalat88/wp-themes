@@ -5,7 +5,7 @@ $d = $ctx['data'];
 
 if (is_wp_error($d)) {
     get_header();
-    echo '<div class="tlh-envelope"><section class="tlh-tray">' . tlh_empty($d->get_error_message()) . '</section></div>';
+    echo '<div class="tlh-casing"><section class="tlh-section">' . tlh_empty($d->get_error_message()) . '</section></div>';
     get_footer();
     return;
 }
@@ -45,8 +45,8 @@ $poll = in_array($state, array('ns', 'live', 'ht'), true) && in_array($poll_date
 
 get_header();
 ?>
-<div class="tlh-envelope tlh-matrix">
-    <div class="tlh-roll">
+<div class="tlh-casing tlh-lattice">
+    <div class="tlh-flow">
         <?php echo tlh_breadcrumbs(array(array('Giải đấu', tlh_url('leagues')), array($league['name'], tlh_league_url($league)), array($m['home']['name'] . ' vs ' . $m['away']['name']))); ?>
         <section class="tlh-tallybox tlh-as-<?php echo esc_attr($state); ?>"<?php echo $poll ? ' data-live-date="' . esc_attr($poll_date) . '"' : ''; ?>>
             <p class="tlh-tallybox-championship"><a href="<?php echo esc_url(tlh_league_url($league)); ?>"><?php echo tlh_img('leagues', $league['logo'], 'Logo ' . $league['name'], 20) . esc_html($league['name']); ?></a><?php echo $m['round'] ? ' · ' . esc_html(tlh_round($m['round'])) : ''; ?></p>
@@ -80,14 +80,14 @@ get_header();
         $posts = tlh_match_posts($m['league'], $m['id']);
         if ($posts) :
             ?>
-            <section class="tlh-tray tlh-mnews"><header class="tlh-tray-masthead"><h2>Bài nhận định</h2></header><ul class="tlh-mnews-lineup">
+            <section class="tlh-section tlh-mnews"><header class="tlh-section-masthead"><h2>Bài nhận định</h2></header><ul class="tlh-mnews-lineup">
                 <?php foreach ($posts as $p) : ?>
                     <li><a href="<?php echo esc_url(get_permalink($p)); ?>"><?php echo get_the_post_thumbnail($p, 'thumbnail', array('loading' => 'lazy')); ?><span><b><?php echo esc_html(get_the_title($p)); ?></b><time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM, $p)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y', $p)); ?></time></span></a></li>
                 <?php endforeach; ?>
             </ul></section>
         <?php endif; ?>
         <?php if ($panels) : ?>
-            <section class="tlh-tray" data-tabs>
+            <section class="tlh-section" data-tabs>
                 <div class="tlh-tabkit" role="tablist" aria-label="Thông tin trận">
                     <?php $first = true;
                     foreach ($panels as $key => [$label]) : ?>
@@ -97,15 +97,15 @@ get_header();
                 </div>
                 <?php $first = true;
                 foreach ($panels as $key => [$label, $html]) : ?>
-                    <div class="tlh-tray-inner" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="tlh-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
+                    <div class="tlh-section-core" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="tlh-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
                 <?php $first = false;
                 endforeach; ?>
             </section>
         <?php else : ?>
-            <section class="tlh-tray"><?php echo tlh_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
+            <section class="tlh-section"><?php echo tlh_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
         <?php endif; ?>
     </div>
-    <aside class="tlh-lane"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="tlh-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

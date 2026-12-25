@@ -100,7 +100,7 @@ function tlh_comment(WP_Comment $comment, array $args, int $depth): void
     $id = (int) $comment->comment_ID;
     ?>
     <li id="comment-<?php echo $id; ?>" <?php comment_class('tlh-speech', $comment); ?>>
-        <article class="tlh-speech-inner">
+        <article class="tlh-speech-core">
             <span class="tlh-speech-faceimg" aria-hidden="true"><?php echo tlh_member_face((int) $comment->user_id, (string) get_comment_author($comment), 36); ?></span>
             <div>
                 <p class="tlh-speech-particulars"><b><?php echo esc_html(get_comment_author($comment)); ?></b>

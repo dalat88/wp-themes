@@ -4,10 +4,10 @@ $ctx = tlh_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="tlh-envelope">
+<div class="tlh-casing">
     <?php echo tlh_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . tlh_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="tlh-tray"><?php echo tlh_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="tlh-section"><?php echo tlh_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="tlh-leaguewall" aria-label="Giải đấu nổi bật">
             <?php foreach (tlh_featured() as $id => $f) :

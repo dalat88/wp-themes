@@ -46,7 +46,7 @@ if (!empty($tlh_side['tables'])) :
         $first_name = $first_name ?: $l['name'];
         $first = false;
     }
-    echo '<section class="tlh-tray tlh-wing-bxh"><header class="tlh-tray-masthead"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
-        . '<div class="tlh-tray-inner"><div data-tabs><div class="tlh-teamlogos" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
+    echo '<section class="tlh-section tlh-wing-bxh"><header class="tlh-section-masthead"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
+        . '<div class="tlh-section-core"><div data-tabs><div class="tlh-teamlogos" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
 endif;
 

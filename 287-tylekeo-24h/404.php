@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 get_header();
 ?>
-<div class="tlh-envelope">
-    <section class="tlh-tray tlh-forgot">
+<div class="tlh-casing">
+    <section class="tlh-section tlh-forgot">
         <p class="tlh-forgot-sixer">404</p>
         <h2>Không tìm thấy trang</h2>
         <p>Đường dẫn có thể đã thay đổi hoặc trận đấu/giải đấu không tồn tại.</p>

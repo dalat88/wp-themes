@@ -280,10 +280,10 @@ function tlh_search_body(string $q, string $type): string
         $counts[$k] = $found['total'];
         if ($type === 'tat-ca' && $found['total']) {
             $more = $found['total'] > count($found['items']) ? '<a class="tlh-matches-others" href="' . esc_url(tlh_search_url($q, $k)) . '">Xem tất cả ' . $found['total'] . ' →</a>' : '';
-            $html .= '<section class="tlh-tray tlh-matches"><header class="tlh-matches-masthead"><h3>' . esc_html(TLH_SEARCH_TYPES[$k]) . ' <span>' . $found['total'] . '</span></h3>' . $more . '</header>' . tlh_search_render($k, $found, true) . '</section>';
+            $html .= '<section class="tlh-section tlh-matches"><header class="tlh-matches-masthead"><h3>' . esc_html(TLH_SEARCH_TYPES[$k]) . ' <span>' . $found['total'] . '</span></h3>' . $more . '</header>' . tlh_search_render($k, $found, true) . '</section>';
         } elseif ($k === $type) {
             $html = $found['total']
-                ? '<section class="tlh-tray tlh-matches tlh-as-full">' . tlh_search_render($k, $found) . '</section>'
+                ? '<section class="tlh-section tlh-matches tlh-as-full">' . tlh_search_render($k, $found) . '</section>'
                 : '';
         }
     }
@@ -294,7 +294,7 @@ function tlh_search_body(string $q, string $type): string
     }
     $tabs .= '</nav>';
     if ($html === '') {
-        $html = '<section class="tlh-tray">' . tlh_empty($type === 'tat-ca'
+        $html = '<section class="tlh-section">' . tlh_empty($type === 'tat-ca'
             ? 'Không tìm thấy kết quả cho “' . $q . '”. Thử tên đội không dấu (ví dụ: ha noi, man city) hoặc tên giải.'
             : 'Không có ' . mb_strtolower(TLH_SEARCH_TYPES[$type]) . ' khớp “' . $q . '”. Xem các mục khác ở thanh lọc phía trên.') . '</section>';
     }

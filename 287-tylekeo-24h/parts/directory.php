@@ -6,8 +6,8 @@ if (!$tlh_groups) {
     return;
 }
 ?>
-<section class="tlh-tray tlh-globe" data-directory>
-    <header class="tlh-tray-masthead">
+<section class="tlh-section tlh-globe" data-directory>
+    <header class="tlh-section-masthead">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="tlh-sievebox">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$tlh_groups) {
             <input type="search" id="tlh-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="tlh-tray-inner tlh-globe-groups">
+    <div class="tlh-section-core tlh-globe-groups">
         <?php foreach ($tlh_groups as $g) : ?>
             <details class="tlh-nationrow" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo tlh_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

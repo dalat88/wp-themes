@@ -10,7 +10,7 @@ defined('ABSPATH') || exit;
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="tlh-passover" href="#main">Đến nội dung chính</a>
-<div class="tlh-casing">
+<div class="tlh-skeleton">
 <?php get_template_part('parts/shell-header'); ?>
     <div class="tlh-maintitle"><h1 data-page-h1><?php echo esc_html(tlh_h1()); ?></h1></div>
     <main id="main" class="tlh-sheetpage">

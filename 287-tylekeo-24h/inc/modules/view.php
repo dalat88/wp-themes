@@ -213,14 +213,14 @@ function tlh_odds_card(string $date, bool $rest = false): string
     if ($rest) {
         $html = '';
     } else {
-        $html = '<section class="tlh-tray" data-day-card="' . esc_attr($date) . '">';
+        $html = '<section class="tlh-section" data-day-card="' . esc_attr($date) . '">';
         if (is_wp_error($odds)) {
             return $html . tlh_empty($odds->get_error_message()) . '</section>';
         }
         if (!$odds['groups']) {
             return $html . tlh_empty('Chưa có tỷ lệ cho ngày này.') . '</section>';
         }
-        $html .= '<div class="tlh-tray-inner tlh-sets"><div class="tlh-ratehead" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="tlh-ratehead-tariff"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="tlh-ratehead-tariff"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="tlh-ratehead-tariff"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
+        $html .= '<div class="tlh-section-core tlh-sets"><div class="tlh-ratehead" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="tlh-ratehead-tariff"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="tlh-ratehead-tariff"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="tlh-ratehead-tariff"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
     }
     if (is_wp_error($odds)) {
         return $html;
@@ -263,14 +263,14 @@ function tlh_day_card(string $view, string $date): string
 {
     $feed = tlh_match_feed('fixtures/' . str_replace('-', '', $date) . '.json');
     $live = $date === tlh_today() || $date === tlh_today('Y-m-d', -1);
-    $html = '<section class="tlh-tray" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
+    $html = '<section class="tlh-section" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
     if (is_wp_error($feed)) {
         return $html . tlh_empty($feed->get_error_message()) . '</section>';
     }
     $results = $view === 'results';
     $matches = $results ? array_values(array_filter($feed['matches'], fn ($m) => in_array(tlh_state($m), array('done', 'off', 'live', 'ht'), true))) : $feed['matches'];
     return $html . tlh_filters(tlh_count_states($matches))
-        . '<div class="tlh-tray-inner tlh-sets">' . tlh_match_groups(tlh_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
+        . '<div class="tlh-section-core tlh-sets">' . tlh_match_groups(tlh_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
 }
 
 function tlh_date_label(string $ymd): string
@@ -389,7 +389,7 @@ function tlh_table(array $rows, array $opts = array()): string
             $cells
         );
     }
-    $html = '<div class="tlh-table-envelope"><table class="tlh-table' . ($compact ? ' tlh-table tlh-as-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
+    $html = '<div class="tlh-table-casing"><table class="tlh-table' . ($compact ? ' tlh-table tlh-as-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
     return $html;
 }
 
@@ -481,9 +481,9 @@ function tlh_h1(): string
 
 function tlh_card(string $title, string $body, string $more_url = '', string $more = 'Xem tất cả', string $class = ''): string
 {
-    return '<section class="tlh-tray' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="tlh-tray-masthead"><h2>' . esc_html($title) . '</h2>'
+    return '<section class="tlh-section' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="tlh-section-masthead"><h2>' . esc_html($title) . '</h2>'
         . ($more_url ? '<a href="' . esc_url($more_url) . '">' . esc_html($more) . ' <span aria-hidden="true">→</span></a>' : '')
-        . '</header><div class="tlh-tray-inner">' . $body . '</div></section>';
+        . '</header><div class="tlh-section-core">' . $body . '</div></section>';
 }
 
 function tlh_match_list(array $matches, string $empty): string
@@ -531,7 +531,7 @@ function tlh_round_block(array $season, int $league_id, string $kind, ?int $pick
         array_push($names, ...array_map('strval', array_keys($labels, $round, true)));
     }
     if (!$names) {
-        return '<section class="tlh-tray"><header class="tlh-tray-masthead"><h2>' . esc_html(TLH_LEAGUE_TABS[$kind]) . '</h2></header><div class="tlh-tray-inner">' . tlh_empty('Chưa có trận đấu.') . '</div></section>';
+        return '<section class="tlh-section"><header class="tlh-section-masthead"><h2>' . esc_html(TLH_LEAGUE_TABS[$kind]) . '</h2></header><div class="tlh-section-core">' . tlh_empty('Chưa có trận đấu.') . '</div></section>';
     }
     $default = $schedule ? ($next ?? end($names)) : ($last ?? $names[0]);
     $index = $pick !== null && isset($names[$pick]) ? $pick : (int) array_search($default, $names, true);
@@ -550,9 +550,9 @@ function tlh_round_block(array $season, int $league_id, string $kind, ?int $pick
     $body = $pick === null && ($schedule ? $next === null : $last === null)
         ? tlh_empty($schedule ? 'Chưa có lịch thi đấu mới — chọn vòng ở trên để xem lại.' : 'Chưa có kết quả.')
         : tlh_match_list($schedule ? $matches : array_reverse($matches), 'Không có trận đấu.');
-    return '<section class="tlh-tray" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
-        . '<header class="tlh-tray-masthead"><h2>' . esc_html(TLH_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
-        . '<div class="tlh-tray-inner">' . $body . '</div></section>';
+    return '<section class="tlh-section" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
+        . '<header class="tlh-section-masthead"><h2>' . esc_html(TLH_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
+        . '<div class="tlh-section-core">' . $body . '</div></section>';
 }
 
 function tlh_icon(string $name): string

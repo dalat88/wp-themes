@@ -56,7 +56,7 @@ function tlh_shell_foot_cols(bool $icons = false): string
         foreach ($col['kids'] as $kid) {
             $links .= '<li><a href="' . esc_url($kid['url']) . '">' . ($icons ? tlh_menu_icon($kid['url']) : '') . esc_html($kid['label']) . '</a></li>';
         }
-        $html .= $links === '' ? '' : '<nav class="tlh-floor-lane" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
+        $html .= $links === '' ? '' : '<nav class="tlh-floor-vertical" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
     }
     return $html;
 }
@@ -72,7 +72,7 @@ function tlh_shell_social(): string
 
 function tlh_shell_foot_bottom(): string
 {
-    return '<div class="tlh-floor-bottom"><p class="tlh-floor-writing">© ' . esc_html(tlh_today('Y') . ' ' . tlh_brand() . '. ' . tlh_design('footer_note')) . '</p>'
+    return '<div class="tlh-floor-bottom"><p class="tlh-floor-wording">© ' . esc_html(tlh_today('Y') . ' ' . tlh_brand() . '. ' . tlh_design('footer_note')) . '</p>'
         . '<nav class="tlh-floor-lawful" aria-label="Chính sách">' . tlh_menu_links('legal') . '</nav>'
         . '<a class="tlh-floor-gain" href="#main" aria-label="Lên đầu trang">' . tlh_icon('up') . '</a></div>';
 }
