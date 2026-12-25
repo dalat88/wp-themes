@@ -92,7 +92,7 @@ add_action('wp_head', function () {
             echo '<link rel="canonical" href="' . esc_url($seo['url']) . '">' . "\n";
         }
         $image = is_singular() ? (string) get_the_post_thumbnail_url(null, 'large') : '';
-        foreach (array('og:locale' => 'vi_VN', 'og:type' => $seo['type'], 'og:site_name' => $seo['name'], 'og:title' => $seo['title'], 'og:description' => $seo['desc'], 'og:url' => $seo['url'], 'og:image' => $image ?: s128_theme_file_url('assets/img/share.png')) as $key => $value) {
+        foreach (array('og:locale' => 'vi_VN', 'og:type' => $seo['type'], 'og:site_name' => $seo['name'], 'og:title' => $seo['title'], 'og:description' => $seo['desc'], 'og:url' => $seo['url'], 'og:image' => $image ?: s128_theme_file_url(is_file(get_stylesheet_directory() . '/assets/img/og-default.jpg') ? 'assets/img/og-default.jpg' : 'assets/img/share.png')) as $key => $value) {
             if ($value !== '') {
                 echo '<meta property="' . $key . '" content="' . esc_attr($value) . '">' . "\n";
             }
