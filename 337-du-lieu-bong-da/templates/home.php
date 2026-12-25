@@ -70,3 +70,7 @@ usort($rest, fn ($a, $b) => array($a['state'] === 'live' ? 0 : 1, -$a['hot'], -$
         </section>
     <?php endif; ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s191-prose s191-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

@@ -5,8 +5,8 @@ const S191_STORE = '337-du-lieu-bong-da';
 const S191_SITE = array(
     'brand' => 'Kho Cỏ',
     'color' => '#3d2c1e',
-    'title' => 'Dữ liệu bóng đá: tra trận, giải và số mùa | Kho Cỏ',
-    'desc' => 'Kho Cỏ xếp dữ liệu bóng đá thành từng ngăn: lịch và tỷ số hôm nay, bảng điểm, con số cả mùa, kèm từ điển trường và mẫu JSON đọc từ nguồn.',
+    'title' => 'Kho Cỏ | Tra phiếu dữ liệu bóng đá',
+    'desc' => 'Tìm ngày có trận trong từng ngăn giải và kiểm tra giờ lưu của bảng bạn cần.',
     'about' => 'Kho Cỏ ghi mỗi trận thành một phiếu và cất theo giải. Số nào có trên phiếu đều đọc từ nguồn, ô trống nghĩa là nguồn chưa ghi.',
     'load' => array(
         'helpers',
@@ -92,7 +92,7 @@ const S191_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '8fa7799f66e2',
+    'content' => 'd9af7a833d6b',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

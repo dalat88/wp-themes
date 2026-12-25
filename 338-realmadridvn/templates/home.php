@@ -93,3 +93,7 @@ $first = $next['items'][0] ?? null;
     <?php echo count($clips['items']) > 1 ? s276_section('Phim tư liệu', s276_video_grid($clips), s276_url('club-clips'), 'Mọi video') : ''; ?>
     <?php echo s276_posts_zone('Cuộn giấy trong đền', 4); ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s276-prose s276-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

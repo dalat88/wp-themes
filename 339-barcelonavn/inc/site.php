@@ -5,8 +5,8 @@ const S277_STORE = '339-barcelonavn';
 const S277_SITE = array(
     'brand' => 'BarcelonaVN',
     'color' => '#a50044',
-    'title' => 'Barcelona: lịch thi đấu, kết quả, bảng xếp hạng Barca',
-    'desc' => 'Xem Barcelona đá ngày nào, gặp ai, thắng thua ra sao từ đầu mùa, đứng thứ mấy ở LaLiga và ai ghi bàn. Trang riêng của cổ động viên Barca.',
+    'title' => 'BarcelonaVN | Mùa bóng Barcelona qua từng mảnh ghép',
+    'desc' => 'Tìm hai trận cùng tỷ số trên tranh mùa giải bằng ngày, sân đấu và đối thủ.',
     'about' => 'BarcelonaVN ghép mùa giải của Barca từ những mảnh gốm vỡ, đỏ đô là thắng, vàng là hoà, lam là thua.',
     'load' => array(
         'helpers',
@@ -120,7 +120,7 @@ const S277_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'd1f843b5bfd4',
+    'content' => '2c435b6378fe',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

@@ -59,5 +59,5 @@ function s277_story(array $s, string $class = ''): string
 {
     $e = $s['event'];
     $title = $e['url'] !== '' ? '<a href="' . esc_url($e['url']) . '">' . esc_html($s['title']) . '</a>' : esc_html($s['title']);
-    return '<article class="s277-reading' . ($class !== '' ? ' ' . esc_attr($class) : '') . '"><p class="s277-reading-kind"><span>' . esc_html($s['kind']) . '</span><time datetime="' . esc_attr(s277_time('c', $e['ts'])) . '">' . s277_time('H:i d/m', $e['ts']) . '</time></p><h3 class="s277-reading-title">' . $title . '</h3><p class="s277-reading-text">' . esc_html($s['text']) . '</p><p class="s277-reading-teams">' . s277_logo($e['home'], 28) . '<b>' . esc_html(s277_event_score($e)) . '</b>' . s277_logo($e['away'], 28) . '</p></article>';
+    return '<article class="s277-longread' . ($class !== '' ? ' ' . esc_attr($class) : '') . '"><p class="s277-longread-kind"><span>' . esc_html($s['kind']) . '</span><time datetime="' . esc_attr(s277_time('c', $e['ts'])) . '">' . s277_time('H:i d/m', $e['ts']) . '</time></p><h3 class="s277-longread-title">' . $title . '</h3><p class="s277-longread-text">' . esc_html($s['text']) . '</p><p class="s277-longread-teams">' . s277_logo($e['home'], 28) . '<b>' . esc_html(s277_event_score($e)) . '</b>' . s277_logo($e['away'], 28) . '</p></article>';
 }

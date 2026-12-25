@@ -88,3 +88,7 @@ $clips = s277_club_clips(4);
     <?php echo count($clips['items']) > 1 ? s277_section('Barca trên video', s277_video_grid($clips), s277_url('club-clips'), 'Thêm video') : ''; ?>
     <?php echo s277_posts_zone('Ghi chép ở xưởng gốm', 4); ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s277-prose s277-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

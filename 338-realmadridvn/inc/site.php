@@ -5,8 +5,8 @@ const S276_STORE = '338-realmadridvn';
 const S276_SITE = array(
     'brand' => 'RealMadridVN',
     'color' => '#3d2c8d',
-    'title' => 'Real Madrid: lịch thi đấu, kết quả, thứ hạng LaLiga',
-    'desc' => 'Lịch đá của Real Madrid theo giờ Việt Nam, tỷ số mọi trận trong mùa, thứ hạng LaLiga, đội hình ra sân và chân sút của đội, do cổ động viên lập.',
+    'title' => 'RealMadridVN | Real Madrid qua từng tháng thi đấu',
+    'desc' => 'Đọc cột tháng của Real Madrid và tách các trận đá cúp khỏi điểm La Liga.',
     'about' => 'RealMadridVN dựng mùa giải của Real Madrid thành những cột đá: mỗi tháng một cột, mỗi trận một khối, tỷ số khắc trên mặt.',
     'load' => array(
         'helpers',
@@ -120,7 +120,7 @@ const S276_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '7c6a827ae721',
+    'content' => '436e63f3d9f3',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',
