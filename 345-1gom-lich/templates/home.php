@@ -24,4 +24,4 @@ foreach($slots as $hour=>$games): ?>
 <?php goli_board($matches,$leagues,'Tất cả trận hôm nay'); ?>
 
 </div>
-<?php get_footer();
+<?php echo goli_intro('home'); get_footer();

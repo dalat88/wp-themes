@@ -5,8 +5,8 @@ const S282_STORE = '343-h2hbongda';
 const S282_SITE = array(
     'brand' => 'H2HBongDa',
     'color' => '#1b5e4a',
-    'title' => 'Đối đầu bóng đá: lịch sử gặp nhau của hai đội | H2H',
-    'desc' => 'Đối đầu bóng đá của các cặp sắp đá: từng lần gặp theo năm, tỷ số, ai thắng nhiều hơn và trung bình mấy bàn. Kèm lịch đấu, phong độ và kết quả.',
+    'title' => 'H2H | Đối đầu bóng đá qua từng lần gặp',
+    'desc' => 'Đọc bốn lần Aston Villa gặp Leeds năm 2022 từ trận sáu bàn tới trận hòa không bàn thắng.',
     'about' => 'H2HBongDa nối hai đội sắp gặp nhau bằng các trận cũ giữa họ. Tỷ số cũ, lịch và phong độ đọc từ api.383.im.',
     'load' => array(
         'helpers',
@@ -109,7 +109,7 @@ const S282_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'aa32b448e44c',
+    'content' => 'f07f91cb44d3',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

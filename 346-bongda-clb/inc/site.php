@@ -74,10 +74,52 @@ const BZCL_SITE = array(
     'match_join' => 'dau',
     'seo' => array(
         'home' => array(
-            'title' => 'Bóng Đá CLB — Câu lạc bộ bóng đá',
-            'desc' => 'Tra cứu đội theo tên và đối thủ. Tra cứu lịch, tỷ số và kết quả bóng đá theo giờ Việt Nam.',
-            'keys' => 'câu lạc bộ bóng đá',
-            'short' => 'Tra cứu đội theo tên và đối thủ',
+            'title' => 'Bóng Đá CLB theo tên câu lạc bộ',
+            'desc' => 'Tra cuộc hẹn lúc 22 giờ từ tên A\'Ali hoặc Al Ittifaq Maqaba.',
+            'keys' => 'Bóng Đá CLB theo tên câu lạc bộ',
+            'short' => 'Tra cuộc hẹn lúc 22 giờ từ tên A\'Ali hoặc Al Ittifaq Maqaba.',
+        ),
+        'standings' => array(
+            'title' => 'Thứ hạng câu lạc bộ | Bóng Đá CLB',
+            'desc' => 'Tìm một đội sau vòng đấu khi vị trí trên bảng thay đổi.',
+            'short' => 'Tìm một đội sau vòng đấu khi vị trí trên bảng thay đổi.',
+            'keys' => 'Thứ hạng câu lạc bộ',
+        ),
+        'leagues' => array(
+            'title' => 'Giải đấu theo quốc gia | Bóng Đá CLB',
+            'desc' => 'Phân biệt các đội cùng chữ đầu qua địa phương và giải.',
+            'short' => 'Phân biệt các đội cùng chữ đầu qua địa phương và giải.',
+            'keys' => 'Giải đấu theo quốc gia',
+        ),
+        'results' => array(
+            'title' => 'Kết quả bóng đá theo tên đội | Bóng Đá CLB',
+            'desc' => 'Tra Al Ahly khi tên đội đứng sau tỷ số hòa.',
+            'short' => 'Tra Al Ahly khi tên đội đứng sau tỷ số hòa.',
+            'keys' => 'Kết quả bóng đá theo tên đội',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch bóng đá câu lạc bộ | Bóng Đá CLB',
+            'desc' => 'Phân biệt hai cặp U23 cùng giờ 19:50.',
+            'short' => 'Phân biệt hai cặp U23 cùng giờ 19:50.',
+            'keys' => 'Lịch bóng đá câu lạc bộ',
+        ),
+        'odds' => array(
+            'title' => 'Tỷ lệ theo đội chủ và khách | Bóng Đá CLB',
+            'desc' => 'Đọc lại vị trí đội khi chuyển từ danh mục sang bảng giá.',
+            'short' => 'Đọc lại vị trí đội khi chuyển từ danh mục sang bảng giá.',
+            'keys' => 'Tỷ lệ theo đội chủ và khách',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số nhanh của câu lạc bộ | Bóng Đá CLB',
+            'desc' => 'Nhận biết bên dẫn bàn lúc trận còn đang đấu.',
+            'short' => 'Nhận biết bên dẫn bàn lúc trận còn đang đấu.',
+            'keys' => 'Tỷ số nhanh của câu lạc bộ',
+        ),
+        'stream' => array(
+            'title' => 'Xem trận theo cặp câu lạc bộ | Bóng Đá CLB',
+            'desc' => 'Tìm đội cùng thành phố bằng tên đối thủ và môn thi đấu.',
+            'short' => 'Tìm đội cùng thành phố bằng tên đối thủ và môn thi đấu.',
+            'keys' => 'Xem trận theo cặp câu lạc bộ',
         ),
     ),
     'og_size' => array(
@@ -277,5 +319,5 @@ const BZCL_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '35183fdf02d0',
+    'content' => '1951201c6ed3',
 );

@@ -61,3 +61,7 @@ echo s218_live('today', $html, true, s218_day());
     </section>
 <?php endif; ?>
 <?php echo s218_posts_zone('Đọc khi chờ', 4); ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s218-prose s218-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

@@ -5,8 +5,8 @@ const S218_STORE = '344-footballtoday';
 const S218_SITE = array(
     'brand' => 'FootballToday',
     'color' => '#ff8811',
-    'title' => 'Trận đấu hôm nay: giờ thi đấu, tỷ số | FootballToday',
-    'desc' => 'Trận đấu hôm nay chia hai nửa: bên trái là những trận đã đá kèm tỷ số, bên phải là những trận sắp tới kèm giờ thi đấu Việt Nam, cập nhật liên tục.',
+    'title' => 'FootballToday | Trận bóng trước và sau giờ hiện tại',
+    'desc' => 'Nhìn vạch cam để tìm trận đang đá và những cuộc hẹn tiếp theo trong ngày.',
     'about' => 'FootballToday đặt một vạch ở đúng lúc này: trận đã đá nằm bên trái, trận sắp đá nằm bên phải.',
     'load' => array(
         'helpers',
@@ -115,7 +115,7 @@ const S218_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'c5d32879631c',
+    'content' => '64b30c3d62aa',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

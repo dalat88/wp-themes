@@ -52,10 +52,76 @@ const GOLI_SITE = array(
     ),
     'seo' => array(
         'home' => array(
-            'title' => '1GOM Lịch – Lịch thi đấu 1GOM',
-            'desc' => 'Lịch theo giờ và thanh chọn ngày. Bóng đá, xổ số, esports và lịch trực tiếp.',
-            'short' => 'Lịch theo giờ và thanh chọn ngày',
-            'keys' => 'Lịch thi đấu 1GOM',
+            'title' => '1GOM Lịch theo khung giờ trong tuần',
+            'desc' => 'Tìm đúng đối thủ giữa ba cặp cùng giờ ở giải Bangladesh.',
+            'short' => 'Tìm đúng đối thủ giữa ba cặp cùng giờ ở giải Bangladesh.',
+            'keys' => '1GOM Lịch theo khung giờ trong tuần',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số 1GOM và phút thi đấu | 1GOM Lịch',
+            'desc' => 'Phân biệt phút của trận hiện tại với giờ hẹn ở dòng sau.',
+            'short' => 'Phân biệt phút của trận hiện tại với giờ hẹn ở dòng sau.',
+            'keys' => 'Tỷ số 1GOM và phút thi đấu',
+        ),
+        'stream' => array(
+            'title' => 'Xem trực tiếp theo từng môn | 1GOM Lịch',
+            'desc' => 'Kiểm tra tên cặp trên khung phát trước khi bật tiếng.',
+            'short' => 'Kiểm tra tên cặp trên khung phát trước khi bật tiếng.',
+            'keys' => 'Xem trực tiếp theo từng môn',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch đấu đầy đủ trong ngày | 1GOM Lịch',
+            'desc' => 'Tìm đội ngoài nhóm 26 trận nổi bật.',
+            'short' => 'Tìm đội ngoài nhóm 26 trận nổi bật.',
+            'keys' => 'Lịch đấu đầy đủ trong ngày',
+        ),
+        'results' => array(
+            'title' => 'Kết quả bóng đá theo ngày đá | 1GOM Lịch',
+            'desc' => 'Chuyển từ kết quả hôm qua về các trận sáng nay.',
+            'short' => 'Chuyển từ kết quả hôm qua về các trận sáng nay.',
+            'keys' => 'Kết quả bóng đá theo ngày đá',
+        ),
+        'odds' => array(
+            'title' => 'Tỷ lệ theo giờ bóng lăn | 1GOM Lịch',
+            'desc' => 'Kiểm tra ngày đang chọn và ô còn thiếu giá.',
+            'short' => 'Kiểm tra ngày đang chọn và ô còn thiếu giá.',
+            'keys' => 'Tỷ lệ theo giờ bóng lăn',
+        ),
+        'standings' => array(
+            'title' => 'Bảng xếp hạng và số trận hòa | 1GOM Lịch',
+            'desc' => 'Tìm một điểm chênh lệch giữa hai đội cùng ghi 32 bàn.',
+            'short' => 'Tìm một điểm chênh lệch giữa hai đội cùng ghi 32 bàn.',
+            'keys' => 'Bảng xếp hạng và số trận hòa',
+        ),
+        'leagues' => array(
+            'title' => 'Tra giải bóng đá quốc tế | 1GOM Lịch',
+            'desc' => 'Chọn đúng giải tuyển quốc gia hoặc câu lạc bộ.',
+            'short' => 'Chọn đúng giải tuyển quốc gia hoặc câu lạc bộ.',
+            'keys' => 'Tra giải bóng đá quốc tế',
+        ),
+        'lottery' => array(
+            'title' => 'Xổ số theo đài và bảng đầu | 1GOM Lịch',
+            'desc' => 'Tìm lại 03 từ hàng giải bảy của Hà Nội.',
+            'short' => 'Tìm lại 03 từ hàng giải bảy của Hà Nội.',
+            'keys' => 'Xổ số theo đài và bảng đầu',
+        ),
+        'lotstats' => array(
+            'title' => 'Thống kê xổ số theo số kỳ | 1GOM Lịch',
+            'desc' => 'So hai cặp có cùng ngày xuất hiện gần nhất nhưng khác khoảng nghỉ dài nhất.',
+            'short' => 'So hai cặp có cùng ngày xuất hiện gần nhất nhưng khác khoảng nghỉ dài nhất.',
+            'keys' => 'Thống kê xổ số theo số kỳ',
+        ),
+        'ticket' => array(
+            'title' => 'Dò vé theo đài mở thưởng | 1GOM Lịch',
+            'desc' => 'Kiểm tra ngày và các chữ số đầu trước khi nhập.',
+            'short' => 'Kiểm tra ngày và các chữ số đầu trước khi nhập.',
+            'keys' => 'Dò vé theo đài mở thưởng',
+        ),
+        'esports' => array(
+            'title' => 'Lịch esports theo giờ và trò chơi | 1GOM Lịch',
+            'desc' => 'Tìm Spirit Academy trong ba trận cùng hẹn lúc 15 giờ.',
+            'short' => 'Tìm Spirit Academy trong ba trận cùng hẹn lúc 15 giờ.',
+            'keys' => 'Lịch esports theo giờ và trò chơi',
         ),
     ),
     'palettes' => array(
@@ -350,5 +416,5 @@ const GOLI_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '372a9fd82b34',
+    'content' => '421b4615263d',
 );

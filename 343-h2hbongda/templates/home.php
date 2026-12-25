@@ -56,3 +56,7 @@ $fresh = s282_stories_fresh(6, S282_SITE['top_leagues']);
     </div>
     <?php echo s282_posts_zone('Chuyện hai bờ', 4); ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s282-prose s282-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>
