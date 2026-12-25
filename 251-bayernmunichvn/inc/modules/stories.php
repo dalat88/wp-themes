@@ -59,5 +59,5 @@ function s278_story(array $s, string $class = ''): string
 {
     $e = $s['event'];
     $title = $e['url'] !== '' ? '<a href="' . esc_url($e['url']) . '">' . esc_html($s['title']) . '</a>' : esc_html($s['title']);
-    return '<article class="s278-reading' . ($class !== '' ? ' ' . esc_attr($class) : '') . '"><p class="s278-reading-kind"><span>' . esc_html($s['kind']) . '</span><time datetime="' . esc_attr(s278_time('c', $e['ts'])) . '">' . s278_time('H:i d/m', $e['ts']) . '</time></p><h3 class="s278-reading-title">' . $title . '</h3><p class="s278-reading-text">' . esc_html($s['text']) . '</p><p class="s278-reading-teams">' . s278_logo($e['home'], 28) . '<b>' . esc_html(s278_event_score($e)) . '</b>' . s278_logo($e['away'], 28) . '</p></article>';
+    return '<article class="s278-longread' . ($class !== '' ? ' ' . esc_attr($class) : '') . '"><p class="s278-longread-kind"><span>' . esc_html($s['kind']) . '</span><time datetime="' . esc_attr(s278_time('c', $e['ts'])) . '">' . s278_time('H:i d/m', $e['ts']) . '</time></p><h3 class="s278-longread-title">' . $title . '</h3><p class="s278-longread-text">' . esc_html($s['text']) . '</p><p class="s278-longread-teams">' . s278_logo($e['home'], 28) . '<b>' . esc_html(s278_event_score($e)) . '</b>' . s278_logo($e['away'], 28) . '</p></article>';
 }

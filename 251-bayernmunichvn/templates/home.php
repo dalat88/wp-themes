@@ -112,3 +112,7 @@ $first = $next['items'][0] ?? null;
     <?php echo count($clips['items']) > 1 ? s278_section('Màn hình trong quán', s278_video_grid($clips), s278_url('club-clips'), 'Các video khác') : ''; ?>
     <?php echo s278_posts_zone('Chuyện bên bàn', 4); ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s278-prose s278-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

@@ -5,8 +5,8 @@ const S278_STORE = '251-bayernmunichvn';
 const S278_SITE = array(
     'brand' => 'BayernMunichVN',
     'color' => '#dc052d',
-    'title' => 'Bayern Munich: lịch thi đấu, kết quả và thứ hạng',
-    'desc' => 'Lịch thi đấu Bayern Munich giờ Việt Nam, tỷ số tám trận vừa đá, thứ hạng Bundesliga, đội hình ra sân và chân sút, do cổ động viên Bayern ghi.',
+    'title' => 'BayernMunichVN | Theo Bayern Munich trên từng bàn đấu',
+    'desc' => 'Đọc tỷ số từ phía Bayern và tách hành trình Bundesliga khỏi các trận cúp.',
     'about' => 'BayernMunichVN là quán nhỏ kể chuyện Bayern Munich: mỗi trận một bàn dài, mỗi bàn thắng một cốc đầy.',
     'load' => array(
         'helpers',
@@ -120,7 +120,7 @@ const S278_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'aa5b177d0839',
+    'content' => 'f94fa00bd0fc',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

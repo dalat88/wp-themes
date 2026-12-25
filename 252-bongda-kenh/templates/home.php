@@ -45,4 +45,4 @@ $scope=bzke_date_label($today);
                 <?php echo bzke_filters($count); ?>
                 <div class="bzke-section-bulk bzke-groupset"><?php echo bzke_match_groups(bzke_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
             </section>
-<?php endif; ?></div><?php get_footer();
+<?php endif; ?></div><?php echo bzke_intro('home'); get_footer();

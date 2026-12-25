@@ -47,3 +47,7 @@ $rank = s187_es_rank($past['items'], 8);
         <div class="s187-shouts"><?php echo implode('', array_map('s187_ui_post', $reads)); ?></div>
     </section>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s187-prose s187-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

@@ -5,8 +5,8 @@ const S187_STORE = '253-valorant';
 const S187_SITE = array(
     'brand' => 'Giao Tranh Đầu',
     'color' => '#0f1923',
-    'title' => 'Valorant hôm nay: lịch đấu và kết quả | Giao Tranh Đầu',
-    'desc' => 'Trận Valorant hôm nay và ba ngày tới theo giờ Việt Nam, tỷ số từng loạt VCT, đội thắng nhiều nhất mùa và bài giải thích luật, đặc vụ, kinh tế.',
+    'title' => 'Giao Tranh Đầu | Lịch và kết quả Valorant theo loạt',
+    'desc' => 'Tìm trận Valorant gần nhất, nhận diện BO3, BO5 và đọc số ván mỗi đội giành được.',
     'about' => 'Giao Tranh Đầu ghép mỗi trận Valorant thành hai mảng màu đâm vào nhau. Xanh đen là đội xếp trước, đỏ là đội xếp sau.',
     'load' => array(
         'helpers',
@@ -73,7 +73,7 @@ const S187_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'ee4fc291bf67',
+    'content' => '7fe4c9ffa2c2',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

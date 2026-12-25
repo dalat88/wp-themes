@@ -74,10 +74,52 @@ const BZKE_SITE = array(
     'match_join' => 'dau',
     'seo' => array(
         'home' => array(
-            'title' => 'Bóng Đá Kênh — Lịch xem bóng đá',
-            'desc' => 'Lịch có luồng phát theo dữ liệu API. Tra cứu lịch, tỷ số và kết quả bóng đá theo giờ Việt Nam.',
-            'keys' => 'lịch xem bóng đá',
-            'short' => 'Lịch có luồng phát theo dữ liệu API',
+            'title' => 'Bóng Đá Kênh và lịch sắp lên sóng',
+            'desc' => 'Đọc giờ chuyển trận, kiểm tra luồng hiện có và tra lịch các sân.',
+            'keys' => 'Bóng Đá Kênh và lịch sắp lên sóng',
+            'short' => 'Đọc giờ chuyển trận, kiểm tra luồng hiện có và tra lịch các sân.',
+        ),
+        'standings' => array(
+            'title' => 'Bảng xếp hạng trước giờ xem | Bóng Đá Kênh',
+            'desc' => 'So điểm và số trận đã chơi khi hai sân trùng giờ.',
+            'short' => 'So điểm và số trận đã chơi khi hai sân trùng giờ.',
+            'keys' => 'Bảng xếp hạng trước giờ xem',
+        ),
+        'leagues' => array(
+            'title' => 'Lịch xem theo giải bóng đá | Bóng Đá Kênh',
+            'desc' => 'Tìm các cặp từ giải quốc nội tới cúp châu Âu.',
+            'short' => 'Tìm các cặp từ giải quốc nội tới cúp châu Âu.',
+            'keys' => 'Lịch xem theo giải bóng đá',
+        ),
+        'results' => array(
+            'title' => 'Kết quả khi trận đã hết | Bóng Đá Kênh',
+            'desc' => 'Tra tỷ số nếu phòng đã đổi sang trận tiếp theo.',
+            'short' => 'Tra tỷ số nếu phòng đã đổi sang trận tiếp theo.',
+            'keys' => 'Kết quả khi trận đã hết',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch thi đấu theo ngày | Bóng Đá Kênh',
+            'desc' => 'Hẹn giờ xem trận kế tiếp ngay cả khi chưa có lịch phát.',
+            'short' => 'Hẹn giờ xem trận kế tiếp ngay cả khi chưa có lịch phát.',
+            'keys' => 'Lịch thi đấu theo ngày',
+        ),
+        'odds' => array(
+            'title' => 'Tỷ lệ trước giờ phát | Bóng Đá Kênh',
+            'desc' => 'So cặp đấu giữa lịch phòng và bảng giá theo ngày.',
+            'short' => 'So cặp đấu giữa lịch phòng và bảng giá theo ngày.',
+            'keys' => 'Tỷ lệ trước giờ phát',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số nhanh khi theo dõi nhiều sân | Bóng Đá Kênh',
+            'desc' => 'Đọc phút thi đấu khi bảng đi trước hình ảnh.',
+            'short' => 'Đọc phút thi đấu khi bảng đi trước hình ảnh.',
+            'keys' => 'Tỷ số nhanh khi theo dõi nhiều sân',
+        ),
+        'stream' => array(
+            'title' => 'Phòng xem bóng đá | Bóng Đá Kênh',
+            'desc' => 'Kiểm tra đúng môn và đội trước khi mở tiếng.',
+            'short' => 'Kiểm tra đúng môn và đội trước khi mở tiếng.',
+            'keys' => 'Phòng xem bóng đá',
         ),
     ),
     'og_size' => array(
@@ -277,5 +319,5 @@ const BZKE_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => 'e1fbaca8aba3',
+    'content' => '628d1b2eecb3',
 );
