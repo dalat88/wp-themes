@@ -15,3 +15,5 @@ if (is_admin()) {
     require_once __DIR__ . '/admin-content.php';
     require_once __DIR__ . '/admin-data.php';
 }
+
+require_once __DIR__ . '/google.php';
