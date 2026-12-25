@@ -96,7 +96,7 @@ function smn_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '71052f82d19c',
-  'assets/css/app.css' => 'd15e3149c202',
+  'assets/css/app.css' => '089960513bef',
   'assets/css/auth.css' => '45b23fd4b072',
   'assets/css/fonts.css' => '30f32805e43f',
   'assets/css/login.css' => 'e9f2f95fddc3',

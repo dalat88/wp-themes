@@ -97,7 +97,7 @@ function goli_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '6991ce942129',
   'assets/css/admin.css' => '4fc9e96f2d50',
-  'assets/css/app.css' => 'f9801f321d9f',
+  'assets/css/app.css' => 'ed99470bf3a4',
   'assets/css/auth.css' => '8f4ae67e5d7b',
   'assets/css/fonts.css' => 'a7478642cc8b',
   'assets/css/login.css' => 'aa7aa1ffdc26',

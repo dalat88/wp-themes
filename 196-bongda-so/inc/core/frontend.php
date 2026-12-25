@@ -97,7 +97,7 @@ function bdso_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '797fb8281855',
   'assets/css/admin.css' => 'c3de9f151356',
-  'assets/css/app.css' => 'f9c570269f29',
+  'assets/css/app.css' => 'a7f6ee6a7822',
   'assets/css/auth.css' => 'dda08e2779bc',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => '61e2294d1a9c',

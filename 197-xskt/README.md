@@ -12,7 +12,7 @@ Xổ số kiến thiết tối giản: nền trắng, kẻ mảnh, con số th�
 | Tên hàm, class | `skt_…` (PHP), `skt-…` (CSS) |
 | Chữ | Space Grotesk, Inter, tự lưu trên máy chủ |
 | Nền mặc định | Nền trắng, người xem đổi được sang đen |
-| Màu | Chính `#e5311b`, Nhấn `#ffd60a`, Đậm `#0a0a0a`, Chữ `#0a0a0a` |
+| Màu | Chính `#d92c17`, Nhấn `#ffd60a`, Đậm `#0a0a0a`, Chữ `#0a0a0a` |
 
 ## Giao diện
 

@@ -103,7 +103,7 @@ function nwg_asset_version(string $rel): string
   'assets/css/login.css' => 'f601e8adcb9b',
   'assets/css/market.css' => '8330f42f6022',
   'assets/css/member.css' => '668653462b27',
-  'assets/css/shell.css' => '94148ee585a7',
+  'assets/css/shell.css' => 'ad6e5f4c7ac4',
   'assets/css/visits.css' => '552ccc640802',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin-design.js' => '95c00cebe7a6',

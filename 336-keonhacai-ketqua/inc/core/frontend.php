@@ -97,10 +97,10 @@ function knkq_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '8667399851ac',
   'assets/css/admin.css' => 'd9ce79c3978a',
-  'assets/css/app.css' => '19180b5307ad',
+  'assets/css/app.css' => 'd16537affd4c',
   'assets/css/auth.css' => 'e456e953c0ec',
   'assets/css/fonts.css' => 'fbf8d9927bae',
-  'assets/css/keo.css' => '97fce3be3376',
+  'assets/css/keo.css' => '8abe799ce0d4',
   'assets/css/login.css' => 'b8237d40abea',
   'assets/css/member.css' => '1acfadb63555',
   'assets/css/shell.css' => 'd8dc5fc96690',

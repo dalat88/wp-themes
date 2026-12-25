@@ -97,7 +97,7 @@ function kztg_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => 'fd9fd474272f',
   'assets/css/admin.css' => '518f71e9df0b',
-  'assets/css/app.css' => 'aed8a8e79456',
+  'assets/css/app.css' => '1d85f3d66f3d',
   'assets/css/auth.css' => '0f6883875e5c',
   'assets/css/fonts.css' => '4afc4798485d',
   'assets/css/login.css' => '9cb6158065df',

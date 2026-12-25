@@ -97,7 +97,7 @@ function skn_asset_version(string $rel): string
     static $versions = array (
   'assets/css/admin-design.css' => '9655ab50ecb1',
   'assets/css/admin.css' => '757b04bac0fe',
-  'assets/css/app.css' => '8b68e83d2b65',
+  'assets/css/app.css' => 'bdafe6dc61bf',
   'assets/css/auth.css' => '3e8942618eae',
   'assets/css/fonts.css' => 'e955eaf9555f',
   'assets/css/login.css' => '1225fd7d3424',
