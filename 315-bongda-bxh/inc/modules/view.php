@@ -213,14 +213,14 @@ function bdbh_odds_card(string $date, bool $rest = false): string
     if ($rest) {
         $html = '';
     } else {
-        $html = '<section class="bdbh-tray" data-day-card="' . esc_attr($date) . '">';
+        $html = '<section class="bdbh-section" data-day-card="' . esc_attr($date) . '">';
         if (is_wp_error($odds)) {
             return $html . bdbh_empty($odds->get_error_message()) . '</section>';
         }
         if (!$odds['groups']) {
             return $html . bdbh_empty('Chưa có tỷ lệ cho ngày này.') . '</section>';
         }
-        $html .= '<div class="bdbh-tray-inner bdbh-groupset"><div class="bdbh-oddstop" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="bdbh-oddstop-valuations"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="bdbh-oddstop-valuations"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="bdbh-oddstop-valuations"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
+        $html .= '<div class="bdbh-section-core bdbh-groupset"><div class="bdbh-oddstop" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="bdbh-oddstop-valuations"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="bdbh-oddstop-valuations"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="bdbh-oddstop-valuations"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
     }
     if (is_wp_error($odds)) {
         return $html;
@@ -263,14 +263,14 @@ function bdbh_day_card(string $view, string $date): string
 {
     $feed = bdbh_match_feed('fixtures/' . str_replace('-', '', $date) . '.json');
     $live = $date === bdbh_today() || $date === bdbh_today('Y-m-d', -1);
-    $html = '<section class="bdbh-tray" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
+    $html = '<section class="bdbh-section" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
     if (is_wp_error($feed)) {
         return $html . bdbh_empty($feed->get_error_message()) . '</section>';
     }
     $results = $view === 'results';
     $matches = $results ? array_values(array_filter($feed['matches'], fn ($m) => in_array(bdbh_state($m), array('done', 'off', 'live', 'ht'), true))) : $feed['matches'];
     return $html . bdbh_filters(bdbh_count_states($matches))
-        . '<div class="bdbh-tray-inner bdbh-groupset">' . bdbh_match_groups(bdbh_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
+        . '<div class="bdbh-section-core bdbh-groupset">' . bdbh_match_groups(bdbh_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
 }
 
 function bdbh_date_label(string $ymd): string
@@ -389,7 +389,7 @@ function bdbh_table(array $rows, array $opts = array()): string
             $cells
         );
     }
-    $html = '<div class="bdbh-datagrid-shellbox"><table class="bdbh-datagrid' . ($compact ? ' bdbh-datagrid bdbh-can-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
+    $html = '<div class="bdbh-datagrid-outer"><table class="bdbh-datagrid' . ($compact ? ' bdbh-datagrid bdbh-can-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
     return $html;
 }
 
@@ -481,9 +481,9 @@ function bdbh_h1(): string
 
 function bdbh_card(string $title, string $body, string $more_url = '', string $more = 'Xem tất cả', string $class = ''): string
 {
-    return '<section class="bdbh-tray' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="bdbh-tray-crown"><h2>' . esc_html($title) . '</h2>'
+    return '<section class="bdbh-section' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="bdbh-section-crown"><h2>' . esc_html($title) . '</h2>'
         . ($more_url ? '<a href="' . esc_url($more_url) . '">' . esc_html($more) . ' <span aria-hidden="true">→</span></a>' : '')
-        . '</header><div class="bdbh-tray-inner">' . $body . '</div></section>';
+        . '</header><div class="bdbh-section-core">' . $body . '</div></section>';
 }
 
 function bdbh_match_list(array $matches, string $empty): string
@@ -531,7 +531,7 @@ function bdbh_round_block(array $season, int $league_id, string $kind, ?int $pic
         array_push($names, ...array_map('strval', array_keys($labels, $round, true)));
     }
     if (!$names) {
-        return '<section class="bdbh-tray"><header class="bdbh-tray-crown"><h2>' . esc_html(BDBH_LEAGUE_TABS[$kind]) . '</h2></header><div class="bdbh-tray-inner">' . bdbh_empty('Chưa có trận đấu.') . '</div></section>';
+        return '<section class="bdbh-section"><header class="bdbh-section-crown"><h2>' . esc_html(BDBH_LEAGUE_TABS[$kind]) . '</h2></header><div class="bdbh-section-core">' . bdbh_empty('Chưa có trận đấu.') . '</div></section>';
     }
     $default = $schedule ? ($next ?? end($names)) : ($last ?? $names[0]);
     $index = $pick !== null && isset($names[$pick]) ? $pick : (int) array_search($default, $names, true);
@@ -550,9 +550,9 @@ function bdbh_round_block(array $season, int $league_id, string $kind, ?int $pic
     $body = $pick === null && ($schedule ? $next === null : $last === null)
         ? bdbh_empty($schedule ? 'Chưa có lịch thi đấu mới — chọn vòng ở trên để xem lại.' : 'Chưa có kết quả.')
         : bdbh_match_list($schedule ? $matches : array_reverse($matches), 'Không có trận đấu.');
-    return '<section class="bdbh-tray" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
-        . '<header class="bdbh-tray-crown"><h2>' . esc_html(BDBH_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
-        . '<div class="bdbh-tray-inner">' . $body . '</div></section>';
+    return '<section class="bdbh-section" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
+        . '<header class="bdbh-section-crown"><h2>' . esc_html(BDBH_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
+        . '<div class="bdbh-section-core">' . $body . '</div></section>';
 }
 
 function bdbh_spotlight(array $matches, array $leagues, string $live_date): string

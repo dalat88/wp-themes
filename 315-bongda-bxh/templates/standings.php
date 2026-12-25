@@ -6,8 +6,8 @@ $league = $ctx['league'] ?? null;
 $is_index = get_query_var('bdbh_slug') === '';
 get_header();
 ?>
-<div class="bdbh-shellbox bdbh-layout">
-    <div class="bdbh-flow">
+<div class="bdbh-outer bdbh-mosaic">
+    <div class="bdbh-listfeed">
         <?php echo bdbh_page_top($is_index ? array(array('Bảng xếp hạng')) : array(array('Bảng xếp hạng', bdbh_url('standings')), array($league['name'])), $is_index ? 'Bảng xếp hạng bóng đá' : 'Bảng xếp hạng ' . $league['name'], bdbh_seo_text('standings', 'short')); ?>
         <nav class="bdbh-tablets" aria-label="Giải nổi bật">
             <?php foreach (bdbh_featured() as $id => $l) :
@@ -18,11 +18,11 @@ get_header();
                     : '<span class="bdbh-oval" aria-disabled="true">' . bdbh_img('leagues', $id, 'Logo ' . $l['name'], 20) . esc_html($l['name']) . '</span>';
             endforeach; ?>
         </nav>
-        <section class="bdbh-tray">
+        <section class="bdbh-section">
             <?php if (is_wp_error($data)) : ?>
                 <?php echo bdbh_empty($data->get_error_message()); ?>
             <?php else : ?>
-                <header class="bdbh-tray-crown bdbh-can-league">
+                <header class="bdbh-section-crown bdbh-can-league">
                     <h2><?php echo bdbh_img('leagues', $data['league']['logo'], 'Logo ' . $data['league']['name'], 32) . esc_html($data['league']['name']); ?></h2>
                     <?php if (count($data['seasons']) > 1) : ?>
                         <form method="get" class="bdbh-dropselect" action="<?php echo esc_url($is_index ? bdbh_url('standings') : bdbh_standings_url($data['league'])); ?>">
@@ -36,8 +36,8 @@ get_header();
                         </form>
                     <?php endif; ?>
                 </header>
-                <div class="bdbh-tray-inner"><?php echo bdbh_tables($data['groups']); ?></div>
-                <p class="bdbh-tray-ground"><a href="<?php echo esc_url(bdbh_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
+                <div class="bdbh-section-core"><?php echo bdbh_tables($data['groups']); ?></div>
+                <p class="bdbh-section-ground"><a href="<?php echo esc_url(bdbh_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
             <?php endif; ?>
         </section>
         <?php
@@ -47,7 +47,7 @@ get_header();
         }
         ?>
     </div>
-    <aside class="bdbh-lane"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="bdbh-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

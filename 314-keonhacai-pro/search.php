@@ -4,8 +4,8 @@ $knp_q = trim(get_search_query(false));
 $knp_type = knp_search_type();
 get_header();
 ?>
-<div class="knp-holder knp-lattice">
-    <div class="knp-newsline">
+<div class="knp-shellbox knp-gridbox">
+    <div class="knp-channel">
         <?php echo knp_page_top(
             array(array('Tìm kiếm')),
             $knp_q !== '' ? 'Kết quả tìm kiếm: ' . $knp_q : 'Tìm kiếm',
@@ -21,11 +21,11 @@ get_header();
         if ($knp_q !== '') {
             echo knp_search_body($knp_q, $knp_type);
         } else {
-            echo '<section class="knp-section">' . knp_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
+            echo '<section class="knp-shelf">' . knp_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
         }
         ?>
     </div>
-    <aside class="knp-stackcol"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="knp-lane"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

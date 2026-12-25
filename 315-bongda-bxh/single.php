@@ -5,8 +5,8 @@ while (have_posts()) :
     the_post();
     $bdbh_cat = get_the_category();
     ?>
-<div class="bdbh-shellbox bdbh-layout">
-    <div class="bdbh-flow">
+<div class="bdbh-outer bdbh-mosaic">
+    <div class="bdbh-listfeed">
         <?php
         $crumbs = array(array('Tin tức', bdbh_url('news')));
         if ($bdbh_cat) {
@@ -15,11 +15,11 @@ while (have_posts()) :
         $crumbs[] = array(bdbh_crumb_name());
         echo bdbh_page_top($crumbs, get_the_title(), bdbh_post_lead());
         ?>
-    <article <?php post_class('bdbh-tray bdbh-reading'); ?>>
+    <article <?php post_class('bdbh-section bdbh-reading'); ?>>
         <?php if (has_post_thumbnail()) : ?>
             <figure class="bdbh-reading-facade"><?php the_post_thumbnail('large', array('loading' => 'eager', 'fetchpriority' => 'high')); ?></figure>
         <?php endif; ?>
-        <div class="bdbh-writing"><?php the_content(); ?></div>
+        <div class="bdbh-prose"><?php the_content(); ?></div>
         <?php wp_link_pages(); ?>
         <?php echo bdbh_post_match_strip(get_the_ID()); ?>
         <p class="bdbh-reading-data">Đăng <time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y')); ?></time> · <?php the_author(); ?><?php echo get_the_modified_date('U') > get_the_date('U') + HOUR_IN_SECONDS ? ' · Cập nhật ' . esc_html(get_the_modified_date('d/m/Y')) : ''; ?></p>
@@ -28,7 +28,7 @@ while (have_posts()) :
         <?php
         $related = new WP_Query(array('posts_per_page' => 4, 'post__not_in' => array(get_the_ID()), 'no_found_rows' => true, 'ignore_sticky_posts' => true, 'category__in' => wp_list_pluck($bdbh_cat, 'term_id')));
         if ($related->have_posts()) :
-            echo '<h2 class="bdbh-subtopic">Bài viết liên quan</h2><div class="bdbh-items">';
+            echo '<h2 class="bdbh-subtopic">Bài viết liên quan</h2><div class="bdbh-articles">';
             while ($related->have_posts()) {
                 $related->the_post();
                 get_template_part('parts/post-card');
@@ -41,7 +41,7 @@ while (have_posts()) :
         }
         ?>
     </div>
-    <aside class="bdbh-lane"><?php echo bdbh_post_match_panel(get_the_ID()); ?><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="bdbh-vertical"><?php echo bdbh_post_match_panel(get_the_ID()); ?><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
     <?php
 endwhile;

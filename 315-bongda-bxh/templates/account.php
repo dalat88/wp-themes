@@ -14,7 +14,7 @@ wp_enqueue_script('bdbh-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="bdbh-shellbox bdbh-holder" data-account data-api="<?php echo esc_url(rest_url('bdbhc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="bdbh-outer bdbh-holder" data-account data-api="<?php echo esc_url(rest_url('bdbhc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('bdbhc_account_crumbs', ''); ?>
 
     <section class="bdbh-holder-hero">

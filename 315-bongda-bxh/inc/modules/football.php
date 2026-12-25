@@ -637,7 +637,7 @@ function bdbh_scorers_note(array $scorers, array $groups): string
     $seen = $scorers ? max(array_map(fn ($p) => (int) $p['apps'], $scorers)) : 0;
     $played = max(array(0, ...array_map(fn ($g) => $g['rows'] ? max(array_map('intval', array_column($g['rows'], 'pl'))) : 0, array_values($groups))));
     return $seen && $played > $seen + 2
-        ? '<p class="bdbh-tray-memo">' . esc_html("Nguồn mới chốt số bàn của cầu thủ sau $seen trận, các đội đã đá tới $played trận. Số bàn hiện tại có thể cao hơn.") . '</p>'
+        ? '<p class="bdbh-section-memo">' . esc_html("Nguồn mới chốt số bàn của cầu thủ sau $seen trận, các đội đã đá tới $played trận. Số bàn hiện tại có thể cao hơn.") . '</p>'
         : '';
 }
 

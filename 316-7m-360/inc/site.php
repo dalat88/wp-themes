@@ -242,5 +242,5 @@ const SVTS_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => 'a3e95ba17037',
+    'content' => '6f3694e62c88',
 );

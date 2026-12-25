@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 get_header();
 ?>
-<div class="knp-holder">
-    <section class="knp-section knp-rescue">
+<div class="knp-shellbox">
+    <section class="knp-shelf knp-rescue">
         <p class="knp-rescue-passcode">404</p>
         <h2>Không tìm thấy trang</h2>
         <p>Đường dẫn có thể đã thay đổi hoặc trận đấu/giải đấu không tồn tại.</p>

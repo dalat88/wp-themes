@@ -5,7 +5,7 @@ $d = $ctx['data'];
 
 if (is_wp_error($d)) {
     get_header();
-    echo '<div class="bdbh-shellbox"><section class="bdbh-tray">' . bdbh_empty($d->get_error_message()) . '</section></div>';
+    echo '<div class="bdbh-outer"><section class="bdbh-section">' . bdbh_empty($d->get_error_message()) . '</section></div>';
     get_footer();
     return;
 }
@@ -45,8 +45,8 @@ $poll = in_array($state, array('ns', 'live', 'ht'), true) && in_array($poll_date
 
 get_header();
 ?>
-<div class="bdbh-shellbox bdbh-layout">
-    <div class="bdbh-flow">
+<div class="bdbh-outer bdbh-mosaic">
+    <div class="bdbh-listfeed">
         <?php echo bdbh_breadcrumbs(array(array('Giải đấu', bdbh_url('leagues')), array($league['name'], bdbh_league_url($league)), array($m['home']['name'] . ' vs ' . $m['away']['name']))); ?>
         <section class="bdbh-resultbox bdbh-can-<?php echo esc_attr($state); ?>"<?php echo $poll ? ' data-live-date="' . esc_attr($poll_date) . '"' : ''; ?>>
             <p class="bdbh-resultbox-championship"><a href="<?php echo esc_url(bdbh_league_url($league)); ?>"><?php echo bdbh_img('leagues', $league['logo'], 'Logo ' . $league['name'], 20) . esc_html($league['name']); ?></a><?php echo $m['round'] ? ' · ' . esc_html(bdbh_round($m['round'])) : ''; ?></p>
@@ -80,14 +80,14 @@ get_header();
         $posts = bdbh_match_posts($m['league'], $m['id']);
         if ($posts) :
             ?>
-            <section class="bdbh-tray bdbh-mnews"><header class="bdbh-tray-crown"><h2>Bài nhận định</h2></header><ul class="bdbh-mnews-lineup">
+            <section class="bdbh-section bdbh-mnews"><header class="bdbh-section-crown"><h2>Bài nhận định</h2></header><ul class="bdbh-mnews-lineup">
                 <?php foreach ($posts as $p) : ?>
                     <li><a href="<?php echo esc_url(get_permalink($p)); ?>"><?php echo get_the_post_thumbnail($p, 'thumbnail', array('loading' => 'lazy')); ?><span><b><?php echo esc_html(get_the_title($p)); ?></b><time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM, $p)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y', $p)); ?></time></span></a></li>
                 <?php endforeach; ?>
             </ul></section>
         <?php endif; ?>
         <?php if ($panels) : ?>
-            <section class="bdbh-tray" data-tabs>
+            <section class="bdbh-section" data-tabs>
                 <div class="bdbh-tabgroup" role="tablist" aria-label="Thông tin trận">
                     <?php $first = true;
                     foreach ($panels as $key => [$label]) : ?>
@@ -97,15 +97,15 @@ get_header();
                 </div>
                 <?php $first = true;
                 foreach ($panels as $key => [$label, $html]) : ?>
-                    <div class="bdbh-tray-inner" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="bdbh-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
+                    <div class="bdbh-section-core" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="bdbh-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
                 <?php $first = false;
                 endforeach; ?>
             </section>
         <?php else : ?>
-            <section class="bdbh-tray"><?php echo bdbh_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
+            <section class="bdbh-section"><?php echo bdbh_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
         <?php endif; ?>
     </div>
-    <aside class="bdbh-lane"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="bdbh-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

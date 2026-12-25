@@ -4,10 +4,10 @@ $ctx = bdbh_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="bdbh-shellbox">
+<div class="bdbh-outer">
     <?php echo bdbh_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . bdbh_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="bdbh-tray"><?php echo bdbh_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="bdbh-section"><?php echo bdbh_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="bdbh-cupgrid" aria-label="Giải đấu nổi bật">
             <?php foreach (bdbh_featured() as $id => $f) :

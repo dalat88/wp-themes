@@ -17,7 +17,7 @@ $picks = array_filter($games, fn ($m) => $m['detail'] && bdbh_state($m) !== 'unk
 usort($picks, fn ($a, $b) => $rank($a) <=> $rank($b));
 ?>
 
-<div class="bdbh-shellbox bdbh-desk">
+<div class="bdbh-outer bdbh-desk">
 <?php if (bdbh_design('home_banner')) : ?>
 <section class="bdbh-clubs"><h2>Cuộc đua thứ hạng</h2><nav aria-label="Bảng điểm từng giải"><?php foreach ($featured as $l) : ?><a href="<?php echo esc_url(bdbh_standings_url($l)); ?>"><?php echo bdbh_img('leagues',$l['id'],'',34); ?><b><?php echo esc_html($l['name']); ?></b></a><?php endforeach; ?></nav></section>
 <?php endif; ?>
@@ -32,8 +32,8 @@ usort($picks, fn ($a, $b) => $rank($a) <=> $rank($b));
             <?php echo bdbh_card('Trận đấu hôm nay', bdbh_empty($feed->get_error_message())); ?>
         <?php else :
             ?>
-            <section id="today-games" class="bdbh-tray" data-live-date="<?php echo esc_attr($today); ?>" data-filterable>
-                <header class="bdbh-tray-crown">
+            <section id="today-games" class="bdbh-section" data-live-date="<?php echo esc_attr($today); ?>" data-filterable>
+                <header class="bdbh-section-crown">
                     <h2>Trận đấu hôm nay <small><?php echo esc_html(bdbh_date_label($ctx['date'])); ?></small></h2>
                     <nav class="bdbh-dayjump" aria-label="Ngày khác">
                         <a href="<?php echo esc_url(bdbh_url('results')); ?>">← Kết quả</a>
@@ -41,7 +41,7 @@ usort($picks, fn ($a, $b) => $rank($a) <=> $rank($b));
                     </nav>
                 </header>
                 <?php echo bdbh_filters($count); ?>
-                <div class="bdbh-tray-inner bdbh-groupset"><?php echo bdbh_match_groups(bdbh_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
+                <div class="bdbh-section-core bdbh-groupset"><?php echo bdbh_match_groups(bdbh_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
             </section>
         <?php endif; ?>
 
@@ -53,7 +53,7 @@ usort($picks, fn ($a, $b) => $rank($a) <=> $rank($b));
         update_post_thumbnail_cache($news);
         if ($news->have_posts()) :
             ob_start();
-            echo '<div class="bdbh-items">';
+            echo '<div class="bdbh-articles">';
             while ($news->have_posts()) {
                 $news->the_post();
                 get_template_part('parts/post-card');

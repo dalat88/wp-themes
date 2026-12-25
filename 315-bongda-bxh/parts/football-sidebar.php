@@ -46,7 +46,7 @@ if (!empty($bdbh_side['tables'])) :
         $first_name = $first_name ?: $l['name'];
         $first = false;
     }
-    echo '<section class="bdbh-tray bdbh-lateral-bxh"><header class="bdbh-tray-crown"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
-        . '<div class="bdbh-tray-inner"><div data-tabs><div class="bdbh-badges" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
+    echo '<section class="bdbh-section bdbh-lateral-bxh"><header class="bdbh-section-crown"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
+        . '<div class="bdbh-section-core"><div data-tabs><div class="bdbh-badges" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
 endif;
 

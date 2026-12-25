@@ -100,7 +100,7 @@ function knp_comment(WP_Comment $comment, array $args, int $depth): void
     $id = (int) $comment->comment_ID;
     ?>
     <li id="comment-<?php echo $id; ?>" <?php comment_class('knp-response', $comment); ?>>
-        <article class="knp-response-content">
+        <article class="knp-response-inner">
             <span class="knp-response-avapic" aria-hidden="true"><?php echo knp_member_face((int) $comment->user_id, (string) get_comment_author($comment), 36); ?></span>
             <div>
                 <p class="knp-response-detail"><b><?php echo esc_html(get_comment_author($comment)); ?></b>

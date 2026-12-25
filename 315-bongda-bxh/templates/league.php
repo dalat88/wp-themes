@@ -22,7 +22,7 @@ $players = function (array $rows, string $sort = 'goals', int $limit = 0): strin
     if (!$rows) {
         return bdbh_empty('Chưa có dữ liệu.');
     }
-    $html = '<div class="bdbh-datagrid-shellbox"><table class="bdbh-datagrid"><thead><tr><th>#</th><th class="bdbh-can-team">Cầu thủ</th>'
+    $html = '<div class="bdbh-datagrid-outer"><table class="bdbh-datagrid"><thead><tr><th>#</th><th class="bdbh-can-team">Cầu thủ</th>'
         . '<th>Trận</th><th class="bdbh-can-wide">Phút</th><th>Bàn</th><th>KT</th><th class="bdbh-can-wide">B+KT</th><th class="bdbh-can-wide">Phút/bàn</th></tr></thead><tbody>';
     foreach ($rows as $i => $p) {
         $goals = (int) $p['goals'];
@@ -62,8 +62,8 @@ $leaders = function (array $rows, string $key, string $unit): string {
 
 get_header();
 ?>
-<div class="bdbh-shellbox bdbh-layout">
-    <div class="bdbh-flow">
+<div class="bdbh-outer bdbh-mosaic">
+    <div class="bdbh-listfeed">
         <?php echo bdbh_breadcrumbs(array(array('Giải đấu', bdbh_url('leagues')), array($league['name']))); ?>
         <header class="bdbh-facade">
             <?php echo bdbh_img('leagues', $league['logo'], 'Logo ' . $league['name'], 72, array('eager' => true)); ?>
@@ -109,7 +109,7 @@ get_header();
         ?>
 
         <?php if (is_wp_error($season)) : ?>
-            <section class="bdbh-tray"><?php echo bdbh_empty($season->get_error_message()); ?></section>
+            <section class="bdbh-section"><?php echo bdbh_empty($season->get_error_message()); ?></section>
         <?php else :
             $fixtures = $season['fixtures'];
             $upcoming = array_values(array_filter($fixtures, fn ($m) => in_array(bdbh_state($m), array('ns', 'live', 'ht'), true)));
@@ -155,7 +155,7 @@ get_header();
             }
 
             echo $open('bang-xep-hang');
-            echo '<section class="bdbh-tray"><header class="bdbh-tray-crown"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="bdbh-tray-inner">'
+            echo '<section class="bdbh-section"><header class="bdbh-section-crown"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="bdbh-section-core">'
                 . ($season['standings'] ? bdbh_tables($season['standings']) : bdbh_empty('Chưa có bảng xếp hạng.')) . '</div></section>';
             echo '</div>';
 
@@ -172,31 +172,31 @@ get_header();
                 echo bdbh_card('Nhiều bàn thắng nhất', $list($stats['highest'], 'Chưa có dữ liệu.'));
                 echo '</div>';
                 $few = count($stats['home']) > 100 ? array('limit' => 50) : array();
-                echo '<section class="bdbh-tray" data-tabs><header class="bdbh-tray-crown"><h2>Thành tích sân nhà / sân khách</h2></header>'
+                echo '<section class="bdbh-section" data-tabs><header class="bdbh-section-crown"><h2>Thành tích sân nhà / sân khách</h2></header>'
                     . '<div class="bdbh-tabgroup" role="tablist" aria-label="Sân"><button type="button" role="tab" id="bdbh-tab-home" aria-controls="bdbh-bxh-home" aria-selected="true">Sân nhà</button>'
                     . '<button type="button" role="tab" id="bdbh-tab-away" aria-controls="bdbh-bxh-away" aria-selected="false" tabindex="-1">Sân khách</button></div>'
-                    . '<div class="bdbh-tray-inner" role="tabpanel" id="bdbh-bxh-home" aria-labelledby="bdbh-tab-home">' . bdbh_table($stats['home'], $few) . '</div>'
-                    . '<div class="bdbh-tray-inner" role="tabpanel" id="bdbh-bxh-away" aria-labelledby="bdbh-tab-away" hidden>' . bdbh_table($stats['away'], $few) . '</div></section>';
+                    . '<div class="bdbh-section-core" role="tabpanel" id="bdbh-bxh-home" aria-labelledby="bdbh-tab-home">' . bdbh_table($stats['home'], $few) . '</div>'
+                    . '<div class="bdbh-section-core" role="tabpanel" id="bdbh-bxh-away" aria-labelledby="bdbh-tab-away" hidden>' . bdbh_table($stats['away'], $few) . '</div></section>';
             } else {
                 echo bdbh_card('Thống kê mùa giải', bdbh_empty('Chưa có trận đấu nào kết thúc.'));
             }
             echo '</div>';
 
             echo $open('vua-pha-luoi');
-            echo '<section class="bdbh-tray" data-tabs><header class="bdbh-tray-crown"><h2>Thống kê cầu thủ</h2></header>' . bdbh_scorers_note($season['scorers'], $season['standings'])
+            echo '<section class="bdbh-section" data-tabs><header class="bdbh-section-crown"><h2>Thống kê cầu thủ</h2></header>' . bdbh_scorers_note($season['scorers'], $season['standings'])
                 . '<div class="bdbh-tabgroup" role="tablist" aria-label="Xếp hạng cầu thủ">'
                 . '<button type="button" role="tab" id="bdbh-tab-goals" aria-controls="bdbh-players-goals" aria-selected="true">Vua phá lưới</button>'
                 . '<button type="button" role="tab" id="bdbh-tab-assists" aria-controls="bdbh-players-assists" aria-selected="false" tabindex="-1">Kiến tạo</button>'
                 . '<button type="button" role="tab" id="bdbh-tab-ga" aria-controls="bdbh-players-ga" aria-selected="false" tabindex="-1">Bàn + kiến tạo</button></div>'
-                . '<div class="bdbh-tray-inner" role="tabpanel" id="bdbh-players-goals" aria-labelledby="bdbh-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
-                . '<div class="bdbh-tray-inner" role="tabpanel" id="bdbh-players-assists" aria-labelledby="bdbh-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
-                . '<div class="bdbh-tray-inner" role="tabpanel" id="bdbh-players-ga" aria-labelledby="bdbh-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
+                . '<div class="bdbh-section-core" role="tabpanel" id="bdbh-players-goals" aria-labelledby="bdbh-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
+                . '<div class="bdbh-section-core" role="tabpanel" id="bdbh-players-assists" aria-labelledby="bdbh-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
+                . '<div class="bdbh-section-core" role="tabpanel" id="bdbh-players-ga" aria-labelledby="bdbh-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
             echo '</div>';
 
             echo '</div>';
         endif; ?>
     </div>
-    <aside class="bdbh-lane"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="bdbh-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

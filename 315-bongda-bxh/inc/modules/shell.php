@@ -71,7 +71,7 @@ function bdbh_shell_foot_cols(bool $icons = false): string
         foreach ($col['kids'] as $kid) {
             $links .= '<li><a href="' . esc_url($kid['url']) . '">' . ($icons ? bdbh_menu_icon($kid['url']) : '') . esc_html($kid['label']) . '</a></li>';
         }
-        $html .= $links === '' ? '' : '<nav class="bdbh-ground-lane" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
+        $html .= $links === '' ? '' : '<nav class="bdbh-ground-vertical" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
     }
     return $html;
 }
@@ -87,7 +87,7 @@ function bdbh_shell_social(): string
 
 function bdbh_shell_foot_bottom(): string
 {
-    return '<div class="bdbh-ground-bottom"><p class="bdbh-ground-writing">© ' . esc_html(bdbh_today('Y') . ' ' . bdbh_brand() . '. ' . bdbh_design('footer_note')) . '</p>'
+    return '<div class="bdbh-ground-bottom"><p class="bdbh-ground-prose">© ' . esc_html(bdbh_today('Y') . ' ' . bdbh_brand() . '. ' . bdbh_design('footer_note')) . '</p>'
         . '<nav class="bdbh-ground-rules" aria-label="Chính sách">' . bdbh_menu_links('legal') . '</nav>'
         . '<a class="bdbh-ground-rise" href="#main" aria-label="Lên đầu trang">' . bdbh_icon('up') . '</a></div>';
 }

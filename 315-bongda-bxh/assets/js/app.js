@@ -90,7 +90,7 @@
                     panel.hidden = !on;
                 }
             });
-            var label = $('[data-side-league]', box.closest('.bdbh-tray') || box);
+            var label = $('[data-side-league]', box.closest('.bdbh-section') || box);
             if (label && tab.title) {
                 label.textContent = tab.title;
             }
@@ -101,7 +101,7 @@
         tabs.forEach(function (tab, i) {
             tab.addEventListener('click', function () {
                 select(tab);
-                if (box.classList.contains('bdbh-tray') && !box.closest('.bdbh-tourneypane') && history.replaceState) {
+                if (box.classList.contains('bdbh-section') && !box.closest('.bdbh-tourneypane') && history.replaceState) {
                     history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
                 }
             });

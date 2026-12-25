@@ -457,7 +457,7 @@ function bdbh_post_match_panel(int $post_id): string
             $next .= bdbh_match_html($up[0], array('date' => true));
         }
     }
-    return '<section class="bdbh-tray bdbh-noteside"><header class="bdbh-tray-crown"><h2>Thông tin trận đấu</h2><a href="' . esc_url(bdbh_match_url($m)) . '">Chi tiết <span aria-hidden="true">→</span></a></header><div class="bdbh-tray-inner">'
+    return '<section class="bdbh-section bdbh-noteside"><header class="bdbh-section-crown"><h2>Thông tin trận đấu</h2><a href="' . esc_url(bdbh_match_url($m)) . '">Chi tiết <span aria-hidden="true">→</span></a></header><div class="bdbh-section-core">'
         . bdbh_post_overview($d) . '<dl class="bdbh-noteside-aboutbox">' . $dl . '</dl>'
         . ($next ? '<h3 class="bdbh-noteside-minor">Trận tiếp theo cùng giải</h3><div class="bdbh-bundle-lineup">' . $next . '</div>' : '') . '</div></section>';
 }

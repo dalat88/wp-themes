@@ -7,14 +7,14 @@ add_action('after_setup_theme', function () {
     add_theme_support('html5', array('search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script'));
     add_theme_support('responsive-embeds');
     add_theme_support('custom-logo', array('height' => 40, 'width' => 180, 'flex-width' => true, 'flex-height' => true));
-    add_image_size('bdbh-tray', 640, 360, true);
+    add_image_size('bdbh-section', 640, 360, true);
 }, 20);
 
 add_action('widgets_init', function () {
     register_sidebar(array(
         'name' => 'Cột phải (bài viết)',
         'id' => 'bdbh-side',
-        'before_widget' => '<section id="%1$s" class="bdbh-tray widget %2$s"><div class="bdbh-tray-inner">',
+        'before_widget' => '<section id="%1$s" class="bdbh-section widget %2$s"><div class="bdbh-section-core">',
         'after_widget' => '</div></section>',
         'before_title' => '<h2 class="bdbh-sideblock-caption">',
         'after_title' => '</h2>',

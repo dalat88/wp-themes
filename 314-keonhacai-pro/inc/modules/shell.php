@@ -71,7 +71,7 @@ function knp_shell_foot_cols(bool $icons = false): string
         foreach ($col['kids'] as $kid) {
             $links .= '<li><a href="' . esc_url($kid['url']) . '">' . ($icons ? knp_menu_icon($kid['url']) : '') . esc_html($kid['label']) . '</a></li>';
         }
-        $html .= $links === '' ? '' : '<nav class="knp-tailend-stackcol" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
+        $html .= $links === '' ? '' : '<nav class="knp-tailend-lane" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
     }
     return $html;
 }
@@ -87,7 +87,7 @@ function knp_shell_social(): string
 
 function knp_shell_foot_bottom(): string
 {
-    return '<div class="knp-tailend-bottom"><p class="knp-tailend-prose">© ' . esc_html(knp_today('Y') . ' ' . knp_brand() . '. ' . knp_design('footer_note')) . '</p>'
+    return '<div class="knp-tailend-bottom"><p class="knp-tailend-wording">© ' . esc_html(knp_today('Y') . ' ' . knp_brand() . '. ' . knp_design('footer_note')) . '</p>'
         . '<nav class="knp-tailend-rules" aria-label="Chính sách">' . knp_menu_links('legal') . '</nav>'
         . '<a class="knp-tailend-gain" href="#main" aria-label="Lên đầu trang">' . knp_icon('up') . '</a></div>';
 }

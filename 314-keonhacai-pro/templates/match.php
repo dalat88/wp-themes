@@ -5,7 +5,7 @@ $d = $ctx['data'];
 
 if (is_wp_error($d)) {
     get_header();
-    echo '<div class="knp-holder"><section class="knp-section">' . knp_empty($d->get_error_message()) . '</section></div>';
+    echo '<div class="knp-shellbox"><section class="knp-shelf">' . knp_empty($d->get_error_message()) . '</section></div>';
     get_footer();
     return;
 }
@@ -45,8 +45,8 @@ $poll = in_array($state, array('ns', 'live', 'ht'), true) && in_array($poll_date
 
 get_header();
 ?>
-<div class="knp-holder knp-lattice">
-    <div class="knp-newsline">
+<div class="knp-shellbox knp-gridbox">
+    <div class="knp-channel">
         <?php echo knp_breadcrumbs(array(array('Giải đấu', knp_url('leagues')), array($league['name'], knp_league_url($league)), array($m['home']['name'] . ' vs ' . $m['away']['name']))); ?>
         <section class="knp-tallybox knp-has-<?php echo esc_attr($state); ?>"<?php echo $poll ? ' data-live-date="' . esc_attr($poll_date) . '"' : ''; ?>>
             <p class="knp-tallybox-contest"><a href="<?php echo esc_url(knp_league_url($league)); ?>"><?php echo knp_img('leagues', $league['logo'], 'Logo ' . $league['name'], 20) . esc_html($league['name']); ?></a><?php echo $m['round'] ? ' · ' . esc_html(knp_round($m['round'])) : ''; ?></p>
@@ -80,14 +80,14 @@ get_header();
         $posts = knp_match_posts($m['league'], $m['id']);
         if ($posts) :
             ?>
-            <section class="knp-section knp-mnews"><header class="knp-section-capline"><h2>Bài nhận định</h2></header><ul class="knp-mnews-lineup">
+            <section class="knp-shelf knp-mnews"><header class="knp-shelf-capline"><h2>Bài nhận định</h2></header><ul class="knp-mnews-lineup">
                 <?php foreach ($posts as $p) : ?>
                     <li><a href="<?php echo esc_url(get_permalink($p)); ?>"><?php echo get_the_post_thumbnail($p, 'thumbnail', array('loading' => 'lazy')); ?><span><b><?php echo esc_html(get_the_title($p)); ?></b><time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM, $p)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y', $p)); ?></time></span></a></li>
                 <?php endforeach; ?>
             </ul></section>
         <?php endif; ?>
         <?php if ($panels) : ?>
-            <section class="knp-section" data-tabs>
+            <section class="knp-shelf" data-tabs>
                 <div class="knp-tabgroup" role="tablist" aria-label="Thông tin trận">
                     <?php $first = true;
                     foreach ($panels as $key => [$label]) : ?>
@@ -97,15 +97,15 @@ get_header();
                 </div>
                 <?php $first = true;
                 foreach ($panels as $key => [$label, $html]) : ?>
-                    <div class="knp-section-content" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="knp-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
+                    <div class="knp-shelf-inner" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="knp-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
                 <?php $first = false;
                 endforeach; ?>
             </section>
         <?php else : ?>
-            <section class="knp-section"><?php echo knp_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
+            <section class="knp-shelf"><?php echo knp_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
         <?php endif; ?>
     </div>
-    <aside class="knp-stackcol"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="knp-lane"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

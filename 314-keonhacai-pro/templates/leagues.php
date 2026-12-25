@@ -4,10 +4,10 @@ $ctx = knp_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="knp-holder">
+<div class="knp-shellbox">
     <?php echo knp_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . knp_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="knp-section"><?php echo knp_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="knp-shelf"><?php echo knp_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="knp-leaguegrid" aria-label="Giải đấu nổi bật">
             <?php foreach (knp_featured() as $id => $f) :

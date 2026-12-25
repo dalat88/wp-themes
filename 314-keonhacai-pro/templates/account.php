@@ -14,7 +14,7 @@ wp_enqueue_script('knp-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="knp-holder knp-profile" data-account data-api="<?php echo esc_url(rest_url('knpc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="knp-shellbox knp-profile" data-account data-api="<?php echo esc_url(rest_url('knpc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('knpc_account_crumbs', ''); ?>
 
     <section class="knp-profile-hero">

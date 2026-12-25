@@ -402,7 +402,7 @@ function knp_design_page(): void
                 <aside class="knp-manage-preview" aria-label="Xem trước">
                     <div class="knp-outlook" data-preview data-radius-var="<?php echo esc_attr(KNP_CSS_VARS['radius']); ?>">
                         <div class="knp-outlook-capline"><b><?php echo esc_html($d['logo_text']); ?><i><?php echo esc_html($d['logo_hi']); ?></i></b><span>Tỷ số</span><span class="knp-has-on">Trực tiếp</span><span>Lịch</span></div>
-                        <div class="knp-outlook-content">
+                        <div class="knp-outlook-inner">
                             <div class="knp-outlook-tablet">
                                 <div class="knp-outlook-tier"><em>LIVE 67'</em><span>Arsenal</span><strong>2 - 1</strong><span>Chelsea</span></div>
                                 <div class="knp-outlook-tier"><em class="knp-has-time">21:00</em><span>Real Madrid</span><strong class="knp-has-vs">vs</strong><span>Barcelona</span></div>

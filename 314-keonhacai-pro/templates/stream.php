@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="knp-holder">
+<div class="knp-shellbox">
     <?php echo knp_page_top(
         $single ? array(array('Xem trực tiếp', knp_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo knpc_chat_box(knp_chat_room($current), (string) knp_ctx()['canonical']); ?>
     </section>
 
-    <section class="knp-section">
-        <header class="knp-section-capline"><h2>Đang phát<span class="knp-airingnow-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="knp-section-content">
-            <div class="knp-airingnow-lattice" data-stream-list>
+    <section class="knp-shelf">
+        <header class="knp-shelf-capline"><h2>Đang phát<span class="knp-airingnow-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="knp-shelf-inner">
+            <div class="knp-airingnow-gridbox" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => knp_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="knp-section knp-tutor" data-sched>
-        <header class="knp-section-capline">
+    <section class="knp-shelf knp-tutor" data-sched>
+        <header class="knp-shelf-capline">
             <h2>Lịch phát sóng<span class="knp-airingnow-n knp-has-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="knp-tutor-ledge knp-narrow" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="knp-section-content"><?php echo knp_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="knp-shelf-inner"><?php echo knp_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="knp-tutor-lineup">
                 <?php

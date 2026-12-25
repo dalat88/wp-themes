@@ -100,7 +100,7 @@ function bdbh_comment(WP_Comment $comment, array $args, int $depth): void
     $id = (int) $comment->comment_ID;
     ?>
     <li id="comment-<?php echo $id; ?>" <?php comment_class('bdbh-statement', $comment); ?>>
-        <article class="bdbh-statement-inner">
+        <article class="bdbh-statement-core">
             <span class="bdbh-statement-facebox" aria-hidden="true"><?php echo bdbh_member_face((int) $comment->user_id, (string) get_comment_author($comment), 36); ?></span>
             <div>
                 <p class="bdbh-statement-data"><b><?php echo esc_html(get_comment_author($comment)); ?></b>

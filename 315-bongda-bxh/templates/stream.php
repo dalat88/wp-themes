@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="bdbh-shellbox">
+<div class="bdbh-outer">
     <?php echo bdbh_page_top(
         $single ? array(array('Xem trực tiếp', bdbh_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo bdbhc_chat_box(bdbh_chat_room($current), (string) bdbh_ctx()['canonical']); ?>
     </section>
 
-    <section class="bdbh-tray">
-        <header class="bdbh-tray-crown"><h2>Đang phát<span class="bdbh-broadcasting-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="bdbh-tray-inner">
-            <div class="bdbh-broadcasting-layout" data-stream-list>
+    <section class="bdbh-section">
+        <header class="bdbh-section-crown"><h2>Đang phát<span class="bdbh-broadcasting-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="bdbh-section-core">
+            <div class="bdbh-broadcasting-mosaic" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => bdbh_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="bdbh-tray bdbh-lesson" data-sched>
-        <header class="bdbh-tray-crown">
+    <section class="bdbh-section bdbh-lesson" data-sched>
+        <header class="bdbh-section-crown">
             <h2>Lịch phát sóng<span class="bdbh-broadcasting-n bdbh-can-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="bdbh-lesson-rod bdbh-narrow" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="bdbh-tray-inner"><?php echo bdbh_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="bdbh-section-core"><?php echo bdbh_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="bdbh-lesson-lineup">
                 <?php

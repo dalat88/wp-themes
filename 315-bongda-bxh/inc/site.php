@@ -131,6 +131,62 @@ const BDBH_SITE = array(
         'live' => 'ty-so-nhanh-bdl',
     ),
     'match_join' => 'dau',
+    'seo' => array(
+        'home' => array(
+            'title' => 'BongDa BXH và cuộc đua thứ hạng',
+            'desc' => 'So các đội bằng điểm trong tám vị trí đầu rồi tìm cách biệt ở bảng đầy đủ.',
+            'short' => 'So các đội bằng điểm trong tám vị trí đầu rồi tìm cách biệt ở bảng đầy đủ.',
+            'keys' => 'BongDa BXH và cuộc đua thứ hạng',
+        ),
+        'standings' => array(
+            'title' => 'Bảng xếp hạng bóng đá | BongDa BXH',
+            'desc' => 'Tìm chênh lệch bàn thua và hiệu số giữa Brentford với Aston Villa sau 16 trận.',
+            'short' => 'Tìm chênh lệch bàn thua và hiệu số giữa Brentford với Aston Villa sau 16 trận.',
+            'keys' => 'Bảng xếp hạng bóng đá',
+        ),
+        'leagues' => array(
+            'title' => 'Danh mục giải đấu | BongDa BXH',
+            'desc' => 'Tra thứ hạng mùa dài và phân biệt từng giai đoạn trong giải cúp.',
+            'short' => 'Tra thứ hạng mùa dài và phân biệt từng giai đoạn trong giải cúp.',
+            'keys' => 'Danh mục giải đấu',
+        ),
+        'results' => array(
+            'title' => 'Kết quả bóng đá theo ngày | BongDa BXH',
+            'desc' => 'Phân biệt tỷ số cuối trận với tỷ số giờ nghỉ trước khi tính lại điểm.',
+            'short' => 'Phân biệt tỷ số cuối trận với tỷ số giờ nghỉ trước khi tính lại điểm.',
+            'keys' => 'Kết quả bóng đá theo ngày',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch thi đấu bóng đá | BongDa BXH',
+            'desc' => 'Xem giờ ra sân của hai đối thủ đang cạnh tranh vị trí trong tuần.',
+            'short' => 'Xem giờ ra sân của hai đối thủ đang cạnh tranh vị trí trong tuần.',
+            'keys' => 'Lịch thi đấu bóng đá',
+        ),
+        'odds' => array(
+            'title' => 'Tỷ lệ kèo theo trận | BongDa BXH',
+            'desc' => 'Phân biệt số 1 trên bảng giá với vị trí dẫn đầu của giải.',
+            'short' => 'Phân biệt số 1 trên bảng giá với vị trí dẫn đầu của giải.',
+            'keys' => 'Tỷ lệ kèo theo trận',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số nhanh bóng đá | BongDa BXH',
+            'desc' => 'Theo dõi hai sân cùng thi đấu và tránh cộng điểm trùng khi bảng cập nhật.',
+            'short' => 'Theo dõi hai sân cùng thi đấu và tránh cộng điểm trùng khi bảng cập nhật.',
+            'keys' => 'Tỷ số nhanh bóng đá',
+        ),
+        'stream' => array(
+            'title' => 'Xem bóng đá trực tiếp | BongDa BXH',
+            'desc' => 'Chọn đúng môn và giải khi danh sách có nhiều luồng trực tiếp.',
+            'short' => 'Chọn đúng môn và giải khi danh sách có nhiều luồng trực tiếp.',
+            'keys' => 'Xem bóng đá trực tiếp',
+        ),
+        'news' => array(
+            'title' => 'Tin tức bóng đá và thứ hạng | BongDa BXH',
+            'desc' => 'Đối chiếu lịch đá bù và kết quả khi chưa có bài giải thích thay đổi vị trí.',
+            'short' => 'Đối chiếu lịch đá bù và kết quả khi chưa có bài giải thích thay đổi vị trí.',
+            'keys' => 'Tin tức bóng đá và thứ hạng',
+        ),
+    ),
     'og_size' => array(
         1200,
         630,
@@ -328,5 +384,5 @@ const BDBH_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '804eca2ea172',
+    'content' => 'd4eb098dbdab',
 );

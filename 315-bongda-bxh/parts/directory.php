@@ -6,8 +6,8 @@ if (!$bdbh_groups) {
     return;
 }
 ?>
-<section class="bdbh-tray bdbh-globe" data-directory>
-    <header class="bdbh-tray-crown">
+<section class="bdbh-section bdbh-globe" data-directory>
+    <header class="bdbh-section-crown">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="bdbh-refinebox">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$bdbh_groups) {
             <input type="search" id="bdbh-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="bdbh-tray-inner bdbh-globe-groups">
+    <div class="bdbh-section-core bdbh-globe-groups">
         <?php foreach ($bdbh_groups as $g) : ?>
             <details class="bdbh-peoples" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo bdbh_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

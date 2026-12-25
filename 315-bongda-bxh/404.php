@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 get_header();
 ?>
-<div class="bdbh-shellbox">
-    <section class="bdbh-tray bdbh-missing">
+<div class="bdbh-outer">
+    <section class="bdbh-section bdbh-missing">
         <p class="bdbh-missing-cipher">404</p>
         <h2>Không tìm thấy trang</h2>
         <p>Đường dẫn có thể đã thay đổi hoặc trận đấu/giải đấu không tồn tại.</p>

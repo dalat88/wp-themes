@@ -213,14 +213,14 @@ function knp_odds_card(string $date, bool $rest = false): string
     if ($rest) {
         $html = '';
     } else {
-        $html = '<section class="knp-section" data-day-card="' . esc_attr($date) . '">';
+        $html = '<section class="knp-shelf" data-day-card="' . esc_attr($date) . '">';
         if (is_wp_error($odds)) {
             return $html . knp_empty($odds->get_error_message()) . '</section>';
         }
         if (!$odds['groups']) {
             return $html . knp_empty('Chưa có tỷ lệ cho ngày này.') . '</section>';
         }
-        $html .= '<div class="knp-section-content knp-bunches"><div class="knp-marketop" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="knp-marketop-quotes"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="knp-marketop-quotes"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="knp-marketop-quotes"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
+        $html .= '<div class="knp-shelf-inner knp-bunches"><div class="knp-marketop" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="knp-marketop-quotes"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="knp-marketop-quotes"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="knp-marketop-quotes"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
     }
     if (is_wp_error($odds)) {
         return $html;
@@ -263,14 +263,14 @@ function knp_day_card(string $view, string $date): string
 {
     $feed = knp_match_feed('fixtures/' . str_replace('-', '', $date) . '.json');
     $live = $date === knp_today() || $date === knp_today('Y-m-d', -1);
-    $html = '<section class="knp-section" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
+    $html = '<section class="knp-shelf" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
     if (is_wp_error($feed)) {
         return $html . knp_empty($feed->get_error_message()) . '</section>';
     }
     $results = $view === 'results';
     $matches = $results ? array_values(array_filter($feed['matches'], fn ($m) => in_array(knp_state($m), array('done', 'off', 'live', 'ht'), true))) : $feed['matches'];
     return $html . knp_filters(knp_count_states($matches))
-        . '<div class="knp-section-content knp-bunches">' . knp_match_groups(knp_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
+        . '<div class="knp-shelf-inner knp-bunches">' . knp_match_groups(knp_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
 }
 
 function knp_date_label(string $ymd): string
@@ -389,7 +389,7 @@ function knp_table(array $rows, array $opts = array()): string
             $cells
         );
     }
-    $html = '<div class="knp-table-holder"><table class="knp-table' . ($compact ? ' knp-table knp-has-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
+    $html = '<div class="knp-table-shellbox"><table class="knp-table' . ($compact ? ' knp-table knp-has-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
     return $html;
 }
 
@@ -481,9 +481,9 @@ function knp_h1(): string
 
 function knp_card(string $title, string $body, string $more_url = '', string $more = 'Xem tất cả', string $class = ''): string
 {
-    return '<section class="knp-section' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="knp-section-capline"><h2>' . esc_html($title) . '</h2>'
+    return '<section class="knp-shelf' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="knp-shelf-capline"><h2>' . esc_html($title) . '</h2>'
         . ($more_url ? '<a href="' . esc_url($more_url) . '">' . esc_html($more) . ' <span aria-hidden="true">→</span></a>' : '')
-        . '</header><div class="knp-section-content">' . $body . '</div></section>';
+        . '</header><div class="knp-shelf-inner">' . $body . '</div></section>';
 }
 
 function knp_match_list(array $matches, string $empty): string
@@ -531,7 +531,7 @@ function knp_round_block(array $season, int $league_id, string $kind, ?int $pick
         array_push($names, ...array_map('strval', array_keys($labels, $round, true)));
     }
     if (!$names) {
-        return '<section class="knp-section"><header class="knp-section-capline"><h2>' . esc_html(KNP_LEAGUE_TABS[$kind]) . '</h2></header><div class="knp-section-content">' . knp_empty('Chưa có trận đấu.') . '</div></section>';
+        return '<section class="knp-shelf"><header class="knp-shelf-capline"><h2>' . esc_html(KNP_LEAGUE_TABS[$kind]) . '</h2></header><div class="knp-shelf-inner">' . knp_empty('Chưa có trận đấu.') . '</div></section>';
     }
     $default = $schedule ? ($next ?? end($names)) : ($last ?? $names[0]);
     $index = $pick !== null && isset($names[$pick]) ? $pick : (int) array_search($default, $names, true);
@@ -550,9 +550,9 @@ function knp_round_block(array $season, int $league_id, string $kind, ?int $pick
     $body = $pick === null && ($schedule ? $next === null : $last === null)
         ? knp_empty($schedule ? 'Chưa có lịch thi đấu mới — chọn vòng ở trên để xem lại.' : 'Chưa có kết quả.')
         : knp_match_list($schedule ? $matches : array_reverse($matches), 'Không có trận đấu.');
-    return '<section class="knp-section" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
-        . '<header class="knp-section-capline"><h2>' . esc_html(KNP_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
-        . '<div class="knp-section-content">' . $body . '</div></section>';
+    return '<section class="knp-shelf" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
+        . '<header class="knp-shelf-capline"><h2>' . esc_html(KNP_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
+        . '<div class="knp-shelf-inner">' . $body . '</div></section>';
 }
 
 function knp_icon(string $name): string

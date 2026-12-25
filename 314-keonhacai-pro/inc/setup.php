@@ -7,14 +7,14 @@ add_action('after_setup_theme', function () {
     add_theme_support('html5', array('search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script'));
     add_theme_support('responsive-embeds');
     add_theme_support('custom-logo', array('height' => 40, 'width' => 180, 'flex-width' => true, 'flex-height' => true));
-    add_image_size('knp-section', 640, 360, true);
+    add_image_size('knp-shelf', 640, 360, true);
 }, 20);
 
 add_action('widgets_init', function () {
     register_sidebar(array(
         'name' => 'Cột phải (bài viết)',
         'id' => 'knp-side',
-        'before_widget' => '<section id="%1$s" class="knp-section widget %2$s"><div class="knp-section-content">',
+        'before_widget' => '<section id="%1$s" class="knp-shelf widget %2$s"><div class="knp-shelf-inner">',
         'after_widget' => '</div></section>',
         'before_title' => '<h2 class="knp-sideblock-headtext">',
         'after_title' => '</h2>',

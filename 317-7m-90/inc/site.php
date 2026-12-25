@@ -242,5 +242,5 @@ const SVNT_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => 'a850b952d443',
+    'content' => '67908df8124b',
 );
