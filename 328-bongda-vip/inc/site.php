@@ -74,10 +74,52 @@ const BZVI_SITE = array(
     'match_join' => 'dau',
     'seo' => array(
         'home' => array(
-            'title' => 'Bóng Đá VIP — Bóng đá tâm điểm',
-            'desc' => 'Dải vé ngang các trận nổi bật. Tra cứu lịch, tỷ số và kết quả bóng đá theo giờ Việt Nam.',
-            'keys' => 'bóng đá tâm điểm',
-            'short' => 'Dải vé ngang các trận nổi bật',
+            'title' => 'Bóng Đá VIP theo giờ bóng lăn',
+            'desc' => 'Nhìn dải trận theo giờ, nhận biết cặp đang đá và tra phút của trận Senior Shield.',
+            'keys' => 'Bóng Đá VIP theo giờ bóng lăn',
+            'short' => 'Nhìn dải trận theo giờ, nhận biết cặp đang đá và tra phút của trận Senior Shield.',
+        ),
+        'standings' => array(
+            'title' => 'Bảng xếp hạng bóng đá | Bóng Đá VIP',
+            'desc' => 'So số trận và số bàn của hai hàng công cùng đạt 32 bàn.',
+            'short' => 'So số trận và số bàn của hai hàng công cùng đạt 32 bàn.',
+            'keys' => 'Bảng xếp hạng bóng đá',
+        ),
+        'leagues' => array(
+            'title' => 'Giải bóng đá theo đội | Bóng Đá VIP',
+            'desc' => 'Tách lịch của đội một và đội trẻ trong cùng ngày.',
+            'short' => 'Tách lịch của đội một và đội trẻ trong cùng ngày.',
+            'keys' => 'Giải bóng đá theo đội',
+        ),
+        'results' => array(
+            'title' => 'Kết quả bóng đá | Bóng Đá VIP',
+            'desc' => 'Tìm lại hai trận cùng cách biệt một bàn của giải Jamaica.',
+            'short' => 'Tìm lại hai trận cùng cách biệt một bàn của giải Jamaica.',
+            'keys' => 'Kết quả bóng đá',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch thi đấu bóng đá | Bóng Đá VIP',
+            'desc' => 'Chọn đúng cặp trong ba trận cùng khai cuộc ở Bangladesh.',
+            'short' => 'Chọn đúng cặp trong ba trận cùng khai cuộc ở Bangladesh.',
+            'keys' => 'Lịch thi đấu bóng đá',
+        ),
+        'odds' => array(
+            'title' => 'Tỷ lệ kèo từng trận | Bóng Đá VIP',
+            'desc' => 'Đọc những ô đã có dữ liệu khi phần Châu Á còn trống.',
+            'short' => 'Đọc những ô đã có dữ liệu khi phần Châu Á còn trống.',
+            'keys' => 'Tỷ lệ kèo từng trận',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số nhanh bóng đá | Bóng Đá VIP',
+            'desc' => 'Phân biệt phút thi đấu với giờ hẹn của những trận kế tiếp.',
+            'short' => 'Phân biệt phút thi đấu với giờ hẹn của những trận kế tiếp.',
+            'keys' => 'Tỷ số nhanh bóng đá',
+        ),
+        'stream' => array(
+            'title' => 'Xem bóng đá trực tiếp | Bóng Đá VIP',
+            'desc' => 'Kiểm tra môn và tên đội khi luồng đang phát có cả bóng rổ.',
+            'short' => 'Kiểm tra môn và tên đội khi luồng đang phát có cả bóng rổ.',
+            'keys' => 'Xem bóng đá trực tiếp',
         ),
     ),
     'og_size' => array(
@@ -277,5 +319,5 @@ const BZVI_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '5492f2745efc',
+    'content' => '0892c655e7f8',
 );

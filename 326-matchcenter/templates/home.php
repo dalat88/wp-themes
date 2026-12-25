@@ -67,3 +67,7 @@ echo s210_live('phong-dieu-khien', (string) ob_get_clean());
     </div>
     <?php echo s210_posts_zone('Ghi chép phòng máy', 4); ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s210-prose s210-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

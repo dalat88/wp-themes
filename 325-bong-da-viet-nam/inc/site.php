@@ -5,8 +5,8 @@ const S146_STORE = '325-bong-da-viet-nam';
 const S146_SITE = array(
     'brand' => 'Cỏ Nội',
     'color' => '#a4161a',
-    'title' => 'Bóng đá Việt Nam: V-League, đội tuyển | Cỏ Nội',
-    'desc' => 'Bóng đá Việt Nam gom về một sân: vòng đấu V-League, thứ hạng, phong độ từng đội, chân sút, video trong nước và chuyện nghề từ lò trẻ tới khán đài.',
+    'title' => 'Cỏ Nội | Điểm V-League trên mặt trống',
+    'desc' => 'So cánh sao Nam Định với Công An Nhân Dân và tìm trận còn thiếu trước vòng 14.',
     'about' => 'Cỏ Nội theo V-League, hạng Nhất và các đội tuyển Việt Nam bằng số liệu theo vòng và bài giải thích dễ hiểu.',
     'load' => array(
         'helpers',
@@ -88,7 +88,7 @@ const S146_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'bd5d990bd039',
+    'content' => '67b1e55c79b9',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

@@ -98,7 +98,7 @@ function s256_asset_version(string $rel): string
   'assets/css/admin.css' => '3944b6f4ccb6',
   'assets/css/base.css' => '811b6021f82b',
   'assets/css/fonts.css' => '2421ece61b7c',
-  'assets/css/theme.css' => '93e96c85c7f4',
+  'assets/css/theme.css' => '4a024efc833e',
   'assets/css/visits.css' => 'fd4ed30d30c8',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => '912464c3c130',

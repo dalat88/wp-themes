@@ -44,4 +44,4 @@ $scope=bzvi_date_label($today);
                 <?php echo bzvi_filters($count); ?>
                 <div class="bzvi-tray-inner bzvi-batches"><?php echo bzvi_match_groups(bzvi_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
             </section>
-<?php endif; ?></div><?php get_footer();
+<?php endif; ?></div><?php echo bzvi_intro('home'); get_footer();

@@ -5,8 +5,8 @@ const S231_STORE = '327-nhandinhbongda';
 const S231_SITE = array(
     'brand' => 'NhanDinhBongDa',
     'color' => '#fcfbf8',
-    'title' => 'Nhận định bóng đá hôm nay: thư toà soạn mỗi ngày',
-    'desc' => 'Nhận định bóng đá viết như một lá thư: trận nào nghiêng về bên nào, phong độ có khớp với mức giá không, hai đội từng gặp nhau ra sao.',
+    'title' => 'NhanDinhBongDa | Thư trước giờ bóng lăn',
+    'desc' => 'Đọc điểm phong độ, giá trước trận và kết quả các lần gặp khi ba phần nghiêng về những đội khác nhau.',
     'about' => 'NhanDinhBongDa viết lại số liệu trước trận thành những đoạn văn ngắn, có ghi chú nguồn cho từng loại con số.',
     'load' => array(
         'helpers',
@@ -113,7 +113,7 @@ const S231_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '67c016b8229e',
+    'content' => '86e6d77c9441',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

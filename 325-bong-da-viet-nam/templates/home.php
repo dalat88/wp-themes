@@ -73,3 +73,7 @@ $teams = s146_fb_teams($main);
         <?php echo s146_section('Loa phường', '<div class="s146-video-grid">' . implode('', array_map('s146_video_card', $clips['items'])) . '</div>', s146_url('video'), 'Thêm video'); ?>
     </div>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s146-prose s146-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

@@ -5,8 +5,8 @@ const S256_STORE = '329-tinbongdaviet';
 const S256_SITE = array(
     'brand' => 'TinBongDaViet',
     'color' => '#d81e1e',
-    'title' => 'Tin bóng đá Việt Nam: đội tuyển, V-League, hạng Nhất',
-    'desc' => 'Tin bóng đá Việt Nam dựng thành tranh cổ động: kết quả đội tuyển và V-League, lịch bảy ngày tới theo giờ Việt Nam, bảng xếp hạng, danh sách ghi bàn, video.',
+    'title' => 'Tin bóng đá Việt Nam theo trận | TinBongDaViet',
+    'desc' => 'Đối chiếu tiêu đề Nam Định thắng Hà Nội với tỷ số ghi theo thứ tự chủ nhà và đội khách.',
     'about' => 'TinBongDaViet in kết quả bóng đá trong nước thành từng tấm tranh lớn, dễ đọc từ xa như pa nô đầu phố.',
     'load' => array(
         'helpers',
@@ -121,7 +121,7 @@ const S256_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '718dca20e9ee',
+    'content' => 'd38dbb7612cf',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

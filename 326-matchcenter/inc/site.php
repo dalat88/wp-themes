@@ -5,8 +5,8 @@ const S210_STORE = '326-matchcenter';
 const S210_SITE = array(
     'brand' => 'MatchCenter',
     'color' => '#10162f',
-    'title' => 'Thông tin trận đấu: tỷ số, số liệu, đội hình | MatchCenter',
-    'desc' => 'Thông tin trận đấu trên một màn hình lớn: tỷ số trận đấu, vạch thời gian bàn thắng và thẻ, số liệu so sánh hai đội. Đổi trận bằng dải màn hình nhỏ.',
+    'title' => 'MatchCenter | Diễn biến và thống kê từng trận',
+    'desc' => 'Theo dõi cú lội ngược dòng của Chapelton theo phút và đọc bảng so sánh khi nguồn có số liệu.',
     'about' => 'MatchCenter dành gần hết màn hình cho một trận: tỷ số, vạch thời gian và số liệu hai đội. Các trận còn lại chờ ở dải bên phải. Dữ liệu trận đấu từ api.383.im.',
     'load' => array(
         'helpers',
@@ -119,7 +119,7 @@ const S210_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'c3a6adf0e6d6',
+    'content' => 'c5cd8e5dec07',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',
