@@ -48,4 +48,4 @@ if(!$past)echo kzca_empty('Chưa có kết quả trong hai ngày này.');
                 <?php echo kzca_filters($count); ?>
                 <div class="kzca-section-core kzca-sets"><?php echo kzca_match_groups(kzca_group_by_league($feed['matches'], $feed['leagues']), array('empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
             </section>
-<?php endif; ?></div><?php get_footer();
+<?php endif; ?></div><?php echo kzca_intro('home'); get_footer();

@@ -108,3 +108,7 @@ $home = array_sum($all['home']);
 <?php endif; ?>
 
 <div class="s273-holder s273-slips"><?php echo s273_posts_zone('Phiếu đọc dọc đường', 4); ?></div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s273-prose s273-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

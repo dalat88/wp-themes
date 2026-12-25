@@ -74,10 +74,52 @@ const KZCA_SITE = array(
     'match_join' => 'dau',
     'seo' => array(
         'home' => array(
-            'title' => 'KQBD Cách Biệt — Kqbd cách biệt',
-            'desc' => 'So sánh trận thắng sát nút và thắng đậm. Tra cứu lịch, tỷ số và kết quả bóng đá theo giờ Việt Nam.',
-            'keys' => 'kqbd cách biệt',
-            'short' => 'So sánh trận thắng sát nút và thắng đậm',
+            'title' => 'KQBD Cách Biệt theo số bàn chênh lệch',
+            'desc' => 'Tìm trận thắng sát nút, trận chênh ba bàn và nơi tra kết quả hòa.',
+            'keys' => 'KQBD Cách Biệt theo số bàn chênh lệch',
+            'short' => 'Tìm trận thắng sát nút, trận chênh ba bàn và nơi tra kết quả hòa.',
+        ),
+        'standings' => array(
+            'title' => 'Hiệu số trên bảng xếp hạng | KQBD Cách Biệt',
+            'desc' => 'Phân biệt chênh lệch qua 16 trận với cách biệt ở từng trận.',
+            'short' => 'Phân biệt chênh lệch qua 16 trận với cách biệt ở từng trận.',
+            'keys' => 'Hiệu số trên bảng xếp hạng',
+        ),
+        'leagues' => array(
+            'title' => 'Kết quả theo giải đấu | KQBD Cách Biệt',
+            'desc' => 'Tìm bốn trận cùng giờ ở Jamaica trước khi chia nhóm.',
+            'short' => 'Tìm bốn trận cùng giờ ở Jamaica trước khi chia nhóm.',
+            'keys' => 'Kết quả theo giải đấu',
+        ),
+        'results' => array(
+            'title' => 'Kết quả bóng đá theo tỷ số cuối | KQBD Cách Biệt',
+            'desc' => 'Đọc cách biệt trong trận chín bàn giữa Puebla và Necaxa.',
+            'short' => 'Đọc cách biệt trong trận chín bàn giữa Puebla và Necaxa.',
+            'keys' => 'Kết quả bóng đá theo tỷ số cuối',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch thi đấu và ngày tra kết quả | KQBD Cách Biệt',
+            'desc' => 'Chọn ngày bóng lăn để tìm lại trận qua nửa đêm.',
+            'short' => 'Chọn ngày bóng lăn để tìm lại trận qua nửa đêm.',
+            'keys' => 'Lịch thi đấu và ngày tra kết quả',
+        ),
+        'odds' => array(
+            'title' => 'Tỷ lệ trước trận và cách biệt sau trận | KQBD Cách Biệt',
+            'desc' => 'Tách mức chấp có phần lẻ khỏi hiệu số bàn thực tế.',
+            'short' => 'Tách mức chấp có phần lẻ khỏi hiệu số bàn thực tế.',
+            'keys' => 'Tỷ lệ trước trận và cách biệt sau trận',
+        ),
+        'live' => array(
+            'title' => 'Khoảng cách trên bảng tỷ số nhanh | KQBD Cách Biệt',
+            'desc' => 'Theo dõi một bàn dẫn trước của Eastern khi trận chưa kết thúc.',
+            'short' => 'Theo dõi một bàn dẫn trước của Eastern khi trận chưa kết thúc.',
+            'keys' => 'Khoảng cách trên bảng tỷ số nhanh',
+        ),
+        'stream' => array(
+            'title' => 'Xem trực tiếp theo môn thi đấu | KQBD Cách Biệt',
+            'desc' => 'Phân biệt điểm trên khung phát với bàn trong bảng bóng đá.',
+            'short' => 'Phân biệt điểm trên khung phát với bàn trong bảng bóng đá.',
+            'keys' => 'Xem trực tiếp theo môn thi đấu',
         ),
     ),
     'og_size' => array(
@@ -277,5 +319,5 @@ const KZCA_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => 'edace18fe591',
+    'content' => 'd66c515bd0ef',
 );

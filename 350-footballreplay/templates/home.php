@@ -22,3 +22,7 @@ $days = s250_back_days();
     <?php endif; ?>
 </div>
 <div class="s250-back-more"><?php echo s250_posts_zone('Đáng tua lại', 4); ?></div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s250-prose s250-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

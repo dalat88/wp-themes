@@ -5,8 +5,8 @@ const S273_STORE = '347-arsenalvn';
 const S273_SITE = array(
     'brand' => 'ArsenalVN',
     'color' => '#d00007',
-    'title' => 'Arsenal: giờ bóng lăn, kết quả và thứ hạng mùa này',
-    'desc' => 'Lịch thi đấu Arsenal theo giờ Việt Nam như bảng giờ tàu, kết quả 12 trận gần nhất, đội hình, thứ hạng và người ghi bàn. Do người hâm mộ Arsenal làm.',
+    'title' => 'ArsenalVN | Giờ bóng lăn của Arsenal tại Việt Nam',
+    'desc' => 'Đặt báo thức cho chuyến đi gặp Crystal Palace và tìm trận tối thứ Bảy trước Ipswich.',
     'about' => 'ArsenalVN treo lịch đấu của Arsenal như bảng giờ ở nhà ga và vẽ bàn thắng thành đường đạn, để xem nhanh đội ghi bao nhiêu, thua bao nhiêu.',
     'load' => array(
         'helpers',
@@ -120,7 +120,7 @@ const S273_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '5dded4690f58',
+    'content' => '97cc3033ead0',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

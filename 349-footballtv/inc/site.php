@@ -5,8 +5,8 @@ const S243_STORE = '349-footballtv';
 const S243_SITE = array(
     'brand' => 'FootballTV',
     'color' => '#2b1d14',
-    'title' => 'Bóng đá TV: vặn kênh theo giải, xem giờ và clip',
-    'desc' => 'Bóng đá TV kiểu máy đèn hình: mỗi giải là một kênh, vặn núm để xem trận kế tiếp, tỷ số vừa xong, trang chữ kết quả và clip chính chủ.',
+    'title' => 'FootballTV | Chọn lịch bóng đá bằng tám kênh',
+    'desc' => 'Từ V-League 1 sang Ngoại hạng Anh bằng một lần vặn núm trên màn hình.',
     'about' => 'FootballTV là chiếc ti vi đèn hình chỉ bắt tám kênh, mỗi kênh một giải bóng đá lớn.',
     'load' => array(
         'helpers',
@@ -111,7 +111,7 @@ const S243_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '961559c0d107',
+    'content' => '31dc54104552',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

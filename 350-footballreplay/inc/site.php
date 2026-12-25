@@ -5,8 +5,8 @@ const S250_STORE = '350-footballreplay';
 const S250_SITE = array(
     'brand' => 'FootballReplay',
     'color' => '#1f1a2e',
-    'title' => 'Xem lại bóng đá: tua ngược từng ngày, video và tỷ số',
-    'desc' => 'Xem lại bóng đá theo chiều tua ngược: bắt đầu từ hôm nay, lùi dần từng ngày, mỗi ngày có video replay và tỷ số các trận đã xong.',
+    'title' => 'FootballReplay | Tua lại bóng đá theo ngày',
+    'desc' => 'Tìm hai trận hòa 2–2 ở hai ngày liền nhau và mở phiếu từ thanh tua.',
     'about' => 'FootballReplay chạy ngược thời gian: ngày mới nhất nằm trên cùng, càng kéo xuống càng về quá khứ, gặp trận nào bỏ lỡ thì dừng lại.',
     'load' => array(
         'helpers',
@@ -111,7 +111,7 @@ const S250_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '3d487f738389',
+    'content' => 'eefe9b3120de',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

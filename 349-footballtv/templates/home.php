@@ -20,3 +20,7 @@ $live = s243_fb_live();
     </div>
     <?php echo s243_posts_zone('Tạp chí kèm máy', 4); ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s243-prose s243-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>
