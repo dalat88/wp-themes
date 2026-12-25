@@ -1,0 +1,490 @@
+.tlp-gate {
+    --tlp-auth-ground: #fff;
+    --tlp-auth-soft: #f2f5f7;
+    --tlp-auth-text: #14181d;
+    --tlp-auth-muted: #5b6670;
+    --tlp-auth-line: #d7dde3;
+    --tlp-auth-link: var(--tlp-auth-c);
+    --tlp-auth-warn: #b71c1c;
+    --tlp-auth-warm: #fdecec;
+    --tlp-auth-big: 22px;
+    --tlp-auth-tall: 46px;
+    --tlp-auth-drop: 26px;
+    --tlp-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--tlp-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.tlp-gate *,
+.tlp-gate *::before,
+.tlp-gate *::after {
+    box-sizing: border-box;
+}
+
+.tlp-gate p {
+    text-align: inherit;
+}
+
+.tlp-gate [hidden] {
+    display: none !important;
+}
+
+.tlp-gate-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: tlp-gate-fade 0.18s ease-out;
+}
+
+.tlp-gate-mode-page .tlp-gate-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--tlp-auth-h), color-mix(in srgb, var(--tlp-auth-c) 55%, var(--tlp-auth-h)));
+}
+
+.tlp-gate-box {
+    position: relative;
+    width: 100%;
+    background: var(--tlp-auth-ground);
+    animation: tlp-gate-pop 0.2s ease-out;
+}
+
+.tlp-gate-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.tlp-gate-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.tlp-gate-brand img,
+.tlp-gate-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.tlp-gate .tlp-gate-title {
+    margin: 0 0 4px;
+    color: var(--tlp-auth-text);
+    font-size: var(--tlp-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.tlp-gate .tlp-gate-lead {
+    margin: 0 0 18px;
+    color: var(--tlp-auth-muted);
+    font-size: 14px;
+}
+
+.tlp-gate-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.tlp-gate-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.tlp-gate-field label {
+    margin: 0;
+    color: var(--tlp-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tlp-gate .tlp-gate-field input {
+    width: 100%;
+    height: var(--tlp-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--tlp-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.tlp-gate .tlp-gate-field input[type='password'],
+.tlp-gate .tlp-gate-eye + input {
+    padding-right: 58px;
+}
+
+.tlp-gate button.tlp-gate-eye {
+    position: absolute;
+    top: var(--tlp-auth-drop);
+    right: var(--tlp-auth-near);
+    height: var(--tlp-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--tlp-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tlp-gate-hint {
+    color: var(--tlp-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.tlp-gate-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.tlp-gate-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--tlp-auth-c);
+}
+
+.tlp-gate .tlp-gate-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.tlp-gate a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tlp-gate-panel a,
+.tlp-gate button.tlp-gate-text {
+    color: var(--tlp-auth-link);
+}
+
+.tlp-gate-panel a:hover,
+.tlp-gate button.tlp-gate-text:hover {
+    text-decoration: underline;
+}
+
+.tlp-gate a:focus-visible,
+.tlp-gate button:focus-visible,
+.tlp-gate-agree input:focus-visible {
+    outline: 2px solid var(--tlp-auth-link);
+    outline-offset: 2px;
+}
+
+.tlp-gate button.tlp-gate-btn,
+.tlp-gate a.tlp-gate-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tlp-gate button.tlp-gate-btn {
+    border: 0;
+    background: var(--tlp-auth-c);
+    color: #fff;
+}
+
+.tlp-gate button.tlp-gate-btn:hover {
+    background: color-mix(in srgb, var(--tlp-auth-c) 86%, #000);
+}
+
+.tlp-gate button.tlp-gate-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.tlp-gate a.tlp-gate-ghost {
+    border: 1px solid var(--tlp-auth-line);
+    color: var(--tlp-auth-text);
+}
+
+.tlp-gate a.tlp-gate-ghost:hover {
+    border-color: var(--tlp-auth-link);
+    text-decoration: none;
+}
+
+.tlp-gate button.tlp-gate-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tlp-gate button.tlp-gate-text:disabled {
+    color: var(--tlp-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.tlp-gate .tlp-gate-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--tlp-auth-muted);
+    font-size: 12.5px;
+}
+
+.tlp-gate-or::before,
+.tlp-gate-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--tlp-auth-line);
+    content: '';
+}
+
+.tlp-gate .tlp-gate-foot {
+    margin: 16px 0 0;
+    color: var(--tlp-auth-muted);
+    font-size: 14px;
+}
+
+.tlp-gate .tlp-gate-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--tlp-auth-warn);
+    background: var(--tlp-auth-warm);
+    color: var(--tlp-auth-warn);
+    font-size: 13.5px;
+}
+
+.tlp-gate .tlp-gate-sent,
+.tlp-gate .tlp-gate-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.tlp-gate-sent b {
+    overflow-wrap: anywhere;
+}
+
+.tlp-gate .tlp-gate-note {
+    min-height: 21px;
+    color: var(--tlp-auth-muted);
+}
+
+.tlp-gate .tlp-gate-note.tlp-gate-bad {
+    color: var(--tlp-auth-warn);
+}
+
+.tlp-gate input.tlp-gate-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--tlp-auth-line);
+    background: var(--tlp-auth-soft);
+    color: var(--tlp-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.tlp-gate input.tlp-gate-code:focus {
+    border-color: var(--tlp-auth-link);
+    outline: none;
+}
+
+html.tlp-gate-open {
+    overflow: hidden;
+}
+
+body.tlp-gate-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes tlp-gate-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes tlp-gate-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tlp-gate-shade,
+    .tlp-gate-box {
+        animation: none;
+    }
+}
+
+.tlp-gate {
+    padding: 16px;
+}
+
+.tlp-gate-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    max-width: 720px;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.tlp-gate-main {
+    padding: 30px 30px 28px;
+}
+
+.tlp-gate-stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 34px 24px;
+    border-left: 3px dashed var(--tlp-auth-ground);
+    border-radius: 0 10px 10px 0;
+    background: var(--tlp-auth-h);
+    color: #fff;
+}
+
+.tlp-gate .tlp-gate-perks {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 13.5px;
+    list-style: none;
+}
+
+.tlp-gate-perks li {
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.tlp-gate a.tlp-gate-x {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    color: #fff;
+}
+
+.tlp-gate-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.tlp-gate button.tlp-gate-btn,
+.tlp-gate a.tlp-gate-ghost,
+.tlp-gate input.tlp-gate-code,
+.tlp-gate .tlp-gate-alert {
+    border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+    .tlp-gate-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .tlp-gate-stub {
+        order: -1;
+        padding: 16px 22px;
+        border-bottom: 3px dashed var(--tlp-auth-ground);
+        border-left: 0;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .tlp-gate .tlp-gate-perks {
+        display: none;
+    }
+
+    .tlp-gate-main {
+        padding: 22px 22px 24px;
+    }
+}
+
+.tlp-gate {
+    --tlp-auth-drop: 20px;
+    --tlp-auth-near: 0;
+}
+
+.tlp-gate .tlp-gate-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--tlp-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.tlp-gate .tlp-gate-field {
+    gap: 0;
+}
+
+.tlp-gate .tlp-gate-hint {
+    margin-top: 6px;
+}
+
+.tlp-gate .tlp-gate-field input:focus {
+    border-color: var(--tlp-auth-link);
+    outline: none;
+}
+
+.tlp-gate {
+    --tlp-auth-ground: color-mix(in srgb, var(--tlp-auth-c) 6%, #fff);
+    --tlp-auth-soft: color-mix(in srgb, var(--tlp-auth-c) 13%, #fff);
+    --tlp-auth-line: color-mix(in srgb, var(--tlp-auth-c) 30%, #fff);
+    --tlp-auth-link: color-mix(in srgb, var(--tlp-auth-c) 82%, #000);
+}

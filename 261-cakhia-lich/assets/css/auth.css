@@ -1,0 +1,495 @@
+.ckli-portal {
+    --ckli-auth-ground: #fff;
+    --ckli-auth-soft: #f2f5f7;
+    --ckli-auth-text: #14181d;
+    --ckli-auth-muted: #5b6670;
+    --ckli-auth-line: #d7dde3;
+    --ckli-auth-link: var(--ckli-auth-c);
+    --ckli-auth-warn: #b71c1c;
+    --ckli-auth-warm: #fdecec;
+    --ckli-auth-big: 22px;
+    --ckli-auth-tall: 46px;
+    --ckli-auth-drop: 26px;
+    --ckli-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--ckli-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.ckli-portal *,
+.ckli-portal *::before,
+.ckli-portal *::after {
+    box-sizing: border-box;
+}
+
+.ckli-portal p {
+    text-align: inherit;
+}
+
+.ckli-portal [hidden] {
+    display: none !important;
+}
+
+.ckli-portal-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: ckli-portal-fade 0.18s ease-out;
+}
+
+.ckli-portal-mode-page .ckli-portal-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--ckli-auth-h), color-mix(in srgb, var(--ckli-auth-c) 55%, var(--ckli-auth-h)));
+}
+
+.ckli-portal-box {
+    position: relative;
+    width: 100%;
+    background: var(--ckli-auth-ground);
+    animation: ckli-portal-pop 0.2s ease-out;
+}
+
+.ckli-portal-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.ckli-portal-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.ckli-portal-brand img,
+.ckli-portal-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.ckli-portal .ckli-portal-title {
+    margin: 0 0 4px;
+    color: var(--ckli-auth-text);
+    font-size: var(--ckli-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.ckli-portal .ckli-portal-lead {
+    margin: 0 0 18px;
+    color: var(--ckli-auth-muted);
+    font-size: 14px;
+}
+
+.ckli-portal-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.ckli-portal-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.ckli-portal-field label {
+    margin: 0;
+    color: var(--ckli-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ckli-portal .ckli-portal-field input {
+    width: 100%;
+    height: var(--ckli-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--ckli-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.ckli-portal .ckli-portal-field input[type='password'],
+.ckli-portal .ckli-portal-eye + input {
+    padding-right: 58px;
+}
+
+.ckli-portal button.ckli-portal-eye {
+    position: absolute;
+    top: var(--ckli-auth-drop);
+    right: var(--ckli-auth-near);
+    height: var(--ckli-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--ckli-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ckli-portal-hint {
+    color: var(--ckli-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.ckli-portal-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.ckli-portal-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--ckli-auth-c);
+}
+
+.ckli-portal .ckli-portal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.ckli-portal a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ckli-portal-panel a,
+.ckli-portal button.ckli-portal-text {
+    color: var(--ckli-auth-link);
+}
+
+.ckli-portal-panel a:hover,
+.ckli-portal button.ckli-portal-text:hover {
+    text-decoration: underline;
+}
+
+.ckli-portal a:focus-visible,
+.ckli-portal button:focus-visible,
+.ckli-portal-agree input:focus-visible {
+    outline: 2px solid var(--ckli-auth-link);
+    outline-offset: 2px;
+}
+
+.ckli-portal button.ckli-portal-btn,
+.ckli-portal a.ckli-portal-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ckli-portal button.ckli-portal-btn {
+    border: 0;
+    background: var(--ckli-auth-c);
+    color: #fff;
+}
+
+.ckli-portal button.ckli-portal-btn:hover {
+    background: color-mix(in srgb, var(--ckli-auth-c) 86%, #000);
+}
+
+.ckli-portal button.ckli-portal-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.ckli-portal a.ckli-portal-ghost {
+    border: 1px solid var(--ckli-auth-line);
+    color: var(--ckli-auth-text);
+}
+
+.ckli-portal a.ckli-portal-ghost:hover {
+    border-color: var(--ckli-auth-link);
+    text-decoration: none;
+}
+
+.ckli-portal button.ckli-portal-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ckli-portal button.ckli-portal-text:disabled {
+    color: var(--ckli-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.ckli-portal .ckli-portal-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--ckli-auth-muted);
+    font-size: 12.5px;
+}
+
+.ckli-portal-or::before,
+.ckli-portal-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--ckli-auth-line);
+    content: '';
+}
+
+.ckli-portal .ckli-portal-foot {
+    margin: 16px 0 0;
+    color: var(--ckli-auth-muted);
+    font-size: 14px;
+}
+
+.ckli-portal .ckli-portal-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--ckli-auth-warn);
+    background: var(--ckli-auth-warm);
+    color: var(--ckli-auth-warn);
+    font-size: 13.5px;
+}
+
+.ckli-portal .ckli-portal-sent,
+.ckli-portal .ckli-portal-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.ckli-portal-sent b {
+    overflow-wrap: anywhere;
+}
+
+.ckli-portal .ckli-portal-note {
+    min-height: 21px;
+    color: var(--ckli-auth-muted);
+}
+
+.ckli-portal .ckli-portal-note.ckli-portal-bad {
+    color: var(--ckli-auth-warn);
+}
+
+.ckli-portal input.ckli-portal-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--ckli-auth-line);
+    background: var(--ckli-auth-soft);
+    color: var(--ckli-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.ckli-portal input.ckli-portal-code:focus {
+    border-color: var(--ckli-auth-link);
+    outline: none;
+}
+
+html.ckli-portal-open {
+    overflow: hidden;
+}
+
+body.ckli-portal-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes ckli-portal-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes ckli-portal-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ckli-portal-shade,
+    .ckli-portal-box {
+        animation: none;
+    }
+}
+
+.ckli-portal {
+    padding: 16px;
+}
+
+.ckli-portal-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    max-width: 720px;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.ckli-portal-main {
+    padding: 30px 30px 28px;
+}
+
+.ckli-portal-stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 34px 24px;
+    border-left: 3px dashed var(--ckli-auth-ground);
+    border-radius: 0 10px 10px 0;
+    background: var(--ckli-auth-h);
+    color: #fff;
+}
+
+.ckli-portal .ckli-portal-perks {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 13.5px;
+    list-style: none;
+}
+
+.ckli-portal-perks li {
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.ckli-portal a.ckli-portal-x {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    color: #fff;
+}
+
+.ckli-portal-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.ckli-portal button.ckli-portal-btn,
+.ckli-portal a.ckli-portal-ghost,
+.ckli-portal input.ckli-portal-code,
+.ckli-portal .ckli-portal-alert {
+    border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+    .ckli-portal-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .ckli-portal-stub {
+        order: -1;
+        padding: 16px 22px;
+        border-bottom: 3px dashed var(--ckli-auth-ground);
+        border-left: 0;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .ckli-portal .ckli-portal-perks {
+        display: none;
+    }
+
+    .ckli-portal-main {
+        padding: 22px 22px 24px;
+    }
+}
+
+.ckli-portal {
+    --ckli-auth-drop: 20px;
+    --ckli-auth-near: 0;
+}
+
+.ckli-portal .ckli-portal-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--ckli-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.ckli-portal .ckli-portal-field {
+    gap: 0;
+}
+
+.ckli-portal .ckli-portal-hint {
+    margin-top: 6px;
+}
+
+.ckli-portal .ckli-portal-field input:focus {
+    border-color: var(--ckli-auth-link);
+    outline: none;
+}
+
+.ckli-portal {
+    --ckli-auth-ground: color-mix(in srgb, var(--ckli-auth-h) 70%, #0b0d11);
+    --ckli-auth-soft: color-mix(in srgb, var(--ckli-auth-ground) 88%, #fff);
+    --ckli-auth-text: #f3f5f7;
+    --ckli-auth-muted: #aeb7c0;
+    --ckli-auth-line: color-mix(in srgb, var(--ckli-auth-ground) 72%, #fff);
+    --ckli-auth-link: color-mix(in srgb, var(--ckli-auth-c) 50%, #fff);
+    --ckli-auth-warn: #ffb4b4;
+    --ckli-auth-warm: #4a1518;
+    color-scheme: dark;
+}

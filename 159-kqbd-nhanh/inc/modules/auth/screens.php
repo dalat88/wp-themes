@@ -1,0 +1,155 @@
+<?php
+
+defined('ABSPATH') || exit;
+
+function kzna_auth_field(string $name, string $type, string $label, string $value = '', string $attrs = '', string $hint = ''): string
+{
+    $id = 'kzna-idcheck-' . str_replace(array('kzna_auth_', '_'), array('', '-'), $name);
+    return '<div class="kzna-idcheck-field"><label for="' . esc_attr($id) . '">' . esc_html(kzna_auth_text($label)) . '</label>'
+        . '<input id="' . esc_attr($id) . '" type="' . esc_attr($type) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '" ' . $attrs . ' required>'
+        . ($type === 'password' ? '<button class="kzna-idcheck-eye" type="button" data-kzna-auth-eye aria-label="' . esc_attr(kzna_auth_text('show_password')) . '" aria-pressed="false">' . esc_html(kzna_auth_text('show')) . '</button>' : '')
+        . ($hint !== '' ? '<small class="kzna-idcheck-hint">' . esc_html(kzna_auth_text($hint)) . '</small>' : '')
+        . '</div>';
+}
+
+function kzna_auth_passwords(string $first, string $second): string
+{
+    return kzna_auth_field($first, 'password', 'password_label', '', 'autocomplete="new-password" minlength="8"', 'password_hint')
+        . kzna_auth_field($second, 'password', 'password2_label', '', 'autocomplete="new-password" minlength="8"');
+}
+
+function kzna_auth_go(string $view, string $label, string $class = ''): string
+{
+    return '<a' . ($class ? ' class="' . esc_attr($class) . '"' : '') . ' href="' . esc_url(kzna_auth_url($view)) . '" data-kzna-auth-go="' . esc_attr($view) . '">' . esc_html(kzna_auth_text($label)) . '</a>';
+}
+
+function kzna_auth_foot(string $text, string $view, string $label): string
+{
+    return '<p class="kzna-idcheck-foot">' . esc_html(kzna_auth_text($text)) . ' ' . kzna_auth_go($view, $label) . '</p>';
+}
+
+function kzna_auth_other(string $view, string $label): string
+{
+    return '<p class="kzna-idcheck-or"><span>' . esc_html(kzna_auth_text('or')) . '</span></p>' . kzna_auth_go($view, $label, 'kzna-idcheck-ghost');
+}
+
+function kzna_auth_agree(): string
+{
+    $links = array();
+    foreach (array('dieu-khoan-su-dung' => 'terms', 'chinh-sach-bao-mat' => 'privacy') as $slug => $label) {
+        $page = get_page_by_path($slug);
+        if ($page && $page->post_status === 'publish') {
+            $links[] = '<a href="' . esc_url(get_permalink($page)) . '" target="_blank" rel="noopener">' . esc_html(kzna_auth_text($label)) . '</a>';
+        }
+    }
+    return '<label class="kzna-idcheck-agree"><input type="checkbox" name="kzna_auth_agree" value="1" required><span>' . esc_html(kzna_auth_text($links ? 'agree' : 'agree_age')) . ' ' . implode(' ' . esc_html(kzna_auth_text('and')) . ' ', $links) . '</span></label>';
+}
+
+function kzna_auth_form(string $view, array $state, string $fields, string $button, string $otp = ''): string
+{
+    $proof = $otp !== '' && $state['view'] === $view ? $state['proof'] : '';
+    return '<form class="kzna-idcheck-form" method="post" action="' . esc_url(kzna_auth_url($view)) . '"' . ($otp !== '' ? ' data-kzna-auth-otp="' . esc_attr($otp) . '"' : '') . '>'
+        . $fields
+        . '<input type="hidden" name="redirect_to" value="' . esc_attr($state['to']) . '">'
+        . '<input type="hidden" name="kzna_auth_nonce" value="' . esc_attr(wp_create_nonce('kzna_auth_' . $view)) . '">'
+        . ($otp !== '' ? '<input type="hidden" name="otp_proof" value="' . esc_attr($proof) . '">' : '')
+        . '<button class="kzna-idcheck-btn" type="submit">' . esc_html(kzna_auth_text($button)) . '</button></form>';
+}
+
+function kzna_auth_panel(string $view, array $state, string $body): string
+{
+    $active = $state['view'] === $view;
+    $alerts = '';
+    if ($active) {
+        foreach ($state['errors']->get_error_messages() as $message) {
+            $alerts .= '<p class="kzna-idcheck-alert" role="alert">' . esc_html(wp_strip_all_tags($message)) . '</p>';
+        }
+    }
+    return '<section class="kzna-idcheck-panel" data-kzna-auth-view="' . esc_attr($view) . '"' . ($active ? '' : ' hidden') . '>'
+        . '<h1 class="kzna-idcheck-title">' . esc_html(kzna_auth_text($view . '_title')) . '</h1>'
+        . '<p class="kzna-idcheck-lead">' . esc_html(kzna_auth_text($view . '_lead')) . '</p>'
+        . '<div data-kzna-auth-alerts>' . $alerts . '</div>' . $body . '</section>';
+}
+
+function kzna_auth_panels(array $state): string
+{
+    if ($state['view'] === 'setpass') {
+        return kzna_auth_panel('setpass', $state, kzna_auth_form('setpass', $state, '<input type="hidden" name="key" value="' . esc_attr($state['key']) . '">'
+            . '<input type="hidden" name="username" value="' . esc_attr($state['login']) . '" autocomplete="username">' . kzna_auth_passwords('pass1', 'pass2'), 'setpass_button'));
+    }
+    $email = fn (string $view, string $name) => kzna_auth_field($name, 'email', 'email_label', $state['view'] === $view ? $state['email'] : '', 'autocomplete="email" inputmode="email" data-kzna-auth-email');
+    $login = kzna_auth_form('login', $state, kzna_auth_field('log', 'text', 'user_label', $state['view'] === 'login' ? $state['login'] : '', 'autocomplete="username" autocapitalize="none"')
+        . kzna_auth_field('pwd', 'password', 'password_label', '', 'autocomplete="current-password"')
+        . '<p class="kzna-idcheck-row"><label class="kzna-idcheck-agree"><input type="checkbox" name="rememberme" value="forever" checked><span>' . esc_html(kzna_auth_text('remember')) . '</span></label>' . kzna_auth_go('lost', 'forgot') . '</p>', 'login_button')
+        . kzna_auth_other('code', 'code_title')
+        . kzna_auth_foot('no_account', 'register', 'register_now');
+    $register = get_option('users_can_register')
+        ? kzna_auth_form('register', $state, kzna_auth_field('user_login', 'text', 'username_label', $state['view'] === 'register' ? $state['login'] : '', 'autocomplete="username" autocapitalize="none" minlength="4" maxlength="24"', 'username_hint')
+            . $email('register', 'user_email') . kzna_auth_passwords('kzna_auth_pass', 'kzna_auth_pass2') . kzna_auth_agree(), 'register_button', 'register')
+        : '<p class="kzna-idcheck-alert">' . esc_html(kzna_auth_text('registration_closed')) . '</p>';
+    $code = '<form class="kzna-idcheck-form" data-kzna-auth-code novalidate>'
+        . '<p class="kzna-idcheck-sent">' . esc_html(kzna_auth_text('otp_to')) . ' <b data-kzna-auth-to></b></p>'
+        . '<input class="kzna-idcheck-code" type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" aria-label="' . esc_attr(kzna_auth_text('otp_label')) . '">'
+        . '<p class="kzna-idcheck-note" data-kzna-auth-note role="status"></p>'
+        . '<button class="kzna-idcheck-btn" type="submit">' . esc_html(kzna_auth_text('otp_button')) . '</button>'
+        . '<p class="kzna-idcheck-row"><button class="kzna-idcheck-text" type="button" data-kzna-auth-back>' . esc_html(kzna_auth_text('otp_back')) . '</button>'
+        . '<button class="kzna-idcheck-text" type="button" data-kzna-auth-resend>' . esc_html(kzna_auth_text('resend')) . '</button></p></form>';
+    return kzna_auth_panel('login', $state, $login)
+        . kzna_auth_panel('register', $state, $register . kzna_auth_foot('have_account', 'login', 'login_now'))
+        . kzna_auth_panel('code', $state, kzna_auth_form('code', $state, $email('code', 'code_email'), 'send_code', 'login') . kzna_auth_other('login', 'with_password') . kzna_auth_foot('no_account', 'register', 'register_now'))
+        . kzna_auth_panel('lost', $state, kzna_auth_form('lost', $state, $email('lost', 'lost_email'), 'send_code', 'reset') . kzna_auth_foot('remembered', 'login', 'login_now'))
+        . kzna_auth_panel('otp', $state, $code);
+}
+
+function kzna_auth_brand(): string
+{
+    $brand = kzna_member_look('logo');
+    if ($brand === '') {
+        $brand = has_custom_logo() ? get_custom_logo() : '<a href="' . esc_url(home_url('/')) . '"><strong>' . esc_html(get_bloginfo('name')) . '</strong></a>';
+    }
+    return '<div class="kzna-idcheck-brand">' . $brand . '</div>';
+}
+
+function kzna_auth_close(string $mode): string
+{
+    return '<a class="kzna-idcheck-x" href="' . esc_url(home_url('/')) . '"' . ($mode === 'popup' ? ' data-kzna-auth-close' : '') . ' aria-label="' . esc_attr(kzna_auth_text('close')) . '">&times;</a>';
+}
+
+function kzna_auth_card(string $mode, array $state): string
+{
+    $said = array();
+    foreach (array('sending', 'delivered', 'checking', 'short', 'wrong', 'many', 'wait', 'email', 'site', 'net', 'server', 'resend', 'show', 'hide') as $key) {
+        $said[$key] = kzna_auth_text($key);
+    }
+    $colors = '--kzna-auth-c:' . kzna_member_look('brand') . ';--kzna-auth-h:' . kzna_member_look('header') . ';--kzna-auth-a:' . kzna_member_look('accent');
+    return '<div class="kzna-idcheck kzna-idcheck-mode-' . esc_attr($mode) . '" data-kzna-auth data-view="' . esc_attr($state['view']) . '" data-api="' . esc_url(KZNA_AUTH_API) . '" style="' . esc_attr($colors) . '">'
+        . '<script type="application/json" data-kzna-auth-text>' . wp_json_encode($said, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '</script>'
+        . '<div class="kzna-idcheck-shade"' . ($mode === 'popup' ? ' data-kzna-auth-close' : '') . '></div>'
+        . kzna_auth_frame($mode, kzna_auth_panels($state))
+        . '</div>';
+}
+
+function kzna_auth_page(array $state): void
+{
+    if (kzna_pretty_enabled()) {
+        ob_start('kzna_pretty_buffer');
+    }
+    ?><!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo('charset'); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title><?php echo esc_html(kzna_auth_text($state['view'] . '_title') . ' - ' . get_bloginfo('name')); ?></title>
+<?php wp_site_icon(); ?>
+<?php kzna_head_icons(); ?>
+<link rel="preconnect" href="<?php echo esc_url(KZNA_AUTH_API); ?>" crossorigin>
+<link rel="stylesheet" href="<?php echo esc_url(kzna_member_asset('css/auth.css')); ?>">
+</head>
+<body class="kzna-idcheck-page">
+<?php echo kzna_auth_card('page', $state); ?>
+<script src="<?php echo esc_url(kzna_member_asset('js/auth.js')); ?>" defer></script>
+</body>
+</html>
+<?php
+}

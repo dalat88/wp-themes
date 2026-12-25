@@ -1,0 +1,1008 @@
+.comment-list {
+    list-style: none;
+    padding: 0;
+}
+.comment-respond textarea,
+.comment-respond input:not([type='submit']):not([type='checkbox']) {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--gohu-line);
+    border-radius: var(--gohu-r-sm);
+    background: var(--gohu-surface-2);
+    color: var(--gohu-text);
+}
+.comment-respond input[type='submit'] {
+    background: var(--gohu-brand);
+    color: #fff;
+    border: 0;
+    border-radius: var(--gohu-r-md);
+    padding: 10px 18px;
+    font-weight: 700;
+}
+
+.gohu-murmur {
+    position: relative;
+    contain: size;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--gohu-surface);
+    border: 1px solid var(--gohu-line);
+    border-radius: var(--gohu-radius);
+    box-shadow: var(--gohu-shadow);
+    overflow: hidden;
+}
+.gohu-murmur-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--gohu-line);
+}
+.gohu-murmur-header h2 {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    min-width: 0;
+    white-space: nowrap;
+}
+.gohu-murmur-header h2 span {
+    color: var(--gohu-brand);
+}
+.gohu-murmur-header h2 small {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gohu-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.gohu-murmur-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.gohu-murmur-profile[hidden],
+.gohu-murmur-caller[hidden],
+.gohu-murmur-choicebox[hidden] {
+    display: none;
+}
+.gohu-murmur-self {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 3px 9px 3px 3px;
+    border: 1px solid var(--gohu-line);
+    border-radius: 999px;
+    background: var(--gohu-surface-2);
+    color: var(--gohu-text);
+    font-size: 13px;
+    cursor: pointer;
+}
+.gohu-murmur-self:hover,
+.gohu-murmur-self[aria-expanded='true'] {
+    border-color: var(--gohu-brand);
+}
+.gohu-murmur-self .gohu-murmur-portrait {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+}
+.gohu-murmur-self b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 110px;
+}
+.gohu-murmur-profile a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gohu-muted);
+}
+.gohu-murmur-profile a:hover {
+    color: var(--gohu-brand);
+}
+.gohu-murmur-logline {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    margin: 0;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+.gohu-murmur-logline:hover,
+.gohu-murmur-logline:focus-within {
+    scrollbar-color: var(--gohu-line) transparent;
+}
+.gohu-murmur-logline::-webkit-scrollbar {
+    width: 6px;
+}
+.gohu-murmur-logline::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: var(--gohu-r-sm);
+}
+.gohu-murmur-logline:hover::-webkit-scrollbar-thumb {
+    background: var(--gohu-line);
+}
+.gohu-murmur-logline > li[data-id] {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 88%;
+    align-self: flex-start;
+}
+.gohu-murmur-logline > li.gohu-has-me {
+    flex-direction: row-reverse;
+    align-self: flex-end;
+}
+.gohu-murmur-logline > li.gohu-has-cont {
+    margin-top: -5px;
+}
+.gohu-murmur-logline > li.gohu-has-cont .gohu-murmur-portrait {
+    visibility: hidden;
+    height: 0;
+}
+.gohu-murmur-logline > li.gohu-has-cont .gohu-murmur-detail {
+    display: none;
+}
+.gohu-murmur-portrait {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--gohu-surface-2);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+}
+.gohu-murmur-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #fff;
+    padding: 3px;
+}
+.gohu-murmur-portrait img.gohu-has-photo {
+    object-fit: cover;
+    padding: 0;
+}
+.gohu-murmur-portrait.gohu-has-emoji {
+    font-size: 18px;
+    background: var(--gohu-surface-2);
+    border: 1px solid var(--gohu-line);
+}
+.gohu-murmur-content {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+.gohu-murmur-logline > li.gohu-has-me .gohu-murmur-content {
+    justify-items: end;
+}
+.gohu-murmur-detail {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--gohu-muted);
+    padding: 0 4px;
+}
+.gohu-murmur-detail b {
+    color: var(--gohu-brand);
+    font-size: 12px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 150px;
+}
+.gohu-murmur-logline > li.gohu-has-me .gohu-murmur-detail {
+    flex-direction: row-reverse;
+}
+.gohu-murmur-logline > li.gohu-has-me .gohu-murmur-detail b {
+    color: var(--gohu-text);
+}
+.gohu-murmur-logline time {
+    font-variant-numeric: tabular-nums;
+}
+.gohu-murmur-writing {
+    padding: 7px 11px;
+    border-radius: var(--gohu-r-xs) var(--gohu-radius) var(--gohu-radius) var(--gohu-radius);
+    background: var(--gohu-surface-2);
+    border: 1px solid var(--gohu-line);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+.gohu-murmur-logline > li.gohu-has-cont .gohu-murmur-writing {
+    border-radius: var(--gohu-radius);
+}
+.gohu-murmur-logline > li.gohu-has-me .gohu-murmur-writing {
+    background: var(--gohu-brand);
+    border-color: var(--gohu-brand);
+    color: #fff;
+    border-radius: var(--gohu-radius) var(--gohu-r-xs) var(--gohu-radius) var(--gohu-radius);
+}
+.gohu-murmur-logline > li.gohu-has-me.gohu-has-cont .gohu-murmur-writing {
+    border-radius: var(--gohu-radius);
+}
+.gohu-murmur-logline > li.gohu-has-system {
+    align-self: center;
+    max-width: 100%;
+    font-size: 12px;
+    color: var(--gohu-muted);
+    text-align: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--gohu-surface-2);
+}
+.gohu-murmur-logline > li.gohu-has-error {
+    color: var(--gohu-live);
+}
+.gohu-murmur-clear {
+    position: absolute;
+    bottom: 4px;
+    right: -24px;
+    width: 20px;
+    height: 20px;
+    border: 0;
+    border-radius: var(--gohu-r-sm);
+    background: none;
+    color: var(--gohu-muted);
+    cursor: pointer;
+    opacity: 0;
+    line-height: 1;
+    font-size: 15px;
+}
+.gohu-murmur-logline > li.gohu-has-me .gohu-murmur-clear {
+    right: auto;
+    left: -24px;
+}
+.gohu-murmur-logline > li:hover .gohu-murmur-clear,
+.gohu-murmur-clear:focus {
+    opacity: 1;
+}
+.gohu-murmur-clear:hover {
+    color: var(--gohu-live);
+}
+.gohu-murmur-novel {
+    position: absolute;
+    left: 50%;
+    bottom: 70px;
+    transform: translateX(-50%);
+    z-index: 2;
+    border: 0;
+    border-radius: 999px;
+    padding: 6px 12px;
+    background: var(--gohu-brand);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: var(--gohu-shadow);
+    cursor: pointer;
+}
+.gohu-murmur-fillin.gohu-has-busy button {
+    opacity: 0.6;
+}
+.gohu-murmur-caller {
+    margin: 0;
+    padding: 0 12px 12px;
+    font-size: 13px;
+    color: var(--gohu-muted);
+    text-align: center;
+}
+.gohu-murmur-caller a {
+    color: var(--gohu-brand);
+    font-weight: 700;
+}
+.gohu-murmur-choicebox {
+    position: absolute;
+    top: 52px;
+    left: 8px;
+    right: 8px;
+    z-index: 3;
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--gohu-line);
+    border-radius: var(--gohu-radius);
+    background: var(--gohu-surface);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+.gohu-murmur-choicebox-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+.gohu-murmur-choicebox-header button {
+    border: 0;
+    background: none;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--gohu-muted);
+    cursor: pointer;
+}
+.gohu-murmur-choicebox p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--gohu-muted);
+}
+.gohu-murmur-upload {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px;
+    border: 1px dashed var(--gohu-brand);
+    border-radius: var(--gohu-r-md);
+    color: var(--gohu-brand);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+.gohu-murmur-upload .gohu-symbolbit {
+    width: 17px;
+    height: 17px;
+}
+.gohu-murmur-upload input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.gohu-murmur-picks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 6px;
+}
+.gohu-murmur-pref {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid var(--gohu-line);
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    overflow: hidden;
+}
+.gohu-murmur-pref:hover {
+    border-color: var(--gohu-brand);
+    box-shadow: 0 0 0 2px var(--gohu-brand-soft);
+}
+.gohu-murmur-pref img {
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+}
+.gohu-murmur-pref.gohu-has-emoji {
+    font-size: 20px;
+    background: var(--gohu-surface-2);
+}
+.gohu-murmur-pref.gohu-has-letter {
+    background: var(--gohu-brand);
+    color: #fff;
+    font-weight: 800;
+}
+.gohu-murmur-choicebox-message:empty {
+    display: none;
+}
+.gohu-murmur-fillin {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    border-top: 1px solid var(--gohu-line);
+}
+.gohu-murmur-fillin input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border-radius: var(--gohu-r-md);
+    border: 1px solid var(--gohu-line);
+    background: var(--gohu-surface-2);
+    color: var(--gohu-text);
+}
+.gohu-murmur-fillin button {
+    width: 40px;
+    border: 0;
+    border-radius: var(--gohu-r-md);
+    background: var(--gohu-brand);
+    display: grid;
+    place-items: center;
+}
+.gohu-murmur-fillin button svg {
+    width: 18px;
+    height: 18px;
+    fill: #fff;
+}
+.gohu-murmur-fillin :disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+@media (max-width: 1024px) {
+    .gohu-murmur {
+        contain: none;
+        height: min(72vh, 520px);
+    }
+}
+
+.gohu-feedbacks-headtext {
+    margin: 18px 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+}
+.gohu-feedbacks-caller {
+    padding: 14px 16px;
+    border: 1px dashed var(--gohu-line);
+    border-radius: var(--gohu-r-md);
+    background: var(--gohu-surface-2);
+    font-size: 14px;
+}
+.gohu-feedbacks-caller a {
+    color: var(--gohu-brand);
+    font-weight: 700;
+}
+.gohu-response-standby {
+    margin: 0 0 4px;
+    color: var(--gohu-muted);
+    font-size: 13px;
+}
+.gohu-feedbacks-leaves .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.gohu-feedbacks-leaves .page-numbers {
+    padding: 6px 11px;
+    border: 1px solid var(--gohu-line);
+    border-radius: var(--gohu-r-sm);
+}
+.gohu-feedbacks-leaves .current {
+    border-color: var(--gohu-brand);
+    background: var(--gohu-brand);
+    color: #fff;
+}
+.gohu-response-avapic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.gohu-feedbacks {
+    margin-top: 28px;
+}
+.gohu-response {
+    margin: 0 0 12px;
+}
+.gohu-response .children {
+    list-style: none;
+    padding-left: 28px;
+    margin: 12px 0 0;
+}
+.gohu-response-content {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    background: var(--gohu-surface);
+    border: 1px solid var(--gohu-line);
+    border-radius: var(--gohu-r-md);
+}
+.gohu-response-detail {
+    margin: 0 0 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: baseline;
+}
+.gohu-response-detail time {
+    color: var(--gohu-muted);
+    font-size: 12px;
+}
+.gohu-response-writing p {
+    margin: 0 0 6px;
+}
+.gohu-response-retort {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+.comment-respond label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+.comment-respond #cancel-comment-reply-link {
+    font-size: 13px;
+    margin-left: 8px;
+}
+.gohu-response-avapic {
+    flex: none;
+    overflow: hidden;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--gohu-brand);
+    color: #fff;
+    font-weight: 800;
+}
+.comment-form-cookies-consent {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+}
+.comment-form-cookies-consent label {
+    display: inline;
+    font-weight: 500;
+    margin: 0;
+}
+
+.gohu-profile {
+    flex: 1 1 100%;
+    grid-column: 1 / -1;
+    width: 100%;
+    padding-bottom: 40px;
+}
+.gohu-profile-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'photo who stats' 'photo who links';
+    align-items: center;
+    gap: 10px 22px;
+    padding: 26px 28px;
+    border-radius: var(--gohu-r-lg);
+    overflow: hidden;
+    color: color-mix(in srgb, var(--gohu-header-text) 78%, transparent);
+    background:
+        radial-gradient(
+            60% 140% at 100% 0%,
+            color-mix(in srgb, var(--gohu-accent) 16%, transparent) 0%,
+            transparent 60%
+        ),
+        radial-gradient(
+            90% 140% at 0% 0%,
+            var(--gohu-ink-2) 0%,
+            var(--gohu-header) 55%,
+            color-mix(in srgb, var(--gohu-header) 40%, #000) 100%
+        );
+    box-shadow: 0 20px 50px -24px color-mix(in srgb, color-mix(in srgb, var(--gohu-brand) 25%, #000) 60%, transparent);
+}
+.gohu-profile-hero::before {
+    content: '';
+    position: absolute;
+    right: -60px;
+    bottom: -150px;
+    width: 320px;
+    height: 320px;
+    border: 2px solid rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.gohu-profile-hero::after {
+    content: '';
+    position: absolute;
+    right: 100px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+.gohu-profile-photo {
+    grid-area: photo;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+    border-radius: 50%;
+}
+.gohu-profile-photo input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.gohu-profile-av {
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    background: hsl(var(--gohu-h, 150) 55% 42%);
+    color: #fff;
+    font-size: 42px;
+    font-weight: 800;
+}
+.gohu-profile-av img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #fff;
+    padding: 14px;
+}
+.gohu-profile-av.gohu-has-photo img {
+    object-fit: cover;
+    padding: 0;
+}
+.gohu-profile-av.gohu-has-emoji {
+    background: #eef3f0;
+    font-size: 50px;
+}
+.gohu-profile-cam {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gohu-bright);
+    border: 3px solid var(--gohu-header);
+    transition: transform 0.15s;
+}
+.gohu-profile-photo:hover .gohu-profile-cam {
+    transform: scale(1.1);
+}
+.gohu-profile-cam svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: color-mix(in srgb, var(--gohu-brand) 25%, #000);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+}
+.gohu-profile-who {
+    grid-area: who;
+    position: relative;
+    min-width: 0;
+}
+.gohu-profile-role {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--gohu-bright) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--gohu-bright) 35%, transparent);
+    color: color-mix(in srgb, var(--gohu-bright) 70%, #fff);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.gohu-profile-who h2 {
+    margin: 8px 0 2px;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+    font-size: 20px;
+}
+.gohu-profile-mail {
+    margin: 0;
+    font-size: 14px;
+    word-break: break-all;
+}
+.gohu-profile-msg {
+    margin: 8px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--gohu-bright) 70%, #fff);
+}
+.gohu-profile-msg.gohu-has-err {
+    color: color-mix(in srgb, var(--gohu-live) 55%, #fff);
+}
+.gohu-profile-msg:empty {
+    display: none;
+}
+.gohu-profile-stats {
+    grid-area: stats;
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 8px;
+    justify-self: end;
+}
+.gohu-profile-stats li {
+    display: grid;
+    gap: 1px;
+    min-width: 92px;
+    padding: 9px 14px;
+    border-radius: var(--gohu-radius);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+.gohu-profile-stats b {
+    color: #fff;
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+}
+.gohu-profile-stats span {
+    font-size: 12px;
+}
+.gohu-profile-links {
+    grid-area: links;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+}
+.gohu-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    justify-self: start;
+    min-height: 42px;
+    padding: 0 20px;
+    border: 1px solid var(--gohu-brand);
+    border-radius: var(--gohu-r-md);
+    background: var(--gohu-brand);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        filter 0.15s,
+        transform 0.15s;
+}
+.gohu-profile-btn:hover {
+    filter: brightness(1.08);
+    color: #fff;
+}
+.gohu-profile-btn.gohu-has-live {
+    background: var(--gohu-bright);
+    border-color: var(--gohu-bright);
+    color: color-mix(in srgb, var(--gohu-brand) 25%, #000);
+    box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--gohu-bright) 60%, transparent);
+}
+.gohu-profile-btn.gohu-has-live:hover {
+    color: color-mix(in srgb, var(--gohu-brand) 25%, #000);
+    transform: translateY(-1px);
+}
+.gohu-profile-btn.gohu-has-live .gohu-spot {
+    background: var(--gohu-live);
+}
+.gohu-profile-btn.gohu-has-glass {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+.gohu-profile-btn.gohu-has-glass:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+@media (max-width: 860px) {
+    .gohu-profile-hero {
+        grid-template-columns: 1fr;
+        grid-template-areas: 'photo' 'who' 'stats' 'links';
+        justify-items: center;
+        text-align: center;
+        padding: 26px 18px 20px;
+    }
+    .gohu-profile-stats,
+    .gohu-profile-links {
+        justify-self: center;
+        justify-content: center;
+    }
+}
+
+.gohu-profile-notice {
+    margin: 14px 0 0;
+    padding: 11px 14px;
+    border-radius: var(--gohu-r-md);
+    font-weight: 600;
+    font-size: 14px;
+    background: var(--gohu-brand-soft);
+    color: var(--gohu-brand);
+    border: 1px solid var(--gohu-brand);
+}
+.gohu-profile-notice.gohu-has-err {
+    background: color-mix(in srgb, var(--gohu-live) 10%, #fff);
+    color: color-mix(in srgb, var(--gohu-live) 85%, #000);
+    border-color: color-mix(in srgb, var(--gohu-live) 35%, #fff);
+}
+.gohu-profile-tabs {
+    margin-top: 18px;
+}
+.gohu-profile-seg {
+    display: inline-flex;
+    gap: 4px;
+    margin-bottom: 14px;
+    padding: 4px;
+    border: 1px solid var(--gohu-line);
+    border-radius: 999px;
+    background: var(--gohu-surface-2);
+}
+.gohu-profile-seg button {
+    min-height: 34px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--gohu-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.gohu-profile-seg button[aria-selected='true'] {
+    background: var(--gohu-brand);
+    color: #fff;
+}
+.gohu-profile-card {
+    display: grid;
+    gap: 14px;
+    max-width: 760px;
+    padding: 22px;
+    background: var(--gohu-surface);
+    border: 1px solid var(--gohu-line);
+    border-radius: var(--gohu-radius);
+}
+.gohu-profile-card[hidden] {
+    display: none;
+}
+.gohu-profile-card h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+}
+.gohu-profile-hint {
+    margin: -6px 0 0;
+    color: var(--gohu-muted);
+    font-size: 13px;
+}
+.gohu-profile-opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+    gap: 8px;
+}
+.gohu-profile-opt {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid var(--gohu-line);
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    transition:
+        transform 0.12s,
+        box-shadow 0.12s;
+}
+.gohu-profile-opt:hover {
+    transform: translateY(-1px);
+    border-color: var(--gohu-brand);
+}
+.gohu-profile-opt.gohu-has-on {
+    border-color: var(--gohu-brand);
+    box-shadow:
+        0 0 0 3px var(--gohu-brand-soft),
+        0 0 0 1px var(--gohu-brand);
+}
+.gohu-profile-opt img {
+    width: 64%;
+    height: 64%;
+    object-fit: contain;
+}
+.gohu-profile-opt.gohu-has-emoji {
+    background: var(--gohu-surface-2);
+    font-size: 20px;
+}
+.gohu-profile-opt.gohu-has-letter {
+    background: hsl(var(--gohu-h, 150) 55% 42%);
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+}
+.gohu-profile-field {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gohu-muted);
+}
+.gohu-profile-field small {
+    font-weight: 500;
+    opacity: 0.8;
+}
+.gohu-profile-field input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--gohu-line);
+    border-radius: var(--gohu-r-md);
+    background: var(--gohu-surface-2);
+    color: var(--gohu-text);
+    font-size: 15px;
+}
+.gohu-profile-field input:focus {
+    outline: 0;
+    border-color: var(--gohu-brand);
+    box-shadow: 0 0 0 3px var(--gohu-brand-soft);
+    background: var(--gohu-surface);
+}
+.gohu-profile-field input:disabled {
+    opacity: 0.7;
+}
+.gohu-profile-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+@media (max-width: 520px) {
+    .gohu-profile-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gohu-passbox {
+    position: relative;
+    display: block;
+}
+.gohu-passbox input {
+    padding-right: 46px !important;
+}
+.gohu-look {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--gohu-r-sm);
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--gohu-muted);
+    cursor: pointer;
+}
+.gohu-look:hover {
+    color: var(--gohu-brand);
+}
+.gohu-look svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.gohu-look-slash {
+    display: none;
+}
+.gohu-look[aria-pressed='true'] .gohu-look-slash {
+    display: inline;
+}

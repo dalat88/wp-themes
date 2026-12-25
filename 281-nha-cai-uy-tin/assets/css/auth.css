@@ -1,0 +1,463 @@
+.nct-access {
+    --nct-auth-ground: #fff;
+    --nct-auth-soft: #f2f5f7;
+    --nct-auth-text: #14181d;
+    --nct-auth-muted: #5b6670;
+    --nct-auth-line: #d7dde3;
+    --nct-auth-link: var(--nct-auth-c);
+    --nct-auth-warn: #b71c1c;
+    --nct-auth-warm: #fdecec;
+    --nct-auth-big: 22px;
+    --nct-auth-tall: 46px;
+    --nct-auth-drop: 26px;
+    --nct-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--nct-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.nct-access *,
+.nct-access *::before,
+.nct-access *::after {
+    box-sizing: border-box;
+}
+
+.nct-access p {
+    text-align: inherit;
+}
+
+.nct-access [hidden] {
+    display: none !important;
+}
+
+.nct-access-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: nct-access-fade 0.18s ease-out;
+}
+
+.nct-access-mode-page .nct-access-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--nct-auth-h), color-mix(in srgb, var(--nct-auth-c) 55%, var(--nct-auth-h)));
+}
+
+.nct-access-box {
+    position: relative;
+    width: 100%;
+    background: var(--nct-auth-ground);
+    animation: nct-access-pop 0.2s ease-out;
+}
+
+.nct-access-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.nct-access-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.nct-access-brand img,
+.nct-access-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.nct-access .nct-access-title {
+    margin: 0 0 4px;
+    color: var(--nct-auth-text);
+    font-size: var(--nct-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.nct-access .nct-access-lead {
+    margin: 0 0 18px;
+    color: var(--nct-auth-muted);
+    font-size: 14px;
+}
+
+.nct-access-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.nct-access-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.nct-access-field label {
+    margin: 0;
+    color: var(--nct-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nct-access .nct-access-field input {
+    width: 100%;
+    height: var(--nct-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--nct-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.nct-access .nct-access-field input[type='password'],
+.nct-access .nct-access-eye + input {
+    padding-right: 58px;
+}
+
+.nct-access button.nct-access-eye {
+    position: absolute;
+    top: var(--nct-auth-drop);
+    right: var(--nct-auth-near);
+    height: var(--nct-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--nct-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nct-access-hint {
+    color: var(--nct-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.nct-access-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.nct-access-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--nct-auth-c);
+}
+
+.nct-access .nct-access-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.nct-access a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nct-access-panel a,
+.nct-access button.nct-access-text {
+    color: var(--nct-auth-link);
+}
+
+.nct-access-panel a:hover,
+.nct-access button.nct-access-text:hover {
+    text-decoration: underline;
+}
+
+.nct-access a:focus-visible,
+.nct-access button:focus-visible,
+.nct-access-agree input:focus-visible {
+    outline: 2px solid var(--nct-auth-link);
+    outline-offset: 2px;
+}
+
+.nct-access button.nct-access-btn,
+.nct-access a.nct-access-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nct-access button.nct-access-btn {
+    border: 0;
+    background: var(--nct-auth-c);
+    color: #fff;
+}
+
+.nct-access button.nct-access-btn:hover {
+    background: color-mix(in srgb, var(--nct-auth-c) 86%, #000);
+}
+
+.nct-access button.nct-access-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.nct-access a.nct-access-ghost {
+    border: 1px solid var(--nct-auth-line);
+    color: var(--nct-auth-text);
+}
+
+.nct-access a.nct-access-ghost:hover {
+    border-color: var(--nct-auth-link);
+    text-decoration: none;
+}
+
+.nct-access button.nct-access-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nct-access button.nct-access-text:disabled {
+    color: var(--nct-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.nct-access .nct-access-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--nct-auth-muted);
+    font-size: 12.5px;
+}
+
+.nct-access-or::before,
+.nct-access-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--nct-auth-line);
+    content: '';
+}
+
+.nct-access .nct-access-foot {
+    margin: 16px 0 0;
+    color: var(--nct-auth-muted);
+    font-size: 14px;
+}
+
+.nct-access .nct-access-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--nct-auth-warn);
+    background: var(--nct-auth-warm);
+    color: var(--nct-auth-warn);
+    font-size: 13.5px;
+}
+
+.nct-access .nct-access-sent,
+.nct-access .nct-access-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.nct-access-sent b {
+    overflow-wrap: anywhere;
+}
+
+.nct-access .nct-access-note {
+    min-height: 21px;
+    color: var(--nct-auth-muted);
+}
+
+.nct-access .nct-access-note.nct-access-bad {
+    color: var(--nct-auth-warn);
+}
+
+.nct-access input.nct-access-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--nct-auth-line);
+    background: var(--nct-auth-soft);
+    color: var(--nct-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.nct-access input.nct-access-code:focus {
+    border-color: var(--nct-auth-link);
+    outline: none;
+}
+
+html.nct-access-open {
+    overflow: hidden;
+}
+
+body.nct-access-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes nct-access-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes nct-access-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nct-access-shade,
+    .nct-access-box {
+        animation: none;
+    }
+}
+
+.nct-access {
+    padding: 16px;
+}
+
+.nct-access-box {
+    margin: auto;
+    max-width: 460px;
+    padding: 24px 30px 28px;
+    border-top: 5px solid var(--nct-auth-c);
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.nct-access a.nct-access-x {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    color: var(--nct-auth-muted);
+}
+
+.nct-access-x:hover {
+    background: var(--nct-auth-soft);
+}
+
+.nct-access-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--nct-auth-h);
+}
+
+.nct-access .nct-access-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    counter-reset: nct-access-step;
+    list-style: none;
+}
+
+.nct-access-steps li {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 3px solid var(--nct-auth-line);
+    color: var(--nct-auth-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    counter-increment: nct-access-step;
+}
+
+.nct-access-steps li::before {
+    content: counter(nct-access-step) '. ';
+}
+
+.nct-access-steps li:first-child,
+.nct-access[data-view='otp'] .nct-access-steps li:nth-child(2) {
+    border-color: var(--nct-auth-c);
+    color: var(--nct-auth-text);
+}
+
+.nct-access[data-view='login'] .nct-access-steps {
+    display: none;
+}
+
+.nct-access[data-view='login'] .nct-access-main {
+    margin-top: 22px;
+}
+
+.nct-access button.nct-access-btn,
+.nct-access a.nct-access-ghost,
+.nct-access input.nct-access-code,
+.nct-access .nct-access-alert {
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    .nct-access-box {
+        padding: 20px 20px 24px;
+    }
+}
+
+.nct-access .nct-access-field input {
+    border: 0;
+    border-radius: 10px;
+    background: var(--nct-auth-soft);
+}
+
+.nct-access .nct-access-field input:focus {
+    outline: 2px solid var(--nct-auth-link);
+}

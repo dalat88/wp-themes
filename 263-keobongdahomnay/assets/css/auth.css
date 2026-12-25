@@ -1,0 +1,492 @@
+.kbh-turnstile {
+    --kbh-auth-ground: #fff;
+    --kbh-auth-soft: #f2f5f7;
+    --kbh-auth-text: #14181d;
+    --kbh-auth-muted: #5b6670;
+    --kbh-auth-line: #d7dde3;
+    --kbh-auth-link: var(--kbh-auth-c);
+    --kbh-auth-warn: #b71c1c;
+    --kbh-auth-warm: #fdecec;
+    --kbh-auth-big: 22px;
+    --kbh-auth-tall: 46px;
+    --kbh-auth-drop: 26px;
+    --kbh-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--kbh-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.kbh-turnstile *,
+.kbh-turnstile *::before,
+.kbh-turnstile *::after {
+    box-sizing: border-box;
+}
+
+.kbh-turnstile p {
+    text-align: inherit;
+}
+
+.kbh-turnstile [hidden] {
+    display: none !important;
+}
+
+.kbh-turnstile-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: kbh-turnstile-fade 0.18s ease-out;
+}
+
+.kbh-turnstile-mode-page .kbh-turnstile-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--kbh-auth-h), color-mix(in srgb, var(--kbh-auth-c) 55%, var(--kbh-auth-h)));
+}
+
+.kbh-turnstile-box {
+    position: relative;
+    width: 100%;
+    background: var(--kbh-auth-ground);
+    animation: kbh-turnstile-pop 0.2s ease-out;
+}
+
+.kbh-turnstile-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.kbh-turnstile-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.kbh-turnstile-brand img,
+.kbh-turnstile-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.kbh-turnstile .kbh-turnstile-title {
+    margin: 0 0 4px;
+    color: var(--kbh-auth-text);
+    font-size: var(--kbh-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.kbh-turnstile .kbh-turnstile-lead {
+    margin: 0 0 18px;
+    color: var(--kbh-auth-muted);
+    font-size: 14px;
+}
+
+.kbh-turnstile-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.kbh-turnstile-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.kbh-turnstile-field label {
+    margin: 0;
+    color: var(--kbh-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kbh-turnstile .kbh-turnstile-field input {
+    width: 100%;
+    height: var(--kbh-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--kbh-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.kbh-turnstile .kbh-turnstile-field input[type='password'],
+.kbh-turnstile .kbh-turnstile-eye + input {
+    padding-right: 58px;
+}
+
+.kbh-turnstile button.kbh-turnstile-eye {
+    position: absolute;
+    top: var(--kbh-auth-drop);
+    right: var(--kbh-auth-near);
+    height: var(--kbh-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--kbh-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kbh-turnstile-hint {
+    color: var(--kbh-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.kbh-turnstile-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.kbh-turnstile-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--kbh-auth-c);
+}
+
+.kbh-turnstile .kbh-turnstile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.kbh-turnstile a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.kbh-turnstile-panel a,
+.kbh-turnstile button.kbh-turnstile-text {
+    color: var(--kbh-auth-link);
+}
+
+.kbh-turnstile-panel a:hover,
+.kbh-turnstile button.kbh-turnstile-text:hover {
+    text-decoration: underline;
+}
+
+.kbh-turnstile a:focus-visible,
+.kbh-turnstile button:focus-visible,
+.kbh-turnstile-agree input:focus-visible {
+    outline: 2px solid var(--kbh-auth-link);
+    outline-offset: 2px;
+}
+
+.kbh-turnstile button.kbh-turnstile-btn,
+.kbh-turnstile a.kbh-turnstile-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kbh-turnstile button.kbh-turnstile-btn {
+    border: 0;
+    background: var(--kbh-auth-c);
+    color: #fff;
+}
+
+.kbh-turnstile button.kbh-turnstile-btn:hover {
+    background: color-mix(in srgb, var(--kbh-auth-c) 86%, #000);
+}
+
+.kbh-turnstile button.kbh-turnstile-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.kbh-turnstile a.kbh-turnstile-ghost {
+    border: 1px solid var(--kbh-auth-line);
+    color: var(--kbh-auth-text);
+}
+
+.kbh-turnstile a.kbh-turnstile-ghost:hover {
+    border-color: var(--kbh-auth-link);
+    text-decoration: none;
+}
+
+.kbh-turnstile button.kbh-turnstile-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kbh-turnstile button.kbh-turnstile-text:disabled {
+    color: var(--kbh-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.kbh-turnstile .kbh-turnstile-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--kbh-auth-muted);
+    font-size: 12.5px;
+}
+
+.kbh-turnstile-or::before,
+.kbh-turnstile-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--kbh-auth-line);
+    content: '';
+}
+
+.kbh-turnstile .kbh-turnstile-foot {
+    margin: 16px 0 0;
+    color: var(--kbh-auth-muted);
+    font-size: 14px;
+}
+
+.kbh-turnstile .kbh-turnstile-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--kbh-auth-warn);
+    background: var(--kbh-auth-warm);
+    color: var(--kbh-auth-warn);
+    font-size: 13.5px;
+}
+
+.kbh-turnstile .kbh-turnstile-sent,
+.kbh-turnstile .kbh-turnstile-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.kbh-turnstile-sent b {
+    overflow-wrap: anywhere;
+}
+
+.kbh-turnstile .kbh-turnstile-note {
+    min-height: 21px;
+    color: var(--kbh-auth-muted);
+}
+
+.kbh-turnstile .kbh-turnstile-note.kbh-turnstile-bad {
+    color: var(--kbh-auth-warn);
+}
+
+.kbh-turnstile input.kbh-turnstile-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--kbh-auth-line);
+    background: var(--kbh-auth-soft);
+    color: var(--kbh-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.kbh-turnstile input.kbh-turnstile-code:focus {
+    border-color: var(--kbh-auth-link);
+    outline: none;
+}
+
+html.kbh-turnstile-open {
+    overflow: hidden;
+}
+
+body.kbh-turnstile-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes kbh-turnstile-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes kbh-turnstile-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kbh-turnstile-shade,
+    .kbh-turnstile-box {
+        animation: none;
+    }
+}
+
+.kbh-turnstile {
+    padding: 16px;
+}
+
+.kbh-turnstile-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    max-width: 800px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.kbh-turnstile-side {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(170deg, var(--kbh-auth-h) 30%, color-mix(in srgb, var(--kbh-auth-c) 70%, var(--kbh-auth-h)));
+    color: #fff;
+}
+
+.kbh-turnstile .kbh-turnstile-slogan {
+    margin: auto 0 16px;
+    padding-top: 32px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.kbh-turnstile .kbh-turnstile-perks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+}
+
+.kbh-turnstile-perks li {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+
+.kbh-turnstile-perks li::before {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--kbh-auth-a);
+    content: '';
+}
+
+.kbh-turnstile-main {
+    padding: 32px 32px 28px;
+}
+
+.kbh-turnstile a.kbh-turnstile-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--kbh-auth-muted);
+}
+
+.kbh-turnstile-x:hover {
+    background: var(--kbh-auth-soft);
+}
+
+.kbh-turnstile button.kbh-turnstile-btn,
+.kbh-turnstile a.kbh-turnstile-ghost,
+.kbh-turnstile .kbh-turnstile-alert,
+.kbh-turnstile input.kbh-turnstile-code {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .kbh-turnstile-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .kbh-turnstile-side {
+        padding: 18px 22px;
+    }
+
+    .kbh-turnstile .kbh-turnstile-slogan,
+    .kbh-turnstile .kbh-turnstile-perks {
+        display: none;
+    }
+
+    .kbh-turnstile-main {
+        padding: 22px 22px 24px;
+    }
+
+    .kbh-turnstile a.kbh-turnstile-x {
+        color: #fff;
+    }
+
+    .kbh-turnstile-x:hover {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.kbh-turnstile .kbh-turnstile-field input {
+    border: 1px solid var(--kbh-auth-line);
+    border-left: 4px solid var(--kbh-auth-c);
+    border-radius: 3px;
+    background: var(--kbh-auth-ground);
+}
+
+.kbh-turnstile .kbh-turnstile-field input:focus {
+    border-color: var(--kbh-auth-link);
+    outline: none;
+    background: var(--kbh-auth-soft);
+}

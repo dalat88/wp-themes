@@ -1,0 +1,471 @@
+.bdlv-idcheck {
+    --bdlv-auth-ground: #fff;
+    --bdlv-auth-soft: #f2f5f7;
+    --bdlv-auth-text: #14181d;
+    --bdlv-auth-muted: #5b6670;
+    --bdlv-auth-line: #d7dde3;
+    --bdlv-auth-link: var(--bdlv-auth-c);
+    --bdlv-auth-warn: #b71c1c;
+    --bdlv-auth-warm: #fdecec;
+    --bdlv-auth-big: 22px;
+    --bdlv-auth-tall: 46px;
+    --bdlv-auth-drop: 26px;
+    --bdlv-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--bdlv-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.bdlv-idcheck *,
+.bdlv-idcheck *::before,
+.bdlv-idcheck *::after {
+    box-sizing: border-box;
+}
+
+.bdlv-idcheck p {
+    text-align: inherit;
+}
+
+.bdlv-idcheck [hidden] {
+    display: none !important;
+}
+
+.bdlv-idcheck-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: bdlv-idcheck-fade 0.18s ease-out;
+}
+
+.bdlv-idcheck-mode-page .bdlv-idcheck-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--bdlv-auth-h), color-mix(in srgb, var(--bdlv-auth-c) 55%, var(--bdlv-auth-h)));
+}
+
+.bdlv-idcheck-box {
+    position: relative;
+    width: 100%;
+    background: var(--bdlv-auth-ground);
+    animation: bdlv-idcheck-pop 0.2s ease-out;
+}
+
+.bdlv-idcheck-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.bdlv-idcheck-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.bdlv-idcheck-brand img,
+.bdlv-idcheck-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.bdlv-idcheck .bdlv-idcheck-title {
+    margin: 0 0 4px;
+    color: var(--bdlv-auth-text);
+    font-size: var(--bdlv-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.bdlv-idcheck .bdlv-idcheck-lead {
+    margin: 0 0 18px;
+    color: var(--bdlv-auth-muted);
+    font-size: 14px;
+}
+
+.bdlv-idcheck-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.bdlv-idcheck-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.bdlv-idcheck-field label {
+    margin: 0;
+    color: var(--bdlv-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bdlv-idcheck .bdlv-idcheck-field input {
+    width: 100%;
+    height: var(--bdlv-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--bdlv-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.bdlv-idcheck .bdlv-idcheck-field input[type='password'],
+.bdlv-idcheck .bdlv-idcheck-eye + input {
+    padding-right: 58px;
+}
+
+.bdlv-idcheck button.bdlv-idcheck-eye {
+    position: absolute;
+    top: var(--bdlv-auth-drop);
+    right: var(--bdlv-auth-near);
+    height: var(--bdlv-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--bdlv-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bdlv-idcheck-hint {
+    color: var(--bdlv-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.bdlv-idcheck-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.bdlv-idcheck-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--bdlv-auth-c);
+}
+
+.bdlv-idcheck .bdlv-idcheck-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.bdlv-idcheck a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bdlv-idcheck-panel a,
+.bdlv-idcheck button.bdlv-idcheck-text {
+    color: var(--bdlv-auth-link);
+}
+
+.bdlv-idcheck-panel a:hover,
+.bdlv-idcheck button.bdlv-idcheck-text:hover {
+    text-decoration: underline;
+}
+
+.bdlv-idcheck a:focus-visible,
+.bdlv-idcheck button:focus-visible,
+.bdlv-idcheck-agree input:focus-visible {
+    outline: 2px solid var(--bdlv-auth-link);
+    outline-offset: 2px;
+}
+
+.bdlv-idcheck button.bdlv-idcheck-btn,
+.bdlv-idcheck a.bdlv-idcheck-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bdlv-idcheck button.bdlv-idcheck-btn {
+    border: 0;
+    background: var(--bdlv-auth-c);
+    color: #fff;
+}
+
+.bdlv-idcheck button.bdlv-idcheck-btn:hover {
+    background: color-mix(in srgb, var(--bdlv-auth-c) 86%, #000);
+}
+
+.bdlv-idcheck button.bdlv-idcheck-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.bdlv-idcheck a.bdlv-idcheck-ghost {
+    border: 1px solid var(--bdlv-auth-line);
+    color: var(--bdlv-auth-text);
+}
+
+.bdlv-idcheck a.bdlv-idcheck-ghost:hover {
+    border-color: var(--bdlv-auth-link);
+    text-decoration: none;
+}
+
+.bdlv-idcheck button.bdlv-idcheck-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bdlv-idcheck button.bdlv-idcheck-text:disabled {
+    color: var(--bdlv-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.bdlv-idcheck .bdlv-idcheck-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--bdlv-auth-muted);
+    font-size: 12.5px;
+}
+
+.bdlv-idcheck-or::before,
+.bdlv-idcheck-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--bdlv-auth-line);
+    content: '';
+}
+
+.bdlv-idcheck .bdlv-idcheck-foot {
+    margin: 16px 0 0;
+    color: var(--bdlv-auth-muted);
+    font-size: 14px;
+}
+
+.bdlv-idcheck .bdlv-idcheck-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--bdlv-auth-warn);
+    background: var(--bdlv-auth-warm);
+    color: var(--bdlv-auth-warn);
+    font-size: 13.5px;
+}
+
+.bdlv-idcheck .bdlv-idcheck-sent,
+.bdlv-idcheck .bdlv-idcheck-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.bdlv-idcheck-sent b {
+    overflow-wrap: anywhere;
+}
+
+.bdlv-idcheck .bdlv-idcheck-note {
+    min-height: 21px;
+    color: var(--bdlv-auth-muted);
+}
+
+.bdlv-idcheck .bdlv-idcheck-note.bdlv-idcheck-bad {
+    color: var(--bdlv-auth-warn);
+}
+
+.bdlv-idcheck input.bdlv-idcheck-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--bdlv-auth-line);
+    background: var(--bdlv-auth-soft);
+    color: var(--bdlv-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.bdlv-idcheck input.bdlv-idcheck-code:focus {
+    border-color: var(--bdlv-auth-link);
+    outline: none;
+}
+
+html.bdlv-idcheck-open {
+    overflow: hidden;
+}
+
+body.bdlv-idcheck-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes bdlv-idcheck-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes bdlv-idcheck-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bdlv-idcheck-shade,
+    .bdlv-idcheck-box {
+        animation: none;
+    }
+}
+
+.bdlv-idcheck {
+    padding: 16px;
+}
+
+.bdlv-idcheck-box {
+    margin: auto;
+    max-width: 460px;
+    padding: 24px 30px 28px;
+    border-top: 5px solid var(--bdlv-auth-c);
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.bdlv-idcheck a.bdlv-idcheck-x {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    color: var(--bdlv-auth-muted);
+}
+
+.bdlv-idcheck-x:hover {
+    background: var(--bdlv-auth-soft);
+}
+
+.bdlv-idcheck-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--bdlv-auth-h);
+}
+
+.bdlv-idcheck .bdlv-idcheck-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    counter-reset: bdlv-idcheck-step;
+    list-style: none;
+}
+
+.bdlv-idcheck-steps li {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 3px solid var(--bdlv-auth-line);
+    color: var(--bdlv-auth-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    counter-increment: bdlv-idcheck-step;
+}
+
+.bdlv-idcheck-steps li::before {
+    content: counter(bdlv-idcheck-step) '. ';
+}
+
+.bdlv-idcheck-steps li:first-child,
+.bdlv-idcheck[data-view='otp'] .bdlv-idcheck-steps li:nth-child(2) {
+    border-color: var(--bdlv-auth-c);
+    color: var(--bdlv-auth-text);
+}
+
+.bdlv-idcheck[data-view='login'] .bdlv-idcheck-steps {
+    display: none;
+}
+
+.bdlv-idcheck[data-view='login'] .bdlv-idcheck-main {
+    margin-top: 22px;
+}
+
+.bdlv-idcheck button.bdlv-idcheck-btn,
+.bdlv-idcheck a.bdlv-idcheck-ghost,
+.bdlv-idcheck input.bdlv-idcheck-code,
+.bdlv-idcheck .bdlv-idcheck-alert {
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    .bdlv-idcheck-box {
+        padding: 20px 20px 24px;
+    }
+}
+
+.bdlv-idcheck .bdlv-idcheck-field input {
+    border: 1px solid var(--bdlv-auth-line);
+    border-radius: 8px;
+    background: var(--bdlv-auth-ground);
+}
+
+.bdlv-idcheck .bdlv-idcheck-field input:focus {
+    border-color: var(--bdlv-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--bdlv-auth-c) 20%, transparent);
+}
+
+.bdlv-idcheck .bdlv-idcheck-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: #fff;
+}

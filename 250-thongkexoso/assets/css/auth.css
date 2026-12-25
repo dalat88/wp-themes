@@ -1,0 +1,464 @@
+.tkx-idcheck {
+    --tkx-auth-ground: #fff;
+    --tkx-auth-soft: #f2f5f7;
+    --tkx-auth-text: #14181d;
+    --tkx-auth-muted: #5b6670;
+    --tkx-auth-line: #d7dde3;
+    --tkx-auth-link: var(--tkx-auth-c);
+    --tkx-auth-warn: #b71c1c;
+    --tkx-auth-warm: #fdecec;
+    --tkx-auth-big: 22px;
+    --tkx-auth-tall: 46px;
+    --tkx-auth-drop: 26px;
+    --tkx-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--tkx-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.tkx-idcheck *,
+.tkx-idcheck *::before,
+.tkx-idcheck *::after {
+    box-sizing: border-box;
+}
+
+.tkx-idcheck p {
+    text-align: inherit;
+}
+
+.tkx-idcheck [hidden] {
+    display: none !important;
+}
+
+.tkx-idcheck-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: tkx-idcheck-fade 0.18s ease-out;
+}
+
+.tkx-idcheck-mode-page .tkx-idcheck-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--tkx-auth-h), color-mix(in srgb, var(--tkx-auth-c) 55%, var(--tkx-auth-h)));
+}
+
+.tkx-idcheck-box {
+    position: relative;
+    width: 100%;
+    background: var(--tkx-auth-ground);
+    animation: tkx-idcheck-pop 0.2s ease-out;
+}
+
+.tkx-idcheck-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.tkx-idcheck-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.tkx-idcheck-brand img,
+.tkx-idcheck-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.tkx-idcheck .tkx-idcheck-title {
+    margin: 0 0 4px;
+    color: var(--tkx-auth-text);
+    font-size: var(--tkx-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.tkx-idcheck .tkx-idcheck-lead {
+    margin: 0 0 18px;
+    color: var(--tkx-auth-muted);
+    font-size: 14px;
+}
+
+.tkx-idcheck-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.tkx-idcheck-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.tkx-idcheck-field label {
+    margin: 0;
+    color: var(--tkx-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tkx-idcheck .tkx-idcheck-field input {
+    width: 100%;
+    height: var(--tkx-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--tkx-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.tkx-idcheck .tkx-idcheck-field input[type='password'],
+.tkx-idcheck .tkx-idcheck-eye + input {
+    padding-right: 58px;
+}
+
+.tkx-idcheck button.tkx-idcheck-eye {
+    position: absolute;
+    top: var(--tkx-auth-drop);
+    right: var(--tkx-auth-near);
+    height: var(--tkx-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--tkx-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tkx-idcheck-hint {
+    color: var(--tkx-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.tkx-idcheck-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.tkx-idcheck-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--tkx-auth-c);
+}
+
+.tkx-idcheck .tkx-idcheck-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.tkx-idcheck a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tkx-idcheck-panel a,
+.tkx-idcheck button.tkx-idcheck-text {
+    color: var(--tkx-auth-link);
+}
+
+.tkx-idcheck-panel a:hover,
+.tkx-idcheck button.tkx-idcheck-text:hover {
+    text-decoration: underline;
+}
+
+.tkx-idcheck a:focus-visible,
+.tkx-idcheck button:focus-visible,
+.tkx-idcheck-agree input:focus-visible {
+    outline: 2px solid var(--tkx-auth-link);
+    outline-offset: 2px;
+}
+
+.tkx-idcheck button.tkx-idcheck-btn,
+.tkx-idcheck a.tkx-idcheck-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tkx-idcheck button.tkx-idcheck-btn {
+    border: 0;
+    background: var(--tkx-auth-c);
+    color: #fff;
+}
+
+.tkx-idcheck button.tkx-idcheck-btn:hover {
+    background: color-mix(in srgb, var(--tkx-auth-c) 86%, #000);
+}
+
+.tkx-idcheck button.tkx-idcheck-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.tkx-idcheck a.tkx-idcheck-ghost {
+    border: 1px solid var(--tkx-auth-line);
+    color: var(--tkx-auth-text);
+}
+
+.tkx-idcheck a.tkx-idcheck-ghost:hover {
+    border-color: var(--tkx-auth-link);
+    text-decoration: none;
+}
+
+.tkx-idcheck button.tkx-idcheck-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tkx-idcheck button.tkx-idcheck-text:disabled {
+    color: var(--tkx-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.tkx-idcheck .tkx-idcheck-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--tkx-auth-muted);
+    font-size: 12.5px;
+}
+
+.tkx-idcheck-or::before,
+.tkx-idcheck-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--tkx-auth-line);
+    content: '';
+}
+
+.tkx-idcheck .tkx-idcheck-foot {
+    margin: 16px 0 0;
+    color: var(--tkx-auth-muted);
+    font-size: 14px;
+}
+
+.tkx-idcheck .tkx-idcheck-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--tkx-auth-warn);
+    background: var(--tkx-auth-warm);
+    color: var(--tkx-auth-warn);
+    font-size: 13.5px;
+}
+
+.tkx-idcheck .tkx-idcheck-sent,
+.tkx-idcheck .tkx-idcheck-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.tkx-idcheck-sent b {
+    overflow-wrap: anywhere;
+}
+
+.tkx-idcheck .tkx-idcheck-note {
+    min-height: 21px;
+    color: var(--tkx-auth-muted);
+}
+
+.tkx-idcheck .tkx-idcheck-note.tkx-idcheck-bad {
+    color: var(--tkx-auth-warn);
+}
+
+.tkx-idcheck input.tkx-idcheck-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--tkx-auth-line);
+    background: var(--tkx-auth-soft);
+    color: var(--tkx-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.tkx-idcheck input.tkx-idcheck-code:focus {
+    border-color: var(--tkx-auth-link);
+    outline: none;
+}
+
+html.tkx-idcheck-open {
+    overflow: hidden;
+}
+
+body.tkx-idcheck-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes tkx-idcheck-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes tkx-idcheck-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tkx-idcheck-shade,
+    .tkx-idcheck-box {
+        animation: none;
+    }
+}
+
+.tkx-idcheck {
+    padding: 16px;
+}
+
+.tkx-idcheck-box {
+    margin: auto;
+    max-width: 400px;
+    padding: 28px 26px 24px;
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+}
+
+.tkx-idcheck a.tkx-idcheck-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--tkx-auth-muted);
+}
+
+.tkx-idcheck-x:hover {
+    background: var(--tkx-auth-soft);
+}
+
+.tkx-idcheck-brand {
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    margin: 0 auto 18px;
+    padding: 8px 18px;
+    border-radius: 12px;
+    background: var(--tkx-auth-h);
+}
+
+.tkx-idcheck .tkx-idcheck-title,
+.tkx-idcheck .tkx-idcheck-lead,
+.tkx-idcheck .tkx-idcheck-foot {
+    text-align: center;
+}
+
+.tkx-idcheck button.tkx-idcheck-btn,
+.tkx-idcheck a.tkx-idcheck-ghost,
+.tkx-idcheck .tkx-idcheck-alert,
+.tkx-idcheck input.tkx-idcheck-code {
+    border-radius: 10px;
+}
+
+.tkx-idcheck {
+    --tkx-auth-tall: 56px;
+    --tkx-auth-drop: 0;
+}
+
+.tkx-idcheck .tkx-idcheck-field input {
+    padding-top: 20px;
+    border: 1px solid var(--tkx-auth-line);
+    border-radius: 10px;
+    background: var(--tkx-auth-ground);
+}
+
+.tkx-idcheck .tkx-idcheck-field label {
+    position: absolute;
+    top: 8px;
+    left: 15px;
+    z-index: 1;
+    color: var(--tkx-auth-muted);
+    font-size: 12px;
+    line-height: 1.3;
+    pointer-events: none;
+}
+
+.tkx-idcheck .tkx-idcheck-field input:focus {
+    border-color: var(--tkx-auth-link);
+    outline: 1px solid var(--tkx-auth-link);
+}
+
+.tkx-idcheck {
+    --tkx-auth-ground: color-mix(in srgb, var(--tkx-auth-h) 70%, #0b0d11);
+    --tkx-auth-soft: color-mix(in srgb, var(--tkx-auth-ground) 88%, #fff);
+    --tkx-auth-text: #f3f5f7;
+    --tkx-auth-muted: #aeb7c0;
+    --tkx-auth-line: color-mix(in srgb, var(--tkx-auth-ground) 72%, #fff);
+    --tkx-auth-link: color-mix(in srgb, var(--tkx-auth-c) 50%, #fff);
+    --tkx-auth-warn: #ffb4b4;
+    --tkx-auth-warm: #4a1518;
+    color-scheme: dark;
+}
+
+.tkx-idcheck .tkx-idcheck-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: #fff;
+}

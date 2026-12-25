@@ -1,0 +1,490 @@
+.gokq-turnstile {
+    --gokq-auth-ground: #fff;
+    --gokq-auth-soft: #f2f5f7;
+    --gokq-auth-text: #14181d;
+    --gokq-auth-muted: #5b6670;
+    --gokq-auth-line: #d7dde3;
+    --gokq-auth-link: var(--gokq-auth-c);
+    --gokq-auth-warn: #b71c1c;
+    --gokq-auth-warm: #fdecec;
+    --gokq-auth-big: 22px;
+    --gokq-auth-tall: 46px;
+    --gokq-auth-drop: 26px;
+    --gokq-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--gokq-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.gokq-turnstile *,
+.gokq-turnstile *::before,
+.gokq-turnstile *::after {
+    box-sizing: border-box;
+}
+
+.gokq-turnstile p {
+    text-align: inherit;
+}
+
+.gokq-turnstile [hidden] {
+    display: none !important;
+}
+
+.gokq-turnstile-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: gokq-turnstile-fade 0.18s ease-out;
+}
+
+.gokq-turnstile-mode-page .gokq-turnstile-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--gokq-auth-h), color-mix(in srgb, var(--gokq-auth-c) 55%, var(--gokq-auth-h)));
+}
+
+.gokq-turnstile-box {
+    position: relative;
+    width: 100%;
+    background: var(--gokq-auth-ground);
+    animation: gokq-turnstile-pop 0.2s ease-out;
+}
+
+.gokq-turnstile-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.gokq-turnstile-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.gokq-turnstile-brand img,
+.gokq-turnstile-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.gokq-turnstile .gokq-turnstile-title {
+    margin: 0 0 4px;
+    color: var(--gokq-auth-text);
+    font-size: var(--gokq-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.gokq-turnstile .gokq-turnstile-lead {
+    margin: 0 0 18px;
+    color: var(--gokq-auth-muted);
+    font-size: 14px;
+}
+
+.gokq-turnstile-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.gokq-turnstile-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.gokq-turnstile-field label {
+    margin: 0;
+    color: var(--gokq-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gokq-turnstile .gokq-turnstile-field input {
+    width: 100%;
+    height: var(--gokq-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--gokq-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.gokq-turnstile .gokq-turnstile-field input[type='password'],
+.gokq-turnstile .gokq-turnstile-eye + input {
+    padding-right: 58px;
+}
+
+.gokq-turnstile button.gokq-turnstile-eye {
+    position: absolute;
+    top: var(--gokq-auth-drop);
+    right: var(--gokq-auth-near);
+    height: var(--gokq-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--gokq-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gokq-turnstile-hint {
+    color: var(--gokq-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.gokq-turnstile-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.gokq-turnstile-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--gokq-auth-c);
+}
+
+.gokq-turnstile .gokq-turnstile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.gokq-turnstile a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gokq-turnstile-panel a,
+.gokq-turnstile button.gokq-turnstile-text {
+    color: var(--gokq-auth-link);
+}
+
+.gokq-turnstile-panel a:hover,
+.gokq-turnstile button.gokq-turnstile-text:hover {
+    text-decoration: underline;
+}
+
+.gokq-turnstile a:focus-visible,
+.gokq-turnstile button:focus-visible,
+.gokq-turnstile-agree input:focus-visible {
+    outline: 2px solid var(--gokq-auth-link);
+    outline-offset: 2px;
+}
+
+.gokq-turnstile button.gokq-turnstile-btn,
+.gokq-turnstile a.gokq-turnstile-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gokq-turnstile button.gokq-turnstile-btn {
+    border: 0;
+    background: var(--gokq-auth-c);
+    color: #fff;
+}
+
+.gokq-turnstile button.gokq-turnstile-btn:hover {
+    background: color-mix(in srgb, var(--gokq-auth-c) 86%, #000);
+}
+
+.gokq-turnstile button.gokq-turnstile-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.gokq-turnstile a.gokq-turnstile-ghost {
+    border: 1px solid var(--gokq-auth-line);
+    color: var(--gokq-auth-text);
+}
+
+.gokq-turnstile a.gokq-turnstile-ghost:hover {
+    border-color: var(--gokq-auth-link);
+    text-decoration: none;
+}
+
+.gokq-turnstile button.gokq-turnstile-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gokq-turnstile button.gokq-turnstile-text:disabled {
+    color: var(--gokq-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.gokq-turnstile .gokq-turnstile-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--gokq-auth-muted);
+    font-size: 12.5px;
+}
+
+.gokq-turnstile-or::before,
+.gokq-turnstile-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--gokq-auth-line);
+    content: '';
+}
+
+.gokq-turnstile .gokq-turnstile-foot {
+    margin: 16px 0 0;
+    color: var(--gokq-auth-muted);
+    font-size: 14px;
+}
+
+.gokq-turnstile .gokq-turnstile-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--gokq-auth-warn);
+    background: var(--gokq-auth-warm);
+    color: var(--gokq-auth-warn);
+    font-size: 13.5px;
+}
+
+.gokq-turnstile .gokq-turnstile-sent,
+.gokq-turnstile .gokq-turnstile-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.gokq-turnstile-sent b {
+    overflow-wrap: anywhere;
+}
+
+.gokq-turnstile .gokq-turnstile-note {
+    min-height: 21px;
+    color: var(--gokq-auth-muted);
+}
+
+.gokq-turnstile .gokq-turnstile-note.gokq-turnstile-bad {
+    color: var(--gokq-auth-warn);
+}
+
+.gokq-turnstile input.gokq-turnstile-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--gokq-auth-line);
+    background: var(--gokq-auth-soft);
+    color: var(--gokq-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.gokq-turnstile input.gokq-turnstile-code:focus {
+    border-color: var(--gokq-auth-link);
+    outline: none;
+}
+
+html.gokq-turnstile-open {
+    overflow: hidden;
+}
+
+body.gokq-turnstile-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes gokq-turnstile-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes gokq-turnstile-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gokq-turnstile-shade,
+    .gokq-turnstile-box {
+        animation: none;
+    }
+}
+
+.gokq-turnstile {
+    padding: 16px;
+}
+
+.gokq-turnstile-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    max-width: 800px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.gokq-turnstile-side {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(170deg, var(--gokq-auth-h) 30%, color-mix(in srgb, var(--gokq-auth-c) 70%, var(--gokq-auth-h)));
+    color: #fff;
+}
+
+.gokq-turnstile .gokq-turnstile-slogan {
+    margin: auto 0 16px;
+    padding-top: 32px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.gokq-turnstile .gokq-turnstile-perks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+}
+
+.gokq-turnstile-perks li {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+
+.gokq-turnstile-perks li::before {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--gokq-auth-a);
+    content: '';
+}
+
+.gokq-turnstile-main {
+    padding: 32px 32px 28px;
+}
+
+.gokq-turnstile a.gokq-turnstile-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--gokq-auth-muted);
+}
+
+.gokq-turnstile-x:hover {
+    background: var(--gokq-auth-soft);
+}
+
+.gokq-turnstile button.gokq-turnstile-btn,
+.gokq-turnstile a.gokq-turnstile-ghost,
+.gokq-turnstile .gokq-turnstile-alert,
+.gokq-turnstile input.gokq-turnstile-code {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .gokq-turnstile-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .gokq-turnstile-side {
+        padding: 18px 22px;
+    }
+
+    .gokq-turnstile .gokq-turnstile-slogan,
+    .gokq-turnstile .gokq-turnstile-perks {
+        display: none;
+    }
+
+    .gokq-turnstile-main {
+        padding: 22px 22px 24px;
+    }
+
+    .gokq-turnstile a.gokq-turnstile-x {
+        color: #fff;
+    }
+
+    .gokq-turnstile-x:hover {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.gokq-turnstile .gokq-turnstile-field input {
+    border: 1px solid var(--gokq-auth-line);
+    border-radius: 8px;
+    background: var(--gokq-auth-ground);
+}
+
+.gokq-turnstile .gokq-turnstile-field input:focus {
+    border-color: var(--gokq-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--gokq-auth-c) 20%, transparent);
+}

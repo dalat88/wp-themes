@@ -1,0 +1,443 @@
+.kna-access {
+    --kna-auth-ground: #fff;
+    --kna-auth-soft: #f2f5f7;
+    --kna-auth-text: #14181d;
+    --kna-auth-muted: #5b6670;
+    --kna-auth-line: #d7dde3;
+    --kna-auth-link: var(--kna-auth-c);
+    --kna-auth-warn: #b71c1c;
+    --kna-auth-warm: #fdecec;
+    --kna-auth-big: 22px;
+    --kna-auth-tall: 46px;
+    --kna-auth-drop: 26px;
+    --kna-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--kna-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.kna-access *,
+.kna-access *::before,
+.kna-access *::after {
+    box-sizing: border-box;
+}
+
+.kna-access p {
+    text-align: inherit;
+}
+
+.kna-access [hidden] {
+    display: none !important;
+}
+
+.kna-access-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: kna-access-fade 0.18s ease-out;
+}
+
+.kna-access-mode-page .kna-access-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--kna-auth-h), color-mix(in srgb, var(--kna-auth-c) 55%, var(--kna-auth-h)));
+}
+
+.kna-access-box {
+    position: relative;
+    width: 100%;
+    background: var(--kna-auth-ground);
+    animation: kna-access-pop 0.2s ease-out;
+}
+
+.kna-access-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.kna-access-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.kna-access-brand img,
+.kna-access-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.kna-access .kna-access-title {
+    margin: 0 0 4px;
+    color: var(--kna-auth-text);
+    font-size: var(--kna-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.kna-access .kna-access-lead {
+    margin: 0 0 18px;
+    color: var(--kna-auth-muted);
+    font-size: 14px;
+}
+
+.kna-access-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.kna-access-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.kna-access-field label {
+    margin: 0;
+    color: var(--kna-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kna-access .kna-access-field input {
+    width: 100%;
+    height: var(--kna-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--kna-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.kna-access .kna-access-field input[type='password'],
+.kna-access .kna-access-eye + input {
+    padding-right: 58px;
+}
+
+.kna-access button.kna-access-eye {
+    position: absolute;
+    top: var(--kna-auth-drop);
+    right: var(--kna-auth-near);
+    height: var(--kna-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--kna-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kna-access-hint {
+    color: var(--kna-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.kna-access-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.kna-access-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--kna-auth-c);
+}
+
+.kna-access .kna-access-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.kna-access a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.kna-access-panel a,
+.kna-access button.kna-access-text {
+    color: var(--kna-auth-link);
+}
+
+.kna-access-panel a:hover,
+.kna-access button.kna-access-text:hover {
+    text-decoration: underline;
+}
+
+.kna-access a:focus-visible,
+.kna-access button:focus-visible,
+.kna-access-agree input:focus-visible {
+    outline: 2px solid var(--kna-auth-link);
+    outline-offset: 2px;
+}
+
+.kna-access button.kna-access-btn,
+.kna-access a.kna-access-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kna-access button.kna-access-btn {
+    border: 0;
+    background: var(--kna-auth-c);
+    color: #fff;
+}
+
+.kna-access button.kna-access-btn:hover {
+    background: color-mix(in srgb, var(--kna-auth-c) 86%, #000);
+}
+
+.kna-access button.kna-access-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.kna-access a.kna-access-ghost {
+    border: 1px solid var(--kna-auth-line);
+    color: var(--kna-auth-text);
+}
+
+.kna-access a.kna-access-ghost:hover {
+    border-color: var(--kna-auth-link);
+    text-decoration: none;
+}
+
+.kna-access button.kna-access-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kna-access button.kna-access-text:disabled {
+    color: var(--kna-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.kna-access .kna-access-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--kna-auth-muted);
+    font-size: 12.5px;
+}
+
+.kna-access-or::before,
+.kna-access-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--kna-auth-line);
+    content: '';
+}
+
+.kna-access .kna-access-foot {
+    margin: 16px 0 0;
+    color: var(--kna-auth-muted);
+    font-size: 14px;
+}
+
+.kna-access .kna-access-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--kna-auth-warn);
+    background: var(--kna-auth-warm);
+    color: var(--kna-auth-warn);
+    font-size: 13.5px;
+}
+
+.kna-access .kna-access-sent,
+.kna-access .kna-access-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.kna-access-sent b {
+    overflow-wrap: anywhere;
+}
+
+.kna-access .kna-access-note {
+    min-height: 21px;
+    color: var(--kna-auth-muted);
+}
+
+.kna-access .kna-access-note.kna-access-bad {
+    color: var(--kna-auth-warn);
+}
+
+.kna-access input.kna-access-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--kna-auth-line);
+    background: var(--kna-auth-soft);
+    color: var(--kna-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.kna-access input.kna-access-code:focus {
+    border-color: var(--kna-auth-link);
+    outline: none;
+}
+
+html.kna-access-open {
+    overflow: hidden;
+}
+
+body.kna-access-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes kna-access-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes kna-access-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kna-access-shade,
+    .kna-access-box {
+        animation: none;
+    }
+}
+
+.kna-access {
+    padding: 16px;
+}
+
+.kna-access-box {
+    margin: auto;
+    max-width: 400px;
+    padding: 28px 26px 24px;
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+}
+
+.kna-access a.kna-access-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--kna-auth-muted);
+}
+
+.kna-access-x:hover {
+    background: var(--kna-auth-soft);
+}
+
+.kna-access-brand {
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    margin: 0 auto 18px;
+    padding: 8px 18px;
+    border-radius: 12px;
+    background: var(--kna-auth-h);
+}
+
+.kna-access .kna-access-title,
+.kna-access .kna-access-lead,
+.kna-access .kna-access-foot {
+    text-align: center;
+}
+
+.kna-access button.kna-access-btn,
+.kna-access a.kna-access-ghost,
+.kna-access .kna-access-alert,
+.kna-access input.kna-access-code {
+    border-radius: 10px;
+}
+
+.kna-access {
+    --kna-auth-drop: 20px;
+    --kna-auth-near: 0;
+}
+
+.kna-access .kna-access-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--kna-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.kna-access .kna-access-field {
+    gap: 0;
+}
+
+.kna-access .kna-access-hint {
+    margin-top: 6px;
+}
+
+.kna-access .kna-access-field input:focus {
+    border-color: var(--kna-auth-link);
+    outline: none;
+}

@@ -1,0 +1,479 @@
+.ck-portal {
+    --ck-auth-ground: #fff;
+    --ck-auth-soft: #f2f5f7;
+    --ck-auth-text: #14181d;
+    --ck-auth-muted: #5b6670;
+    --ck-auth-line: #d7dde3;
+    --ck-auth-link: var(--ck-auth-c);
+    --ck-auth-warn: #b71c1c;
+    --ck-auth-warm: #fdecec;
+    --ck-auth-big: 22px;
+    --ck-auth-tall: 46px;
+    --ck-auth-drop: 26px;
+    --ck-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--ck-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.ck-portal *,
+.ck-portal *::before,
+.ck-portal *::after {
+    box-sizing: border-box;
+}
+
+.ck-portal p {
+    text-align: inherit;
+}
+
+.ck-portal [hidden] {
+    display: none !important;
+}
+
+.ck-portal-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: ck-portal-fade 0.18s ease-out;
+}
+
+.ck-portal-mode-page .ck-portal-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--ck-auth-h), color-mix(in srgb, var(--ck-auth-c) 55%, var(--ck-auth-h)));
+}
+
+.ck-portal-box {
+    position: relative;
+    width: 100%;
+    background: var(--ck-auth-ground);
+    animation: ck-portal-pop 0.2s ease-out;
+}
+
+.ck-portal-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.ck-portal-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.ck-portal-brand img,
+.ck-portal-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.ck-portal .ck-portal-title {
+    margin: 0 0 4px;
+    color: var(--ck-auth-text);
+    font-size: var(--ck-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.ck-portal .ck-portal-lead {
+    margin: 0 0 18px;
+    color: var(--ck-auth-muted);
+    font-size: 14px;
+}
+
+.ck-portal-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.ck-portal-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.ck-portal-field label {
+    margin: 0;
+    color: var(--ck-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ck-portal .ck-portal-field input {
+    width: 100%;
+    height: var(--ck-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--ck-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.ck-portal .ck-portal-field input[type='password'],
+.ck-portal .ck-portal-eye + input {
+    padding-right: 58px;
+}
+
+.ck-portal button.ck-portal-eye {
+    position: absolute;
+    top: var(--ck-auth-drop);
+    right: var(--ck-auth-near);
+    height: var(--ck-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--ck-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ck-portal-hint {
+    color: var(--ck-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.ck-portal-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.ck-portal-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--ck-auth-c);
+}
+
+.ck-portal .ck-portal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.ck-portal a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ck-portal-panel a,
+.ck-portal button.ck-portal-text {
+    color: var(--ck-auth-link);
+}
+
+.ck-portal-panel a:hover,
+.ck-portal button.ck-portal-text:hover {
+    text-decoration: underline;
+}
+
+.ck-portal a:focus-visible,
+.ck-portal button:focus-visible,
+.ck-portal-agree input:focus-visible {
+    outline: 2px solid var(--ck-auth-link);
+    outline-offset: 2px;
+}
+
+.ck-portal button.ck-portal-btn,
+.ck-portal a.ck-portal-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ck-portal button.ck-portal-btn {
+    border: 0;
+    background: var(--ck-auth-c);
+    color: #fff;
+}
+
+.ck-portal button.ck-portal-btn:hover {
+    background: color-mix(in srgb, var(--ck-auth-c) 86%, #000);
+}
+
+.ck-portal button.ck-portal-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.ck-portal a.ck-portal-ghost {
+    border: 1px solid var(--ck-auth-line);
+    color: var(--ck-auth-text);
+}
+
+.ck-portal a.ck-portal-ghost:hover {
+    border-color: var(--ck-auth-link);
+    text-decoration: none;
+}
+
+.ck-portal button.ck-portal-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ck-portal button.ck-portal-text:disabled {
+    color: var(--ck-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.ck-portal .ck-portal-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--ck-auth-muted);
+    font-size: 12.5px;
+}
+
+.ck-portal-or::before,
+.ck-portal-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--ck-auth-line);
+    content: '';
+}
+
+.ck-portal .ck-portal-foot {
+    margin: 16px 0 0;
+    color: var(--ck-auth-muted);
+    font-size: 14px;
+}
+
+.ck-portal .ck-portal-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--ck-auth-warn);
+    background: var(--ck-auth-warm);
+    color: var(--ck-auth-warn);
+    font-size: 13.5px;
+}
+
+.ck-portal .ck-portal-sent,
+.ck-portal .ck-portal-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.ck-portal-sent b {
+    overflow-wrap: anywhere;
+}
+
+.ck-portal .ck-portal-note {
+    min-height: 21px;
+    color: var(--ck-auth-muted);
+}
+
+.ck-portal .ck-portal-note.ck-portal-bad {
+    color: var(--ck-auth-warn);
+}
+
+.ck-portal input.ck-portal-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--ck-auth-line);
+    background: var(--ck-auth-soft);
+    color: var(--ck-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.ck-portal input.ck-portal-code:focus {
+    border-color: var(--ck-auth-link);
+    outline: none;
+}
+
+html.ck-portal-open {
+    overflow: hidden;
+}
+
+body.ck-portal-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes ck-portal-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes ck-portal-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ck-portal-shade,
+    .ck-portal-box {
+        animation: none;
+    }
+}
+
+.ck-portal {
+    --ck-auth-big: 26px;
+}
+
+.ck-portal-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    min-height: 100%;
+    margin: 0 0 0 auto;
+    box-shadow: -18px 0 60px rgba(0, 0, 0, 0.35);
+    animation-name: ck-portal-slide;
+}
+
+.ck-portal-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 16px 28px;
+    border-bottom: 3px solid var(--ck-auth-a);
+    background: var(--ck-auth-h);
+}
+
+.ck-portal a.ck-portal-x {
+    color: #fff;
+}
+
+.ck-portal-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.ck-portal-main {
+    flex: 1;
+    padding: 30px 28px;
+}
+
+.ck-portal-slogan {
+    padding: 14px 28px;
+    border-top: 1px solid var(--ck-auth-line);
+    color: var(--ck-auth-muted);
+    font-size: 13px;
+}
+
+.ck-portal button.ck-portal-btn,
+.ck-portal a.ck-portal-ghost,
+.ck-portal input.ck-portal-code {
+    border-radius: 6px;
+}
+
+@keyframes ck-portal-slide {
+    from {
+        transform: translateX(60px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .ck-portal-strip {
+        padding-left: 20px;
+    }
+
+    .ck-portal-main {
+        padding: 24px 20px;
+    }
+
+    .ck-portal-slogan {
+        padding: 14px 20px;
+    }
+}
+
+.ck-portal {
+    --ck-auth-drop: 20px;
+    --ck-auth-near: 0;
+}
+
+.ck-portal .ck-portal-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--ck-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.ck-portal .ck-portal-field {
+    gap: 0;
+}
+
+.ck-portal .ck-portal-hint {
+    margin-top: 6px;
+}
+
+.ck-portal .ck-portal-field input:focus {
+    border-color: var(--ck-auth-link);
+    outline: none;
+}
+
+.ck-portal {
+    --ck-auth-ground: color-mix(in srgb, var(--ck-auth-h) 70%, #0b0d11);
+    --ck-auth-soft: color-mix(in srgb, var(--ck-auth-ground) 88%, #fff);
+    --ck-auth-text: #f3f5f7;
+    --ck-auth-muted: #aeb7c0;
+    --ck-auth-line: color-mix(in srgb, var(--ck-auth-ground) 72%, #fff);
+    --ck-auth-link: color-mix(in srgb, var(--ck-auth-c) 50%, #fff);
+    --ck-auth-warn: #ffb4b4;
+    --ck-auth-warm: #4a1518;
+    color-scheme: dark;
+}

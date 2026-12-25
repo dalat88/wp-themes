@@ -1,0 +1,55 @@
+<?php
+defined('ABSPATH') || exit;
+
+const XLC_VIEW_ICONS = array(
+    'home' => 'ball',
+    'live' => 'live',
+    'stream' => 'play',
+    'fixtures' => 'calendar',
+    'results' => 'check',
+    'standings' => 'chart',
+    'leagues' => 'trophy',
+    'odds' => 'odds',
+    'news' => 'news',
+) + (XLC_SITE['icons'] ?? array());
+
+add_filter('xlc_menu_view', fn ($url, $view) => isset(XLC_VIEW_ICONS[$view]) ? xlc_url($view) : $url, 10, 2);
+
+add_filter('xlc_menu_section', function ($urls) {
+    $view = xlc_ctx()['view'];
+    if ($view === 'league') {
+        return array(xlc_url('leagues'));
+    }
+    if ($view === '' && (is_singular('post') || is_category() || is_tag())) {
+        $cats = is_singular('post') ? wp_list_pluck(get_the_category(), 'term_id') : (is_category() ? array(get_queried_object_id()) : array());
+        return array_merge(array(xlc_url('news')), array_map(fn ($id) => (string) get_category_link($id), $cats));
+    }
+    return $view !== '' && $view !== 'match' && isset(XLC_VIEW_ICONS[$view]) ? array(xlc_url($view)) : $urls;
+});
+
+function xlc_menu_view(string $url): string
+{
+    static $paths = null;
+    $paths ??= array_flip(array_map(fn ($view) => xlc_menu_path(xlc_url($view)), array_combine(array_keys(XLC_VIEW_ICONS), array_keys(XLC_VIEW_ICONS))));
+    return $paths[xlc_menu_path($url)] ?? '';
+}
+
+function xlc_menu_icon(string $url): string
+{
+    $view = xlc_menu_view($url);
+    return isset(XLC_VIEW_ICONS[$view]) ? xlc_icon(XLC_VIEW_ICONS[$view]) : '';
+}
+
+function xlc_shell_nav(bool $icons = false): string
+{
+    $html = '';
+    foreach (xlc_menu('main') as $item) {
+        $sub = '';
+        foreach ($item['kids'] as $kid) {
+            $sub .= '<li><a href="' . esc_url($kid['url']) . '"' . ($kid['here'] ? ' aria-current="page"' : '') . '>' . xlc_menu_icon($kid['url']) . esc_html($kid['label']) . '</a></li>';
+        }
+        $html .= '<li' . ($sub ? ' class="xlc-route-others"' : '') . '><a class="xlc-route-hyperlink' . ($item['here'] ? ' xlc-so-current' : '') . (xlc_menu_view($item['url']) === 'stream' ? ' xlc-so-live' : '') . '" href="' . esc_url($item['url']) . '"' . ($item['here'] ? ' aria-current="page"' : '') . '>'
+            . ($icons ? xlc_menu_icon($item['url']) : '') . '<span>' . esc_html($item['label']) . '</span></a>' . ($sub ? '<ul class="xlc-route-minor">' . $sub . '</ul>' : '') . '</li>';
+    }
+    return '<nav class="xlc-route" aria-label="Menu chính"><ul>' . $html . '</ul></nav>';
+}

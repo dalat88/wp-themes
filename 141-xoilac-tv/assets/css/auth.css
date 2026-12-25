@@ -1,0 +1,474 @@
+.xlt-gate {
+    --xlt-auth-ground: #fff;
+    --xlt-auth-soft: #f2f5f7;
+    --xlt-auth-text: #14181d;
+    --xlt-auth-muted: #5b6670;
+    --xlt-auth-line: #d7dde3;
+    --xlt-auth-link: var(--xlt-auth-c);
+    --xlt-auth-warn: #b71c1c;
+    --xlt-auth-warm: #fdecec;
+    --xlt-auth-big: 22px;
+    --xlt-auth-tall: 46px;
+    --xlt-auth-drop: 26px;
+    --xlt-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--xlt-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.xlt-gate *,
+.xlt-gate *::before,
+.xlt-gate *::after {
+    box-sizing: border-box;
+}
+
+.xlt-gate p {
+    text-align: inherit;
+}
+
+.xlt-gate [hidden] {
+    display: none !important;
+}
+
+.xlt-gate-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: xlt-gate-fade 0.18s ease-out;
+}
+
+.xlt-gate-mode-page .xlt-gate-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--xlt-auth-h), color-mix(in srgb, var(--xlt-auth-c) 55%, var(--xlt-auth-h)));
+}
+
+.xlt-gate-box {
+    position: relative;
+    width: 100%;
+    background: var(--xlt-auth-ground);
+    animation: xlt-gate-pop 0.2s ease-out;
+}
+
+.xlt-gate-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.xlt-gate-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.xlt-gate-brand img,
+.xlt-gate-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.xlt-gate .xlt-gate-title {
+    margin: 0 0 4px;
+    color: var(--xlt-auth-text);
+    font-size: var(--xlt-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.xlt-gate .xlt-gate-lead {
+    margin: 0 0 18px;
+    color: var(--xlt-auth-muted);
+    font-size: 14px;
+}
+
+.xlt-gate-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.xlt-gate-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.xlt-gate-field label {
+    margin: 0;
+    color: var(--xlt-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.xlt-gate .xlt-gate-field input {
+    width: 100%;
+    height: var(--xlt-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--xlt-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.xlt-gate .xlt-gate-field input[type='password'],
+.xlt-gate .xlt-gate-eye + input {
+    padding-right: 58px;
+}
+
+.xlt-gate button.xlt-gate-eye {
+    position: absolute;
+    top: var(--xlt-auth-drop);
+    right: var(--xlt-auth-near);
+    height: var(--xlt-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--xlt-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.xlt-gate-hint {
+    color: var(--xlt-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.xlt-gate-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.xlt-gate-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--xlt-auth-c);
+}
+
+.xlt-gate .xlt-gate-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.xlt-gate a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.xlt-gate-panel a,
+.xlt-gate button.xlt-gate-text {
+    color: var(--xlt-auth-link);
+}
+
+.xlt-gate-panel a:hover,
+.xlt-gate button.xlt-gate-text:hover {
+    text-decoration: underline;
+}
+
+.xlt-gate a:focus-visible,
+.xlt-gate button:focus-visible,
+.xlt-gate-agree input:focus-visible {
+    outline: 2px solid var(--xlt-auth-link);
+    outline-offset: 2px;
+}
+
+.xlt-gate button.xlt-gate-btn,
+.xlt-gate a.xlt-gate-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.xlt-gate button.xlt-gate-btn {
+    border: 0;
+    background: var(--xlt-auth-c);
+    color: #fff;
+}
+
+.xlt-gate button.xlt-gate-btn:hover {
+    background: color-mix(in srgb, var(--xlt-auth-c) 86%, #000);
+}
+
+.xlt-gate button.xlt-gate-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.xlt-gate a.xlt-gate-ghost {
+    border: 1px solid var(--xlt-auth-line);
+    color: var(--xlt-auth-text);
+}
+
+.xlt-gate a.xlt-gate-ghost:hover {
+    border-color: var(--xlt-auth-link);
+    text-decoration: none;
+}
+
+.xlt-gate button.xlt-gate-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.xlt-gate button.xlt-gate-text:disabled {
+    color: var(--xlt-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.xlt-gate .xlt-gate-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--xlt-auth-muted);
+    font-size: 12.5px;
+}
+
+.xlt-gate-or::before,
+.xlt-gate-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--xlt-auth-line);
+    content: '';
+}
+
+.xlt-gate .xlt-gate-foot {
+    margin: 16px 0 0;
+    color: var(--xlt-auth-muted);
+    font-size: 14px;
+}
+
+.xlt-gate .xlt-gate-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--xlt-auth-warn);
+    background: var(--xlt-auth-warm);
+    color: var(--xlt-auth-warn);
+    font-size: 13.5px;
+}
+
+.xlt-gate .xlt-gate-sent,
+.xlt-gate .xlt-gate-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.xlt-gate-sent b {
+    overflow-wrap: anywhere;
+}
+
+.xlt-gate .xlt-gate-note {
+    min-height: 21px;
+    color: var(--xlt-auth-muted);
+}
+
+.xlt-gate .xlt-gate-note.xlt-gate-bad {
+    color: var(--xlt-auth-warn);
+}
+
+.xlt-gate input.xlt-gate-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--xlt-auth-line);
+    background: var(--xlt-auth-soft);
+    color: var(--xlt-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.xlt-gate input.xlt-gate-code:focus {
+    border-color: var(--xlt-auth-link);
+    outline: none;
+}
+
+html.xlt-gate-open {
+    overflow: hidden;
+}
+
+body.xlt-gate-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes xlt-gate-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes xlt-gate-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xlt-gate-shade,
+    .xlt-gate-box {
+        animation: none;
+    }
+}
+
+.xlt-gate {
+    --xlt-auth-big: 26px;
+}
+
+.xlt-gate-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    min-height: 100%;
+    margin: 0 0 0 auto;
+    box-shadow: -18px 0 60px rgba(0, 0, 0, 0.35);
+    animation-name: xlt-gate-slide;
+}
+
+.xlt-gate-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 16px 28px;
+    border-bottom: 3px solid var(--xlt-auth-a);
+    background: var(--xlt-auth-h);
+}
+
+.xlt-gate a.xlt-gate-x {
+    color: #fff;
+}
+
+.xlt-gate-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.xlt-gate-main {
+    flex: 1;
+    padding: 30px 28px;
+}
+
+.xlt-gate-slogan {
+    padding: 14px 28px;
+    border-top: 1px solid var(--xlt-auth-line);
+    color: var(--xlt-auth-muted);
+    font-size: 13px;
+}
+
+.xlt-gate button.xlt-gate-btn,
+.xlt-gate a.xlt-gate-ghost,
+.xlt-gate input.xlt-gate-code {
+    border-radius: 6px;
+}
+
+@keyframes xlt-gate-slide {
+    from {
+        transform: translateX(60px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .xlt-gate-strip {
+        padding-left: 20px;
+    }
+
+    .xlt-gate-main {
+        padding: 24px 20px;
+    }
+
+    .xlt-gate-slogan {
+        padding: 14px 20px;
+    }
+}
+
+.xlt-gate {
+    --xlt-auth-drop: 20px;
+    --xlt-auth-near: 0;
+}
+
+.xlt-gate .xlt-gate-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--xlt-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.xlt-gate .xlt-gate-field {
+    gap: 0;
+}
+
+.xlt-gate .xlt-gate-hint {
+    margin-top: 6px;
+}
+
+.xlt-gate .xlt-gate-field input:focus {
+    border-color: var(--xlt-auth-link);
+    outline: none;
+}
+
+.xlt-gate {
+    --xlt-auth-ground: color-mix(in srgb, var(--xlt-auth-c) 6%, #fff);
+    --xlt-auth-soft: color-mix(in srgb, var(--xlt-auth-c) 13%, #fff);
+    --xlt-auth-line: color-mix(in srgb, var(--xlt-auth-c) 30%, #fff);
+    --xlt-auth-link: color-mix(in srgb, var(--xlt-auth-c) 82%, #000);
+}

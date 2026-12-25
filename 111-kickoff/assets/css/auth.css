@@ -1,0 +1,501 @@
+.kf-turnstile {
+    --kf-auth-ground: #fff;
+    --kf-auth-soft: #f2f5f7;
+    --kf-auth-text: #14181d;
+    --kf-auth-muted: #5b6670;
+    --kf-auth-line: #d7dde3;
+    --kf-auth-link: var(--kf-auth-c);
+    --kf-auth-warn: #b71c1c;
+    --kf-auth-warm: #fdecec;
+    --kf-auth-big: 22px;
+    --kf-auth-tall: 46px;
+    --kf-auth-drop: 26px;
+    --kf-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--kf-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.kf-turnstile *,
+.kf-turnstile *::before,
+.kf-turnstile *::after {
+    box-sizing: border-box;
+}
+
+.kf-turnstile p {
+    text-align: inherit;
+}
+
+.kf-turnstile [hidden] {
+    display: none !important;
+}
+
+.kf-turnstile-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: kf-turnstile-fade 0.18s ease-out;
+}
+
+.kf-turnstile-mode-page .kf-turnstile-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--kf-auth-h), color-mix(in srgb, var(--kf-auth-c) 55%, var(--kf-auth-h)));
+}
+
+.kf-turnstile-box {
+    position: relative;
+    width: 100%;
+    background: var(--kf-auth-ground);
+    animation: kf-turnstile-pop 0.2s ease-out;
+}
+
+.kf-turnstile-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.kf-turnstile-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.kf-turnstile-brand img,
+.kf-turnstile-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.kf-turnstile .kf-turnstile-title {
+    margin: 0 0 4px;
+    color: var(--kf-auth-text);
+    font-size: var(--kf-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.kf-turnstile .kf-turnstile-lead {
+    margin: 0 0 18px;
+    color: var(--kf-auth-muted);
+    font-size: 14px;
+}
+
+.kf-turnstile-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.kf-turnstile-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.kf-turnstile-field label {
+    margin: 0;
+    color: var(--kf-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kf-turnstile .kf-turnstile-field input {
+    width: 100%;
+    height: var(--kf-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--kf-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.kf-turnstile .kf-turnstile-field input[type='password'],
+.kf-turnstile .kf-turnstile-eye + input {
+    padding-right: 58px;
+}
+
+.kf-turnstile button.kf-turnstile-eye {
+    position: absolute;
+    top: var(--kf-auth-drop);
+    right: var(--kf-auth-near);
+    height: var(--kf-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--kf-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kf-turnstile-hint {
+    color: var(--kf-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.kf-turnstile-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.kf-turnstile-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--kf-auth-c);
+}
+
+.kf-turnstile .kf-turnstile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.kf-turnstile a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.kf-turnstile-panel a,
+.kf-turnstile button.kf-turnstile-text {
+    color: var(--kf-auth-link);
+}
+
+.kf-turnstile-panel a:hover,
+.kf-turnstile button.kf-turnstile-text:hover {
+    text-decoration: underline;
+}
+
+.kf-turnstile a:focus-visible,
+.kf-turnstile button:focus-visible,
+.kf-turnstile-agree input:focus-visible {
+    outline: 2px solid var(--kf-auth-link);
+    outline-offset: 2px;
+}
+
+.kf-turnstile button.kf-turnstile-btn,
+.kf-turnstile a.kf-turnstile-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kf-turnstile button.kf-turnstile-btn {
+    border: 0;
+    background: var(--kf-auth-c);
+    color: #fff;
+}
+
+.kf-turnstile button.kf-turnstile-btn:hover {
+    background: color-mix(in srgb, var(--kf-auth-c) 86%, #000);
+}
+
+.kf-turnstile button.kf-turnstile-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.kf-turnstile a.kf-turnstile-ghost {
+    border: 1px solid var(--kf-auth-line);
+    color: var(--kf-auth-text);
+}
+
+.kf-turnstile a.kf-turnstile-ghost:hover {
+    border-color: var(--kf-auth-link);
+    text-decoration: none;
+}
+
+.kf-turnstile button.kf-turnstile-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kf-turnstile button.kf-turnstile-text:disabled {
+    color: var(--kf-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.kf-turnstile .kf-turnstile-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--kf-auth-muted);
+    font-size: 12.5px;
+}
+
+.kf-turnstile-or::before,
+.kf-turnstile-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--kf-auth-line);
+    content: '';
+}
+
+.kf-turnstile .kf-turnstile-foot {
+    margin: 16px 0 0;
+    color: var(--kf-auth-muted);
+    font-size: 14px;
+}
+
+.kf-turnstile .kf-turnstile-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--kf-auth-warn);
+    background: var(--kf-auth-warm);
+    color: var(--kf-auth-warn);
+    font-size: 13.5px;
+}
+
+.kf-turnstile .kf-turnstile-sent,
+.kf-turnstile .kf-turnstile-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.kf-turnstile-sent b {
+    overflow-wrap: anywhere;
+}
+
+.kf-turnstile .kf-turnstile-note {
+    min-height: 21px;
+    color: var(--kf-auth-muted);
+}
+
+.kf-turnstile .kf-turnstile-note.kf-turnstile-bad {
+    color: var(--kf-auth-warn);
+}
+
+.kf-turnstile input.kf-turnstile-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--kf-auth-line);
+    background: var(--kf-auth-soft);
+    color: var(--kf-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.kf-turnstile input.kf-turnstile-code:focus {
+    border-color: var(--kf-auth-link);
+    outline: none;
+}
+
+html.kf-turnstile-open {
+    overflow: hidden;
+}
+
+body.kf-turnstile-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes kf-turnstile-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes kf-turnstile-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kf-turnstile-shade,
+    .kf-turnstile-box {
+        animation: none;
+    }
+}
+
+.kf-turnstile {
+    padding: 16px;
+}
+
+.kf-turnstile-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    max-width: 800px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.kf-turnstile-side {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(170deg, var(--kf-auth-h) 30%, color-mix(in srgb, var(--kf-auth-c) 70%, var(--kf-auth-h)));
+    color: #fff;
+}
+
+.kf-turnstile .kf-turnstile-slogan {
+    margin: auto 0 16px;
+    padding-top: 32px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.kf-turnstile .kf-turnstile-perks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+}
+
+.kf-turnstile-perks li {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+
+.kf-turnstile-perks li::before {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--kf-auth-a);
+    content: '';
+}
+
+.kf-turnstile-main {
+    padding: 32px 32px 28px;
+}
+
+.kf-turnstile a.kf-turnstile-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--kf-auth-muted);
+}
+
+.kf-turnstile-x:hover {
+    background: var(--kf-auth-soft);
+}
+
+.kf-turnstile button.kf-turnstile-btn,
+.kf-turnstile a.kf-turnstile-ghost,
+.kf-turnstile .kf-turnstile-alert,
+.kf-turnstile input.kf-turnstile-code {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .kf-turnstile-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .kf-turnstile-side {
+        padding: 18px 22px;
+    }
+
+    .kf-turnstile .kf-turnstile-slogan,
+    .kf-turnstile .kf-turnstile-perks {
+        display: none;
+    }
+
+    .kf-turnstile-main {
+        padding: 22px 22px 24px;
+    }
+
+    .kf-turnstile a.kf-turnstile-x {
+        color: #fff;
+    }
+
+    .kf-turnstile-x:hover {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.kf-turnstile .kf-turnstile-field input {
+    border: 0;
+    border-radius: 10px;
+    background: var(--kf-auth-soft);
+}
+
+.kf-turnstile .kf-turnstile-field input:focus {
+    outline: 2px solid var(--kf-auth-link);
+}
+
+.kf-turnstile {
+    --kf-auth-ground: color-mix(in srgb, var(--kf-auth-h) 70%, #0b0d11);
+    --kf-auth-soft: color-mix(in srgb, var(--kf-auth-ground) 88%, #fff);
+    --kf-auth-text: #f3f5f7;
+    --kf-auth-muted: #aeb7c0;
+    --kf-auth-line: color-mix(in srgb, var(--kf-auth-ground) 72%, #fff);
+    --kf-auth-link: color-mix(in srgb, var(--kf-auth-c) 50%, #fff);
+    --kf-auth-warn: #ffb4b4;
+    --kf-auth-warm: #4a1518;
+    color-scheme: dark;
+}

@@ -1,0 +1,15 @@
+<?php
+defined('ABSPATH') || exit;
+
+$view = s246_view();
+$post = get_post();
+?>
+<div class="s246-envelope s246-leaf s246-leaf-<?php echo esc_attr($view['view']); ?>">
+    <?php echo s246_page_head($view['title'], $view['lead']); ?>
+    <div class="s246-leaf-body">
+        <?php echo $view['html']; ?>
+    </div>
+    <?php if (!get_query_var('s246_tail') && trim($post->post_content) !== '') : ?>
+        <div class="s246-prose"><?php the_content(); ?></div>
+    <?php endif; ?>
+</div>

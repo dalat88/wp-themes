@@ -1,0 +1,464 @@
+.kzho-passport {
+    --kzho-auth-ground: #fff;
+    --kzho-auth-soft: #f2f5f7;
+    --kzho-auth-text: #14181d;
+    --kzho-auth-muted: #5b6670;
+    --kzho-auth-line: #d7dde3;
+    --kzho-auth-link: var(--kzho-auth-c);
+    --kzho-auth-warn: #b71c1c;
+    --kzho-auth-warm: #fdecec;
+    --kzho-auth-big: 22px;
+    --kzho-auth-tall: 46px;
+    --kzho-auth-drop: 26px;
+    --kzho-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--kzho-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.kzho-passport *,
+.kzho-passport *::before,
+.kzho-passport *::after {
+    box-sizing: border-box;
+}
+
+.kzho-passport p {
+    text-align: inherit;
+}
+
+.kzho-passport [hidden] {
+    display: none !important;
+}
+
+.kzho-passport-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: kzho-passport-fade 0.18s ease-out;
+}
+
+.kzho-passport-mode-page .kzho-passport-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--kzho-auth-h), color-mix(in srgb, var(--kzho-auth-c) 55%, var(--kzho-auth-h)));
+}
+
+.kzho-passport-box {
+    position: relative;
+    width: 100%;
+    background: var(--kzho-auth-ground);
+    animation: kzho-passport-pop 0.2s ease-out;
+}
+
+.kzho-passport-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.kzho-passport-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.kzho-passport-brand img,
+.kzho-passport-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.kzho-passport .kzho-passport-title {
+    margin: 0 0 4px;
+    color: var(--kzho-auth-text);
+    font-size: var(--kzho-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.kzho-passport .kzho-passport-lead {
+    margin: 0 0 18px;
+    color: var(--kzho-auth-muted);
+    font-size: 14px;
+}
+
+.kzho-passport-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.kzho-passport-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.kzho-passport-field label {
+    margin: 0;
+    color: var(--kzho-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kzho-passport .kzho-passport-field input {
+    width: 100%;
+    height: var(--kzho-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--kzho-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.kzho-passport .kzho-passport-field input[type='password'],
+.kzho-passport .kzho-passport-eye + input {
+    padding-right: 58px;
+}
+
+.kzho-passport button.kzho-passport-eye {
+    position: absolute;
+    top: var(--kzho-auth-drop);
+    right: var(--kzho-auth-near);
+    height: var(--kzho-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--kzho-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kzho-passport-hint {
+    color: var(--kzho-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.kzho-passport-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.kzho-passport-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--kzho-auth-c);
+}
+
+.kzho-passport .kzho-passport-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.kzho-passport a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.kzho-passport-panel a,
+.kzho-passport button.kzho-passport-text {
+    color: var(--kzho-auth-link);
+}
+
+.kzho-passport-panel a:hover,
+.kzho-passport button.kzho-passport-text:hover {
+    text-decoration: underline;
+}
+
+.kzho-passport a:focus-visible,
+.kzho-passport button:focus-visible,
+.kzho-passport-agree input:focus-visible {
+    outline: 2px solid var(--kzho-auth-link);
+    outline-offset: 2px;
+}
+
+.kzho-passport button.kzho-passport-btn,
+.kzho-passport a.kzho-passport-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kzho-passport button.kzho-passport-btn {
+    border: 0;
+    background: var(--kzho-auth-c);
+    color: #fff;
+}
+
+.kzho-passport button.kzho-passport-btn:hover {
+    background: color-mix(in srgb, var(--kzho-auth-c) 86%, #000);
+}
+
+.kzho-passport button.kzho-passport-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.kzho-passport a.kzho-passport-ghost {
+    border: 1px solid var(--kzho-auth-line);
+    color: var(--kzho-auth-text);
+}
+
+.kzho-passport a.kzho-passport-ghost:hover {
+    border-color: var(--kzho-auth-link);
+    text-decoration: none;
+}
+
+.kzho-passport button.kzho-passport-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kzho-passport button.kzho-passport-text:disabled {
+    color: var(--kzho-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.kzho-passport .kzho-passport-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--kzho-auth-muted);
+    font-size: 12.5px;
+}
+
+.kzho-passport-or::before,
+.kzho-passport-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--kzho-auth-line);
+    content: '';
+}
+
+.kzho-passport .kzho-passport-foot {
+    margin: 16px 0 0;
+    color: var(--kzho-auth-muted);
+    font-size: 14px;
+}
+
+.kzho-passport .kzho-passport-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--kzho-auth-warn);
+    background: var(--kzho-auth-warm);
+    color: var(--kzho-auth-warn);
+    font-size: 13.5px;
+}
+
+.kzho-passport .kzho-passport-sent,
+.kzho-passport .kzho-passport-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.kzho-passport-sent b {
+    overflow-wrap: anywhere;
+}
+
+.kzho-passport .kzho-passport-note {
+    min-height: 21px;
+    color: var(--kzho-auth-muted);
+}
+
+.kzho-passport .kzho-passport-note.kzho-passport-bad {
+    color: var(--kzho-auth-warn);
+}
+
+.kzho-passport input.kzho-passport-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--kzho-auth-line);
+    background: var(--kzho-auth-soft);
+    color: var(--kzho-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.kzho-passport input.kzho-passport-code:focus {
+    border-color: var(--kzho-auth-link);
+    outline: none;
+}
+
+html.kzho-passport-open {
+    overflow: hidden;
+}
+
+body.kzho-passport-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes kzho-passport-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes kzho-passport-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kzho-passport-shade,
+    .kzho-passport-box {
+        animation: none;
+    }
+}
+
+.kzho-passport {
+    padding: 16px;
+}
+
+.kzho-passport-box {
+    margin: auto;
+    max-width: 460px;
+    padding: 24px 30px 28px;
+    border-top: 5px solid var(--kzho-auth-c);
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.kzho-passport a.kzho-passport-x {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    color: var(--kzho-auth-muted);
+}
+
+.kzho-passport-x:hover {
+    background: var(--kzho-auth-soft);
+}
+
+.kzho-passport-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--kzho-auth-h);
+}
+
+.kzho-passport .kzho-passport-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    counter-reset: kzho-passport-step;
+    list-style: none;
+}
+
+.kzho-passport-steps li {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 3px solid var(--kzho-auth-line);
+    color: var(--kzho-auth-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    counter-increment: kzho-passport-step;
+}
+
+.kzho-passport-steps li::before {
+    content: counter(kzho-passport-step) '. ';
+}
+
+.kzho-passport-steps li:first-child,
+.kzho-passport[data-view='otp'] .kzho-passport-steps li:nth-child(2) {
+    border-color: var(--kzho-auth-c);
+    color: var(--kzho-auth-text);
+}
+
+.kzho-passport[data-view='login'] .kzho-passport-steps {
+    display: none;
+}
+
+.kzho-passport[data-view='login'] .kzho-passport-main {
+    margin-top: 22px;
+}
+
+.kzho-passport button.kzho-passport-btn,
+.kzho-passport a.kzho-passport-ghost,
+.kzho-passport input.kzho-passport-code,
+.kzho-passport .kzho-passport-alert {
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    .kzho-passport-box {
+        padding: 20px 20px 24px;
+    }
+}
+
+.kzho-passport .kzho-passport-field input {
+    border: 1px solid var(--kzho-auth-line);
+    border-radius: 8px;
+    background: var(--kzho-auth-ground);
+}
+
+.kzho-passport .kzho-passport-field input:focus {
+    border-color: var(--kzho-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--kzho-auth-c) 20%, transparent);
+}

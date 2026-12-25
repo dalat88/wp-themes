@@ -1,0 +1,451 @@
+.smn-idcheck {
+    --smn-auth-ground: #fff;
+    --smn-auth-soft: #f2f5f7;
+    --smn-auth-text: #14181d;
+    --smn-auth-muted: #5b6670;
+    --smn-auth-line: #d7dde3;
+    --smn-auth-link: var(--smn-auth-c);
+    --smn-auth-warn: #b71c1c;
+    --smn-auth-warm: #fdecec;
+    --smn-auth-big: 22px;
+    --smn-auth-tall: 46px;
+    --smn-auth-drop: 26px;
+    --smn-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--smn-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.smn-idcheck *,
+.smn-idcheck *::before,
+.smn-idcheck *::after {
+    box-sizing: border-box;
+}
+
+.smn-idcheck p {
+    text-align: inherit;
+}
+
+.smn-idcheck [hidden] {
+    display: none !important;
+}
+
+.smn-idcheck-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: smn-idcheck-fade 0.18s ease-out;
+}
+
+.smn-idcheck-mode-page .smn-idcheck-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--smn-auth-h), color-mix(in srgb, var(--smn-auth-c) 55%, var(--smn-auth-h)));
+}
+
+.smn-idcheck-box {
+    position: relative;
+    width: 100%;
+    background: var(--smn-auth-ground);
+    animation: smn-idcheck-pop 0.2s ease-out;
+}
+
+.smn-idcheck-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.smn-idcheck-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.smn-idcheck-brand img,
+.smn-idcheck-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.smn-idcheck .smn-idcheck-title {
+    margin: 0 0 4px;
+    color: var(--smn-auth-text);
+    font-size: var(--smn-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.smn-idcheck .smn-idcheck-lead {
+    margin: 0 0 18px;
+    color: var(--smn-auth-muted);
+    font-size: 14px;
+}
+
+.smn-idcheck-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.smn-idcheck-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.smn-idcheck-field label {
+    margin: 0;
+    color: var(--smn-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.smn-idcheck .smn-idcheck-field input {
+    width: 100%;
+    height: var(--smn-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--smn-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.smn-idcheck .smn-idcheck-field input[type='password'],
+.smn-idcheck .smn-idcheck-eye + input {
+    padding-right: 58px;
+}
+
+.smn-idcheck button.smn-idcheck-eye {
+    position: absolute;
+    top: var(--smn-auth-drop);
+    right: var(--smn-auth-near);
+    height: var(--smn-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--smn-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.smn-idcheck-hint {
+    color: var(--smn-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.smn-idcheck-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.smn-idcheck-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--smn-auth-c);
+}
+
+.smn-idcheck .smn-idcheck-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.smn-idcheck a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.smn-idcheck-panel a,
+.smn-idcheck button.smn-idcheck-text {
+    color: var(--smn-auth-link);
+}
+
+.smn-idcheck-panel a:hover,
+.smn-idcheck button.smn-idcheck-text:hover {
+    text-decoration: underline;
+}
+
+.smn-idcheck a:focus-visible,
+.smn-idcheck button:focus-visible,
+.smn-idcheck-agree input:focus-visible {
+    outline: 2px solid var(--smn-auth-link);
+    outline-offset: 2px;
+}
+
+.smn-idcheck button.smn-idcheck-btn,
+.smn-idcheck a.smn-idcheck-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.smn-idcheck button.smn-idcheck-btn {
+    border: 0;
+    background: var(--smn-auth-c);
+    color: #fff;
+}
+
+.smn-idcheck button.smn-idcheck-btn:hover {
+    background: color-mix(in srgb, var(--smn-auth-c) 86%, #000);
+}
+
+.smn-idcheck button.smn-idcheck-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.smn-idcheck a.smn-idcheck-ghost {
+    border: 1px solid var(--smn-auth-line);
+    color: var(--smn-auth-text);
+}
+
+.smn-idcheck a.smn-idcheck-ghost:hover {
+    border-color: var(--smn-auth-link);
+    text-decoration: none;
+}
+
+.smn-idcheck button.smn-idcheck-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.smn-idcheck button.smn-idcheck-text:disabled {
+    color: var(--smn-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.smn-idcheck .smn-idcheck-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--smn-auth-muted);
+    font-size: 12.5px;
+}
+
+.smn-idcheck-or::before,
+.smn-idcheck-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--smn-auth-line);
+    content: '';
+}
+
+.smn-idcheck .smn-idcheck-foot {
+    margin: 16px 0 0;
+    color: var(--smn-auth-muted);
+    font-size: 14px;
+}
+
+.smn-idcheck .smn-idcheck-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--smn-auth-warn);
+    background: var(--smn-auth-warm);
+    color: var(--smn-auth-warn);
+    font-size: 13.5px;
+}
+
+.smn-idcheck .smn-idcheck-sent,
+.smn-idcheck .smn-idcheck-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.smn-idcheck-sent b {
+    overflow-wrap: anywhere;
+}
+
+.smn-idcheck .smn-idcheck-note {
+    min-height: 21px;
+    color: var(--smn-auth-muted);
+}
+
+.smn-idcheck .smn-idcheck-note.smn-idcheck-bad {
+    color: var(--smn-auth-warn);
+}
+
+.smn-idcheck input.smn-idcheck-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--smn-auth-line);
+    background: var(--smn-auth-soft);
+    color: var(--smn-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.smn-idcheck input.smn-idcheck-code:focus {
+    border-color: var(--smn-auth-link);
+    outline: none;
+}
+
+html.smn-idcheck-open {
+    overflow: hidden;
+}
+
+body.smn-idcheck-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes smn-idcheck-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes smn-idcheck-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .smn-idcheck-shade,
+    .smn-idcheck-box {
+        animation: none;
+    }
+}
+
+.smn-idcheck {
+    --smn-auth-big: 26px;
+}
+
+.smn-idcheck-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    min-height: 100%;
+    margin: 0 0 0 auto;
+    box-shadow: -18px 0 60px rgba(0, 0, 0, 0.35);
+    animation-name: smn-idcheck-slide;
+}
+
+.smn-idcheck-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 16px 28px;
+    border-bottom: 3px solid var(--smn-auth-a);
+    background: var(--smn-auth-h);
+}
+
+.smn-idcheck a.smn-idcheck-x {
+    color: #fff;
+}
+
+.smn-idcheck-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.smn-idcheck-main {
+    flex: 1;
+    padding: 30px 28px;
+}
+
+.smn-idcheck-slogan {
+    padding: 14px 28px;
+    border-top: 1px solid var(--smn-auth-line);
+    color: var(--smn-auth-muted);
+    font-size: 13px;
+}
+
+.smn-idcheck button.smn-idcheck-btn,
+.smn-idcheck a.smn-idcheck-ghost,
+.smn-idcheck input.smn-idcheck-code {
+    border-radius: 6px;
+}
+
+@keyframes smn-idcheck-slide {
+    from {
+        transform: translateX(60px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .smn-idcheck-strip {
+        padding-left: 20px;
+    }
+
+    .smn-idcheck-main {
+        padding: 24px 20px;
+    }
+
+    .smn-idcheck-slogan {
+        padding: 14px 20px;
+    }
+}
+
+.smn-idcheck .smn-idcheck-field input {
+    border: 0;
+    border-radius: 10px;
+    background: var(--smn-auth-soft);
+}
+
+.smn-idcheck .smn-idcheck-field input:focus {
+    outline: 2px solid var(--smn-auth-link);
+}

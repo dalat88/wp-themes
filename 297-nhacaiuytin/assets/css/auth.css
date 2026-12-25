@@ -1,0 +1,470 @@
+.ncu-access {
+    --ncu-auth-ground: #fff;
+    --ncu-auth-soft: #f2f5f7;
+    --ncu-auth-text: #14181d;
+    --ncu-auth-muted: #5b6670;
+    --ncu-auth-line: #d7dde3;
+    --ncu-auth-link: var(--ncu-auth-c);
+    --ncu-auth-warn: #b71c1c;
+    --ncu-auth-warm: #fdecec;
+    --ncu-auth-big: 22px;
+    --ncu-auth-tall: 46px;
+    --ncu-auth-drop: 26px;
+    --ncu-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--ncu-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.ncu-access *,
+.ncu-access *::before,
+.ncu-access *::after {
+    box-sizing: border-box;
+}
+
+.ncu-access p {
+    text-align: inherit;
+}
+
+.ncu-access [hidden] {
+    display: none !important;
+}
+
+.ncu-access-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: ncu-access-fade 0.18s ease-out;
+}
+
+.ncu-access-mode-page .ncu-access-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--ncu-auth-h), color-mix(in srgb, var(--ncu-auth-c) 55%, var(--ncu-auth-h)));
+}
+
+.ncu-access-box {
+    position: relative;
+    width: 100%;
+    background: var(--ncu-auth-ground);
+    animation: ncu-access-pop 0.2s ease-out;
+}
+
+.ncu-access-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.ncu-access-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.ncu-access-brand img,
+.ncu-access-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.ncu-access .ncu-access-title {
+    margin: 0 0 4px;
+    color: var(--ncu-auth-text);
+    font-size: var(--ncu-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.ncu-access .ncu-access-lead {
+    margin: 0 0 18px;
+    color: var(--ncu-auth-muted);
+    font-size: 14px;
+}
+
+.ncu-access-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.ncu-access-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.ncu-access-field label {
+    margin: 0;
+    color: var(--ncu-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ncu-access .ncu-access-field input {
+    width: 100%;
+    height: var(--ncu-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--ncu-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.ncu-access .ncu-access-field input[type='password'],
+.ncu-access .ncu-access-eye + input {
+    padding-right: 58px;
+}
+
+.ncu-access button.ncu-access-eye {
+    position: absolute;
+    top: var(--ncu-auth-drop);
+    right: var(--ncu-auth-near);
+    height: var(--ncu-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--ncu-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ncu-access-hint {
+    color: var(--ncu-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.ncu-access-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.ncu-access-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--ncu-auth-c);
+}
+
+.ncu-access .ncu-access-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.ncu-access a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ncu-access-panel a,
+.ncu-access button.ncu-access-text {
+    color: var(--ncu-auth-link);
+}
+
+.ncu-access-panel a:hover,
+.ncu-access button.ncu-access-text:hover {
+    text-decoration: underline;
+}
+
+.ncu-access a:focus-visible,
+.ncu-access button:focus-visible,
+.ncu-access-agree input:focus-visible {
+    outline: 2px solid var(--ncu-auth-link);
+    outline-offset: 2px;
+}
+
+.ncu-access button.ncu-access-btn,
+.ncu-access a.ncu-access-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ncu-access button.ncu-access-btn {
+    border: 0;
+    background: var(--ncu-auth-c);
+    color: #fff;
+}
+
+.ncu-access button.ncu-access-btn:hover {
+    background: color-mix(in srgb, var(--ncu-auth-c) 86%, #000);
+}
+
+.ncu-access button.ncu-access-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.ncu-access a.ncu-access-ghost {
+    border: 1px solid var(--ncu-auth-line);
+    color: var(--ncu-auth-text);
+}
+
+.ncu-access a.ncu-access-ghost:hover {
+    border-color: var(--ncu-auth-link);
+    text-decoration: none;
+}
+
+.ncu-access button.ncu-access-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ncu-access button.ncu-access-text:disabled {
+    color: var(--ncu-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.ncu-access .ncu-access-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--ncu-auth-muted);
+    font-size: 12.5px;
+}
+
+.ncu-access-or::before,
+.ncu-access-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--ncu-auth-line);
+    content: '';
+}
+
+.ncu-access .ncu-access-foot {
+    margin: 16px 0 0;
+    color: var(--ncu-auth-muted);
+    font-size: 14px;
+}
+
+.ncu-access .ncu-access-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--ncu-auth-warn);
+    background: var(--ncu-auth-warm);
+    color: var(--ncu-auth-warn);
+    font-size: 13.5px;
+}
+
+.ncu-access .ncu-access-sent,
+.ncu-access .ncu-access-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.ncu-access-sent b {
+    overflow-wrap: anywhere;
+}
+
+.ncu-access .ncu-access-note {
+    min-height: 21px;
+    color: var(--ncu-auth-muted);
+}
+
+.ncu-access .ncu-access-note.ncu-access-bad {
+    color: var(--ncu-auth-warn);
+}
+
+.ncu-access input.ncu-access-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--ncu-auth-line);
+    background: var(--ncu-auth-soft);
+    color: var(--ncu-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.ncu-access input.ncu-access-code:focus {
+    border-color: var(--ncu-auth-link);
+    outline: none;
+}
+
+html.ncu-access-open {
+    overflow: hidden;
+}
+
+body.ncu-access-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes ncu-access-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes ncu-access-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ncu-access-shade,
+    .ncu-access-box {
+        animation: none;
+    }
+}
+
+.ncu-access {
+    padding: 16px;
+}
+
+.ncu-access-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    max-width: 720px;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.ncu-access-main {
+    padding: 30px 30px 28px;
+}
+
+.ncu-access-stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 34px 24px;
+    border-left: 3px dashed var(--ncu-auth-ground);
+    border-radius: 0 10px 10px 0;
+    background: var(--ncu-auth-h);
+    color: #fff;
+}
+
+.ncu-access .ncu-access-perks {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 13.5px;
+    list-style: none;
+}
+
+.ncu-access-perks li {
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.ncu-access a.ncu-access-x {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    color: #fff;
+}
+
+.ncu-access-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.ncu-access button.ncu-access-btn,
+.ncu-access a.ncu-access-ghost,
+.ncu-access input.ncu-access-code,
+.ncu-access .ncu-access-alert {
+    border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+    .ncu-access-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .ncu-access-stub {
+        order: -1;
+        padding: 16px 22px;
+        border-bottom: 3px dashed var(--ncu-auth-ground);
+        border-left: 0;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .ncu-access .ncu-access-perks {
+        display: none;
+    }
+
+    .ncu-access-main {
+        padding: 22px 22px 24px;
+    }
+}
+
+.ncu-access .ncu-access-field input {
+    border: 1px solid var(--ncu-auth-line);
+    border-left: 4px solid var(--ncu-auth-c);
+    border-radius: 3px;
+    background: var(--ncu-auth-ground);
+}
+
+.ncu-access .ncu-access-field input:focus {
+    border-color: var(--ncu-auth-link);
+    outline: none;
+    background: var(--ncu-auth-soft);
+}

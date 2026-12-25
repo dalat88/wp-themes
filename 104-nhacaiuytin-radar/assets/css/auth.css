@@ -1,0 +1,470 @@
+.utra-checkpoint {
+    --utra-auth-ground: #fff;
+    --utra-auth-soft: #f2f5f7;
+    --utra-auth-text: #14181d;
+    --utra-auth-muted: #5b6670;
+    --utra-auth-line: #d7dde3;
+    --utra-auth-link: var(--utra-auth-c);
+    --utra-auth-warn: #b71c1c;
+    --utra-auth-warm: #fdecec;
+    --utra-auth-big: 22px;
+    --utra-auth-tall: 46px;
+    --utra-auth-drop: 26px;
+    --utra-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--utra-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.utra-checkpoint *,
+.utra-checkpoint *::before,
+.utra-checkpoint *::after {
+    box-sizing: border-box;
+}
+
+.utra-checkpoint p {
+    text-align: inherit;
+}
+
+.utra-checkpoint [hidden] {
+    display: none !important;
+}
+
+.utra-checkpoint-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: utra-checkpoint-fade 0.18s ease-out;
+}
+
+.utra-checkpoint-mode-page .utra-checkpoint-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--utra-auth-h), color-mix(in srgb, var(--utra-auth-c) 55%, var(--utra-auth-h)));
+}
+
+.utra-checkpoint-box {
+    position: relative;
+    width: 100%;
+    background: var(--utra-auth-ground);
+    animation: utra-checkpoint-pop 0.2s ease-out;
+}
+
+.utra-checkpoint-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.utra-checkpoint-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.utra-checkpoint-brand img,
+.utra-checkpoint-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.utra-checkpoint .utra-checkpoint-title {
+    margin: 0 0 4px;
+    color: var(--utra-auth-text);
+    font-size: var(--utra-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.utra-checkpoint .utra-checkpoint-lead {
+    margin: 0 0 18px;
+    color: var(--utra-auth-muted);
+    font-size: 14px;
+}
+
+.utra-checkpoint-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.utra-checkpoint-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.utra-checkpoint-field label {
+    margin: 0;
+    color: var(--utra-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.utra-checkpoint .utra-checkpoint-field input {
+    width: 100%;
+    height: var(--utra-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--utra-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.utra-checkpoint .utra-checkpoint-field input[type='password'],
+.utra-checkpoint .utra-checkpoint-eye + input {
+    padding-right: 58px;
+}
+
+.utra-checkpoint button.utra-checkpoint-eye {
+    position: absolute;
+    top: var(--utra-auth-drop);
+    right: var(--utra-auth-near);
+    height: var(--utra-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--utra-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.utra-checkpoint-hint {
+    color: var(--utra-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.utra-checkpoint-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.utra-checkpoint-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--utra-auth-c);
+}
+
+.utra-checkpoint .utra-checkpoint-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.utra-checkpoint a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.utra-checkpoint-panel a,
+.utra-checkpoint button.utra-checkpoint-text {
+    color: var(--utra-auth-link);
+}
+
+.utra-checkpoint-panel a:hover,
+.utra-checkpoint button.utra-checkpoint-text:hover {
+    text-decoration: underline;
+}
+
+.utra-checkpoint a:focus-visible,
+.utra-checkpoint button:focus-visible,
+.utra-checkpoint-agree input:focus-visible {
+    outline: 2px solid var(--utra-auth-link);
+    outline-offset: 2px;
+}
+
+.utra-checkpoint button.utra-checkpoint-btn,
+.utra-checkpoint a.utra-checkpoint-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.utra-checkpoint button.utra-checkpoint-btn {
+    border: 0;
+    background: var(--utra-auth-c);
+    color: #fff;
+}
+
+.utra-checkpoint button.utra-checkpoint-btn:hover {
+    background: color-mix(in srgb, var(--utra-auth-c) 86%, #000);
+}
+
+.utra-checkpoint button.utra-checkpoint-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.utra-checkpoint a.utra-checkpoint-ghost {
+    border: 1px solid var(--utra-auth-line);
+    color: var(--utra-auth-text);
+}
+
+.utra-checkpoint a.utra-checkpoint-ghost:hover {
+    border-color: var(--utra-auth-link);
+    text-decoration: none;
+}
+
+.utra-checkpoint button.utra-checkpoint-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.utra-checkpoint button.utra-checkpoint-text:disabled {
+    color: var(--utra-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.utra-checkpoint .utra-checkpoint-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--utra-auth-muted);
+    font-size: 12.5px;
+}
+
+.utra-checkpoint-or::before,
+.utra-checkpoint-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--utra-auth-line);
+    content: '';
+}
+
+.utra-checkpoint .utra-checkpoint-foot {
+    margin: 16px 0 0;
+    color: var(--utra-auth-muted);
+    font-size: 14px;
+}
+
+.utra-checkpoint .utra-checkpoint-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--utra-auth-warn);
+    background: var(--utra-auth-warm);
+    color: var(--utra-auth-warn);
+    font-size: 13.5px;
+}
+
+.utra-checkpoint .utra-checkpoint-sent,
+.utra-checkpoint .utra-checkpoint-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.utra-checkpoint-sent b {
+    overflow-wrap: anywhere;
+}
+
+.utra-checkpoint .utra-checkpoint-note {
+    min-height: 21px;
+    color: var(--utra-auth-muted);
+}
+
+.utra-checkpoint .utra-checkpoint-note.utra-checkpoint-bad {
+    color: var(--utra-auth-warn);
+}
+
+.utra-checkpoint input.utra-checkpoint-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--utra-auth-line);
+    background: var(--utra-auth-soft);
+    color: var(--utra-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.utra-checkpoint input.utra-checkpoint-code:focus {
+    border-color: var(--utra-auth-link);
+    outline: none;
+}
+
+html.utra-checkpoint-open {
+    overflow: hidden;
+}
+
+body.utra-checkpoint-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes utra-checkpoint-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes utra-checkpoint-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .utra-checkpoint-shade,
+    .utra-checkpoint-box {
+        animation: none;
+    }
+}
+
+.utra-checkpoint {
+    padding: 16px;
+}
+
+.utra-checkpoint-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    max-width: 720px;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.utra-checkpoint-main {
+    padding: 30px 30px 28px;
+}
+
+.utra-checkpoint-stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 34px 24px;
+    border-left: 3px dashed var(--utra-auth-ground);
+    border-radius: 0 10px 10px 0;
+    background: var(--utra-auth-h);
+    color: #fff;
+}
+
+.utra-checkpoint .utra-checkpoint-perks {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 13.5px;
+    list-style: none;
+}
+
+.utra-checkpoint-perks li {
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.utra-checkpoint a.utra-checkpoint-x {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    color: #fff;
+}
+
+.utra-checkpoint-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.utra-checkpoint button.utra-checkpoint-btn,
+.utra-checkpoint a.utra-checkpoint-ghost,
+.utra-checkpoint input.utra-checkpoint-code,
+.utra-checkpoint .utra-checkpoint-alert {
+    border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+    .utra-checkpoint-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .utra-checkpoint-stub {
+        order: -1;
+        padding: 16px 22px;
+        border-bottom: 3px dashed var(--utra-auth-ground);
+        border-left: 0;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .utra-checkpoint .utra-checkpoint-perks {
+        display: none;
+    }
+
+    .utra-checkpoint-main {
+        padding: 22px 22px 24px;
+    }
+}
+
+.utra-checkpoint .utra-checkpoint-field input {
+    border: 1px solid var(--utra-auth-line);
+    border-left: 4px solid var(--utra-auth-c);
+    border-radius: 3px;
+    background: var(--utra-auth-ground);
+}
+
+.utra-checkpoint .utra-checkpoint-field input:focus {
+    border-color: var(--utra-auth-link);
+    outline: none;
+    background: var(--utra-auth-soft);
+}

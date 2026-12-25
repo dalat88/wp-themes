@@ -1,0 +1,464 @@
+.kzsa-lockbox {
+    --kzsa-auth-ground: #fff;
+    --kzsa-auth-soft: #f2f5f7;
+    --kzsa-auth-text: #14181d;
+    --kzsa-auth-muted: #5b6670;
+    --kzsa-auth-line: #d7dde3;
+    --kzsa-auth-link: var(--kzsa-auth-c);
+    --kzsa-auth-warn: #b71c1c;
+    --kzsa-auth-warm: #fdecec;
+    --kzsa-auth-big: 22px;
+    --kzsa-auth-tall: 46px;
+    --kzsa-auth-drop: 26px;
+    --kzsa-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--kzsa-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.kzsa-lockbox *,
+.kzsa-lockbox *::before,
+.kzsa-lockbox *::after {
+    box-sizing: border-box;
+}
+
+.kzsa-lockbox p {
+    text-align: inherit;
+}
+
+.kzsa-lockbox [hidden] {
+    display: none !important;
+}
+
+.kzsa-lockbox-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: kzsa-lockbox-fade 0.18s ease-out;
+}
+
+.kzsa-lockbox-mode-page .kzsa-lockbox-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--kzsa-auth-h), color-mix(in srgb, var(--kzsa-auth-c) 55%, var(--kzsa-auth-h)));
+}
+
+.kzsa-lockbox-box {
+    position: relative;
+    width: 100%;
+    background: var(--kzsa-auth-ground);
+    animation: kzsa-lockbox-pop 0.2s ease-out;
+}
+
+.kzsa-lockbox-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.kzsa-lockbox-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.kzsa-lockbox-brand img,
+.kzsa-lockbox-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.kzsa-lockbox .kzsa-lockbox-title {
+    margin: 0 0 4px;
+    color: var(--kzsa-auth-text);
+    font-size: var(--kzsa-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.kzsa-lockbox .kzsa-lockbox-lead {
+    margin: 0 0 18px;
+    color: var(--kzsa-auth-muted);
+    font-size: 14px;
+}
+
+.kzsa-lockbox-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.kzsa-lockbox-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.kzsa-lockbox-field label {
+    margin: 0;
+    color: var(--kzsa-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kzsa-lockbox .kzsa-lockbox-field input {
+    width: 100%;
+    height: var(--kzsa-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--kzsa-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.kzsa-lockbox .kzsa-lockbox-field input[type='password'],
+.kzsa-lockbox .kzsa-lockbox-eye + input {
+    padding-right: 58px;
+}
+
+.kzsa-lockbox button.kzsa-lockbox-eye {
+    position: absolute;
+    top: var(--kzsa-auth-drop);
+    right: var(--kzsa-auth-near);
+    height: var(--kzsa-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--kzsa-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kzsa-lockbox-hint {
+    color: var(--kzsa-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.kzsa-lockbox-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.kzsa-lockbox-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--kzsa-auth-c);
+}
+
+.kzsa-lockbox .kzsa-lockbox-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.kzsa-lockbox a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.kzsa-lockbox-panel a,
+.kzsa-lockbox button.kzsa-lockbox-text {
+    color: var(--kzsa-auth-link);
+}
+
+.kzsa-lockbox-panel a:hover,
+.kzsa-lockbox button.kzsa-lockbox-text:hover {
+    text-decoration: underline;
+}
+
+.kzsa-lockbox a:focus-visible,
+.kzsa-lockbox button:focus-visible,
+.kzsa-lockbox-agree input:focus-visible {
+    outline: 2px solid var(--kzsa-auth-link);
+    outline-offset: 2px;
+}
+
+.kzsa-lockbox button.kzsa-lockbox-btn,
+.kzsa-lockbox a.kzsa-lockbox-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kzsa-lockbox button.kzsa-lockbox-btn {
+    border: 0;
+    background: var(--kzsa-auth-c);
+    color: #fff;
+}
+
+.kzsa-lockbox button.kzsa-lockbox-btn:hover {
+    background: color-mix(in srgb, var(--kzsa-auth-c) 86%, #000);
+}
+
+.kzsa-lockbox button.kzsa-lockbox-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.kzsa-lockbox a.kzsa-lockbox-ghost {
+    border: 1px solid var(--kzsa-auth-line);
+    color: var(--kzsa-auth-text);
+}
+
+.kzsa-lockbox a.kzsa-lockbox-ghost:hover {
+    border-color: var(--kzsa-auth-link);
+    text-decoration: none;
+}
+
+.kzsa-lockbox button.kzsa-lockbox-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kzsa-lockbox button.kzsa-lockbox-text:disabled {
+    color: var(--kzsa-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.kzsa-lockbox .kzsa-lockbox-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--kzsa-auth-muted);
+    font-size: 12.5px;
+}
+
+.kzsa-lockbox-or::before,
+.kzsa-lockbox-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--kzsa-auth-line);
+    content: '';
+}
+
+.kzsa-lockbox .kzsa-lockbox-foot {
+    margin: 16px 0 0;
+    color: var(--kzsa-auth-muted);
+    font-size: 14px;
+}
+
+.kzsa-lockbox .kzsa-lockbox-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--kzsa-auth-warn);
+    background: var(--kzsa-auth-warm);
+    color: var(--kzsa-auth-warn);
+    font-size: 13.5px;
+}
+
+.kzsa-lockbox .kzsa-lockbox-sent,
+.kzsa-lockbox .kzsa-lockbox-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.kzsa-lockbox-sent b {
+    overflow-wrap: anywhere;
+}
+
+.kzsa-lockbox .kzsa-lockbox-note {
+    min-height: 21px;
+    color: var(--kzsa-auth-muted);
+}
+
+.kzsa-lockbox .kzsa-lockbox-note.kzsa-lockbox-bad {
+    color: var(--kzsa-auth-warn);
+}
+
+.kzsa-lockbox input.kzsa-lockbox-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--kzsa-auth-line);
+    background: var(--kzsa-auth-soft);
+    color: var(--kzsa-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.kzsa-lockbox input.kzsa-lockbox-code:focus {
+    border-color: var(--kzsa-auth-link);
+    outline: none;
+}
+
+html.kzsa-lockbox-open {
+    overflow: hidden;
+}
+
+body.kzsa-lockbox-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes kzsa-lockbox-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes kzsa-lockbox-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kzsa-lockbox-shade,
+    .kzsa-lockbox-box {
+        animation: none;
+    }
+}
+
+.kzsa-lockbox {
+    padding: 16px;
+}
+
+.kzsa-lockbox-box {
+    margin: auto;
+    max-width: 460px;
+    padding: 24px 30px 28px;
+    border-top: 5px solid var(--kzsa-auth-c);
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.kzsa-lockbox a.kzsa-lockbox-x {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    color: var(--kzsa-auth-muted);
+}
+
+.kzsa-lockbox-x:hover {
+    background: var(--kzsa-auth-soft);
+}
+
+.kzsa-lockbox-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--kzsa-auth-h);
+}
+
+.kzsa-lockbox .kzsa-lockbox-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    counter-reset: kzsa-lockbox-step;
+    list-style: none;
+}
+
+.kzsa-lockbox-steps li {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 3px solid var(--kzsa-auth-line);
+    color: var(--kzsa-auth-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    counter-increment: kzsa-lockbox-step;
+}
+
+.kzsa-lockbox-steps li::before {
+    content: counter(kzsa-lockbox-step) '. ';
+}
+
+.kzsa-lockbox-steps li:first-child,
+.kzsa-lockbox[data-view='otp'] .kzsa-lockbox-steps li:nth-child(2) {
+    border-color: var(--kzsa-auth-c);
+    color: var(--kzsa-auth-text);
+}
+
+.kzsa-lockbox[data-view='login'] .kzsa-lockbox-steps {
+    display: none;
+}
+
+.kzsa-lockbox[data-view='login'] .kzsa-lockbox-main {
+    margin-top: 22px;
+}
+
+.kzsa-lockbox button.kzsa-lockbox-btn,
+.kzsa-lockbox a.kzsa-lockbox-ghost,
+.kzsa-lockbox input.kzsa-lockbox-code,
+.kzsa-lockbox .kzsa-lockbox-alert {
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    .kzsa-lockbox-box {
+        padding: 20px 20px 24px;
+    }
+}
+
+.kzsa-lockbox .kzsa-lockbox-field input {
+    border: 1px solid var(--kzsa-auth-line);
+    border-radius: 8px;
+    background: var(--kzsa-auth-ground);
+}
+
+.kzsa-lockbox .kzsa-lockbox-field input:focus {
+    border-color: var(--kzsa-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--kzsa-auth-c) 20%, transparent);
+}

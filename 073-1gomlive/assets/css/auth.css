@@ -1,0 +1,484 @@
+.gml-access {
+    --gml-auth-ground: #fff;
+    --gml-auth-soft: #f2f5f7;
+    --gml-auth-text: #14181d;
+    --gml-auth-muted: #5b6670;
+    --gml-auth-line: #d7dde3;
+    --gml-auth-link: var(--gml-auth-c);
+    --gml-auth-warn: #b71c1c;
+    --gml-auth-warm: #fdecec;
+    --gml-auth-big: 22px;
+    --gml-auth-tall: 46px;
+    --gml-auth-drop: 26px;
+    --gml-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--gml-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.gml-access *,
+.gml-access *::before,
+.gml-access *::after {
+    box-sizing: border-box;
+}
+
+.gml-access p {
+    text-align: inherit;
+}
+
+.gml-access [hidden] {
+    display: none !important;
+}
+
+.gml-access-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: gml-access-fade 0.18s ease-out;
+}
+
+.gml-access-mode-page .gml-access-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--gml-auth-h), color-mix(in srgb, var(--gml-auth-c) 55%, var(--gml-auth-h)));
+}
+
+.gml-access-box {
+    position: relative;
+    width: 100%;
+    background: var(--gml-auth-ground);
+    animation: gml-access-pop 0.2s ease-out;
+}
+
+.gml-access-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.gml-access-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.gml-access-brand img,
+.gml-access-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.gml-access .gml-access-title {
+    margin: 0 0 4px;
+    color: var(--gml-auth-text);
+    font-size: var(--gml-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.gml-access .gml-access-lead {
+    margin: 0 0 18px;
+    color: var(--gml-auth-muted);
+    font-size: 14px;
+}
+
+.gml-access-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.gml-access-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.gml-access-field label {
+    margin: 0;
+    color: var(--gml-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gml-access .gml-access-field input {
+    width: 100%;
+    height: var(--gml-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--gml-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.gml-access .gml-access-field input[type='password'],
+.gml-access .gml-access-eye + input {
+    padding-right: 58px;
+}
+
+.gml-access button.gml-access-eye {
+    position: absolute;
+    top: var(--gml-auth-drop);
+    right: var(--gml-auth-near);
+    height: var(--gml-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--gml-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gml-access-hint {
+    color: var(--gml-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.gml-access-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.gml-access-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--gml-auth-c);
+}
+
+.gml-access .gml-access-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.gml-access a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gml-access-panel a,
+.gml-access button.gml-access-text {
+    color: var(--gml-auth-link);
+}
+
+.gml-access-panel a:hover,
+.gml-access button.gml-access-text:hover {
+    text-decoration: underline;
+}
+
+.gml-access a:focus-visible,
+.gml-access button:focus-visible,
+.gml-access-agree input:focus-visible {
+    outline: 2px solid var(--gml-auth-link);
+    outline-offset: 2px;
+}
+
+.gml-access button.gml-access-btn,
+.gml-access a.gml-access-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gml-access button.gml-access-btn {
+    border: 0;
+    background: var(--gml-auth-c);
+    color: #fff;
+}
+
+.gml-access button.gml-access-btn:hover {
+    background: color-mix(in srgb, var(--gml-auth-c) 86%, #000);
+}
+
+.gml-access button.gml-access-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.gml-access a.gml-access-ghost {
+    border: 1px solid var(--gml-auth-line);
+    color: var(--gml-auth-text);
+}
+
+.gml-access a.gml-access-ghost:hover {
+    border-color: var(--gml-auth-link);
+    text-decoration: none;
+}
+
+.gml-access button.gml-access-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gml-access button.gml-access-text:disabled {
+    color: var(--gml-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.gml-access .gml-access-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--gml-auth-muted);
+    font-size: 12.5px;
+}
+
+.gml-access-or::before,
+.gml-access-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--gml-auth-line);
+    content: '';
+}
+
+.gml-access .gml-access-foot {
+    margin: 16px 0 0;
+    color: var(--gml-auth-muted);
+    font-size: 14px;
+}
+
+.gml-access .gml-access-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--gml-auth-warn);
+    background: var(--gml-auth-warm);
+    color: var(--gml-auth-warn);
+    font-size: 13.5px;
+}
+
+.gml-access .gml-access-sent,
+.gml-access .gml-access-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.gml-access-sent b {
+    overflow-wrap: anywhere;
+}
+
+.gml-access .gml-access-note {
+    min-height: 21px;
+    color: var(--gml-auth-muted);
+}
+
+.gml-access .gml-access-note.gml-access-bad {
+    color: var(--gml-auth-warn);
+}
+
+.gml-access input.gml-access-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--gml-auth-line);
+    background: var(--gml-auth-soft);
+    color: var(--gml-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.gml-access input.gml-access-code:focus {
+    border-color: var(--gml-auth-link);
+    outline: none;
+}
+
+html.gml-access-open {
+    overflow: hidden;
+}
+
+body.gml-access-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes gml-access-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes gml-access-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gml-access-shade,
+    .gml-access-box {
+        animation: none;
+    }
+}
+
+.gml-access {
+    --gml-auth-big: 19px;
+    padding: 16px;
+}
+
+.gml-access-box {
+    margin: auto;
+    max-width: 420px;
+    border-radius: 4px;
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.32);
+}
+
+.gml-access-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 14px 14px 24px;
+    border-radius: 4px 4px 0 0;
+    background: var(--gml-auth-h);
+}
+
+.gml-access a.gml-access-x {
+    color: #fff;
+}
+
+.gml-access-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.gml-access-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--gml-auth-soft);
+}
+
+.gml-access .gml-access-tabs a {
+    padding: 13px 8px;
+    border-bottom: 3px solid transparent;
+    color: var(--gml-auth-muted);
+    font-size: 14.5px;
+    text-align: center;
+}
+
+.gml-access[data-view='login'] .gml-access-tabs a:first-child,
+.gml-access[data-view='register'] .gml-access-tabs a:last-child {
+    border-color: var(--gml-auth-c);
+    background: var(--gml-auth-ground);
+    color: var(--gml-auth-text);
+}
+
+.gml-access-main {
+    padding: 22px 24px 24px;
+}
+
+.gml-access button.gml-access-btn,
+.gml-access a.gml-access-ghost,
+.gml-access input.gml-access-code {
+    border-radius: 4px;
+}
+
+@media (max-width: 480px) {
+    .gml-access {
+        padding: 0;
+    }
+
+    .gml-access-box {
+        margin: 0 0 auto;
+    }
+
+    .gml-access-box,
+    .gml-access-strip {
+        border-radius: 0;
+    }
+}
+
+.gml-access {
+    --gml-auth-drop: 20px;
+    --gml-auth-near: 0;
+}
+
+.gml-access .gml-access-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--gml-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.gml-access .gml-access-field {
+    gap: 0;
+}
+
+.gml-access .gml-access-hint {
+    margin-top: 6px;
+}
+
+.gml-access .gml-access-field input:focus {
+    border-color: var(--gml-auth-link);
+    outline: none;
+}
+
+.gml-access {
+    --gml-auth-ground: color-mix(in srgb, var(--gml-auth-h) 70%, #0b0d11);
+    --gml-auth-soft: color-mix(in srgb, var(--gml-auth-ground) 88%, #fff);
+    --gml-auth-text: #f3f5f7;
+    --gml-auth-muted: #aeb7c0;
+    --gml-auth-line: color-mix(in srgb, var(--gml-auth-ground) 72%, #fff);
+    --gml-auth-link: color-mix(in srgb, var(--gml-auth-c) 50%, #fff);
+    --gml-auth-warn: #ffb4b4;
+    --gml-auth-warm: #4a1518;
+    color-scheme: dark;
+}

@@ -1,0 +1,490 @@
+.gohu-checkpoint {
+    --gohu-auth-ground: #fff;
+    --gohu-auth-soft: #f2f5f7;
+    --gohu-auth-text: #14181d;
+    --gohu-auth-muted: #5b6670;
+    --gohu-auth-line: #d7dde3;
+    --gohu-auth-link: var(--gohu-auth-c);
+    --gohu-auth-warn: #b71c1c;
+    --gohu-auth-warm: #fdecec;
+    --gohu-auth-big: 22px;
+    --gohu-auth-tall: 46px;
+    --gohu-auth-drop: 26px;
+    --gohu-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--gohu-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.gohu-checkpoint *,
+.gohu-checkpoint *::before,
+.gohu-checkpoint *::after {
+    box-sizing: border-box;
+}
+
+.gohu-checkpoint p {
+    text-align: inherit;
+}
+
+.gohu-checkpoint [hidden] {
+    display: none !important;
+}
+
+.gohu-checkpoint-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: gohu-checkpoint-fade 0.18s ease-out;
+}
+
+.gohu-checkpoint-mode-page .gohu-checkpoint-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--gohu-auth-h), color-mix(in srgb, var(--gohu-auth-c) 55%, var(--gohu-auth-h)));
+}
+
+.gohu-checkpoint-box {
+    position: relative;
+    width: 100%;
+    background: var(--gohu-auth-ground);
+    animation: gohu-checkpoint-pop 0.2s ease-out;
+}
+
+.gohu-checkpoint-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.gohu-checkpoint-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.gohu-checkpoint-brand img,
+.gohu-checkpoint-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.gohu-checkpoint .gohu-checkpoint-title {
+    margin: 0 0 4px;
+    color: var(--gohu-auth-text);
+    font-size: var(--gohu-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.gohu-checkpoint .gohu-checkpoint-lead {
+    margin: 0 0 18px;
+    color: var(--gohu-auth-muted);
+    font-size: 14px;
+}
+
+.gohu-checkpoint-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.gohu-checkpoint-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.gohu-checkpoint-field label {
+    margin: 0;
+    color: var(--gohu-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gohu-checkpoint .gohu-checkpoint-field input {
+    width: 100%;
+    height: var(--gohu-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--gohu-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.gohu-checkpoint .gohu-checkpoint-field input[type='password'],
+.gohu-checkpoint .gohu-checkpoint-eye + input {
+    padding-right: 58px;
+}
+
+.gohu-checkpoint button.gohu-checkpoint-eye {
+    position: absolute;
+    top: var(--gohu-auth-drop);
+    right: var(--gohu-auth-near);
+    height: var(--gohu-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--gohu-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gohu-checkpoint-hint {
+    color: var(--gohu-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.gohu-checkpoint-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.gohu-checkpoint-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--gohu-auth-c);
+}
+
+.gohu-checkpoint .gohu-checkpoint-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.gohu-checkpoint a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gohu-checkpoint-panel a,
+.gohu-checkpoint button.gohu-checkpoint-text {
+    color: var(--gohu-auth-link);
+}
+
+.gohu-checkpoint-panel a:hover,
+.gohu-checkpoint button.gohu-checkpoint-text:hover {
+    text-decoration: underline;
+}
+
+.gohu-checkpoint a:focus-visible,
+.gohu-checkpoint button:focus-visible,
+.gohu-checkpoint-agree input:focus-visible {
+    outline: 2px solid var(--gohu-auth-link);
+    outline-offset: 2px;
+}
+
+.gohu-checkpoint button.gohu-checkpoint-btn,
+.gohu-checkpoint a.gohu-checkpoint-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gohu-checkpoint button.gohu-checkpoint-btn {
+    border: 0;
+    background: var(--gohu-auth-c);
+    color: #fff;
+}
+
+.gohu-checkpoint button.gohu-checkpoint-btn:hover {
+    background: color-mix(in srgb, var(--gohu-auth-c) 86%, #000);
+}
+
+.gohu-checkpoint button.gohu-checkpoint-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.gohu-checkpoint a.gohu-checkpoint-ghost {
+    border: 1px solid var(--gohu-auth-line);
+    color: var(--gohu-auth-text);
+}
+
+.gohu-checkpoint a.gohu-checkpoint-ghost:hover {
+    border-color: var(--gohu-auth-link);
+    text-decoration: none;
+}
+
+.gohu-checkpoint button.gohu-checkpoint-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gohu-checkpoint button.gohu-checkpoint-text:disabled {
+    color: var(--gohu-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.gohu-checkpoint .gohu-checkpoint-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--gohu-auth-muted);
+    font-size: 12.5px;
+}
+
+.gohu-checkpoint-or::before,
+.gohu-checkpoint-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--gohu-auth-line);
+    content: '';
+}
+
+.gohu-checkpoint .gohu-checkpoint-foot {
+    margin: 16px 0 0;
+    color: var(--gohu-auth-muted);
+    font-size: 14px;
+}
+
+.gohu-checkpoint .gohu-checkpoint-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--gohu-auth-warn);
+    background: var(--gohu-auth-warm);
+    color: var(--gohu-auth-warn);
+    font-size: 13.5px;
+}
+
+.gohu-checkpoint .gohu-checkpoint-sent,
+.gohu-checkpoint .gohu-checkpoint-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.gohu-checkpoint-sent b {
+    overflow-wrap: anywhere;
+}
+
+.gohu-checkpoint .gohu-checkpoint-note {
+    min-height: 21px;
+    color: var(--gohu-auth-muted);
+}
+
+.gohu-checkpoint .gohu-checkpoint-note.gohu-checkpoint-bad {
+    color: var(--gohu-auth-warn);
+}
+
+.gohu-checkpoint input.gohu-checkpoint-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--gohu-auth-line);
+    background: var(--gohu-auth-soft);
+    color: var(--gohu-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.gohu-checkpoint input.gohu-checkpoint-code:focus {
+    border-color: var(--gohu-auth-link);
+    outline: none;
+}
+
+html.gohu-checkpoint-open {
+    overflow: hidden;
+}
+
+body.gohu-checkpoint-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes gohu-checkpoint-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes gohu-checkpoint-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gohu-checkpoint-shade,
+    .gohu-checkpoint-box {
+        animation: none;
+    }
+}
+
+.gohu-checkpoint {
+    padding: 16px;
+}
+
+.gohu-checkpoint-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    max-width: 800px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.gohu-checkpoint-side {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(170deg, var(--gohu-auth-h) 30%, color-mix(in srgb, var(--gohu-auth-c) 70%, var(--gohu-auth-h)));
+    color: #fff;
+}
+
+.gohu-checkpoint .gohu-checkpoint-slogan {
+    margin: auto 0 16px;
+    padding-top: 32px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.gohu-checkpoint .gohu-checkpoint-perks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+}
+
+.gohu-checkpoint-perks li {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+
+.gohu-checkpoint-perks li::before {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--gohu-auth-a);
+    content: '';
+}
+
+.gohu-checkpoint-main {
+    padding: 32px 32px 28px;
+}
+
+.gohu-checkpoint a.gohu-checkpoint-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--gohu-auth-muted);
+}
+
+.gohu-checkpoint-x:hover {
+    background: var(--gohu-auth-soft);
+}
+
+.gohu-checkpoint button.gohu-checkpoint-btn,
+.gohu-checkpoint a.gohu-checkpoint-ghost,
+.gohu-checkpoint .gohu-checkpoint-alert,
+.gohu-checkpoint input.gohu-checkpoint-code {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .gohu-checkpoint-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .gohu-checkpoint-side {
+        padding: 18px 22px;
+    }
+
+    .gohu-checkpoint .gohu-checkpoint-slogan,
+    .gohu-checkpoint .gohu-checkpoint-perks {
+        display: none;
+    }
+
+    .gohu-checkpoint-main {
+        padding: 22px 22px 24px;
+    }
+
+    .gohu-checkpoint a.gohu-checkpoint-x {
+        color: #fff;
+    }
+
+    .gohu-checkpoint-x:hover {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.gohu-checkpoint .gohu-checkpoint-field input {
+    border: 1px solid var(--gohu-auth-line);
+    border-radius: 8px;
+    background: var(--gohu-auth-ground);
+}
+
+.gohu-checkpoint .gohu-checkpoint-field input:focus {
+    border-color: var(--gohu-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--gohu-auth-c) 20%, transparent);
+}

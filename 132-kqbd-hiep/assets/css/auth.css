@@ -1,0 +1,464 @@
+.kzhi-checkpoint {
+    --kzhi-auth-ground: #fff;
+    --kzhi-auth-soft: #f2f5f7;
+    --kzhi-auth-text: #14181d;
+    --kzhi-auth-muted: #5b6670;
+    --kzhi-auth-line: #d7dde3;
+    --kzhi-auth-link: var(--kzhi-auth-c);
+    --kzhi-auth-warn: #b71c1c;
+    --kzhi-auth-warm: #fdecec;
+    --kzhi-auth-big: 22px;
+    --kzhi-auth-tall: 46px;
+    --kzhi-auth-drop: 26px;
+    --kzhi-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--kzhi-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.kzhi-checkpoint *,
+.kzhi-checkpoint *::before,
+.kzhi-checkpoint *::after {
+    box-sizing: border-box;
+}
+
+.kzhi-checkpoint p {
+    text-align: inherit;
+}
+
+.kzhi-checkpoint [hidden] {
+    display: none !important;
+}
+
+.kzhi-checkpoint-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: kzhi-checkpoint-fade 0.18s ease-out;
+}
+
+.kzhi-checkpoint-mode-page .kzhi-checkpoint-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--kzhi-auth-h), color-mix(in srgb, var(--kzhi-auth-c) 55%, var(--kzhi-auth-h)));
+}
+
+.kzhi-checkpoint-box {
+    position: relative;
+    width: 100%;
+    background: var(--kzhi-auth-ground);
+    animation: kzhi-checkpoint-pop 0.2s ease-out;
+}
+
+.kzhi-checkpoint-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.kzhi-checkpoint-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.kzhi-checkpoint-brand img,
+.kzhi-checkpoint-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-title {
+    margin: 0 0 4px;
+    color: var(--kzhi-auth-text);
+    font-size: var(--kzhi-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-lead {
+    margin: 0 0 18px;
+    color: var(--kzhi-auth-muted);
+    font-size: 14px;
+}
+
+.kzhi-checkpoint-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.kzhi-checkpoint-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.kzhi-checkpoint-field label {
+    margin: 0;
+    color: var(--kzhi-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-field input {
+    width: 100%;
+    height: var(--kzhi-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--kzhi-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-field input[type='password'],
+.kzhi-checkpoint .kzhi-checkpoint-eye + input {
+    padding-right: 58px;
+}
+
+.kzhi-checkpoint button.kzhi-checkpoint-eye {
+    position: absolute;
+    top: var(--kzhi-auth-drop);
+    right: var(--kzhi-auth-near);
+    height: var(--kzhi-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--kzhi-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kzhi-checkpoint-hint {
+    color: var(--kzhi-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.kzhi-checkpoint-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.kzhi-checkpoint-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--kzhi-auth-c);
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.kzhi-checkpoint a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.kzhi-checkpoint-panel a,
+.kzhi-checkpoint button.kzhi-checkpoint-text {
+    color: var(--kzhi-auth-link);
+}
+
+.kzhi-checkpoint-panel a:hover,
+.kzhi-checkpoint button.kzhi-checkpoint-text:hover {
+    text-decoration: underline;
+}
+
+.kzhi-checkpoint a:focus-visible,
+.kzhi-checkpoint button:focus-visible,
+.kzhi-checkpoint-agree input:focus-visible {
+    outline: 2px solid var(--kzhi-auth-link);
+    outline-offset: 2px;
+}
+
+.kzhi-checkpoint button.kzhi-checkpoint-btn,
+.kzhi-checkpoint a.kzhi-checkpoint-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kzhi-checkpoint button.kzhi-checkpoint-btn {
+    border: 0;
+    background: var(--kzhi-auth-c);
+    color: #fff;
+}
+
+.kzhi-checkpoint button.kzhi-checkpoint-btn:hover {
+    background: color-mix(in srgb, var(--kzhi-auth-c) 86%, #000);
+}
+
+.kzhi-checkpoint button.kzhi-checkpoint-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.kzhi-checkpoint a.kzhi-checkpoint-ghost {
+    border: 1px solid var(--kzhi-auth-line);
+    color: var(--kzhi-auth-text);
+}
+
+.kzhi-checkpoint a.kzhi-checkpoint-ghost:hover {
+    border-color: var(--kzhi-auth-link);
+    text-decoration: none;
+}
+
+.kzhi-checkpoint button.kzhi-checkpoint-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kzhi-checkpoint button.kzhi-checkpoint-text:disabled {
+    color: var(--kzhi-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--kzhi-auth-muted);
+    font-size: 12.5px;
+}
+
+.kzhi-checkpoint-or::before,
+.kzhi-checkpoint-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--kzhi-auth-line);
+    content: '';
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-foot {
+    margin: 16px 0 0;
+    color: var(--kzhi-auth-muted);
+    font-size: 14px;
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--kzhi-auth-warn);
+    background: var(--kzhi-auth-warm);
+    color: var(--kzhi-auth-warn);
+    font-size: 13.5px;
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-sent,
+.kzhi-checkpoint .kzhi-checkpoint-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.kzhi-checkpoint-sent b {
+    overflow-wrap: anywhere;
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-note {
+    min-height: 21px;
+    color: var(--kzhi-auth-muted);
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-note.kzhi-checkpoint-bad {
+    color: var(--kzhi-auth-warn);
+}
+
+.kzhi-checkpoint input.kzhi-checkpoint-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--kzhi-auth-line);
+    background: var(--kzhi-auth-soft);
+    color: var(--kzhi-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.kzhi-checkpoint input.kzhi-checkpoint-code:focus {
+    border-color: var(--kzhi-auth-link);
+    outline: none;
+}
+
+html.kzhi-checkpoint-open {
+    overflow: hidden;
+}
+
+body.kzhi-checkpoint-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes kzhi-checkpoint-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes kzhi-checkpoint-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kzhi-checkpoint-shade,
+    .kzhi-checkpoint-box {
+        animation: none;
+    }
+}
+
+.kzhi-checkpoint {
+    padding: 16px;
+}
+
+.kzhi-checkpoint-box {
+    margin: auto;
+    max-width: 460px;
+    padding: 24px 30px 28px;
+    border-top: 5px solid var(--kzhi-auth-c);
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.kzhi-checkpoint a.kzhi-checkpoint-x {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    color: var(--kzhi-auth-muted);
+}
+
+.kzhi-checkpoint-x:hover {
+    background: var(--kzhi-auth-soft);
+}
+
+.kzhi-checkpoint-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--kzhi-auth-h);
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    counter-reset: kzhi-checkpoint-step;
+    list-style: none;
+}
+
+.kzhi-checkpoint-steps li {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 3px solid var(--kzhi-auth-line);
+    color: var(--kzhi-auth-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    counter-increment: kzhi-checkpoint-step;
+}
+
+.kzhi-checkpoint-steps li::before {
+    content: counter(kzhi-checkpoint-step) '. ';
+}
+
+.kzhi-checkpoint-steps li:first-child,
+.kzhi-checkpoint[data-view='otp'] .kzhi-checkpoint-steps li:nth-child(2) {
+    border-color: var(--kzhi-auth-c);
+    color: var(--kzhi-auth-text);
+}
+
+.kzhi-checkpoint[data-view='login'] .kzhi-checkpoint-steps {
+    display: none;
+}
+
+.kzhi-checkpoint[data-view='login'] .kzhi-checkpoint-main {
+    margin-top: 22px;
+}
+
+.kzhi-checkpoint button.kzhi-checkpoint-btn,
+.kzhi-checkpoint a.kzhi-checkpoint-ghost,
+.kzhi-checkpoint input.kzhi-checkpoint-code,
+.kzhi-checkpoint .kzhi-checkpoint-alert {
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    .kzhi-checkpoint-box {
+        padding: 20px 20px 24px;
+    }
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-field input {
+    border: 1px solid var(--kzhi-auth-line);
+    border-radius: 8px;
+    background: var(--kzhi-auth-ground);
+}
+
+.kzhi-checkpoint .kzhi-checkpoint-field input:focus {
+    border-color: var(--kzhi-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--kzhi-auth-c) 20%, transparent);
+}

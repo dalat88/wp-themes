@@ -1,0 +1,453 @@
+.bdp-passport {
+    --bdp-auth-ground: #fff;
+    --bdp-auth-soft: #f2f5f7;
+    --bdp-auth-text: #14181d;
+    --bdp-auth-muted: #5b6670;
+    --bdp-auth-line: #d7dde3;
+    --bdp-auth-link: var(--bdp-auth-c);
+    --bdp-auth-warn: #b71c1c;
+    --bdp-auth-warm: #fdecec;
+    --bdp-auth-big: 22px;
+    --bdp-auth-tall: 46px;
+    --bdp-auth-drop: 26px;
+    --bdp-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--bdp-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.bdp-passport *,
+.bdp-passport *::before,
+.bdp-passport *::after {
+    box-sizing: border-box;
+}
+
+.bdp-passport p {
+    text-align: inherit;
+}
+
+.bdp-passport [hidden] {
+    display: none !important;
+}
+
+.bdp-passport-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: bdp-passport-fade 0.18s ease-out;
+}
+
+.bdp-passport-mode-page .bdp-passport-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--bdp-auth-h), color-mix(in srgb, var(--bdp-auth-c) 55%, var(--bdp-auth-h)));
+}
+
+.bdp-passport-box {
+    position: relative;
+    width: 100%;
+    background: var(--bdp-auth-ground);
+    animation: bdp-passport-pop 0.2s ease-out;
+}
+
+.bdp-passport-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.bdp-passport-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.bdp-passport-brand img,
+.bdp-passport-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.bdp-passport .bdp-passport-title {
+    margin: 0 0 4px;
+    color: var(--bdp-auth-text);
+    font-size: var(--bdp-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.bdp-passport .bdp-passport-lead {
+    margin: 0 0 18px;
+    color: var(--bdp-auth-muted);
+    font-size: 14px;
+}
+
+.bdp-passport-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.bdp-passport-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.bdp-passport-field label {
+    margin: 0;
+    color: var(--bdp-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bdp-passport .bdp-passport-field input {
+    width: 100%;
+    height: var(--bdp-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--bdp-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.bdp-passport .bdp-passport-field input[type='password'],
+.bdp-passport .bdp-passport-eye + input {
+    padding-right: 58px;
+}
+
+.bdp-passport button.bdp-passport-eye {
+    position: absolute;
+    top: var(--bdp-auth-drop);
+    right: var(--bdp-auth-near);
+    height: var(--bdp-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--bdp-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bdp-passport-hint {
+    color: var(--bdp-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.bdp-passport-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.bdp-passport-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--bdp-auth-c);
+}
+
+.bdp-passport .bdp-passport-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.bdp-passport a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bdp-passport-panel a,
+.bdp-passport button.bdp-passport-text {
+    color: var(--bdp-auth-link);
+}
+
+.bdp-passport-panel a:hover,
+.bdp-passport button.bdp-passport-text:hover {
+    text-decoration: underline;
+}
+
+.bdp-passport a:focus-visible,
+.bdp-passport button:focus-visible,
+.bdp-passport-agree input:focus-visible {
+    outline: 2px solid var(--bdp-auth-link);
+    outline-offset: 2px;
+}
+
+.bdp-passport button.bdp-passport-btn,
+.bdp-passport a.bdp-passport-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bdp-passport button.bdp-passport-btn {
+    border: 0;
+    background: var(--bdp-auth-c);
+    color: #fff;
+}
+
+.bdp-passport button.bdp-passport-btn:hover {
+    background: color-mix(in srgb, var(--bdp-auth-c) 86%, #000);
+}
+
+.bdp-passport button.bdp-passport-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.bdp-passport a.bdp-passport-ghost {
+    border: 1px solid var(--bdp-auth-line);
+    color: var(--bdp-auth-text);
+}
+
+.bdp-passport a.bdp-passport-ghost:hover {
+    border-color: var(--bdp-auth-link);
+    text-decoration: none;
+}
+
+.bdp-passport button.bdp-passport-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bdp-passport button.bdp-passport-text:disabled {
+    color: var(--bdp-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.bdp-passport .bdp-passport-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--bdp-auth-muted);
+    font-size: 12.5px;
+}
+
+.bdp-passport-or::before,
+.bdp-passport-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--bdp-auth-line);
+    content: '';
+}
+
+.bdp-passport .bdp-passport-foot {
+    margin: 16px 0 0;
+    color: var(--bdp-auth-muted);
+    font-size: 14px;
+}
+
+.bdp-passport .bdp-passport-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--bdp-auth-warn);
+    background: var(--bdp-auth-warm);
+    color: var(--bdp-auth-warn);
+    font-size: 13.5px;
+}
+
+.bdp-passport .bdp-passport-sent,
+.bdp-passport .bdp-passport-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.bdp-passport-sent b {
+    overflow-wrap: anywhere;
+}
+
+.bdp-passport .bdp-passport-note {
+    min-height: 21px;
+    color: var(--bdp-auth-muted);
+}
+
+.bdp-passport .bdp-passport-note.bdp-passport-bad {
+    color: var(--bdp-auth-warn);
+}
+
+.bdp-passport input.bdp-passport-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--bdp-auth-line);
+    background: var(--bdp-auth-soft);
+    color: var(--bdp-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.bdp-passport input.bdp-passport-code:focus {
+    border-color: var(--bdp-auth-link);
+    outline: none;
+}
+
+html.bdp-passport-open {
+    overflow: hidden;
+}
+
+body.bdp-passport-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes bdp-passport-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes bdp-passport-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bdp-passport-shade,
+    .bdp-passport-box {
+        animation: none;
+    }
+}
+
+.bdp-passport {
+    --bdp-auth-big: 28px;
+    flex-direction: column;
+    background: var(--bdp-auth-ground);
+}
+
+.bdp-passport .bdp-passport-shade {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 220px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        var(--bdp-auth-h);
+}
+
+.bdp-passport-strip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    color: #fff;
+}
+
+.bdp-passport .bdp-passport-slogan {
+    flex: 1;
+    margin: 0;
+    font-size: 14.5px;
+}
+
+.bdp-passport a.bdp-passport-x {
+    color: #fff;
+}
+
+.bdp-passport-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.bdp-passport-box {
+    max-width: 480px;
+    margin: 34px auto 48px;
+    padding: 34px 38px 36px;
+    border: 1px solid var(--bdp-auth-line);
+}
+
+.bdp-passport .bdp-passport-lead {
+    margin-bottom: 24px;
+}
+
+@media (max-width: 560px) {
+    .bdp-passport .bdp-passport-slogan {
+        display: none;
+    }
+
+    .bdp-passport-strip {
+        justify-content: space-between;
+    }
+
+    .bdp-passport-box {
+        margin: 0;
+        padding: 26px 20px 32px;
+        border: 0;
+    }
+
+    .bdp-passport .bdp-passport-shade {
+        height: 78px;
+    }
+}
+
+.bdp-passport .bdp-passport-field input {
+    border: 0;
+    border-radius: 10px;
+    background: var(--bdp-auth-soft);
+}
+
+.bdp-passport .bdp-passport-field input:focus {
+    outline: 2px solid var(--bdp-auth-link);
+}

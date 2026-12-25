@@ -1,0 +1,479 @@
+.skra-signdesk {
+    --skra-auth-ground: #fff;
+    --skra-auth-soft: #f2f5f7;
+    --skra-auth-text: #14181d;
+    --skra-auth-muted: #5b6670;
+    --skra-auth-line: #d7dde3;
+    --skra-auth-link: var(--skra-auth-c);
+    --skra-auth-warn: #b71c1c;
+    --skra-auth-warm: #fdecec;
+    --skra-auth-big: 22px;
+    --skra-auth-tall: 46px;
+    --skra-auth-drop: 26px;
+    --skra-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--skra-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.skra-signdesk *,
+.skra-signdesk *::before,
+.skra-signdesk *::after {
+    box-sizing: border-box;
+}
+
+.skra-signdesk p {
+    text-align: inherit;
+}
+
+.skra-signdesk [hidden] {
+    display: none !important;
+}
+
+.skra-signdesk-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: skra-signdesk-fade 0.18s ease-out;
+}
+
+.skra-signdesk-mode-page .skra-signdesk-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--skra-auth-h), color-mix(in srgb, var(--skra-auth-c) 55%, var(--skra-auth-h)));
+}
+
+.skra-signdesk-box {
+    position: relative;
+    width: 100%;
+    background: var(--skra-auth-ground);
+    animation: skra-signdesk-pop 0.2s ease-out;
+}
+
+.skra-signdesk-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.skra-signdesk-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.skra-signdesk-brand img,
+.skra-signdesk-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.skra-signdesk .skra-signdesk-title {
+    margin: 0 0 4px;
+    color: var(--skra-auth-text);
+    font-size: var(--skra-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.skra-signdesk .skra-signdesk-lead {
+    margin: 0 0 18px;
+    color: var(--skra-auth-muted);
+    font-size: 14px;
+}
+
+.skra-signdesk-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.skra-signdesk-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.skra-signdesk-field label {
+    margin: 0;
+    color: var(--skra-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.skra-signdesk .skra-signdesk-field input {
+    width: 100%;
+    height: var(--skra-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--skra-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.skra-signdesk .skra-signdesk-field input[type='password'],
+.skra-signdesk .skra-signdesk-eye + input {
+    padding-right: 58px;
+}
+
+.skra-signdesk button.skra-signdesk-eye {
+    position: absolute;
+    top: var(--skra-auth-drop);
+    right: var(--skra-auth-near);
+    height: var(--skra-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--skra-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.skra-signdesk-hint {
+    color: var(--skra-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.skra-signdesk-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.skra-signdesk-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--skra-auth-c);
+}
+
+.skra-signdesk .skra-signdesk-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.skra-signdesk a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skra-signdesk-panel a,
+.skra-signdesk button.skra-signdesk-text {
+    color: var(--skra-auth-link);
+}
+
+.skra-signdesk-panel a:hover,
+.skra-signdesk button.skra-signdesk-text:hover {
+    text-decoration: underline;
+}
+
+.skra-signdesk a:focus-visible,
+.skra-signdesk button:focus-visible,
+.skra-signdesk-agree input:focus-visible {
+    outline: 2px solid var(--skra-auth-link);
+    outline-offset: 2px;
+}
+
+.skra-signdesk button.skra-signdesk-btn,
+.skra-signdesk a.skra-signdesk-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.skra-signdesk button.skra-signdesk-btn {
+    border: 0;
+    background: var(--skra-auth-c);
+    color: #fff;
+}
+
+.skra-signdesk button.skra-signdesk-btn:hover {
+    background: color-mix(in srgb, var(--skra-auth-c) 86%, #000);
+}
+
+.skra-signdesk button.skra-signdesk-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.skra-signdesk a.skra-signdesk-ghost {
+    border: 1px solid var(--skra-auth-line);
+    color: var(--skra-auth-text);
+}
+
+.skra-signdesk a.skra-signdesk-ghost:hover {
+    border-color: var(--skra-auth-link);
+    text-decoration: none;
+}
+
+.skra-signdesk button.skra-signdesk-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.skra-signdesk button.skra-signdesk-text:disabled {
+    color: var(--skra-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.skra-signdesk .skra-signdesk-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--skra-auth-muted);
+    font-size: 12.5px;
+}
+
+.skra-signdesk-or::before,
+.skra-signdesk-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--skra-auth-line);
+    content: '';
+}
+
+.skra-signdesk .skra-signdesk-foot {
+    margin: 16px 0 0;
+    color: var(--skra-auth-muted);
+    font-size: 14px;
+}
+
+.skra-signdesk .skra-signdesk-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--skra-auth-warn);
+    background: var(--skra-auth-warm);
+    color: var(--skra-auth-warn);
+    font-size: 13.5px;
+}
+
+.skra-signdesk .skra-signdesk-sent,
+.skra-signdesk .skra-signdesk-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.skra-signdesk-sent b {
+    overflow-wrap: anywhere;
+}
+
+.skra-signdesk .skra-signdesk-note {
+    min-height: 21px;
+    color: var(--skra-auth-muted);
+}
+
+.skra-signdesk .skra-signdesk-note.skra-signdesk-bad {
+    color: var(--skra-auth-warn);
+}
+
+.skra-signdesk input.skra-signdesk-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--skra-auth-line);
+    background: var(--skra-auth-soft);
+    color: var(--skra-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.skra-signdesk input.skra-signdesk-code:focus {
+    border-color: var(--skra-auth-link);
+    outline: none;
+}
+
+html.skra-signdesk-open {
+    overflow: hidden;
+}
+
+body.skra-signdesk-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes skra-signdesk-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes skra-signdesk-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skra-signdesk-shade,
+    .skra-signdesk-box {
+        animation: none;
+    }
+}
+
+.skra-signdesk {
+    padding: 16px;
+}
+
+.skra-signdesk-box {
+    margin: auto;
+    max-width: 460px;
+    padding: 24px 30px 28px;
+    border-top: 5px solid var(--skra-auth-c);
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.skra-signdesk a.skra-signdesk-x {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    color: var(--skra-auth-muted);
+}
+
+.skra-signdesk-x:hover {
+    background: var(--skra-auth-soft);
+}
+
+.skra-signdesk-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--skra-auth-h);
+}
+
+.skra-signdesk .skra-signdesk-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    counter-reset: skra-signdesk-step;
+    list-style: none;
+}
+
+.skra-signdesk-steps li {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 3px solid var(--skra-auth-line);
+    color: var(--skra-auth-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    counter-increment: skra-signdesk-step;
+}
+
+.skra-signdesk-steps li::before {
+    content: counter(skra-signdesk-step) '. ';
+}
+
+.skra-signdesk-steps li:first-child,
+.skra-signdesk[data-view='otp'] .skra-signdesk-steps li:nth-child(2) {
+    border-color: var(--skra-auth-c);
+    color: var(--skra-auth-text);
+}
+
+.skra-signdesk[data-view='login'] .skra-signdesk-steps {
+    display: none;
+}
+
+.skra-signdesk[data-view='login'] .skra-signdesk-main {
+    margin-top: 22px;
+}
+
+.skra-signdesk button.skra-signdesk-btn,
+.skra-signdesk a.skra-signdesk-ghost,
+.skra-signdesk input.skra-signdesk-code,
+.skra-signdesk .skra-signdesk-alert {
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    .skra-signdesk-box {
+        padding: 20px 20px 24px;
+    }
+}
+
+.skra-signdesk {
+    --skra-auth-drop: 20px;
+    --skra-auth-near: 0;
+}
+
+.skra-signdesk .skra-signdesk-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--skra-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.skra-signdesk .skra-signdesk-field {
+    gap: 0;
+}
+
+.skra-signdesk .skra-signdesk-hint {
+    margin-top: 6px;
+}
+
+.skra-signdesk .skra-signdesk-field input:focus {
+    border-color: var(--skra-auth-link);
+    outline: none;
+}

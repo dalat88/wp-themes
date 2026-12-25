@@ -1,0 +1,479 @@
+.tnu-access {
+    --tnu-auth-ground: #fff;
+    --tnu-auth-soft: #f2f5f7;
+    --tnu-auth-text: #14181d;
+    --tnu-auth-muted: #5b6670;
+    --tnu-auth-line: #d7dde3;
+    --tnu-auth-link: var(--tnu-auth-c);
+    --tnu-auth-warn: #b71c1c;
+    --tnu-auth-warm: #fdecec;
+    --tnu-auth-big: 22px;
+    --tnu-auth-tall: 46px;
+    --tnu-auth-drop: 26px;
+    --tnu-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--tnu-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.tnu-access *,
+.tnu-access *::before,
+.tnu-access *::after {
+    box-sizing: border-box;
+}
+
+.tnu-access p {
+    text-align: inherit;
+}
+
+.tnu-access [hidden] {
+    display: none !important;
+}
+
+.tnu-access-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: tnu-access-fade 0.18s ease-out;
+}
+
+.tnu-access-mode-page .tnu-access-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--tnu-auth-h), color-mix(in srgb, var(--tnu-auth-c) 55%, var(--tnu-auth-h)));
+}
+
+.tnu-access-box {
+    position: relative;
+    width: 100%;
+    background: var(--tnu-auth-ground);
+    animation: tnu-access-pop 0.2s ease-out;
+}
+
+.tnu-access-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.tnu-access-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.tnu-access-brand img,
+.tnu-access-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.tnu-access .tnu-access-title {
+    margin: 0 0 4px;
+    color: var(--tnu-auth-text);
+    font-size: var(--tnu-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.tnu-access .tnu-access-lead {
+    margin: 0 0 18px;
+    color: var(--tnu-auth-muted);
+    font-size: 14px;
+}
+
+.tnu-access-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.tnu-access-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.tnu-access-field label {
+    margin: 0;
+    color: var(--tnu-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tnu-access .tnu-access-field input {
+    width: 100%;
+    height: var(--tnu-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--tnu-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.tnu-access .tnu-access-field input[type='password'],
+.tnu-access .tnu-access-eye + input {
+    padding-right: 58px;
+}
+
+.tnu-access button.tnu-access-eye {
+    position: absolute;
+    top: var(--tnu-auth-drop);
+    right: var(--tnu-auth-near);
+    height: var(--tnu-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--tnu-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tnu-access-hint {
+    color: var(--tnu-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.tnu-access-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.tnu-access-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--tnu-auth-c);
+}
+
+.tnu-access .tnu-access-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.tnu-access a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tnu-access-panel a,
+.tnu-access button.tnu-access-text {
+    color: var(--tnu-auth-link);
+}
+
+.tnu-access-panel a:hover,
+.tnu-access button.tnu-access-text:hover {
+    text-decoration: underline;
+}
+
+.tnu-access a:focus-visible,
+.tnu-access button:focus-visible,
+.tnu-access-agree input:focus-visible {
+    outline: 2px solid var(--tnu-auth-link);
+    outline-offset: 2px;
+}
+
+.tnu-access button.tnu-access-btn,
+.tnu-access a.tnu-access-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tnu-access button.tnu-access-btn {
+    border: 0;
+    background: var(--tnu-auth-c);
+    color: #fff;
+}
+
+.tnu-access button.tnu-access-btn:hover {
+    background: color-mix(in srgb, var(--tnu-auth-c) 86%, #000);
+}
+
+.tnu-access button.tnu-access-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.tnu-access a.tnu-access-ghost {
+    border: 1px solid var(--tnu-auth-line);
+    color: var(--tnu-auth-text);
+}
+
+.tnu-access a.tnu-access-ghost:hover {
+    border-color: var(--tnu-auth-link);
+    text-decoration: none;
+}
+
+.tnu-access button.tnu-access-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tnu-access button.tnu-access-text:disabled {
+    color: var(--tnu-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.tnu-access .tnu-access-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--tnu-auth-muted);
+    font-size: 12.5px;
+}
+
+.tnu-access-or::before,
+.tnu-access-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--tnu-auth-line);
+    content: '';
+}
+
+.tnu-access .tnu-access-foot {
+    margin: 16px 0 0;
+    color: var(--tnu-auth-muted);
+    font-size: 14px;
+}
+
+.tnu-access .tnu-access-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--tnu-auth-warn);
+    background: var(--tnu-auth-warm);
+    color: var(--tnu-auth-warn);
+    font-size: 13.5px;
+}
+
+.tnu-access .tnu-access-sent,
+.tnu-access .tnu-access-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.tnu-access-sent b {
+    overflow-wrap: anywhere;
+}
+
+.tnu-access .tnu-access-note {
+    min-height: 21px;
+    color: var(--tnu-auth-muted);
+}
+
+.tnu-access .tnu-access-note.tnu-access-bad {
+    color: var(--tnu-auth-warn);
+}
+
+.tnu-access input.tnu-access-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--tnu-auth-line);
+    background: var(--tnu-auth-soft);
+    color: var(--tnu-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.tnu-access input.tnu-access-code:focus {
+    border-color: var(--tnu-auth-link);
+    outline: none;
+}
+
+html.tnu-access-open {
+    overflow: hidden;
+}
+
+body.tnu-access-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes tnu-access-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes tnu-access-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tnu-access-shade,
+    .tnu-access-box {
+        animation: none;
+    }
+}
+
+.tnu-access {
+    --tnu-auth-big: 19px;
+    padding: 16px;
+}
+
+.tnu-access-box {
+    margin: auto;
+    max-width: 420px;
+    border-radius: 4px;
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.32);
+}
+
+.tnu-access-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 14px 14px 24px;
+    border-radius: 4px 4px 0 0;
+    background: var(--tnu-auth-h);
+}
+
+.tnu-access a.tnu-access-x {
+    color: #fff;
+}
+
+.tnu-access-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.tnu-access-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--tnu-auth-soft);
+}
+
+.tnu-access .tnu-access-tabs a {
+    padding: 13px 8px;
+    border-bottom: 3px solid transparent;
+    color: var(--tnu-auth-muted);
+    font-size: 14.5px;
+    text-align: center;
+}
+
+.tnu-access[data-view='login'] .tnu-access-tabs a:first-child,
+.tnu-access[data-view='register'] .tnu-access-tabs a:last-child {
+    border-color: var(--tnu-auth-c);
+    background: var(--tnu-auth-ground);
+    color: var(--tnu-auth-text);
+}
+
+.tnu-access-main {
+    padding: 22px 24px 24px;
+}
+
+.tnu-access button.tnu-access-btn,
+.tnu-access a.tnu-access-ghost,
+.tnu-access input.tnu-access-code {
+    border-radius: 4px;
+}
+
+@media (max-width: 480px) {
+    .tnu-access {
+        padding: 0;
+    }
+
+    .tnu-access-box {
+        margin: 0 0 auto;
+    }
+
+    .tnu-access-box,
+    .tnu-access-strip {
+        border-radius: 0;
+    }
+}
+
+.tnu-access {
+    --tnu-auth-drop: 20px;
+    --tnu-auth-near: 0;
+}
+
+.tnu-access .tnu-access-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--tnu-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.tnu-access .tnu-access-field {
+    gap: 0;
+}
+
+.tnu-access .tnu-access-hint {
+    margin-top: 6px;
+}
+
+.tnu-access .tnu-access-field input:focus {
+    border-color: var(--tnu-auth-link);
+    outline: none;
+}
+
+.tnu-access {
+    --tnu-auth-ground: color-mix(in srgb, var(--tnu-auth-c) 6%, #fff);
+    --tnu-auth-soft: color-mix(in srgb, var(--tnu-auth-c) 13%, #fff);
+    --tnu-auth-line: color-mix(in srgb, var(--tnu-auth-c) 30%, #fff);
+    --tnu-auth-link: color-mix(in srgb, var(--tnu-auth-c) 82%, #000);
+}

@@ -1,0 +1,485 @@
+.knt-gate {
+    --knt-auth-ground: #fff;
+    --knt-auth-soft: #f2f5f7;
+    --knt-auth-text: #14181d;
+    --knt-auth-muted: #5b6670;
+    --knt-auth-line: #d7dde3;
+    --knt-auth-link: var(--knt-auth-c);
+    --knt-auth-warn: #b71c1c;
+    --knt-auth-warm: #fdecec;
+    --knt-auth-big: 22px;
+    --knt-auth-tall: 46px;
+    --knt-auth-drop: 26px;
+    --knt-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--knt-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.knt-gate *,
+.knt-gate *::before,
+.knt-gate *::after {
+    box-sizing: border-box;
+}
+
+.knt-gate p {
+    text-align: inherit;
+}
+
+.knt-gate [hidden] {
+    display: none !important;
+}
+
+.knt-gate-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: knt-gate-fade 0.18s ease-out;
+}
+
+.knt-gate-mode-page .knt-gate-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--knt-auth-h), color-mix(in srgb, var(--knt-auth-c) 55%, var(--knt-auth-h)));
+}
+
+.knt-gate-box {
+    position: relative;
+    width: 100%;
+    background: var(--knt-auth-ground);
+    animation: knt-gate-pop 0.2s ease-out;
+}
+
+.knt-gate-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.knt-gate-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.knt-gate-brand img,
+.knt-gate-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.knt-gate .knt-gate-title {
+    margin: 0 0 4px;
+    color: var(--knt-auth-text);
+    font-size: var(--knt-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.knt-gate .knt-gate-lead {
+    margin: 0 0 18px;
+    color: var(--knt-auth-muted);
+    font-size: 14px;
+}
+
+.knt-gate-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.knt-gate-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.knt-gate-field label {
+    margin: 0;
+    color: var(--knt-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.knt-gate .knt-gate-field input {
+    width: 100%;
+    height: var(--knt-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--knt-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.knt-gate .knt-gate-field input[type='password'],
+.knt-gate .knt-gate-eye + input {
+    padding-right: 58px;
+}
+
+.knt-gate button.knt-gate-eye {
+    position: absolute;
+    top: var(--knt-auth-drop);
+    right: var(--knt-auth-near);
+    height: var(--knt-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--knt-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.knt-gate-hint {
+    color: var(--knt-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.knt-gate-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.knt-gate-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--knt-auth-c);
+}
+
+.knt-gate .knt-gate-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.knt-gate a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.knt-gate-panel a,
+.knt-gate button.knt-gate-text {
+    color: var(--knt-auth-link);
+}
+
+.knt-gate-panel a:hover,
+.knt-gate button.knt-gate-text:hover {
+    text-decoration: underline;
+}
+
+.knt-gate a:focus-visible,
+.knt-gate button:focus-visible,
+.knt-gate-agree input:focus-visible {
+    outline: 2px solid var(--knt-auth-link);
+    outline-offset: 2px;
+}
+
+.knt-gate button.knt-gate-btn,
+.knt-gate a.knt-gate-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.knt-gate button.knt-gate-btn {
+    border: 0;
+    background: var(--knt-auth-c);
+    color: #fff;
+}
+
+.knt-gate button.knt-gate-btn:hover {
+    background: color-mix(in srgb, var(--knt-auth-c) 86%, #000);
+}
+
+.knt-gate button.knt-gate-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.knt-gate a.knt-gate-ghost {
+    border: 1px solid var(--knt-auth-line);
+    color: var(--knt-auth-text);
+}
+
+.knt-gate a.knt-gate-ghost:hover {
+    border-color: var(--knt-auth-link);
+    text-decoration: none;
+}
+
+.knt-gate button.knt-gate-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.knt-gate button.knt-gate-text:disabled {
+    color: var(--knt-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.knt-gate .knt-gate-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--knt-auth-muted);
+    font-size: 12.5px;
+}
+
+.knt-gate-or::before,
+.knt-gate-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--knt-auth-line);
+    content: '';
+}
+
+.knt-gate .knt-gate-foot {
+    margin: 16px 0 0;
+    color: var(--knt-auth-muted);
+    font-size: 14px;
+}
+
+.knt-gate .knt-gate-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--knt-auth-warn);
+    background: var(--knt-auth-warm);
+    color: var(--knt-auth-warn);
+    font-size: 13.5px;
+}
+
+.knt-gate .knt-gate-sent,
+.knt-gate .knt-gate-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.knt-gate-sent b {
+    overflow-wrap: anywhere;
+}
+
+.knt-gate .knt-gate-note {
+    min-height: 21px;
+    color: var(--knt-auth-muted);
+}
+
+.knt-gate .knt-gate-note.knt-gate-bad {
+    color: var(--knt-auth-warn);
+}
+
+.knt-gate input.knt-gate-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--knt-auth-line);
+    background: var(--knt-auth-soft);
+    color: var(--knt-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.knt-gate input.knt-gate-code:focus {
+    border-color: var(--knt-auth-link);
+    outline: none;
+}
+
+html.knt-gate-open {
+    overflow: hidden;
+}
+
+body.knt-gate-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes knt-gate-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes knt-gate-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .knt-gate-shade,
+    .knt-gate-box {
+        animation: none;
+    }
+}
+
+.knt-gate {
+    padding: 16px;
+}
+
+.knt-gate-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    max-width: 720px;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.knt-gate-main {
+    padding: 30px 30px 28px;
+}
+
+.knt-gate-stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 34px 24px;
+    border-left: 3px dashed var(--knt-auth-ground);
+    border-radius: 0 10px 10px 0;
+    background: var(--knt-auth-h);
+    color: #fff;
+}
+
+.knt-gate .knt-gate-perks {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 13.5px;
+    list-style: none;
+}
+
+.knt-gate-perks li {
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.knt-gate a.knt-gate-x {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    color: #fff;
+}
+
+.knt-gate-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.knt-gate button.knt-gate-btn,
+.knt-gate a.knt-gate-ghost,
+.knt-gate input.knt-gate-code,
+.knt-gate .knt-gate-alert {
+    border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+    .knt-gate-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .knt-gate-stub {
+        order: -1;
+        padding: 16px 22px;
+        border-bottom: 3px dashed var(--knt-auth-ground);
+        border-left: 0;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .knt-gate .knt-gate-perks {
+        display: none;
+    }
+
+    .knt-gate-main {
+        padding: 22px 22px 24px;
+    }
+}
+
+.knt-gate {
+    --knt-auth-tall: 56px;
+    --knt-auth-drop: 0;
+}
+
+.knt-gate .knt-gate-field input {
+    padding-top: 20px;
+    border: 1px solid var(--knt-auth-line);
+    border-radius: 10px;
+    background: var(--knt-auth-ground);
+}
+
+.knt-gate .knt-gate-field label {
+    position: absolute;
+    top: 8px;
+    left: 15px;
+    z-index: 1;
+    color: var(--knt-auth-muted);
+    font-size: 12px;
+    line-height: 1.3;
+    pointer-events: none;
+}
+
+.knt-gate .knt-gate-field input:focus {
+    border-color: var(--knt-auth-link);
+    outline: 1px solid var(--knt-auth-link);
+}

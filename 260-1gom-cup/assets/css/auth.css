@@ -1,0 +1,490 @@
+.gocu-doorway {
+    --gocu-auth-ground: #fff;
+    --gocu-auth-soft: #f2f5f7;
+    --gocu-auth-text: #14181d;
+    --gocu-auth-muted: #5b6670;
+    --gocu-auth-line: #d7dde3;
+    --gocu-auth-link: var(--gocu-auth-c);
+    --gocu-auth-warn: #b71c1c;
+    --gocu-auth-warm: #fdecec;
+    --gocu-auth-big: 22px;
+    --gocu-auth-tall: 46px;
+    --gocu-auth-drop: 26px;
+    --gocu-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--gocu-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.gocu-doorway *,
+.gocu-doorway *::before,
+.gocu-doorway *::after {
+    box-sizing: border-box;
+}
+
+.gocu-doorway p {
+    text-align: inherit;
+}
+
+.gocu-doorway [hidden] {
+    display: none !important;
+}
+
+.gocu-doorway-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: gocu-doorway-fade 0.18s ease-out;
+}
+
+.gocu-doorway-mode-page .gocu-doorway-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--gocu-auth-h), color-mix(in srgb, var(--gocu-auth-c) 55%, var(--gocu-auth-h)));
+}
+
+.gocu-doorway-box {
+    position: relative;
+    width: 100%;
+    background: var(--gocu-auth-ground);
+    animation: gocu-doorway-pop 0.2s ease-out;
+}
+
+.gocu-doorway-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.gocu-doorway-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.gocu-doorway-brand img,
+.gocu-doorway-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.gocu-doorway .gocu-doorway-title {
+    margin: 0 0 4px;
+    color: var(--gocu-auth-text);
+    font-size: var(--gocu-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.gocu-doorway .gocu-doorway-lead {
+    margin: 0 0 18px;
+    color: var(--gocu-auth-muted);
+    font-size: 14px;
+}
+
+.gocu-doorway-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.gocu-doorway-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.gocu-doorway-field label {
+    margin: 0;
+    color: var(--gocu-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gocu-doorway .gocu-doorway-field input {
+    width: 100%;
+    height: var(--gocu-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--gocu-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.gocu-doorway .gocu-doorway-field input[type='password'],
+.gocu-doorway .gocu-doorway-eye + input {
+    padding-right: 58px;
+}
+
+.gocu-doorway button.gocu-doorway-eye {
+    position: absolute;
+    top: var(--gocu-auth-drop);
+    right: var(--gocu-auth-near);
+    height: var(--gocu-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--gocu-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gocu-doorway-hint {
+    color: var(--gocu-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.gocu-doorway-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.gocu-doorway-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--gocu-auth-c);
+}
+
+.gocu-doorway .gocu-doorway-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.gocu-doorway a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gocu-doorway-panel a,
+.gocu-doorway button.gocu-doorway-text {
+    color: var(--gocu-auth-link);
+}
+
+.gocu-doorway-panel a:hover,
+.gocu-doorway button.gocu-doorway-text:hover {
+    text-decoration: underline;
+}
+
+.gocu-doorway a:focus-visible,
+.gocu-doorway button:focus-visible,
+.gocu-doorway-agree input:focus-visible {
+    outline: 2px solid var(--gocu-auth-link);
+    outline-offset: 2px;
+}
+
+.gocu-doorway button.gocu-doorway-btn,
+.gocu-doorway a.gocu-doorway-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gocu-doorway button.gocu-doorway-btn {
+    border: 0;
+    background: var(--gocu-auth-c);
+    color: #fff;
+}
+
+.gocu-doorway button.gocu-doorway-btn:hover {
+    background: color-mix(in srgb, var(--gocu-auth-c) 86%, #000);
+}
+
+.gocu-doorway button.gocu-doorway-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.gocu-doorway a.gocu-doorway-ghost {
+    border: 1px solid var(--gocu-auth-line);
+    color: var(--gocu-auth-text);
+}
+
+.gocu-doorway a.gocu-doorway-ghost:hover {
+    border-color: var(--gocu-auth-link);
+    text-decoration: none;
+}
+
+.gocu-doorway button.gocu-doorway-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gocu-doorway button.gocu-doorway-text:disabled {
+    color: var(--gocu-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.gocu-doorway .gocu-doorway-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--gocu-auth-muted);
+    font-size: 12.5px;
+}
+
+.gocu-doorway-or::before,
+.gocu-doorway-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--gocu-auth-line);
+    content: '';
+}
+
+.gocu-doorway .gocu-doorway-foot {
+    margin: 16px 0 0;
+    color: var(--gocu-auth-muted);
+    font-size: 14px;
+}
+
+.gocu-doorway .gocu-doorway-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--gocu-auth-warn);
+    background: var(--gocu-auth-warm);
+    color: var(--gocu-auth-warn);
+    font-size: 13.5px;
+}
+
+.gocu-doorway .gocu-doorway-sent,
+.gocu-doorway .gocu-doorway-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.gocu-doorway-sent b {
+    overflow-wrap: anywhere;
+}
+
+.gocu-doorway .gocu-doorway-note {
+    min-height: 21px;
+    color: var(--gocu-auth-muted);
+}
+
+.gocu-doorway .gocu-doorway-note.gocu-doorway-bad {
+    color: var(--gocu-auth-warn);
+}
+
+.gocu-doorway input.gocu-doorway-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--gocu-auth-line);
+    background: var(--gocu-auth-soft);
+    color: var(--gocu-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.gocu-doorway input.gocu-doorway-code:focus {
+    border-color: var(--gocu-auth-link);
+    outline: none;
+}
+
+html.gocu-doorway-open {
+    overflow: hidden;
+}
+
+body.gocu-doorway-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes gocu-doorway-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes gocu-doorway-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gocu-doorway-shade,
+    .gocu-doorway-box {
+        animation: none;
+    }
+}
+
+.gocu-doorway {
+    padding: 16px;
+}
+
+.gocu-doorway-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    max-width: 800px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.gocu-doorway-side {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(170deg, var(--gocu-auth-h) 30%, color-mix(in srgb, var(--gocu-auth-c) 70%, var(--gocu-auth-h)));
+    color: #fff;
+}
+
+.gocu-doorway .gocu-doorway-slogan {
+    margin: auto 0 16px;
+    padding-top: 32px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.gocu-doorway .gocu-doorway-perks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+}
+
+.gocu-doorway-perks li {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+
+.gocu-doorway-perks li::before {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--gocu-auth-a);
+    content: '';
+}
+
+.gocu-doorway-main {
+    padding: 32px 32px 28px;
+}
+
+.gocu-doorway a.gocu-doorway-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--gocu-auth-muted);
+}
+
+.gocu-doorway-x:hover {
+    background: var(--gocu-auth-soft);
+}
+
+.gocu-doorway button.gocu-doorway-btn,
+.gocu-doorway a.gocu-doorway-ghost,
+.gocu-doorway .gocu-doorway-alert,
+.gocu-doorway input.gocu-doorway-code {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .gocu-doorway-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .gocu-doorway-side {
+        padding: 18px 22px;
+    }
+
+    .gocu-doorway .gocu-doorway-slogan,
+    .gocu-doorway .gocu-doorway-perks {
+        display: none;
+    }
+
+    .gocu-doorway-main {
+        padding: 22px 22px 24px;
+    }
+
+    .gocu-doorway a.gocu-doorway-x {
+        color: #fff;
+    }
+
+    .gocu-doorway-x:hover {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.gocu-doorway .gocu-doorway-field input {
+    border: 1px solid var(--gocu-auth-line);
+    border-radius: 8px;
+    background: var(--gocu-auth-ground);
+}
+
+.gocu-doorway .gocu-doorway-field input:focus {
+    border-color: var(--gocu-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--gocu-auth-c) 20%, transparent);
+}

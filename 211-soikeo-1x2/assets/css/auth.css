@@ -1,0 +1,479 @@
+.skmw-turnstile {
+    --skmw-auth-ground: #fff;
+    --skmw-auth-soft: #f2f5f7;
+    --skmw-auth-text: #14181d;
+    --skmw-auth-muted: #5b6670;
+    --skmw-auth-line: #d7dde3;
+    --skmw-auth-link: var(--skmw-auth-c);
+    --skmw-auth-warn: #b71c1c;
+    --skmw-auth-warm: #fdecec;
+    --skmw-auth-big: 22px;
+    --skmw-auth-tall: 46px;
+    --skmw-auth-drop: 26px;
+    --skmw-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--skmw-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.skmw-turnstile *,
+.skmw-turnstile *::before,
+.skmw-turnstile *::after {
+    box-sizing: border-box;
+}
+
+.skmw-turnstile p {
+    text-align: inherit;
+}
+
+.skmw-turnstile [hidden] {
+    display: none !important;
+}
+
+.skmw-turnstile-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: skmw-turnstile-fade 0.18s ease-out;
+}
+
+.skmw-turnstile-mode-page .skmw-turnstile-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--skmw-auth-h), color-mix(in srgb, var(--skmw-auth-c) 55%, var(--skmw-auth-h)));
+}
+
+.skmw-turnstile-box {
+    position: relative;
+    width: 100%;
+    background: var(--skmw-auth-ground);
+    animation: skmw-turnstile-pop 0.2s ease-out;
+}
+
+.skmw-turnstile-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.skmw-turnstile-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.skmw-turnstile-brand img,
+.skmw-turnstile-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.skmw-turnstile .skmw-turnstile-title {
+    margin: 0 0 4px;
+    color: var(--skmw-auth-text);
+    font-size: var(--skmw-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.skmw-turnstile .skmw-turnstile-lead {
+    margin: 0 0 18px;
+    color: var(--skmw-auth-muted);
+    font-size: 14px;
+}
+
+.skmw-turnstile-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.skmw-turnstile-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.skmw-turnstile-field label {
+    margin: 0;
+    color: var(--skmw-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.skmw-turnstile .skmw-turnstile-field input {
+    width: 100%;
+    height: var(--skmw-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--skmw-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.skmw-turnstile .skmw-turnstile-field input[type='password'],
+.skmw-turnstile .skmw-turnstile-eye + input {
+    padding-right: 58px;
+}
+
+.skmw-turnstile button.skmw-turnstile-eye {
+    position: absolute;
+    top: var(--skmw-auth-drop);
+    right: var(--skmw-auth-near);
+    height: var(--skmw-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--skmw-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.skmw-turnstile-hint {
+    color: var(--skmw-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.skmw-turnstile-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.skmw-turnstile-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--skmw-auth-c);
+}
+
+.skmw-turnstile .skmw-turnstile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.skmw-turnstile a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skmw-turnstile-panel a,
+.skmw-turnstile button.skmw-turnstile-text {
+    color: var(--skmw-auth-link);
+}
+
+.skmw-turnstile-panel a:hover,
+.skmw-turnstile button.skmw-turnstile-text:hover {
+    text-decoration: underline;
+}
+
+.skmw-turnstile a:focus-visible,
+.skmw-turnstile button:focus-visible,
+.skmw-turnstile-agree input:focus-visible {
+    outline: 2px solid var(--skmw-auth-link);
+    outline-offset: 2px;
+}
+
+.skmw-turnstile button.skmw-turnstile-btn,
+.skmw-turnstile a.skmw-turnstile-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.skmw-turnstile button.skmw-turnstile-btn {
+    border: 0;
+    background: var(--skmw-auth-c);
+    color: #fff;
+}
+
+.skmw-turnstile button.skmw-turnstile-btn:hover {
+    background: color-mix(in srgb, var(--skmw-auth-c) 86%, #000);
+}
+
+.skmw-turnstile button.skmw-turnstile-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.skmw-turnstile a.skmw-turnstile-ghost {
+    border: 1px solid var(--skmw-auth-line);
+    color: var(--skmw-auth-text);
+}
+
+.skmw-turnstile a.skmw-turnstile-ghost:hover {
+    border-color: var(--skmw-auth-link);
+    text-decoration: none;
+}
+
+.skmw-turnstile button.skmw-turnstile-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.skmw-turnstile button.skmw-turnstile-text:disabled {
+    color: var(--skmw-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.skmw-turnstile .skmw-turnstile-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--skmw-auth-muted);
+    font-size: 12.5px;
+}
+
+.skmw-turnstile-or::before,
+.skmw-turnstile-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--skmw-auth-line);
+    content: '';
+}
+
+.skmw-turnstile .skmw-turnstile-foot {
+    margin: 16px 0 0;
+    color: var(--skmw-auth-muted);
+    font-size: 14px;
+}
+
+.skmw-turnstile .skmw-turnstile-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--skmw-auth-warn);
+    background: var(--skmw-auth-warm);
+    color: var(--skmw-auth-warn);
+    font-size: 13.5px;
+}
+
+.skmw-turnstile .skmw-turnstile-sent,
+.skmw-turnstile .skmw-turnstile-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.skmw-turnstile-sent b {
+    overflow-wrap: anywhere;
+}
+
+.skmw-turnstile .skmw-turnstile-note {
+    min-height: 21px;
+    color: var(--skmw-auth-muted);
+}
+
+.skmw-turnstile .skmw-turnstile-note.skmw-turnstile-bad {
+    color: var(--skmw-auth-warn);
+}
+
+.skmw-turnstile input.skmw-turnstile-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--skmw-auth-line);
+    background: var(--skmw-auth-soft);
+    color: var(--skmw-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.skmw-turnstile input.skmw-turnstile-code:focus {
+    border-color: var(--skmw-auth-link);
+    outline: none;
+}
+
+html.skmw-turnstile-open {
+    overflow: hidden;
+}
+
+body.skmw-turnstile-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes skmw-turnstile-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes skmw-turnstile-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skmw-turnstile-shade,
+    .skmw-turnstile-box {
+        animation: none;
+    }
+}
+
+.skmw-turnstile {
+    padding: 16px;
+}
+
+.skmw-turnstile-box {
+    margin: auto;
+    max-width: 460px;
+    padding: 24px 30px 28px;
+    border-top: 5px solid var(--skmw-auth-c);
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.skmw-turnstile a.skmw-turnstile-x {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    color: var(--skmw-auth-muted);
+}
+
+.skmw-turnstile-x:hover {
+    background: var(--skmw-auth-soft);
+}
+
+.skmw-turnstile-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--skmw-auth-h);
+}
+
+.skmw-turnstile .skmw-turnstile-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    counter-reset: skmw-turnstile-step;
+    list-style: none;
+}
+
+.skmw-turnstile-steps li {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 3px solid var(--skmw-auth-line);
+    color: var(--skmw-auth-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    counter-increment: skmw-turnstile-step;
+}
+
+.skmw-turnstile-steps li::before {
+    content: counter(skmw-turnstile-step) '. ';
+}
+
+.skmw-turnstile-steps li:first-child,
+.skmw-turnstile[data-view='otp'] .skmw-turnstile-steps li:nth-child(2) {
+    border-color: var(--skmw-auth-c);
+    color: var(--skmw-auth-text);
+}
+
+.skmw-turnstile[data-view='login'] .skmw-turnstile-steps {
+    display: none;
+}
+
+.skmw-turnstile[data-view='login'] .skmw-turnstile-main {
+    margin-top: 22px;
+}
+
+.skmw-turnstile button.skmw-turnstile-btn,
+.skmw-turnstile a.skmw-turnstile-ghost,
+.skmw-turnstile input.skmw-turnstile-code,
+.skmw-turnstile .skmw-turnstile-alert {
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    .skmw-turnstile-box {
+        padding: 20px 20px 24px;
+    }
+}
+
+.skmw-turnstile {
+    --skmw-auth-drop: 20px;
+    --skmw-auth-near: 0;
+}
+
+.skmw-turnstile .skmw-turnstile-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--skmw-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.skmw-turnstile .skmw-turnstile-field {
+    gap: 0;
+}
+
+.skmw-turnstile .skmw-turnstile-hint {
+    margin-top: 6px;
+}
+
+.skmw-turnstile .skmw-turnstile-field input:focus {
+    border-color: var(--skmw-auth-link);
+    outline: none;
+}

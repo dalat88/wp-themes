@@ -1,0 +1,3 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+require CKAR_DIR . '/page.php';

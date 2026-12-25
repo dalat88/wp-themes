@@ -1,0 +1,490 @@
+.gomx-idcheck {
+    --gomx-auth-ground: #fff;
+    --gomx-auth-soft: #f2f5f7;
+    --gomx-auth-text: #14181d;
+    --gomx-auth-muted: #5b6670;
+    --gomx-auth-line: #d7dde3;
+    --gomx-auth-link: var(--gomx-auth-c);
+    --gomx-auth-warn: #b71c1c;
+    --gomx-auth-warm: #fdecec;
+    --gomx-auth-big: 22px;
+    --gomx-auth-tall: 46px;
+    --gomx-auth-drop: 26px;
+    --gomx-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--gomx-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.gomx-idcheck *,
+.gomx-idcheck *::before,
+.gomx-idcheck *::after {
+    box-sizing: border-box;
+}
+
+.gomx-idcheck p {
+    text-align: inherit;
+}
+
+.gomx-idcheck [hidden] {
+    display: none !important;
+}
+
+.gomx-idcheck-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: gomx-idcheck-fade 0.18s ease-out;
+}
+
+.gomx-idcheck-mode-page .gomx-idcheck-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--gomx-auth-h), color-mix(in srgb, var(--gomx-auth-c) 55%, var(--gomx-auth-h)));
+}
+
+.gomx-idcheck-box {
+    position: relative;
+    width: 100%;
+    background: var(--gomx-auth-ground);
+    animation: gomx-idcheck-pop 0.2s ease-out;
+}
+
+.gomx-idcheck-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.gomx-idcheck-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.gomx-idcheck-brand img,
+.gomx-idcheck-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.gomx-idcheck .gomx-idcheck-title {
+    margin: 0 0 4px;
+    color: var(--gomx-auth-text);
+    font-size: var(--gomx-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.gomx-idcheck .gomx-idcheck-lead {
+    margin: 0 0 18px;
+    color: var(--gomx-auth-muted);
+    font-size: 14px;
+}
+
+.gomx-idcheck-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.gomx-idcheck-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.gomx-idcheck-field label {
+    margin: 0;
+    color: var(--gomx-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gomx-idcheck .gomx-idcheck-field input {
+    width: 100%;
+    height: var(--gomx-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--gomx-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.gomx-idcheck .gomx-idcheck-field input[type='password'],
+.gomx-idcheck .gomx-idcheck-eye + input {
+    padding-right: 58px;
+}
+
+.gomx-idcheck button.gomx-idcheck-eye {
+    position: absolute;
+    top: var(--gomx-auth-drop);
+    right: var(--gomx-auth-near);
+    height: var(--gomx-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--gomx-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gomx-idcheck-hint {
+    color: var(--gomx-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.gomx-idcheck-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.gomx-idcheck-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--gomx-auth-c);
+}
+
+.gomx-idcheck .gomx-idcheck-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.gomx-idcheck a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gomx-idcheck-panel a,
+.gomx-idcheck button.gomx-idcheck-text {
+    color: var(--gomx-auth-link);
+}
+
+.gomx-idcheck-panel a:hover,
+.gomx-idcheck button.gomx-idcheck-text:hover {
+    text-decoration: underline;
+}
+
+.gomx-idcheck a:focus-visible,
+.gomx-idcheck button:focus-visible,
+.gomx-idcheck-agree input:focus-visible {
+    outline: 2px solid var(--gomx-auth-link);
+    outline-offset: 2px;
+}
+
+.gomx-idcheck button.gomx-idcheck-btn,
+.gomx-idcheck a.gomx-idcheck-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gomx-idcheck button.gomx-idcheck-btn {
+    border: 0;
+    background: var(--gomx-auth-c);
+    color: #fff;
+}
+
+.gomx-idcheck button.gomx-idcheck-btn:hover {
+    background: color-mix(in srgb, var(--gomx-auth-c) 86%, #000);
+}
+
+.gomx-idcheck button.gomx-idcheck-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.gomx-idcheck a.gomx-idcheck-ghost {
+    border: 1px solid var(--gomx-auth-line);
+    color: var(--gomx-auth-text);
+}
+
+.gomx-idcheck a.gomx-idcheck-ghost:hover {
+    border-color: var(--gomx-auth-link);
+    text-decoration: none;
+}
+
+.gomx-idcheck button.gomx-idcheck-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gomx-idcheck button.gomx-idcheck-text:disabled {
+    color: var(--gomx-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.gomx-idcheck .gomx-idcheck-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--gomx-auth-muted);
+    font-size: 12.5px;
+}
+
+.gomx-idcheck-or::before,
+.gomx-idcheck-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--gomx-auth-line);
+    content: '';
+}
+
+.gomx-idcheck .gomx-idcheck-foot {
+    margin: 16px 0 0;
+    color: var(--gomx-auth-muted);
+    font-size: 14px;
+}
+
+.gomx-idcheck .gomx-idcheck-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--gomx-auth-warn);
+    background: var(--gomx-auth-warm);
+    color: var(--gomx-auth-warn);
+    font-size: 13.5px;
+}
+
+.gomx-idcheck .gomx-idcheck-sent,
+.gomx-idcheck .gomx-idcheck-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.gomx-idcheck-sent b {
+    overflow-wrap: anywhere;
+}
+
+.gomx-idcheck .gomx-idcheck-note {
+    min-height: 21px;
+    color: var(--gomx-auth-muted);
+}
+
+.gomx-idcheck .gomx-idcheck-note.gomx-idcheck-bad {
+    color: var(--gomx-auth-warn);
+}
+
+.gomx-idcheck input.gomx-idcheck-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--gomx-auth-line);
+    background: var(--gomx-auth-soft);
+    color: var(--gomx-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.gomx-idcheck input.gomx-idcheck-code:focus {
+    border-color: var(--gomx-auth-link);
+    outline: none;
+}
+
+html.gomx-idcheck-open {
+    overflow: hidden;
+}
+
+body.gomx-idcheck-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes gomx-idcheck-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes gomx-idcheck-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gomx-idcheck-shade,
+    .gomx-idcheck-box {
+        animation: none;
+    }
+}
+
+.gomx-idcheck {
+    padding: 16px;
+}
+
+.gomx-idcheck-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    max-width: 800px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.gomx-idcheck-side {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(170deg, var(--gomx-auth-h) 30%, color-mix(in srgb, var(--gomx-auth-c) 70%, var(--gomx-auth-h)));
+    color: #fff;
+}
+
+.gomx-idcheck .gomx-idcheck-slogan {
+    margin: auto 0 16px;
+    padding-top: 32px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.gomx-idcheck .gomx-idcheck-perks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+}
+
+.gomx-idcheck-perks li {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+
+.gomx-idcheck-perks li::before {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--gomx-auth-a);
+    content: '';
+}
+
+.gomx-idcheck-main {
+    padding: 32px 32px 28px;
+}
+
+.gomx-idcheck a.gomx-idcheck-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--gomx-auth-muted);
+}
+
+.gomx-idcheck-x:hover {
+    background: var(--gomx-auth-soft);
+}
+
+.gomx-idcheck button.gomx-idcheck-btn,
+.gomx-idcheck a.gomx-idcheck-ghost,
+.gomx-idcheck .gomx-idcheck-alert,
+.gomx-idcheck input.gomx-idcheck-code {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .gomx-idcheck-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .gomx-idcheck-side {
+        padding: 18px 22px;
+    }
+
+    .gomx-idcheck .gomx-idcheck-slogan,
+    .gomx-idcheck .gomx-idcheck-perks {
+        display: none;
+    }
+
+    .gomx-idcheck-main {
+        padding: 22px 22px 24px;
+    }
+
+    .gomx-idcheck a.gomx-idcheck-x {
+        color: #fff;
+    }
+
+    .gomx-idcheck-x:hover {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.gomx-idcheck .gomx-idcheck-field input {
+    border: 1px solid var(--gomx-auth-line);
+    border-radius: 8px;
+    background: var(--gomx-auth-ground);
+}
+
+.gomx-idcheck .gomx-idcheck-field input:focus {
+    border-color: var(--gomx-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--gomx-auth-c) 20%, transparent);
+}

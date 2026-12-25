@@ -1,0 +1,479 @@
+.skpr-access {
+    --skpr-auth-ground: #fff;
+    --skpr-auth-soft: #f2f5f7;
+    --skpr-auth-text: #14181d;
+    --skpr-auth-muted: #5b6670;
+    --skpr-auth-line: #d7dde3;
+    --skpr-auth-link: var(--skpr-auth-c);
+    --skpr-auth-warn: #b71c1c;
+    --skpr-auth-warm: #fdecec;
+    --skpr-auth-big: 22px;
+    --skpr-auth-tall: 46px;
+    --skpr-auth-drop: 26px;
+    --skpr-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--skpr-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.skpr-access *,
+.skpr-access *::before,
+.skpr-access *::after {
+    box-sizing: border-box;
+}
+
+.skpr-access p {
+    text-align: inherit;
+}
+
+.skpr-access [hidden] {
+    display: none !important;
+}
+
+.skpr-access-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: skpr-access-fade 0.18s ease-out;
+}
+
+.skpr-access-mode-page .skpr-access-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--skpr-auth-h), color-mix(in srgb, var(--skpr-auth-c) 55%, var(--skpr-auth-h)));
+}
+
+.skpr-access-box {
+    position: relative;
+    width: 100%;
+    background: var(--skpr-auth-ground);
+    animation: skpr-access-pop 0.2s ease-out;
+}
+
+.skpr-access-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.skpr-access-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.skpr-access-brand img,
+.skpr-access-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.skpr-access .skpr-access-title {
+    margin: 0 0 4px;
+    color: var(--skpr-auth-text);
+    font-size: var(--skpr-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.skpr-access .skpr-access-lead {
+    margin: 0 0 18px;
+    color: var(--skpr-auth-muted);
+    font-size: 14px;
+}
+
+.skpr-access-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.skpr-access-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.skpr-access-field label {
+    margin: 0;
+    color: var(--skpr-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.skpr-access .skpr-access-field input {
+    width: 100%;
+    height: var(--skpr-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--skpr-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.skpr-access .skpr-access-field input[type='password'],
+.skpr-access .skpr-access-eye + input {
+    padding-right: 58px;
+}
+
+.skpr-access button.skpr-access-eye {
+    position: absolute;
+    top: var(--skpr-auth-drop);
+    right: var(--skpr-auth-near);
+    height: var(--skpr-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--skpr-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.skpr-access-hint {
+    color: var(--skpr-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.skpr-access-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.skpr-access-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--skpr-auth-c);
+}
+
+.skpr-access .skpr-access-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.skpr-access a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skpr-access-panel a,
+.skpr-access button.skpr-access-text {
+    color: var(--skpr-auth-link);
+}
+
+.skpr-access-panel a:hover,
+.skpr-access button.skpr-access-text:hover {
+    text-decoration: underline;
+}
+
+.skpr-access a:focus-visible,
+.skpr-access button:focus-visible,
+.skpr-access-agree input:focus-visible {
+    outline: 2px solid var(--skpr-auth-link);
+    outline-offset: 2px;
+}
+
+.skpr-access button.skpr-access-btn,
+.skpr-access a.skpr-access-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.skpr-access button.skpr-access-btn {
+    border: 0;
+    background: var(--skpr-auth-c);
+    color: #fff;
+}
+
+.skpr-access button.skpr-access-btn:hover {
+    background: color-mix(in srgb, var(--skpr-auth-c) 86%, #000);
+}
+
+.skpr-access button.skpr-access-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.skpr-access a.skpr-access-ghost {
+    border: 1px solid var(--skpr-auth-line);
+    color: var(--skpr-auth-text);
+}
+
+.skpr-access a.skpr-access-ghost:hover {
+    border-color: var(--skpr-auth-link);
+    text-decoration: none;
+}
+
+.skpr-access button.skpr-access-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.skpr-access button.skpr-access-text:disabled {
+    color: var(--skpr-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.skpr-access .skpr-access-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--skpr-auth-muted);
+    font-size: 12.5px;
+}
+
+.skpr-access-or::before,
+.skpr-access-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--skpr-auth-line);
+    content: '';
+}
+
+.skpr-access .skpr-access-foot {
+    margin: 16px 0 0;
+    color: var(--skpr-auth-muted);
+    font-size: 14px;
+}
+
+.skpr-access .skpr-access-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--skpr-auth-warn);
+    background: var(--skpr-auth-warm);
+    color: var(--skpr-auth-warn);
+    font-size: 13.5px;
+}
+
+.skpr-access .skpr-access-sent,
+.skpr-access .skpr-access-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.skpr-access-sent b {
+    overflow-wrap: anywhere;
+}
+
+.skpr-access .skpr-access-note {
+    min-height: 21px;
+    color: var(--skpr-auth-muted);
+}
+
+.skpr-access .skpr-access-note.skpr-access-bad {
+    color: var(--skpr-auth-warn);
+}
+
+.skpr-access input.skpr-access-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--skpr-auth-line);
+    background: var(--skpr-auth-soft);
+    color: var(--skpr-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.skpr-access input.skpr-access-code:focus {
+    border-color: var(--skpr-auth-link);
+    outline: none;
+}
+
+html.skpr-access-open {
+    overflow: hidden;
+}
+
+body.skpr-access-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes skpr-access-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes skpr-access-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skpr-access-shade,
+    .skpr-access-box {
+        animation: none;
+    }
+}
+
+.skpr-access {
+    padding: 16px;
+}
+
+.skpr-access-box {
+    margin: auto;
+    max-width: 460px;
+    padding: 24px 30px 28px;
+    border-top: 5px solid var(--skpr-auth-c);
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.skpr-access a.skpr-access-x {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    color: var(--skpr-auth-muted);
+}
+
+.skpr-access-x:hover {
+    background: var(--skpr-auth-soft);
+}
+
+.skpr-access-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--skpr-auth-h);
+}
+
+.skpr-access .skpr-access-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    counter-reset: skpr-access-step;
+    list-style: none;
+}
+
+.skpr-access-steps li {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 3px solid var(--skpr-auth-line);
+    color: var(--skpr-auth-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    counter-increment: skpr-access-step;
+}
+
+.skpr-access-steps li::before {
+    content: counter(skpr-access-step) '. ';
+}
+
+.skpr-access-steps li:first-child,
+.skpr-access[data-view='otp'] .skpr-access-steps li:nth-child(2) {
+    border-color: var(--skpr-auth-c);
+    color: var(--skpr-auth-text);
+}
+
+.skpr-access[data-view='login'] .skpr-access-steps {
+    display: none;
+}
+
+.skpr-access[data-view='login'] .skpr-access-main {
+    margin-top: 22px;
+}
+
+.skpr-access button.skpr-access-btn,
+.skpr-access a.skpr-access-ghost,
+.skpr-access input.skpr-access-code,
+.skpr-access .skpr-access-alert {
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    .skpr-access-box {
+        padding: 20px 20px 24px;
+    }
+}
+
+.skpr-access {
+    --skpr-auth-drop: 20px;
+    --skpr-auth-near: 0;
+}
+
+.skpr-access .skpr-access-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--skpr-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.skpr-access .skpr-access-field {
+    gap: 0;
+}
+
+.skpr-access .skpr-access-hint {
+    margin-top: 6px;
+}
+
+.skpr-access .skpr-access-field input:focus {
+    border-color: var(--skpr-auth-link);
+    outline: none;
+}

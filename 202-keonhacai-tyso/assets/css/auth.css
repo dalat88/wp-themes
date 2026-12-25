@@ -1,0 +1,452 @@
+.knlv-lockbox {
+    --knlv-auth-ground: #fff;
+    --knlv-auth-soft: #f2f5f7;
+    --knlv-auth-text: #14181d;
+    --knlv-auth-muted: #5b6670;
+    --knlv-auth-line: #d7dde3;
+    --knlv-auth-link: var(--knlv-auth-c);
+    --knlv-auth-warn: #b71c1c;
+    --knlv-auth-warm: #fdecec;
+    --knlv-auth-big: 22px;
+    --knlv-auth-tall: 46px;
+    --knlv-auth-drop: 26px;
+    --knlv-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--knlv-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.knlv-lockbox *,
+.knlv-lockbox *::before,
+.knlv-lockbox *::after {
+    box-sizing: border-box;
+}
+
+.knlv-lockbox p {
+    text-align: inherit;
+}
+
+.knlv-lockbox [hidden] {
+    display: none !important;
+}
+
+.knlv-lockbox-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: knlv-lockbox-fade 0.18s ease-out;
+}
+
+.knlv-lockbox-mode-page .knlv-lockbox-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--knlv-auth-h), color-mix(in srgb, var(--knlv-auth-c) 55%, var(--knlv-auth-h)));
+}
+
+.knlv-lockbox-box {
+    position: relative;
+    width: 100%;
+    background: var(--knlv-auth-ground);
+    animation: knlv-lockbox-pop 0.2s ease-out;
+}
+
+.knlv-lockbox-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.knlv-lockbox-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.knlv-lockbox-brand img,
+.knlv-lockbox-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.knlv-lockbox .knlv-lockbox-title {
+    margin: 0 0 4px;
+    color: var(--knlv-auth-text);
+    font-size: var(--knlv-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.knlv-lockbox .knlv-lockbox-lead {
+    margin: 0 0 18px;
+    color: var(--knlv-auth-muted);
+    font-size: 14px;
+}
+
+.knlv-lockbox-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.knlv-lockbox-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.knlv-lockbox-field label {
+    margin: 0;
+    color: var(--knlv-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.knlv-lockbox .knlv-lockbox-field input {
+    width: 100%;
+    height: var(--knlv-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--knlv-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.knlv-lockbox .knlv-lockbox-field input[type='password'],
+.knlv-lockbox .knlv-lockbox-eye + input {
+    padding-right: 58px;
+}
+
+.knlv-lockbox button.knlv-lockbox-eye {
+    position: absolute;
+    top: var(--knlv-auth-drop);
+    right: var(--knlv-auth-near);
+    height: var(--knlv-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--knlv-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.knlv-lockbox-hint {
+    color: var(--knlv-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.knlv-lockbox-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.knlv-lockbox-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--knlv-auth-c);
+}
+
+.knlv-lockbox .knlv-lockbox-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.knlv-lockbox a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.knlv-lockbox-panel a,
+.knlv-lockbox button.knlv-lockbox-text {
+    color: var(--knlv-auth-link);
+}
+
+.knlv-lockbox-panel a:hover,
+.knlv-lockbox button.knlv-lockbox-text:hover {
+    text-decoration: underline;
+}
+
+.knlv-lockbox a:focus-visible,
+.knlv-lockbox button:focus-visible,
+.knlv-lockbox-agree input:focus-visible {
+    outline: 2px solid var(--knlv-auth-link);
+    outline-offset: 2px;
+}
+
+.knlv-lockbox button.knlv-lockbox-btn,
+.knlv-lockbox a.knlv-lockbox-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.knlv-lockbox button.knlv-lockbox-btn {
+    border: 0;
+    background: var(--knlv-auth-c);
+    color: #fff;
+}
+
+.knlv-lockbox button.knlv-lockbox-btn:hover {
+    background: color-mix(in srgb, var(--knlv-auth-c) 86%, #000);
+}
+
+.knlv-lockbox button.knlv-lockbox-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.knlv-lockbox a.knlv-lockbox-ghost {
+    border: 1px solid var(--knlv-auth-line);
+    color: var(--knlv-auth-text);
+}
+
+.knlv-lockbox a.knlv-lockbox-ghost:hover {
+    border-color: var(--knlv-auth-link);
+    text-decoration: none;
+}
+
+.knlv-lockbox button.knlv-lockbox-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.knlv-lockbox button.knlv-lockbox-text:disabled {
+    color: var(--knlv-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.knlv-lockbox .knlv-lockbox-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--knlv-auth-muted);
+    font-size: 12.5px;
+}
+
+.knlv-lockbox-or::before,
+.knlv-lockbox-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--knlv-auth-line);
+    content: '';
+}
+
+.knlv-lockbox .knlv-lockbox-foot {
+    margin: 16px 0 0;
+    color: var(--knlv-auth-muted);
+    font-size: 14px;
+}
+
+.knlv-lockbox .knlv-lockbox-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--knlv-auth-warn);
+    background: var(--knlv-auth-warm);
+    color: var(--knlv-auth-warn);
+    font-size: 13.5px;
+}
+
+.knlv-lockbox .knlv-lockbox-sent,
+.knlv-lockbox .knlv-lockbox-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.knlv-lockbox-sent b {
+    overflow-wrap: anywhere;
+}
+
+.knlv-lockbox .knlv-lockbox-note {
+    min-height: 21px;
+    color: var(--knlv-auth-muted);
+}
+
+.knlv-lockbox .knlv-lockbox-note.knlv-lockbox-bad {
+    color: var(--knlv-auth-warn);
+}
+
+.knlv-lockbox input.knlv-lockbox-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--knlv-auth-line);
+    background: var(--knlv-auth-soft);
+    color: var(--knlv-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.knlv-lockbox input.knlv-lockbox-code:focus {
+    border-color: var(--knlv-auth-link);
+    outline: none;
+}
+
+html.knlv-lockbox-open {
+    overflow: hidden;
+}
+
+body.knlv-lockbox-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes knlv-lockbox-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes knlv-lockbox-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .knlv-lockbox-shade,
+    .knlv-lockbox-box {
+        animation: none;
+    }
+}
+
+.knlv-lockbox {
+    --knlv-auth-big: 26px;
+}
+
+.knlv-lockbox-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    min-height: 100%;
+    margin: 0 0 0 auto;
+    box-shadow: -18px 0 60px rgba(0, 0, 0, 0.35);
+    animation-name: knlv-lockbox-slide;
+}
+
+.knlv-lockbox-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 16px 28px;
+    border-bottom: 3px solid var(--knlv-auth-a);
+    background: var(--knlv-auth-h);
+}
+
+.knlv-lockbox a.knlv-lockbox-x {
+    color: #fff;
+}
+
+.knlv-lockbox-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.knlv-lockbox-main {
+    flex: 1;
+    padding: 30px 28px;
+}
+
+.knlv-lockbox-slogan {
+    padding: 14px 28px;
+    border-top: 1px solid var(--knlv-auth-line);
+    color: var(--knlv-auth-muted);
+    font-size: 13px;
+}
+
+.knlv-lockbox button.knlv-lockbox-btn,
+.knlv-lockbox a.knlv-lockbox-ghost,
+.knlv-lockbox input.knlv-lockbox-code {
+    border-radius: 6px;
+}
+
+@keyframes knlv-lockbox-slide {
+    from {
+        transform: translateX(60px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .knlv-lockbox-strip {
+        padding-left: 20px;
+    }
+
+    .knlv-lockbox-main {
+        padding: 24px 20px;
+    }
+
+    .knlv-lockbox-slogan {
+        padding: 14px 20px;
+    }
+}
+
+.knlv-lockbox .knlv-lockbox-field input {
+    border: 1px solid var(--knlv-auth-line);
+    border-radius: 8px;
+    background: var(--knlv-auth-ground);
+}
+
+.knlv-lockbox .knlv-lockbox-field input:focus {
+    border-color: var(--knlv-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--knlv-auth-c) 20%, transparent);
+}

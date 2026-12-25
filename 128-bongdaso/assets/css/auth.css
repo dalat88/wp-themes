@@ -1,0 +1,483 @@
+.bds-checkpoint {
+    --bds-auth-ground: #fff;
+    --bds-auth-soft: #f2f5f7;
+    --bds-auth-text: #14181d;
+    --bds-auth-muted: #5b6670;
+    --bds-auth-line: #d7dde3;
+    --bds-auth-link: var(--bds-auth-c);
+    --bds-auth-warn: #b71c1c;
+    --bds-auth-warm: #fdecec;
+    --bds-auth-big: 22px;
+    --bds-auth-tall: 46px;
+    --bds-auth-drop: 26px;
+    --bds-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--bds-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.bds-checkpoint *,
+.bds-checkpoint *::before,
+.bds-checkpoint *::after {
+    box-sizing: border-box;
+}
+
+.bds-checkpoint p {
+    text-align: inherit;
+}
+
+.bds-checkpoint [hidden] {
+    display: none !important;
+}
+
+.bds-checkpoint-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: bds-checkpoint-fade 0.18s ease-out;
+}
+
+.bds-checkpoint-mode-page .bds-checkpoint-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--bds-auth-h), color-mix(in srgb, var(--bds-auth-c) 55%, var(--bds-auth-h)));
+}
+
+.bds-checkpoint-box {
+    position: relative;
+    width: 100%;
+    background: var(--bds-auth-ground);
+    animation: bds-checkpoint-pop 0.2s ease-out;
+}
+
+.bds-checkpoint-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.bds-checkpoint-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.bds-checkpoint-brand img,
+.bds-checkpoint-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.bds-checkpoint .bds-checkpoint-title {
+    margin: 0 0 4px;
+    color: var(--bds-auth-text);
+    font-size: var(--bds-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.bds-checkpoint .bds-checkpoint-lead {
+    margin: 0 0 18px;
+    color: var(--bds-auth-muted);
+    font-size: 14px;
+}
+
+.bds-checkpoint-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.bds-checkpoint-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.bds-checkpoint-field label {
+    margin: 0;
+    color: var(--bds-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bds-checkpoint .bds-checkpoint-field input {
+    width: 100%;
+    height: var(--bds-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--bds-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.bds-checkpoint .bds-checkpoint-field input[type='password'],
+.bds-checkpoint .bds-checkpoint-eye + input {
+    padding-right: 58px;
+}
+
+.bds-checkpoint button.bds-checkpoint-eye {
+    position: absolute;
+    top: var(--bds-auth-drop);
+    right: var(--bds-auth-near);
+    height: var(--bds-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--bds-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bds-checkpoint-hint {
+    color: var(--bds-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.bds-checkpoint-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.bds-checkpoint-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--bds-auth-c);
+}
+
+.bds-checkpoint .bds-checkpoint-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.bds-checkpoint a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bds-checkpoint-panel a,
+.bds-checkpoint button.bds-checkpoint-text {
+    color: var(--bds-auth-link);
+}
+
+.bds-checkpoint-panel a:hover,
+.bds-checkpoint button.bds-checkpoint-text:hover {
+    text-decoration: underline;
+}
+
+.bds-checkpoint a:focus-visible,
+.bds-checkpoint button:focus-visible,
+.bds-checkpoint-agree input:focus-visible {
+    outline: 2px solid var(--bds-auth-link);
+    outline-offset: 2px;
+}
+
+.bds-checkpoint button.bds-checkpoint-btn,
+.bds-checkpoint a.bds-checkpoint-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bds-checkpoint button.bds-checkpoint-btn {
+    border: 0;
+    background: var(--bds-auth-c);
+    color: #fff;
+}
+
+.bds-checkpoint button.bds-checkpoint-btn:hover {
+    background: color-mix(in srgb, var(--bds-auth-c) 86%, #000);
+}
+
+.bds-checkpoint button.bds-checkpoint-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.bds-checkpoint a.bds-checkpoint-ghost {
+    border: 1px solid var(--bds-auth-line);
+    color: var(--bds-auth-text);
+}
+
+.bds-checkpoint a.bds-checkpoint-ghost:hover {
+    border-color: var(--bds-auth-link);
+    text-decoration: none;
+}
+
+.bds-checkpoint button.bds-checkpoint-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bds-checkpoint button.bds-checkpoint-text:disabled {
+    color: var(--bds-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.bds-checkpoint .bds-checkpoint-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--bds-auth-muted);
+    font-size: 12.5px;
+}
+
+.bds-checkpoint-or::before,
+.bds-checkpoint-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--bds-auth-line);
+    content: '';
+}
+
+.bds-checkpoint .bds-checkpoint-foot {
+    margin: 16px 0 0;
+    color: var(--bds-auth-muted);
+    font-size: 14px;
+}
+
+.bds-checkpoint .bds-checkpoint-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--bds-auth-warn);
+    background: var(--bds-auth-warm);
+    color: var(--bds-auth-warn);
+    font-size: 13.5px;
+}
+
+.bds-checkpoint .bds-checkpoint-sent,
+.bds-checkpoint .bds-checkpoint-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.bds-checkpoint-sent b {
+    overflow-wrap: anywhere;
+}
+
+.bds-checkpoint .bds-checkpoint-note {
+    min-height: 21px;
+    color: var(--bds-auth-muted);
+}
+
+.bds-checkpoint .bds-checkpoint-note.bds-checkpoint-bad {
+    color: var(--bds-auth-warn);
+}
+
+.bds-checkpoint input.bds-checkpoint-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--bds-auth-line);
+    background: var(--bds-auth-soft);
+    color: var(--bds-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.bds-checkpoint input.bds-checkpoint-code:focus {
+    border-color: var(--bds-auth-link);
+    outline: none;
+}
+
+html.bds-checkpoint-open {
+    overflow: hidden;
+}
+
+body.bds-checkpoint-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes bds-checkpoint-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes bds-checkpoint-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bds-checkpoint-shade,
+    .bds-checkpoint-box {
+        animation: none;
+    }
+}
+
+.bds-checkpoint {
+    padding: 16px;
+}
+
+.bds-checkpoint-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    max-width: 720px;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.bds-checkpoint-main {
+    padding: 30px 30px 28px;
+}
+
+.bds-checkpoint-stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 34px 24px;
+    border-left: 3px dashed var(--bds-auth-ground);
+    border-radius: 0 10px 10px 0;
+    background: var(--bds-auth-h);
+    color: #fff;
+}
+
+.bds-checkpoint .bds-checkpoint-perks {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 13.5px;
+    list-style: none;
+}
+
+.bds-checkpoint-perks li {
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.bds-checkpoint a.bds-checkpoint-x {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    color: #fff;
+}
+
+.bds-checkpoint-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.bds-checkpoint button.bds-checkpoint-btn,
+.bds-checkpoint a.bds-checkpoint-ghost,
+.bds-checkpoint input.bds-checkpoint-code,
+.bds-checkpoint .bds-checkpoint-alert {
+    border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+    .bds-checkpoint-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .bds-checkpoint-stub {
+        order: -1;
+        padding: 16px 22px;
+        border-bottom: 3px dashed var(--bds-auth-ground);
+        border-left: 0;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .bds-checkpoint .bds-checkpoint-perks {
+        display: none;
+    }
+
+    .bds-checkpoint-main {
+        padding: 22px 22px 24px;
+    }
+}
+
+.bds-checkpoint {
+    --bds-auth-drop: 20px;
+    --bds-auth-near: 0;
+}
+
+.bds-checkpoint .bds-checkpoint-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--bds-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.bds-checkpoint .bds-checkpoint-field {
+    gap: 0;
+}
+
+.bds-checkpoint .bds-checkpoint-hint {
+    margin-top: 6px;
+}
+
+.bds-checkpoint .bds-checkpoint-field input:focus {
+    border-color: var(--bds-auth-link);
+    outline: none;
+}

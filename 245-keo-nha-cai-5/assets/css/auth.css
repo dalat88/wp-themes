@@ -1,0 +1,468 @@
+.kni-checkpoint {
+    --kni-auth-ground: #fff;
+    --kni-auth-soft: #f2f5f7;
+    --kni-auth-text: #14181d;
+    --kni-auth-muted: #5b6670;
+    --kni-auth-line: #d7dde3;
+    --kni-auth-link: var(--kni-auth-c);
+    --kni-auth-warn: #b71c1c;
+    --kni-auth-warm: #fdecec;
+    --kni-auth-big: 22px;
+    --kni-auth-tall: 46px;
+    --kni-auth-drop: 26px;
+    --kni-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--kni-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.kni-checkpoint *,
+.kni-checkpoint *::before,
+.kni-checkpoint *::after {
+    box-sizing: border-box;
+}
+
+.kni-checkpoint p {
+    text-align: inherit;
+}
+
+.kni-checkpoint [hidden] {
+    display: none !important;
+}
+
+.kni-checkpoint-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: kni-checkpoint-fade 0.18s ease-out;
+}
+
+.kni-checkpoint-mode-page .kni-checkpoint-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--kni-auth-h), color-mix(in srgb, var(--kni-auth-c) 55%, var(--kni-auth-h)));
+}
+
+.kni-checkpoint-box {
+    position: relative;
+    width: 100%;
+    background: var(--kni-auth-ground);
+    animation: kni-checkpoint-pop 0.2s ease-out;
+}
+
+.kni-checkpoint-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.kni-checkpoint-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.kni-checkpoint-brand img,
+.kni-checkpoint-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.kni-checkpoint .kni-checkpoint-title {
+    margin: 0 0 4px;
+    color: var(--kni-auth-text);
+    font-size: var(--kni-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.kni-checkpoint .kni-checkpoint-lead {
+    margin: 0 0 18px;
+    color: var(--kni-auth-muted);
+    font-size: 14px;
+}
+
+.kni-checkpoint-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.kni-checkpoint-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.kni-checkpoint-field label {
+    margin: 0;
+    color: var(--kni-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kni-checkpoint .kni-checkpoint-field input {
+    width: 100%;
+    height: var(--kni-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--kni-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.kni-checkpoint .kni-checkpoint-field input[type='password'],
+.kni-checkpoint .kni-checkpoint-eye + input {
+    padding-right: 58px;
+}
+
+.kni-checkpoint button.kni-checkpoint-eye {
+    position: absolute;
+    top: var(--kni-auth-drop);
+    right: var(--kni-auth-near);
+    height: var(--kni-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--kni-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kni-checkpoint-hint {
+    color: var(--kni-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.kni-checkpoint-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.kni-checkpoint-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--kni-auth-c);
+}
+
+.kni-checkpoint .kni-checkpoint-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.kni-checkpoint a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.kni-checkpoint-panel a,
+.kni-checkpoint button.kni-checkpoint-text {
+    color: var(--kni-auth-link);
+}
+
+.kni-checkpoint-panel a:hover,
+.kni-checkpoint button.kni-checkpoint-text:hover {
+    text-decoration: underline;
+}
+
+.kni-checkpoint a:focus-visible,
+.kni-checkpoint button:focus-visible,
+.kni-checkpoint-agree input:focus-visible {
+    outline: 2px solid var(--kni-auth-link);
+    outline-offset: 2px;
+}
+
+.kni-checkpoint button.kni-checkpoint-btn,
+.kni-checkpoint a.kni-checkpoint-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kni-checkpoint button.kni-checkpoint-btn {
+    border: 0;
+    background: var(--kni-auth-c);
+    color: #fff;
+}
+
+.kni-checkpoint button.kni-checkpoint-btn:hover {
+    background: color-mix(in srgb, var(--kni-auth-c) 86%, #000);
+}
+
+.kni-checkpoint button.kni-checkpoint-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.kni-checkpoint a.kni-checkpoint-ghost {
+    border: 1px solid var(--kni-auth-line);
+    color: var(--kni-auth-text);
+}
+
+.kni-checkpoint a.kni-checkpoint-ghost:hover {
+    border-color: var(--kni-auth-link);
+    text-decoration: none;
+}
+
+.kni-checkpoint button.kni-checkpoint-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kni-checkpoint button.kni-checkpoint-text:disabled {
+    color: var(--kni-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.kni-checkpoint .kni-checkpoint-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--kni-auth-muted);
+    font-size: 12.5px;
+}
+
+.kni-checkpoint-or::before,
+.kni-checkpoint-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--kni-auth-line);
+    content: '';
+}
+
+.kni-checkpoint .kni-checkpoint-foot {
+    margin: 16px 0 0;
+    color: var(--kni-auth-muted);
+    font-size: 14px;
+}
+
+.kni-checkpoint .kni-checkpoint-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--kni-auth-warn);
+    background: var(--kni-auth-warm);
+    color: var(--kni-auth-warn);
+    font-size: 13.5px;
+}
+
+.kni-checkpoint .kni-checkpoint-sent,
+.kni-checkpoint .kni-checkpoint-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.kni-checkpoint-sent b {
+    overflow-wrap: anywhere;
+}
+
+.kni-checkpoint .kni-checkpoint-note {
+    min-height: 21px;
+    color: var(--kni-auth-muted);
+}
+
+.kni-checkpoint .kni-checkpoint-note.kni-checkpoint-bad {
+    color: var(--kni-auth-warn);
+}
+
+.kni-checkpoint input.kni-checkpoint-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--kni-auth-line);
+    background: var(--kni-auth-soft);
+    color: var(--kni-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.kni-checkpoint input.kni-checkpoint-code:focus {
+    border-color: var(--kni-auth-link);
+    outline: none;
+}
+
+html.kni-checkpoint-open {
+    overflow: hidden;
+}
+
+body.kni-checkpoint-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes kni-checkpoint-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes kni-checkpoint-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kni-checkpoint-shade,
+    .kni-checkpoint-box {
+        animation: none;
+    }
+}
+
+.kni-checkpoint {
+    padding: 16px;
+}
+
+.kni-checkpoint-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    max-width: 720px;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.kni-checkpoint-main {
+    padding: 30px 30px 28px;
+}
+
+.kni-checkpoint-stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 34px 24px;
+    border-left: 3px dashed var(--kni-auth-ground);
+    border-radius: 0 10px 10px 0;
+    background: var(--kni-auth-h);
+    color: #fff;
+}
+
+.kni-checkpoint .kni-checkpoint-perks {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 13.5px;
+    list-style: none;
+}
+
+.kni-checkpoint-perks li {
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.kni-checkpoint a.kni-checkpoint-x {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    color: #fff;
+}
+
+.kni-checkpoint-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.kni-checkpoint button.kni-checkpoint-btn,
+.kni-checkpoint a.kni-checkpoint-ghost,
+.kni-checkpoint input.kni-checkpoint-code,
+.kni-checkpoint .kni-checkpoint-alert {
+    border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+    .kni-checkpoint-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .kni-checkpoint-stub {
+        order: -1;
+        padding: 16px 22px;
+        border-bottom: 3px dashed var(--kni-auth-ground);
+        border-left: 0;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .kni-checkpoint .kni-checkpoint-perks {
+        display: none;
+    }
+
+    .kni-checkpoint-main {
+        padding: 22px 22px 24px;
+    }
+}
+
+.kni-checkpoint .kni-checkpoint-field input {
+    border: 1px solid var(--kni-auth-line);
+    border-radius: 8px;
+    background: var(--kni-auth-ground);
+}
+
+.kni-checkpoint .kni-checkpoint-field input:focus {
+    border-color: var(--kni-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--kni-auth-c) 20%, transparent);
+}

@@ -1,0 +1,458 @@
+.m7-checkpoint {
+    --m7-auth-ground: #fff;
+    --m7-auth-soft: #f2f5f7;
+    --m7-auth-text: #14181d;
+    --m7-auth-muted: #5b6670;
+    --m7-auth-line: #d7dde3;
+    --m7-auth-link: var(--m7-auth-c);
+    --m7-auth-warn: #b71c1c;
+    --m7-auth-warm: #fdecec;
+    --m7-auth-big: 22px;
+    --m7-auth-tall: 46px;
+    --m7-auth-drop: 26px;
+    --m7-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--m7-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.m7-checkpoint *,
+.m7-checkpoint *::before,
+.m7-checkpoint *::after {
+    box-sizing: border-box;
+}
+
+.m7-checkpoint p {
+    text-align: inherit;
+}
+
+.m7-checkpoint [hidden] {
+    display: none !important;
+}
+
+.m7-checkpoint-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: m7-checkpoint-fade 0.18s ease-out;
+}
+
+.m7-checkpoint-mode-page .m7-checkpoint-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--m7-auth-h), color-mix(in srgb, var(--m7-auth-c) 55%, var(--m7-auth-h)));
+}
+
+.m7-checkpoint-box {
+    position: relative;
+    width: 100%;
+    background: var(--m7-auth-ground);
+    animation: m7-checkpoint-pop 0.2s ease-out;
+}
+
+.m7-checkpoint-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.m7-checkpoint-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.m7-checkpoint-brand img,
+.m7-checkpoint-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.m7-checkpoint .m7-checkpoint-title {
+    margin: 0 0 4px;
+    color: var(--m7-auth-text);
+    font-size: var(--m7-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.m7-checkpoint .m7-checkpoint-lead {
+    margin: 0 0 18px;
+    color: var(--m7-auth-muted);
+    font-size: 14px;
+}
+
+.m7-checkpoint-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.m7-checkpoint-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.m7-checkpoint-field label {
+    margin: 0;
+    color: var(--m7-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.m7-checkpoint .m7-checkpoint-field input {
+    width: 100%;
+    height: var(--m7-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--m7-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.m7-checkpoint .m7-checkpoint-field input[type='password'],
+.m7-checkpoint .m7-checkpoint-eye + input {
+    padding-right: 58px;
+}
+
+.m7-checkpoint button.m7-checkpoint-eye {
+    position: absolute;
+    top: var(--m7-auth-drop);
+    right: var(--m7-auth-near);
+    height: var(--m7-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--m7-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.m7-checkpoint-hint {
+    color: var(--m7-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.m7-checkpoint-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.m7-checkpoint-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--m7-auth-c);
+}
+
+.m7-checkpoint .m7-checkpoint-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.m7-checkpoint a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.m7-checkpoint-panel a,
+.m7-checkpoint button.m7-checkpoint-text {
+    color: var(--m7-auth-link);
+}
+
+.m7-checkpoint-panel a:hover,
+.m7-checkpoint button.m7-checkpoint-text:hover {
+    text-decoration: underline;
+}
+
+.m7-checkpoint a:focus-visible,
+.m7-checkpoint button:focus-visible,
+.m7-checkpoint-agree input:focus-visible {
+    outline: 2px solid var(--m7-auth-link);
+    outline-offset: 2px;
+}
+
+.m7-checkpoint button.m7-checkpoint-btn,
+.m7-checkpoint a.m7-checkpoint-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.m7-checkpoint button.m7-checkpoint-btn {
+    border: 0;
+    background: var(--m7-auth-c);
+    color: #fff;
+}
+
+.m7-checkpoint button.m7-checkpoint-btn:hover {
+    background: color-mix(in srgb, var(--m7-auth-c) 86%, #000);
+}
+
+.m7-checkpoint button.m7-checkpoint-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.m7-checkpoint a.m7-checkpoint-ghost {
+    border: 1px solid var(--m7-auth-line);
+    color: var(--m7-auth-text);
+}
+
+.m7-checkpoint a.m7-checkpoint-ghost:hover {
+    border-color: var(--m7-auth-link);
+    text-decoration: none;
+}
+
+.m7-checkpoint button.m7-checkpoint-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.m7-checkpoint button.m7-checkpoint-text:disabled {
+    color: var(--m7-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.m7-checkpoint .m7-checkpoint-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--m7-auth-muted);
+    font-size: 12.5px;
+}
+
+.m7-checkpoint-or::before,
+.m7-checkpoint-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--m7-auth-line);
+    content: '';
+}
+
+.m7-checkpoint .m7-checkpoint-foot {
+    margin: 16px 0 0;
+    color: var(--m7-auth-muted);
+    font-size: 14px;
+}
+
+.m7-checkpoint .m7-checkpoint-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--m7-auth-warn);
+    background: var(--m7-auth-warm);
+    color: var(--m7-auth-warn);
+    font-size: 13.5px;
+}
+
+.m7-checkpoint .m7-checkpoint-sent,
+.m7-checkpoint .m7-checkpoint-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.m7-checkpoint-sent b {
+    overflow-wrap: anywhere;
+}
+
+.m7-checkpoint .m7-checkpoint-note {
+    min-height: 21px;
+    color: var(--m7-auth-muted);
+}
+
+.m7-checkpoint .m7-checkpoint-note.m7-checkpoint-bad {
+    color: var(--m7-auth-warn);
+}
+
+.m7-checkpoint input.m7-checkpoint-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--m7-auth-line);
+    background: var(--m7-auth-soft);
+    color: var(--m7-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.m7-checkpoint input.m7-checkpoint-code:focus {
+    border-color: var(--m7-auth-link);
+    outline: none;
+}
+
+html.m7-checkpoint-open {
+    overflow: hidden;
+}
+
+body.m7-checkpoint-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes m7-checkpoint-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes m7-checkpoint-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .m7-checkpoint-shade,
+    .m7-checkpoint-box {
+        animation: none;
+    }
+}
+
+.m7-checkpoint {
+    --m7-auth-big: 26px;
+}
+
+.m7-checkpoint-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    min-height: 100%;
+    margin: 0 0 0 auto;
+    box-shadow: -18px 0 60px rgba(0, 0, 0, 0.35);
+    animation-name: m7-checkpoint-slide;
+}
+
+.m7-checkpoint-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 16px 28px;
+    border-bottom: 3px solid var(--m7-auth-a);
+    background: var(--m7-auth-h);
+}
+
+.m7-checkpoint a.m7-checkpoint-x {
+    color: #fff;
+}
+
+.m7-checkpoint-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.m7-checkpoint-main {
+    flex: 1;
+    padding: 30px 28px;
+}
+
+.m7-checkpoint-slogan {
+    padding: 14px 28px;
+    border-top: 1px solid var(--m7-auth-line);
+    color: var(--m7-auth-muted);
+    font-size: 13px;
+}
+
+.m7-checkpoint button.m7-checkpoint-btn,
+.m7-checkpoint a.m7-checkpoint-ghost,
+.m7-checkpoint input.m7-checkpoint-code {
+    border-radius: 6px;
+}
+
+@keyframes m7-checkpoint-slide {
+    from {
+        transform: translateX(60px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .m7-checkpoint-strip {
+        padding-left: 20px;
+    }
+
+    .m7-checkpoint-main {
+        padding: 24px 20px;
+    }
+
+    .m7-checkpoint-slogan {
+        padding: 14px 20px;
+    }
+}
+
+.m7-checkpoint .m7-checkpoint-field input {
+    border: 0;
+    border-radius: 10px;
+    background: var(--m7-auth-soft);
+}
+
+.m7-checkpoint .m7-checkpoint-field input:focus {
+    outline: 2px solid var(--m7-auth-link);
+}
+
+.m7-checkpoint .m7-checkpoint-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: #fff;
+}

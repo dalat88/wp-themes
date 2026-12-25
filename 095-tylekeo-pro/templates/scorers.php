@@ -1,0 +1,28 @@
+<?php
+defined('ABSPATH') || exit;
+$ctx = tlp_ctx();
+get_header();
+?>
+<div class="tlp-container tlp-lattice">
+    <div class="tlp-newsline">
+        <?php echo tlp_page_top(array(array(TLP_SEO_PAGES['scorers']['label'])), $ctx['h1'] ?? $ctx['title'], tlp_seo_text('scorers', 'short')); ?>
+        <?php $seasons = array_filter(tlp_mk_season(), fn ($s) => (bool) $s['scorers']); ?>
+        <section class="tlp-pane" data-tabs>
+            <div class="tlp-tabholder" role="tablist" aria-label="Giải đấu">
+                <button type="button" role="tab" id="tlp-bazaar-all-tab" aria-controls="tlp-bazaar-all" aria-selected="true">Tất cả</button>
+                <?php foreach ($seasons as $id => $s) : ?>
+                    <button type="button" role="tab" id="tlp-bazaar-lg<?php echo (int) $id; ?>-tab" aria-controls="tlp-bazaar-lg<?php echo (int) $id; ?>" aria-selected="false" tabindex="-1"><?php echo esc_html($s['league']['short']); ?></button>
+                <?php endforeach; ?>
+            </div>
+            <p class="tlp-pane-annotation">Cột Trận là số trận nguồn đã chốt cho cầu thủ, có thể ít hơn số trận đội đã đá.</p>
+            <div role="tabpanel" id="tlp-bazaar-all" aria-labelledby="tlp-bazaar-all-tab"><?php echo tlp_mk_scorers_table(tlp_mk_top_scorers(40), true); ?></div>
+            <?php foreach ($seasons as $id => $s) : ?>
+                <div role="tabpanel" id="tlp-bazaar-lg<?php echo (int) $id; ?>" aria-labelledby="tlp-bazaar-lg<?php echo (int) $id; ?>-tab" hidden><?php echo tlp_mk_scorers_table($s['scorers']); ?></div>
+            <?php endforeach; ?>
+        </section>
+        <?php echo tlp_intro('scorers'); ?>
+    </div>
+    <aside class="tlp-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+</div>
+<?php
+get_footer();

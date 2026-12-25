@@ -1,0 +1,483 @@
+.nch-passport {
+    --nch-auth-ground: #fff;
+    --nch-auth-soft: #f2f5f7;
+    --nch-auth-text: #14181d;
+    --nch-auth-muted: #5b6670;
+    --nch-auth-line: #d7dde3;
+    --nch-auth-link: var(--nch-auth-c);
+    --nch-auth-warn: #b71c1c;
+    --nch-auth-warm: #fdecec;
+    --nch-auth-big: 22px;
+    --nch-auth-tall: 46px;
+    --nch-auth-drop: 26px;
+    --nch-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--nch-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.nch-passport *,
+.nch-passport *::before,
+.nch-passport *::after {
+    box-sizing: border-box;
+}
+
+.nch-passport p {
+    text-align: inherit;
+}
+
+.nch-passport [hidden] {
+    display: none !important;
+}
+
+.nch-passport-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: nch-passport-fade 0.18s ease-out;
+}
+
+.nch-passport-mode-page .nch-passport-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--nch-auth-h), color-mix(in srgb, var(--nch-auth-c) 55%, var(--nch-auth-h)));
+}
+
+.nch-passport-box {
+    position: relative;
+    width: 100%;
+    background: var(--nch-auth-ground);
+    animation: nch-passport-pop 0.2s ease-out;
+}
+
+.nch-passport-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.nch-passport-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.nch-passport-brand img,
+.nch-passport-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.nch-passport .nch-passport-title {
+    margin: 0 0 4px;
+    color: var(--nch-auth-text);
+    font-size: var(--nch-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.nch-passport .nch-passport-lead {
+    margin: 0 0 18px;
+    color: var(--nch-auth-muted);
+    font-size: 14px;
+}
+
+.nch-passport-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.nch-passport-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.nch-passport-field label {
+    margin: 0;
+    color: var(--nch-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nch-passport .nch-passport-field input {
+    width: 100%;
+    height: var(--nch-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--nch-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.nch-passport .nch-passport-field input[type='password'],
+.nch-passport .nch-passport-eye + input {
+    padding-right: 58px;
+}
+
+.nch-passport button.nch-passport-eye {
+    position: absolute;
+    top: var(--nch-auth-drop);
+    right: var(--nch-auth-near);
+    height: var(--nch-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--nch-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nch-passport-hint {
+    color: var(--nch-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.nch-passport-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.nch-passport-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--nch-auth-c);
+}
+
+.nch-passport .nch-passport-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.nch-passport a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nch-passport-panel a,
+.nch-passport button.nch-passport-text {
+    color: var(--nch-auth-link);
+}
+
+.nch-passport-panel a:hover,
+.nch-passport button.nch-passport-text:hover {
+    text-decoration: underline;
+}
+
+.nch-passport a:focus-visible,
+.nch-passport button:focus-visible,
+.nch-passport-agree input:focus-visible {
+    outline: 2px solid var(--nch-auth-link);
+    outline-offset: 2px;
+}
+
+.nch-passport button.nch-passport-btn,
+.nch-passport a.nch-passport-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nch-passport button.nch-passport-btn {
+    border: 0;
+    background: var(--nch-auth-c);
+    color: #fff;
+}
+
+.nch-passport button.nch-passport-btn:hover {
+    background: color-mix(in srgb, var(--nch-auth-c) 86%, #000);
+}
+
+.nch-passport button.nch-passport-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.nch-passport a.nch-passport-ghost {
+    border: 1px solid var(--nch-auth-line);
+    color: var(--nch-auth-text);
+}
+
+.nch-passport a.nch-passport-ghost:hover {
+    border-color: var(--nch-auth-link);
+    text-decoration: none;
+}
+
+.nch-passport button.nch-passport-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nch-passport button.nch-passport-text:disabled {
+    color: var(--nch-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.nch-passport .nch-passport-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--nch-auth-muted);
+    font-size: 12.5px;
+}
+
+.nch-passport-or::before,
+.nch-passport-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--nch-auth-line);
+    content: '';
+}
+
+.nch-passport .nch-passport-foot {
+    margin: 16px 0 0;
+    color: var(--nch-auth-muted);
+    font-size: 14px;
+}
+
+.nch-passport .nch-passport-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--nch-auth-warn);
+    background: var(--nch-auth-warm);
+    color: var(--nch-auth-warn);
+    font-size: 13.5px;
+}
+
+.nch-passport .nch-passport-sent,
+.nch-passport .nch-passport-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.nch-passport-sent b {
+    overflow-wrap: anywhere;
+}
+
+.nch-passport .nch-passport-note {
+    min-height: 21px;
+    color: var(--nch-auth-muted);
+}
+
+.nch-passport .nch-passport-note.nch-passport-bad {
+    color: var(--nch-auth-warn);
+}
+
+.nch-passport input.nch-passport-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--nch-auth-line);
+    background: var(--nch-auth-soft);
+    color: var(--nch-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.nch-passport input.nch-passport-code:focus {
+    border-color: var(--nch-auth-link);
+    outline: none;
+}
+
+html.nch-passport-open {
+    overflow: hidden;
+}
+
+body.nch-passport-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes nch-passport-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes nch-passport-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nch-passport-shade,
+    .nch-passport-box {
+        animation: none;
+    }
+}
+
+.nch-passport {
+    --nch-auth-big: 28px;
+    flex-direction: column;
+    background: var(--nch-auth-ground);
+}
+
+.nch-passport .nch-passport-shade {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 220px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        var(--nch-auth-h);
+}
+
+.nch-passport-strip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    color: #fff;
+}
+
+.nch-passport .nch-passport-slogan {
+    flex: 1;
+    margin: 0;
+    font-size: 14.5px;
+}
+
+.nch-passport a.nch-passport-x {
+    color: #fff;
+}
+
+.nch-passport-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.nch-passport-box {
+    max-width: 480px;
+    margin: 34px auto 48px;
+    padding: 34px 38px 36px;
+    border: 1px solid var(--nch-auth-line);
+}
+
+.nch-passport .nch-passport-lead {
+    margin-bottom: 24px;
+}
+
+@media (max-width: 560px) {
+    .nch-passport .nch-passport-slogan {
+        display: none;
+    }
+
+    .nch-passport-strip {
+        justify-content: space-between;
+    }
+
+    .nch-passport-box {
+        margin: 0;
+        padding: 26px 20px 32px;
+        border: 0;
+    }
+
+    .nch-passport .nch-passport-shade {
+        height: 78px;
+    }
+}
+
+.nch-passport {
+    --nch-auth-tall: 56px;
+    --nch-auth-drop: 0;
+}
+
+.nch-passport .nch-passport-field input {
+    padding-top: 20px;
+    border: 1px solid var(--nch-auth-line);
+    border-radius: 10px;
+    background: var(--nch-auth-ground);
+}
+
+.nch-passport .nch-passport-field label {
+    position: absolute;
+    top: 8px;
+    left: 15px;
+    z-index: 1;
+    color: var(--nch-auth-muted);
+    font-size: 12px;
+    line-height: 1.3;
+    pointer-events: none;
+}
+
+.nch-passport .nch-passport-field input:focus {
+    border-color: var(--nch-auth-link);
+    outline: 1px solid var(--nch-auth-link);
+}
+
+.nch-passport {
+    --nch-auth-ground: color-mix(in srgb, var(--nch-auth-h) 70%, #0b0d11);
+    --nch-auth-soft: color-mix(in srgb, var(--nch-auth-ground) 88%, #fff);
+    --nch-auth-text: #f3f5f7;
+    --nch-auth-muted: #aeb7c0;
+    --nch-auth-line: color-mix(in srgb, var(--nch-auth-ground) 72%, #fff);
+    --nch-auth-link: color-mix(in srgb, var(--nch-auth-c) 50%, #fff);
+    --nch-auth-warn: #ffb4b4;
+    --nch-auth-warm: #4a1518;
+    color-scheme: dark;
+}

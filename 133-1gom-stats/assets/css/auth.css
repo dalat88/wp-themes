@@ -1,0 +1,490 @@
+.gost-turnstile {
+    --gost-auth-ground: #fff;
+    --gost-auth-soft: #f2f5f7;
+    --gost-auth-text: #14181d;
+    --gost-auth-muted: #5b6670;
+    --gost-auth-line: #d7dde3;
+    --gost-auth-link: var(--gost-auth-c);
+    --gost-auth-warn: #b71c1c;
+    --gost-auth-warm: #fdecec;
+    --gost-auth-big: 22px;
+    --gost-auth-tall: 46px;
+    --gost-auth-drop: 26px;
+    --gost-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--gost-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.gost-turnstile *,
+.gost-turnstile *::before,
+.gost-turnstile *::after {
+    box-sizing: border-box;
+}
+
+.gost-turnstile p {
+    text-align: inherit;
+}
+
+.gost-turnstile [hidden] {
+    display: none !important;
+}
+
+.gost-turnstile-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: gost-turnstile-fade 0.18s ease-out;
+}
+
+.gost-turnstile-mode-page .gost-turnstile-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--gost-auth-h), color-mix(in srgb, var(--gost-auth-c) 55%, var(--gost-auth-h)));
+}
+
+.gost-turnstile-box {
+    position: relative;
+    width: 100%;
+    background: var(--gost-auth-ground);
+    animation: gost-turnstile-pop 0.2s ease-out;
+}
+
+.gost-turnstile-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.gost-turnstile-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.gost-turnstile-brand img,
+.gost-turnstile-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.gost-turnstile .gost-turnstile-title {
+    margin: 0 0 4px;
+    color: var(--gost-auth-text);
+    font-size: var(--gost-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.gost-turnstile .gost-turnstile-lead {
+    margin: 0 0 18px;
+    color: var(--gost-auth-muted);
+    font-size: 14px;
+}
+
+.gost-turnstile-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.gost-turnstile-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.gost-turnstile-field label {
+    margin: 0;
+    color: var(--gost-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gost-turnstile .gost-turnstile-field input {
+    width: 100%;
+    height: var(--gost-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--gost-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.gost-turnstile .gost-turnstile-field input[type='password'],
+.gost-turnstile .gost-turnstile-eye + input {
+    padding-right: 58px;
+}
+
+.gost-turnstile button.gost-turnstile-eye {
+    position: absolute;
+    top: var(--gost-auth-drop);
+    right: var(--gost-auth-near);
+    height: var(--gost-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--gost-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gost-turnstile-hint {
+    color: var(--gost-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.gost-turnstile-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.gost-turnstile-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--gost-auth-c);
+}
+
+.gost-turnstile .gost-turnstile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.gost-turnstile a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gost-turnstile-panel a,
+.gost-turnstile button.gost-turnstile-text {
+    color: var(--gost-auth-link);
+}
+
+.gost-turnstile-panel a:hover,
+.gost-turnstile button.gost-turnstile-text:hover {
+    text-decoration: underline;
+}
+
+.gost-turnstile a:focus-visible,
+.gost-turnstile button:focus-visible,
+.gost-turnstile-agree input:focus-visible {
+    outline: 2px solid var(--gost-auth-link);
+    outline-offset: 2px;
+}
+
+.gost-turnstile button.gost-turnstile-btn,
+.gost-turnstile a.gost-turnstile-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gost-turnstile button.gost-turnstile-btn {
+    border: 0;
+    background: var(--gost-auth-c);
+    color: #fff;
+}
+
+.gost-turnstile button.gost-turnstile-btn:hover {
+    background: color-mix(in srgb, var(--gost-auth-c) 86%, #000);
+}
+
+.gost-turnstile button.gost-turnstile-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.gost-turnstile a.gost-turnstile-ghost {
+    border: 1px solid var(--gost-auth-line);
+    color: var(--gost-auth-text);
+}
+
+.gost-turnstile a.gost-turnstile-ghost:hover {
+    border-color: var(--gost-auth-link);
+    text-decoration: none;
+}
+
+.gost-turnstile button.gost-turnstile-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gost-turnstile button.gost-turnstile-text:disabled {
+    color: var(--gost-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.gost-turnstile .gost-turnstile-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--gost-auth-muted);
+    font-size: 12.5px;
+}
+
+.gost-turnstile-or::before,
+.gost-turnstile-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--gost-auth-line);
+    content: '';
+}
+
+.gost-turnstile .gost-turnstile-foot {
+    margin: 16px 0 0;
+    color: var(--gost-auth-muted);
+    font-size: 14px;
+}
+
+.gost-turnstile .gost-turnstile-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--gost-auth-warn);
+    background: var(--gost-auth-warm);
+    color: var(--gost-auth-warn);
+    font-size: 13.5px;
+}
+
+.gost-turnstile .gost-turnstile-sent,
+.gost-turnstile .gost-turnstile-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.gost-turnstile-sent b {
+    overflow-wrap: anywhere;
+}
+
+.gost-turnstile .gost-turnstile-note {
+    min-height: 21px;
+    color: var(--gost-auth-muted);
+}
+
+.gost-turnstile .gost-turnstile-note.gost-turnstile-bad {
+    color: var(--gost-auth-warn);
+}
+
+.gost-turnstile input.gost-turnstile-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--gost-auth-line);
+    background: var(--gost-auth-soft);
+    color: var(--gost-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.gost-turnstile input.gost-turnstile-code:focus {
+    border-color: var(--gost-auth-link);
+    outline: none;
+}
+
+html.gost-turnstile-open {
+    overflow: hidden;
+}
+
+body.gost-turnstile-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes gost-turnstile-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes gost-turnstile-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gost-turnstile-shade,
+    .gost-turnstile-box {
+        animation: none;
+    }
+}
+
+.gost-turnstile {
+    padding: 16px;
+}
+
+.gost-turnstile-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    max-width: 800px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.gost-turnstile-side {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(170deg, var(--gost-auth-h) 30%, color-mix(in srgb, var(--gost-auth-c) 70%, var(--gost-auth-h)));
+    color: #fff;
+}
+
+.gost-turnstile .gost-turnstile-slogan {
+    margin: auto 0 16px;
+    padding-top: 32px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.gost-turnstile .gost-turnstile-perks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+}
+
+.gost-turnstile-perks li {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+
+.gost-turnstile-perks li::before {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--gost-auth-a);
+    content: '';
+}
+
+.gost-turnstile-main {
+    padding: 32px 32px 28px;
+}
+
+.gost-turnstile a.gost-turnstile-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--gost-auth-muted);
+}
+
+.gost-turnstile-x:hover {
+    background: var(--gost-auth-soft);
+}
+
+.gost-turnstile button.gost-turnstile-btn,
+.gost-turnstile a.gost-turnstile-ghost,
+.gost-turnstile .gost-turnstile-alert,
+.gost-turnstile input.gost-turnstile-code {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .gost-turnstile-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .gost-turnstile-side {
+        padding: 18px 22px;
+    }
+
+    .gost-turnstile .gost-turnstile-slogan,
+    .gost-turnstile .gost-turnstile-perks {
+        display: none;
+    }
+
+    .gost-turnstile-main {
+        padding: 22px 22px 24px;
+    }
+
+    .gost-turnstile a.gost-turnstile-x {
+        color: #fff;
+    }
+
+    .gost-turnstile-x:hover {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.gost-turnstile .gost-turnstile-field input {
+    border: 1px solid var(--gost-auth-line);
+    border-radius: 8px;
+    background: var(--gost-auth-ground);
+}
+
+.gost-turnstile .gost-turnstile-field input:focus {
+    border-color: var(--gost-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--gost-auth-c) 20%, transparent);
+}

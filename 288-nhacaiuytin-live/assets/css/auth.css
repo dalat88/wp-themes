@@ -1,0 +1,470 @@
+.utlv-idcheck {
+    --utlv-auth-ground: #fff;
+    --utlv-auth-soft: #f2f5f7;
+    --utlv-auth-text: #14181d;
+    --utlv-auth-muted: #5b6670;
+    --utlv-auth-line: #d7dde3;
+    --utlv-auth-link: var(--utlv-auth-c);
+    --utlv-auth-warn: #b71c1c;
+    --utlv-auth-warm: #fdecec;
+    --utlv-auth-big: 22px;
+    --utlv-auth-tall: 46px;
+    --utlv-auth-drop: 26px;
+    --utlv-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--utlv-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.utlv-idcheck *,
+.utlv-idcheck *::before,
+.utlv-idcheck *::after {
+    box-sizing: border-box;
+}
+
+.utlv-idcheck p {
+    text-align: inherit;
+}
+
+.utlv-idcheck [hidden] {
+    display: none !important;
+}
+
+.utlv-idcheck-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: utlv-idcheck-fade 0.18s ease-out;
+}
+
+.utlv-idcheck-mode-page .utlv-idcheck-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--utlv-auth-h), color-mix(in srgb, var(--utlv-auth-c) 55%, var(--utlv-auth-h)));
+}
+
+.utlv-idcheck-box {
+    position: relative;
+    width: 100%;
+    background: var(--utlv-auth-ground);
+    animation: utlv-idcheck-pop 0.2s ease-out;
+}
+
+.utlv-idcheck-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.utlv-idcheck-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.utlv-idcheck-brand img,
+.utlv-idcheck-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.utlv-idcheck .utlv-idcheck-title {
+    margin: 0 0 4px;
+    color: var(--utlv-auth-text);
+    font-size: var(--utlv-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.utlv-idcheck .utlv-idcheck-lead {
+    margin: 0 0 18px;
+    color: var(--utlv-auth-muted);
+    font-size: 14px;
+}
+
+.utlv-idcheck-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.utlv-idcheck-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.utlv-idcheck-field label {
+    margin: 0;
+    color: var(--utlv-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.utlv-idcheck .utlv-idcheck-field input {
+    width: 100%;
+    height: var(--utlv-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--utlv-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.utlv-idcheck .utlv-idcheck-field input[type='password'],
+.utlv-idcheck .utlv-idcheck-eye + input {
+    padding-right: 58px;
+}
+
+.utlv-idcheck button.utlv-idcheck-eye {
+    position: absolute;
+    top: var(--utlv-auth-drop);
+    right: var(--utlv-auth-near);
+    height: var(--utlv-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--utlv-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.utlv-idcheck-hint {
+    color: var(--utlv-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.utlv-idcheck-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.utlv-idcheck-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--utlv-auth-c);
+}
+
+.utlv-idcheck .utlv-idcheck-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.utlv-idcheck a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.utlv-idcheck-panel a,
+.utlv-idcheck button.utlv-idcheck-text {
+    color: var(--utlv-auth-link);
+}
+
+.utlv-idcheck-panel a:hover,
+.utlv-idcheck button.utlv-idcheck-text:hover {
+    text-decoration: underline;
+}
+
+.utlv-idcheck a:focus-visible,
+.utlv-idcheck button:focus-visible,
+.utlv-idcheck-agree input:focus-visible {
+    outline: 2px solid var(--utlv-auth-link);
+    outline-offset: 2px;
+}
+
+.utlv-idcheck button.utlv-idcheck-btn,
+.utlv-idcheck a.utlv-idcheck-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.utlv-idcheck button.utlv-idcheck-btn {
+    border: 0;
+    background: var(--utlv-auth-c);
+    color: #fff;
+}
+
+.utlv-idcheck button.utlv-idcheck-btn:hover {
+    background: color-mix(in srgb, var(--utlv-auth-c) 86%, #000);
+}
+
+.utlv-idcheck button.utlv-idcheck-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.utlv-idcheck a.utlv-idcheck-ghost {
+    border: 1px solid var(--utlv-auth-line);
+    color: var(--utlv-auth-text);
+}
+
+.utlv-idcheck a.utlv-idcheck-ghost:hover {
+    border-color: var(--utlv-auth-link);
+    text-decoration: none;
+}
+
+.utlv-idcheck button.utlv-idcheck-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.utlv-idcheck button.utlv-idcheck-text:disabled {
+    color: var(--utlv-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.utlv-idcheck .utlv-idcheck-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--utlv-auth-muted);
+    font-size: 12.5px;
+}
+
+.utlv-idcheck-or::before,
+.utlv-idcheck-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--utlv-auth-line);
+    content: '';
+}
+
+.utlv-idcheck .utlv-idcheck-foot {
+    margin: 16px 0 0;
+    color: var(--utlv-auth-muted);
+    font-size: 14px;
+}
+
+.utlv-idcheck .utlv-idcheck-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--utlv-auth-warn);
+    background: var(--utlv-auth-warm);
+    color: var(--utlv-auth-warn);
+    font-size: 13.5px;
+}
+
+.utlv-idcheck .utlv-idcheck-sent,
+.utlv-idcheck .utlv-idcheck-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.utlv-idcheck-sent b {
+    overflow-wrap: anywhere;
+}
+
+.utlv-idcheck .utlv-idcheck-note {
+    min-height: 21px;
+    color: var(--utlv-auth-muted);
+}
+
+.utlv-idcheck .utlv-idcheck-note.utlv-idcheck-bad {
+    color: var(--utlv-auth-warn);
+}
+
+.utlv-idcheck input.utlv-idcheck-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--utlv-auth-line);
+    background: var(--utlv-auth-soft);
+    color: var(--utlv-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.utlv-idcheck input.utlv-idcheck-code:focus {
+    border-color: var(--utlv-auth-link);
+    outline: none;
+}
+
+html.utlv-idcheck-open {
+    overflow: hidden;
+}
+
+body.utlv-idcheck-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes utlv-idcheck-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes utlv-idcheck-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .utlv-idcheck-shade,
+    .utlv-idcheck-box {
+        animation: none;
+    }
+}
+
+.utlv-idcheck {
+    padding: 16px;
+}
+
+.utlv-idcheck-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    max-width: 720px;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.utlv-idcheck-main {
+    padding: 30px 30px 28px;
+}
+
+.utlv-idcheck-stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 34px 24px;
+    border-left: 3px dashed var(--utlv-auth-ground);
+    border-radius: 0 10px 10px 0;
+    background: var(--utlv-auth-h);
+    color: #fff;
+}
+
+.utlv-idcheck .utlv-idcheck-perks {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 13.5px;
+    list-style: none;
+}
+
+.utlv-idcheck-perks li {
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.utlv-idcheck a.utlv-idcheck-x {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    color: #fff;
+}
+
+.utlv-idcheck-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.utlv-idcheck button.utlv-idcheck-btn,
+.utlv-idcheck a.utlv-idcheck-ghost,
+.utlv-idcheck input.utlv-idcheck-code,
+.utlv-idcheck .utlv-idcheck-alert {
+    border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+    .utlv-idcheck-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .utlv-idcheck-stub {
+        order: -1;
+        padding: 16px 22px;
+        border-bottom: 3px dashed var(--utlv-auth-ground);
+        border-left: 0;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .utlv-idcheck .utlv-idcheck-perks {
+        display: none;
+    }
+
+    .utlv-idcheck-main {
+        padding: 22px 22px 24px;
+    }
+}
+
+.utlv-idcheck .utlv-idcheck-field input {
+    border: 1px solid var(--utlv-auth-line);
+    border-left: 4px solid var(--utlv-auth-c);
+    border-radius: 3px;
+    background: var(--utlv-auth-ground);
+}
+
+.utlv-idcheck .utlv-idcheck-field input:focus {
+    border-color: var(--utlv-auth-link);
+    outline: none;
+    background: var(--utlv-auth-soft);
+}

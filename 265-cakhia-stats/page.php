@@ -1,0 +1,18 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+get_header(); ?>
+<div class="ckst-wrap page">
+	<?php while ( have_posts() ) : the_post(); ?>
+	<?php echo ckst_breadcrumb( [ [ get_the_title(), '' ] ] ); ?>
+	<div class="ckst-layout">
+		<article class="ckst-layout-main ckst-card ckst-prose ckst-article">
+			<h1><?php the_title(); ?></h1>
+			<?php if ( is_single() ) : ?><p class="ckst-meta"><?php echo esc_html( get_the_date( 'd/m/Y H:i' ) ); ?></p><?php endif; ?>
+			<?php echo is_single() ? ckst_article_cover() : ''; ?>
+			<?php the_content(); ?>
+		</article>
+		<aside class="ckst-layout-side"><?php get_template_part( 'parts/side-live' ); ?></aside>
+	</div>
+	<?php endwhile; ?>
+</div>
+<?php get_footer();

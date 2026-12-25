@@ -1,0 +1,480 @@
+.bdl-lockbox {
+    --bdl-auth-ground: #fff;
+    --bdl-auth-soft: #f2f5f7;
+    --bdl-auth-text: #14181d;
+    --bdl-auth-muted: #5b6670;
+    --bdl-auth-line: #d7dde3;
+    --bdl-auth-link: var(--bdl-auth-c);
+    --bdl-auth-warn: #b71c1c;
+    --bdl-auth-warm: #fdecec;
+    --bdl-auth-big: 22px;
+    --bdl-auth-tall: 46px;
+    --bdl-auth-drop: 26px;
+    --bdl-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--bdl-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.bdl-lockbox *,
+.bdl-lockbox *::before,
+.bdl-lockbox *::after {
+    box-sizing: border-box;
+}
+
+.bdl-lockbox p {
+    text-align: inherit;
+}
+
+.bdl-lockbox [hidden] {
+    display: none !important;
+}
+
+.bdl-lockbox-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: bdl-lockbox-fade 0.18s ease-out;
+}
+
+.bdl-lockbox-mode-page .bdl-lockbox-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--bdl-auth-h), color-mix(in srgb, var(--bdl-auth-c) 55%, var(--bdl-auth-h)));
+}
+
+.bdl-lockbox-box {
+    position: relative;
+    width: 100%;
+    background: var(--bdl-auth-ground);
+    animation: bdl-lockbox-pop 0.2s ease-out;
+}
+
+.bdl-lockbox-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.bdl-lockbox-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.bdl-lockbox-brand img,
+.bdl-lockbox-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.bdl-lockbox .bdl-lockbox-title {
+    margin: 0 0 4px;
+    color: var(--bdl-auth-text);
+    font-size: var(--bdl-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.bdl-lockbox .bdl-lockbox-lead {
+    margin: 0 0 18px;
+    color: var(--bdl-auth-muted);
+    font-size: 14px;
+}
+
+.bdl-lockbox-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.bdl-lockbox-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.bdl-lockbox-field label {
+    margin: 0;
+    color: var(--bdl-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bdl-lockbox .bdl-lockbox-field input {
+    width: 100%;
+    height: var(--bdl-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--bdl-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.bdl-lockbox .bdl-lockbox-field input[type='password'],
+.bdl-lockbox .bdl-lockbox-eye + input {
+    padding-right: 58px;
+}
+
+.bdl-lockbox button.bdl-lockbox-eye {
+    position: absolute;
+    top: var(--bdl-auth-drop);
+    right: var(--bdl-auth-near);
+    height: var(--bdl-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--bdl-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bdl-lockbox-hint {
+    color: var(--bdl-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.bdl-lockbox-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.bdl-lockbox-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--bdl-auth-c);
+}
+
+.bdl-lockbox .bdl-lockbox-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.bdl-lockbox a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bdl-lockbox-panel a,
+.bdl-lockbox button.bdl-lockbox-text {
+    color: var(--bdl-auth-link);
+}
+
+.bdl-lockbox-panel a:hover,
+.bdl-lockbox button.bdl-lockbox-text:hover {
+    text-decoration: underline;
+}
+
+.bdl-lockbox a:focus-visible,
+.bdl-lockbox button:focus-visible,
+.bdl-lockbox-agree input:focus-visible {
+    outline: 2px solid var(--bdl-auth-link);
+    outline-offset: 2px;
+}
+
+.bdl-lockbox button.bdl-lockbox-btn,
+.bdl-lockbox a.bdl-lockbox-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bdl-lockbox button.bdl-lockbox-btn {
+    border: 0;
+    background: var(--bdl-auth-c);
+    color: #fff;
+}
+
+.bdl-lockbox button.bdl-lockbox-btn:hover {
+    background: color-mix(in srgb, var(--bdl-auth-c) 86%, #000);
+}
+
+.bdl-lockbox button.bdl-lockbox-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.bdl-lockbox a.bdl-lockbox-ghost {
+    border: 1px solid var(--bdl-auth-line);
+    color: var(--bdl-auth-text);
+}
+
+.bdl-lockbox a.bdl-lockbox-ghost:hover {
+    border-color: var(--bdl-auth-link);
+    text-decoration: none;
+}
+
+.bdl-lockbox button.bdl-lockbox-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bdl-lockbox button.bdl-lockbox-text:disabled {
+    color: var(--bdl-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.bdl-lockbox .bdl-lockbox-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--bdl-auth-muted);
+    font-size: 12.5px;
+}
+
+.bdl-lockbox-or::before,
+.bdl-lockbox-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--bdl-auth-line);
+    content: '';
+}
+
+.bdl-lockbox .bdl-lockbox-foot {
+    margin: 16px 0 0;
+    color: var(--bdl-auth-muted);
+    font-size: 14px;
+}
+
+.bdl-lockbox .bdl-lockbox-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--bdl-auth-warn);
+    background: var(--bdl-auth-warm);
+    color: var(--bdl-auth-warn);
+    font-size: 13.5px;
+}
+
+.bdl-lockbox .bdl-lockbox-sent,
+.bdl-lockbox .bdl-lockbox-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.bdl-lockbox-sent b {
+    overflow-wrap: anywhere;
+}
+
+.bdl-lockbox .bdl-lockbox-note {
+    min-height: 21px;
+    color: var(--bdl-auth-muted);
+}
+
+.bdl-lockbox .bdl-lockbox-note.bdl-lockbox-bad {
+    color: var(--bdl-auth-warn);
+}
+
+.bdl-lockbox input.bdl-lockbox-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--bdl-auth-line);
+    background: var(--bdl-auth-soft);
+    color: var(--bdl-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.bdl-lockbox input.bdl-lockbox-code:focus {
+    border-color: var(--bdl-auth-link);
+    outline: none;
+}
+
+html.bdl-lockbox-open {
+    overflow: hidden;
+}
+
+body.bdl-lockbox-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes bdl-lockbox-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes bdl-lockbox-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bdl-lockbox-shade,
+    .bdl-lockbox-box {
+        animation: none;
+    }
+}
+
+.bdl-lockbox {
+    padding: 16px;
+}
+
+.bdl-lockbox-box {
+    margin: auto;
+    max-width: 440px;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.36);
+}
+
+.bdl-lockbox .bdl-lockbox-poster {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    min-height: 148px;
+    margin: 0;
+    padding: 20px 26px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(120deg, var(--bdl-auth-h), color-mix(in srgb, var(--bdl-auth-c) 78%, var(--bdl-auth-h)));
+    color: #fff;
+}
+
+.bdl-lockbox .bdl-lockbox-slogan {
+    margin: 0;
+    color: #fff;
+    font-size: 14.5px;
+    font-style: normal;
+    text-align: left;
+}
+
+.bdl-lockbox a.bdl-lockbox-x {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+}
+
+.bdl-lockbox-x:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.bdl-lockbox-main {
+    padding: 22px 26px 26px;
+}
+
+.bdl-lockbox button.bdl-lockbox-btn,
+.bdl-lockbox a.bdl-lockbox-ghost {
+    border-radius: 24px;
+}
+
+.bdl-lockbox input.bdl-lockbox-code,
+.bdl-lockbox .bdl-lockbox-alert {
+    border-radius: 12px;
+}
+
+@media (max-width: 480px) {
+    .bdl-lockbox {
+        padding: 0;
+    }
+
+    .bdl-lockbox-box {
+        margin: auto 0 0;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .bdl-lockbox .bdl-lockbox-poster {
+        min-height: 112px;
+        padding: 16px 20px;
+    }
+
+    .bdl-lockbox-main {
+        padding: 20px;
+    }
+}
+
+.bdl-lockbox {
+    --bdl-auth-tall: 56px;
+    --bdl-auth-drop: 0;
+}
+
+.bdl-lockbox .bdl-lockbox-field input {
+    padding-top: 20px;
+    border: 1px solid var(--bdl-auth-line);
+    border-radius: 10px;
+    background: var(--bdl-auth-ground);
+}
+
+.bdl-lockbox .bdl-lockbox-field label {
+    position: absolute;
+    top: 8px;
+    left: 15px;
+    z-index: 1;
+    color: var(--bdl-auth-muted);
+    font-size: 12px;
+    line-height: 1.3;
+    pointer-events: none;
+}
+
+.bdl-lockbox .bdl-lockbox-field input:focus {
+    border-color: var(--bdl-auth-link);
+    outline: 1px solid var(--bdl-auth-link);
+}

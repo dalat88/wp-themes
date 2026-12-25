@@ -1,0 +1,476 @@
+.tll-access {
+    --tll-auth-ground: #fff;
+    --tll-auth-soft: #f2f5f7;
+    --tll-auth-text: #14181d;
+    --tll-auth-muted: #5b6670;
+    --tll-auth-line: #d7dde3;
+    --tll-auth-link: var(--tll-auth-c);
+    --tll-auth-warn: #b71c1c;
+    --tll-auth-warm: #fdecec;
+    --tll-auth-big: 22px;
+    --tll-auth-tall: 46px;
+    --tll-auth-drop: 26px;
+    --tll-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--tll-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.tll-access *,
+.tll-access *::before,
+.tll-access *::after {
+    box-sizing: border-box;
+}
+
+.tll-access p {
+    text-align: inherit;
+}
+
+.tll-access [hidden] {
+    display: none !important;
+}
+
+.tll-access-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: tll-access-fade 0.18s ease-out;
+}
+
+.tll-access-mode-page .tll-access-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--tll-auth-h), color-mix(in srgb, var(--tll-auth-c) 55%, var(--tll-auth-h)));
+}
+
+.tll-access-box {
+    position: relative;
+    width: 100%;
+    background: var(--tll-auth-ground);
+    animation: tll-access-pop 0.2s ease-out;
+}
+
+.tll-access-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.tll-access-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.tll-access-brand img,
+.tll-access-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.tll-access .tll-access-title {
+    margin: 0 0 4px;
+    color: var(--tll-auth-text);
+    font-size: var(--tll-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.tll-access .tll-access-lead {
+    margin: 0 0 18px;
+    color: var(--tll-auth-muted);
+    font-size: 14px;
+}
+
+.tll-access-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.tll-access-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.tll-access-field label {
+    margin: 0;
+    color: var(--tll-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tll-access .tll-access-field input {
+    width: 100%;
+    height: var(--tll-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--tll-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.tll-access .tll-access-field input[type='password'],
+.tll-access .tll-access-eye + input {
+    padding-right: 58px;
+}
+
+.tll-access button.tll-access-eye {
+    position: absolute;
+    top: var(--tll-auth-drop);
+    right: var(--tll-auth-near);
+    height: var(--tll-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--tll-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tll-access-hint {
+    color: var(--tll-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.tll-access-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.tll-access-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--tll-auth-c);
+}
+
+.tll-access .tll-access-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.tll-access a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tll-access-panel a,
+.tll-access button.tll-access-text {
+    color: var(--tll-auth-link);
+}
+
+.tll-access-panel a:hover,
+.tll-access button.tll-access-text:hover {
+    text-decoration: underline;
+}
+
+.tll-access a:focus-visible,
+.tll-access button:focus-visible,
+.tll-access-agree input:focus-visible {
+    outline: 2px solid var(--tll-auth-link);
+    outline-offset: 2px;
+}
+
+.tll-access button.tll-access-btn,
+.tll-access a.tll-access-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tll-access button.tll-access-btn {
+    border: 0;
+    background: var(--tll-auth-c);
+    color: #fff;
+}
+
+.tll-access button.tll-access-btn:hover {
+    background: color-mix(in srgb, var(--tll-auth-c) 86%, #000);
+}
+
+.tll-access button.tll-access-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.tll-access a.tll-access-ghost {
+    border: 1px solid var(--tll-auth-line);
+    color: var(--tll-auth-text);
+}
+
+.tll-access a.tll-access-ghost:hover {
+    border-color: var(--tll-auth-link);
+    text-decoration: none;
+}
+
+.tll-access button.tll-access-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tll-access button.tll-access-text:disabled {
+    color: var(--tll-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.tll-access .tll-access-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--tll-auth-muted);
+    font-size: 12.5px;
+}
+
+.tll-access-or::before,
+.tll-access-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--tll-auth-line);
+    content: '';
+}
+
+.tll-access .tll-access-foot {
+    margin: 16px 0 0;
+    color: var(--tll-auth-muted);
+    font-size: 14px;
+}
+
+.tll-access .tll-access-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--tll-auth-warn);
+    background: var(--tll-auth-warm);
+    color: var(--tll-auth-warn);
+    font-size: 13.5px;
+}
+
+.tll-access .tll-access-sent,
+.tll-access .tll-access-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.tll-access-sent b {
+    overflow-wrap: anywhere;
+}
+
+.tll-access .tll-access-note {
+    min-height: 21px;
+    color: var(--tll-auth-muted);
+}
+
+.tll-access .tll-access-note.tll-access-bad {
+    color: var(--tll-auth-warn);
+}
+
+.tll-access input.tll-access-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--tll-auth-line);
+    background: var(--tll-auth-soft);
+    color: var(--tll-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.tll-access input.tll-access-code:focus {
+    border-color: var(--tll-auth-link);
+    outline: none;
+}
+
+html.tll-access-open {
+    overflow: hidden;
+}
+
+body.tll-access-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes tll-access-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes tll-access-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tll-access-shade,
+    .tll-access-box {
+        animation: none;
+    }
+}
+
+.tll-access {
+    padding: 16px;
+}
+
+.tll-access-box {
+    margin: auto;
+    max-width: 460px;
+    padding: 24px 30px 28px;
+    border-top: 5px solid var(--tll-auth-c);
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.tll-access a.tll-access-x {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    color: var(--tll-auth-muted);
+}
+
+.tll-access-x:hover {
+    background: var(--tll-auth-soft);
+}
+
+.tll-access-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--tll-auth-h);
+}
+
+.tll-access .tll-access-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    counter-reset: tll-access-step;
+    list-style: none;
+}
+
+.tll-access-steps li {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 3px solid var(--tll-auth-line);
+    color: var(--tll-auth-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    counter-increment: tll-access-step;
+}
+
+.tll-access-steps li::before {
+    content: counter(tll-access-step) '. ';
+}
+
+.tll-access-steps li:first-child,
+.tll-access[data-view='otp'] .tll-access-steps li:nth-child(2) {
+    border-color: var(--tll-auth-c);
+    color: var(--tll-auth-text);
+}
+
+.tll-access[data-view='login'] .tll-access-steps {
+    display: none;
+}
+
+.tll-access[data-view='login'] .tll-access-main {
+    margin-top: 22px;
+}
+
+.tll-access button.tll-access-btn,
+.tll-access a.tll-access-ghost,
+.tll-access input.tll-access-code,
+.tll-access .tll-access-alert {
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    .tll-access-box {
+        padding: 20px 20px 24px;
+    }
+}
+
+.tll-access .tll-access-field input {
+    border: 1px solid var(--tll-auth-line);
+    border-radius: 8px;
+    background: var(--tll-auth-ground);
+}
+
+.tll-access .tll-access-field input:focus {
+    border-color: var(--tll-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--tll-auth-c) 20%, transparent);
+}
+
+.tll-access {
+    --tll-auth-ground: color-mix(in srgb, var(--tll-auth-h) 70%, #0b0d11);
+    --tll-auth-soft: color-mix(in srgb, var(--tll-auth-ground) 88%, #fff);
+    --tll-auth-text: #f3f5f7;
+    --tll-auth-muted: #aeb7c0;
+    --tll-auth-line: color-mix(in srgb, var(--tll-auth-ground) 72%, #fff);
+    --tll-auth-link: color-mix(in srgb, var(--tll-auth-c) 50%, #fff);
+    --tll-auth-warn: #ffb4b4;
+    --tll-auth-warm: #4a1518;
+    color-scheme: dark;
+}

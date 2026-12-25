@@ -1,0 +1,17 @@
+<?php
+defined('ABSPATH') || exit;
+
+$post = get_post();
+?>
+<div class="s296-casing s296-folio s296-folio-doc">
+    <?php echo s296_page_head(get_the_title(), (string) $post->post_excerpt); ?>
+    <div class="s296-prose">
+        <?php
+        if (trim($post->post_content) !== '') {
+            the_content();
+        } else {
+            echo s296_gap('Trang đang được biên soạn', S296_SITE['brand'] . ' sẽ đăng nội dung trang này sau khi biên tập xong.');
+        }
+        ?>
+    </div>
+</div>

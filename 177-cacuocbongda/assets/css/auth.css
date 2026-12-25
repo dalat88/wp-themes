@@ -1,0 +1,507 @@
+.ccb-signdesk {
+    --ccb-auth-ground: #fff;
+    --ccb-auth-soft: #f2f5f7;
+    --ccb-auth-text: #14181d;
+    --ccb-auth-muted: #5b6670;
+    --ccb-auth-line: #d7dde3;
+    --ccb-auth-link: var(--ccb-auth-c);
+    --ccb-auth-warn: #b71c1c;
+    --ccb-auth-warm: #fdecec;
+    --ccb-auth-big: 22px;
+    --ccb-auth-tall: 46px;
+    --ccb-auth-drop: 26px;
+    --ccb-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--ccb-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.ccb-signdesk *,
+.ccb-signdesk *::before,
+.ccb-signdesk *::after {
+    box-sizing: border-box;
+}
+
+.ccb-signdesk p {
+    text-align: inherit;
+}
+
+.ccb-signdesk [hidden] {
+    display: none !important;
+}
+
+.ccb-signdesk-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: ccb-signdesk-fade 0.18s ease-out;
+}
+
+.ccb-signdesk-mode-page .ccb-signdesk-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--ccb-auth-h), color-mix(in srgb, var(--ccb-auth-c) 55%, var(--ccb-auth-h)));
+}
+
+.ccb-signdesk-box {
+    position: relative;
+    width: 100%;
+    background: var(--ccb-auth-ground);
+    animation: ccb-signdesk-pop 0.2s ease-out;
+}
+
+.ccb-signdesk-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.ccb-signdesk-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.ccb-signdesk-brand img,
+.ccb-signdesk-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.ccb-signdesk .ccb-signdesk-title {
+    margin: 0 0 4px;
+    color: var(--ccb-auth-text);
+    font-size: var(--ccb-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.ccb-signdesk .ccb-signdesk-lead {
+    margin: 0 0 18px;
+    color: var(--ccb-auth-muted);
+    font-size: 14px;
+}
+
+.ccb-signdesk-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.ccb-signdesk-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.ccb-signdesk-field label {
+    margin: 0;
+    color: var(--ccb-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ccb-signdesk .ccb-signdesk-field input {
+    width: 100%;
+    height: var(--ccb-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--ccb-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.ccb-signdesk .ccb-signdesk-field input[type='password'],
+.ccb-signdesk .ccb-signdesk-eye + input {
+    padding-right: 58px;
+}
+
+.ccb-signdesk button.ccb-signdesk-eye {
+    position: absolute;
+    top: var(--ccb-auth-drop);
+    right: var(--ccb-auth-near);
+    height: var(--ccb-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--ccb-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ccb-signdesk-hint {
+    color: var(--ccb-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.ccb-signdesk-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.ccb-signdesk-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--ccb-auth-c);
+}
+
+.ccb-signdesk .ccb-signdesk-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.ccb-signdesk a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ccb-signdesk-panel a,
+.ccb-signdesk button.ccb-signdesk-text {
+    color: var(--ccb-auth-link);
+}
+
+.ccb-signdesk-panel a:hover,
+.ccb-signdesk button.ccb-signdesk-text:hover {
+    text-decoration: underline;
+}
+
+.ccb-signdesk a:focus-visible,
+.ccb-signdesk button:focus-visible,
+.ccb-signdesk-agree input:focus-visible {
+    outline: 2px solid var(--ccb-auth-link);
+    outline-offset: 2px;
+}
+
+.ccb-signdesk button.ccb-signdesk-btn,
+.ccb-signdesk a.ccb-signdesk-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ccb-signdesk button.ccb-signdesk-btn {
+    border: 0;
+    background: var(--ccb-auth-c);
+    color: #fff;
+}
+
+.ccb-signdesk button.ccb-signdesk-btn:hover {
+    background: color-mix(in srgb, var(--ccb-auth-c) 86%, #000);
+}
+
+.ccb-signdesk button.ccb-signdesk-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.ccb-signdesk a.ccb-signdesk-ghost {
+    border: 1px solid var(--ccb-auth-line);
+    color: var(--ccb-auth-text);
+}
+
+.ccb-signdesk a.ccb-signdesk-ghost:hover {
+    border-color: var(--ccb-auth-link);
+    text-decoration: none;
+}
+
+.ccb-signdesk button.ccb-signdesk-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ccb-signdesk button.ccb-signdesk-text:disabled {
+    color: var(--ccb-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.ccb-signdesk .ccb-signdesk-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--ccb-auth-muted);
+    font-size: 12.5px;
+}
+
+.ccb-signdesk-or::before,
+.ccb-signdesk-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--ccb-auth-line);
+    content: '';
+}
+
+.ccb-signdesk .ccb-signdesk-foot {
+    margin: 16px 0 0;
+    color: var(--ccb-auth-muted);
+    font-size: 14px;
+}
+
+.ccb-signdesk .ccb-signdesk-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--ccb-auth-warn);
+    background: var(--ccb-auth-warm);
+    color: var(--ccb-auth-warn);
+    font-size: 13.5px;
+}
+
+.ccb-signdesk .ccb-signdesk-sent,
+.ccb-signdesk .ccb-signdesk-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.ccb-signdesk-sent b {
+    overflow-wrap: anywhere;
+}
+
+.ccb-signdesk .ccb-signdesk-note {
+    min-height: 21px;
+    color: var(--ccb-auth-muted);
+}
+
+.ccb-signdesk .ccb-signdesk-note.ccb-signdesk-bad {
+    color: var(--ccb-auth-warn);
+}
+
+.ccb-signdesk input.ccb-signdesk-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--ccb-auth-line);
+    background: var(--ccb-auth-soft);
+    color: var(--ccb-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.ccb-signdesk input.ccb-signdesk-code:focus {
+    border-color: var(--ccb-auth-link);
+    outline: none;
+}
+
+html.ccb-signdesk-open {
+    overflow: hidden;
+}
+
+body.ccb-signdesk-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes ccb-signdesk-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes ccb-signdesk-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ccb-signdesk-shade,
+    .ccb-signdesk-box {
+        animation: none;
+    }
+}
+
+.ccb-signdesk {
+    padding: 16px;
+}
+
+.ccb-signdesk-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    max-width: 800px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.ccb-signdesk-side {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(170deg, var(--ccb-auth-h) 30%, color-mix(in srgb, var(--ccb-auth-c) 70%, var(--ccb-auth-h)));
+    color: #fff;
+}
+
+.ccb-signdesk .ccb-signdesk-slogan {
+    margin: auto 0 16px;
+    padding-top: 32px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.ccb-signdesk .ccb-signdesk-perks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+}
+
+.ccb-signdesk-perks li {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+
+.ccb-signdesk-perks li::before {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--ccb-auth-a);
+    content: '';
+}
+
+.ccb-signdesk-main {
+    padding: 32px 32px 28px;
+}
+
+.ccb-signdesk a.ccb-signdesk-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--ccb-auth-muted);
+}
+
+.ccb-signdesk-x:hover {
+    background: var(--ccb-auth-soft);
+}
+
+.ccb-signdesk button.ccb-signdesk-btn,
+.ccb-signdesk a.ccb-signdesk-ghost,
+.ccb-signdesk .ccb-signdesk-alert,
+.ccb-signdesk input.ccb-signdesk-code {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .ccb-signdesk-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .ccb-signdesk-side {
+        padding: 18px 22px;
+    }
+
+    .ccb-signdesk .ccb-signdesk-slogan,
+    .ccb-signdesk .ccb-signdesk-perks {
+        display: none;
+    }
+
+    .ccb-signdesk-main {
+        padding: 22px 22px 24px;
+    }
+
+    .ccb-signdesk a.ccb-signdesk-x {
+        color: #fff;
+    }
+
+    .ccb-signdesk-x:hover {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.ccb-signdesk {
+    --ccb-auth-tall: 56px;
+    --ccb-auth-drop: 0;
+}
+
+.ccb-signdesk .ccb-signdesk-field input {
+    padding-top: 20px;
+    border: 1px solid var(--ccb-auth-line);
+    border-radius: 10px;
+    background: var(--ccb-auth-ground);
+}
+
+.ccb-signdesk .ccb-signdesk-field label {
+    position: absolute;
+    top: 8px;
+    left: 15px;
+    z-index: 1;
+    color: var(--ccb-auth-muted);
+    font-size: 12px;
+    line-height: 1.3;
+    pointer-events: none;
+}
+
+.ccb-signdesk .ccb-signdesk-field input:focus {
+    border-color: var(--ccb-auth-link);
+    outline: 1px solid var(--ccb-auth-link);
+}

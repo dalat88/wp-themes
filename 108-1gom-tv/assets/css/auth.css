@@ -1,0 +1,490 @@
+.gotv-access {
+    --gotv-auth-ground: #fff;
+    --gotv-auth-soft: #f2f5f7;
+    --gotv-auth-text: #14181d;
+    --gotv-auth-muted: #5b6670;
+    --gotv-auth-line: #d7dde3;
+    --gotv-auth-link: var(--gotv-auth-c);
+    --gotv-auth-warn: #b71c1c;
+    --gotv-auth-warm: #fdecec;
+    --gotv-auth-big: 22px;
+    --gotv-auth-tall: 46px;
+    --gotv-auth-drop: 26px;
+    --gotv-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--gotv-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.gotv-access *,
+.gotv-access *::before,
+.gotv-access *::after {
+    box-sizing: border-box;
+}
+
+.gotv-access p {
+    text-align: inherit;
+}
+
+.gotv-access [hidden] {
+    display: none !important;
+}
+
+.gotv-access-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: gotv-access-fade 0.18s ease-out;
+}
+
+.gotv-access-mode-page .gotv-access-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--gotv-auth-h), color-mix(in srgb, var(--gotv-auth-c) 55%, var(--gotv-auth-h)));
+}
+
+.gotv-access-box {
+    position: relative;
+    width: 100%;
+    background: var(--gotv-auth-ground);
+    animation: gotv-access-pop 0.2s ease-out;
+}
+
+.gotv-access-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.gotv-access-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.gotv-access-brand img,
+.gotv-access-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.gotv-access .gotv-access-title {
+    margin: 0 0 4px;
+    color: var(--gotv-auth-text);
+    font-size: var(--gotv-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.gotv-access .gotv-access-lead {
+    margin: 0 0 18px;
+    color: var(--gotv-auth-muted);
+    font-size: 14px;
+}
+
+.gotv-access-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.gotv-access-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.gotv-access-field label {
+    margin: 0;
+    color: var(--gotv-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gotv-access .gotv-access-field input {
+    width: 100%;
+    height: var(--gotv-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--gotv-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.gotv-access .gotv-access-field input[type='password'],
+.gotv-access .gotv-access-eye + input {
+    padding-right: 58px;
+}
+
+.gotv-access button.gotv-access-eye {
+    position: absolute;
+    top: var(--gotv-auth-drop);
+    right: var(--gotv-auth-near);
+    height: var(--gotv-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--gotv-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gotv-access-hint {
+    color: var(--gotv-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.gotv-access-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.gotv-access-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--gotv-auth-c);
+}
+
+.gotv-access .gotv-access-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.gotv-access a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gotv-access-panel a,
+.gotv-access button.gotv-access-text {
+    color: var(--gotv-auth-link);
+}
+
+.gotv-access-panel a:hover,
+.gotv-access button.gotv-access-text:hover {
+    text-decoration: underline;
+}
+
+.gotv-access a:focus-visible,
+.gotv-access button:focus-visible,
+.gotv-access-agree input:focus-visible {
+    outline: 2px solid var(--gotv-auth-link);
+    outline-offset: 2px;
+}
+
+.gotv-access button.gotv-access-btn,
+.gotv-access a.gotv-access-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gotv-access button.gotv-access-btn {
+    border: 0;
+    background: var(--gotv-auth-c);
+    color: #fff;
+}
+
+.gotv-access button.gotv-access-btn:hover {
+    background: color-mix(in srgb, var(--gotv-auth-c) 86%, #000);
+}
+
+.gotv-access button.gotv-access-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.gotv-access a.gotv-access-ghost {
+    border: 1px solid var(--gotv-auth-line);
+    color: var(--gotv-auth-text);
+}
+
+.gotv-access a.gotv-access-ghost:hover {
+    border-color: var(--gotv-auth-link);
+    text-decoration: none;
+}
+
+.gotv-access button.gotv-access-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gotv-access button.gotv-access-text:disabled {
+    color: var(--gotv-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.gotv-access .gotv-access-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--gotv-auth-muted);
+    font-size: 12.5px;
+}
+
+.gotv-access-or::before,
+.gotv-access-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--gotv-auth-line);
+    content: '';
+}
+
+.gotv-access .gotv-access-foot {
+    margin: 16px 0 0;
+    color: var(--gotv-auth-muted);
+    font-size: 14px;
+}
+
+.gotv-access .gotv-access-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--gotv-auth-warn);
+    background: var(--gotv-auth-warm);
+    color: var(--gotv-auth-warn);
+    font-size: 13.5px;
+}
+
+.gotv-access .gotv-access-sent,
+.gotv-access .gotv-access-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.gotv-access-sent b {
+    overflow-wrap: anywhere;
+}
+
+.gotv-access .gotv-access-note {
+    min-height: 21px;
+    color: var(--gotv-auth-muted);
+}
+
+.gotv-access .gotv-access-note.gotv-access-bad {
+    color: var(--gotv-auth-warn);
+}
+
+.gotv-access input.gotv-access-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--gotv-auth-line);
+    background: var(--gotv-auth-soft);
+    color: var(--gotv-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.gotv-access input.gotv-access-code:focus {
+    border-color: var(--gotv-auth-link);
+    outline: none;
+}
+
+html.gotv-access-open {
+    overflow: hidden;
+}
+
+body.gotv-access-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes gotv-access-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes gotv-access-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gotv-access-shade,
+    .gotv-access-box {
+        animation: none;
+    }
+}
+
+.gotv-access {
+    padding: 16px;
+}
+
+.gotv-access-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    max-width: 800px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.gotv-access-side {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(170deg, var(--gotv-auth-h) 30%, color-mix(in srgb, var(--gotv-auth-c) 70%, var(--gotv-auth-h)));
+    color: #fff;
+}
+
+.gotv-access .gotv-access-slogan {
+    margin: auto 0 16px;
+    padding-top: 32px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.gotv-access .gotv-access-perks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+}
+
+.gotv-access-perks li {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+
+.gotv-access-perks li::before {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--gotv-auth-a);
+    content: '';
+}
+
+.gotv-access-main {
+    padding: 32px 32px 28px;
+}
+
+.gotv-access a.gotv-access-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--gotv-auth-muted);
+}
+
+.gotv-access-x:hover {
+    background: var(--gotv-auth-soft);
+}
+
+.gotv-access button.gotv-access-btn,
+.gotv-access a.gotv-access-ghost,
+.gotv-access .gotv-access-alert,
+.gotv-access input.gotv-access-code {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .gotv-access-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .gotv-access-side {
+        padding: 18px 22px;
+    }
+
+    .gotv-access .gotv-access-slogan,
+    .gotv-access .gotv-access-perks {
+        display: none;
+    }
+
+    .gotv-access-main {
+        padding: 22px 22px 24px;
+    }
+
+    .gotv-access a.gotv-access-x {
+        color: #fff;
+    }
+
+    .gotv-access-x:hover {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.gotv-access .gotv-access-field input {
+    border: 1px solid var(--gotv-auth-line);
+    border-radius: 8px;
+    background: var(--gotv-auth-ground);
+}
+
+.gotv-access .gotv-access-field input:focus {
+    border-color: var(--gotv-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--gotv-auth-c) 20%, transparent);
+}

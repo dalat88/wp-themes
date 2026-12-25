@@ -1,0 +1,452 @@
+.knbd-signdesk {
+    --knbd-auth-ground: #fff;
+    --knbd-auth-soft: #f2f5f7;
+    --knbd-auth-text: #14181d;
+    --knbd-auth-muted: #5b6670;
+    --knbd-auth-line: #d7dde3;
+    --knbd-auth-link: var(--knbd-auth-c);
+    --knbd-auth-warn: #b71c1c;
+    --knbd-auth-warm: #fdecec;
+    --knbd-auth-big: 22px;
+    --knbd-auth-tall: 46px;
+    --knbd-auth-drop: 26px;
+    --knbd-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--knbd-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.knbd-signdesk *,
+.knbd-signdesk *::before,
+.knbd-signdesk *::after {
+    box-sizing: border-box;
+}
+
+.knbd-signdesk p {
+    text-align: inherit;
+}
+
+.knbd-signdesk [hidden] {
+    display: none !important;
+}
+
+.knbd-signdesk-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: knbd-signdesk-fade 0.18s ease-out;
+}
+
+.knbd-signdesk-mode-page .knbd-signdesk-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--knbd-auth-h), color-mix(in srgb, var(--knbd-auth-c) 55%, var(--knbd-auth-h)));
+}
+
+.knbd-signdesk-box {
+    position: relative;
+    width: 100%;
+    background: var(--knbd-auth-ground);
+    animation: knbd-signdesk-pop 0.2s ease-out;
+}
+
+.knbd-signdesk-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.knbd-signdesk-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.knbd-signdesk-brand img,
+.knbd-signdesk-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.knbd-signdesk .knbd-signdesk-title {
+    margin: 0 0 4px;
+    color: var(--knbd-auth-text);
+    font-size: var(--knbd-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.knbd-signdesk .knbd-signdesk-lead {
+    margin: 0 0 18px;
+    color: var(--knbd-auth-muted);
+    font-size: 14px;
+}
+
+.knbd-signdesk-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.knbd-signdesk-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.knbd-signdesk-field label {
+    margin: 0;
+    color: var(--knbd-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.knbd-signdesk .knbd-signdesk-field input {
+    width: 100%;
+    height: var(--knbd-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--knbd-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.knbd-signdesk .knbd-signdesk-field input[type='password'],
+.knbd-signdesk .knbd-signdesk-eye + input {
+    padding-right: 58px;
+}
+
+.knbd-signdesk button.knbd-signdesk-eye {
+    position: absolute;
+    top: var(--knbd-auth-drop);
+    right: var(--knbd-auth-near);
+    height: var(--knbd-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--knbd-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.knbd-signdesk-hint {
+    color: var(--knbd-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.knbd-signdesk-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.knbd-signdesk-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--knbd-auth-c);
+}
+
+.knbd-signdesk .knbd-signdesk-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.knbd-signdesk a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.knbd-signdesk-panel a,
+.knbd-signdesk button.knbd-signdesk-text {
+    color: var(--knbd-auth-link);
+}
+
+.knbd-signdesk-panel a:hover,
+.knbd-signdesk button.knbd-signdesk-text:hover {
+    text-decoration: underline;
+}
+
+.knbd-signdesk a:focus-visible,
+.knbd-signdesk button:focus-visible,
+.knbd-signdesk-agree input:focus-visible {
+    outline: 2px solid var(--knbd-auth-link);
+    outline-offset: 2px;
+}
+
+.knbd-signdesk button.knbd-signdesk-btn,
+.knbd-signdesk a.knbd-signdesk-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.knbd-signdesk button.knbd-signdesk-btn {
+    border: 0;
+    background: var(--knbd-auth-c);
+    color: #fff;
+}
+
+.knbd-signdesk button.knbd-signdesk-btn:hover {
+    background: color-mix(in srgb, var(--knbd-auth-c) 86%, #000);
+}
+
+.knbd-signdesk button.knbd-signdesk-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.knbd-signdesk a.knbd-signdesk-ghost {
+    border: 1px solid var(--knbd-auth-line);
+    color: var(--knbd-auth-text);
+}
+
+.knbd-signdesk a.knbd-signdesk-ghost:hover {
+    border-color: var(--knbd-auth-link);
+    text-decoration: none;
+}
+
+.knbd-signdesk button.knbd-signdesk-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.knbd-signdesk button.knbd-signdesk-text:disabled {
+    color: var(--knbd-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.knbd-signdesk .knbd-signdesk-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--knbd-auth-muted);
+    font-size: 12.5px;
+}
+
+.knbd-signdesk-or::before,
+.knbd-signdesk-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--knbd-auth-line);
+    content: '';
+}
+
+.knbd-signdesk .knbd-signdesk-foot {
+    margin: 16px 0 0;
+    color: var(--knbd-auth-muted);
+    font-size: 14px;
+}
+
+.knbd-signdesk .knbd-signdesk-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--knbd-auth-warn);
+    background: var(--knbd-auth-warm);
+    color: var(--knbd-auth-warn);
+    font-size: 13.5px;
+}
+
+.knbd-signdesk .knbd-signdesk-sent,
+.knbd-signdesk .knbd-signdesk-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.knbd-signdesk-sent b {
+    overflow-wrap: anywhere;
+}
+
+.knbd-signdesk .knbd-signdesk-note {
+    min-height: 21px;
+    color: var(--knbd-auth-muted);
+}
+
+.knbd-signdesk .knbd-signdesk-note.knbd-signdesk-bad {
+    color: var(--knbd-auth-warn);
+}
+
+.knbd-signdesk input.knbd-signdesk-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--knbd-auth-line);
+    background: var(--knbd-auth-soft);
+    color: var(--knbd-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.knbd-signdesk input.knbd-signdesk-code:focus {
+    border-color: var(--knbd-auth-link);
+    outline: none;
+}
+
+html.knbd-signdesk-open {
+    overflow: hidden;
+}
+
+body.knbd-signdesk-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes knbd-signdesk-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes knbd-signdesk-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .knbd-signdesk-shade,
+    .knbd-signdesk-box {
+        animation: none;
+    }
+}
+
+.knbd-signdesk {
+    --knbd-auth-big: 26px;
+}
+
+.knbd-signdesk-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    min-height: 100%;
+    margin: 0 0 0 auto;
+    box-shadow: -18px 0 60px rgba(0, 0, 0, 0.35);
+    animation-name: knbd-signdesk-slide;
+}
+
+.knbd-signdesk-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 16px 28px;
+    border-bottom: 3px solid var(--knbd-auth-a);
+    background: var(--knbd-auth-h);
+}
+
+.knbd-signdesk a.knbd-signdesk-x {
+    color: #fff;
+}
+
+.knbd-signdesk-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.knbd-signdesk-main {
+    flex: 1;
+    padding: 30px 28px;
+}
+
+.knbd-signdesk-slogan {
+    padding: 14px 28px;
+    border-top: 1px solid var(--knbd-auth-line);
+    color: var(--knbd-auth-muted);
+    font-size: 13px;
+}
+
+.knbd-signdesk button.knbd-signdesk-btn,
+.knbd-signdesk a.knbd-signdesk-ghost,
+.knbd-signdesk input.knbd-signdesk-code {
+    border-radius: 6px;
+}
+
+@keyframes knbd-signdesk-slide {
+    from {
+        transform: translateX(60px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .knbd-signdesk-strip {
+        padding-left: 20px;
+    }
+
+    .knbd-signdesk-main {
+        padding: 24px 20px;
+    }
+
+    .knbd-signdesk-slogan {
+        padding: 14px 20px;
+    }
+}
+
+.knbd-signdesk .knbd-signdesk-field input {
+    border: 1px solid var(--knbd-auth-line);
+    border-radius: 8px;
+    background: var(--knbd-auth-ground);
+}
+
+.knbd-signdesk .knbd-signdesk-field input:focus {
+    border-color: var(--knbd-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--knbd-auth-c) 20%, transparent);
+}

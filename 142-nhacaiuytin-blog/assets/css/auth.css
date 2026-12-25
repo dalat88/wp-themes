@@ -1,0 +1,512 @@
+.ncb-signdesk {
+    --ncb-auth-ground: #fff;
+    --ncb-auth-soft: #f2f5f7;
+    --ncb-auth-text: #14181d;
+    --ncb-auth-muted: #5b6670;
+    --ncb-auth-line: #d7dde3;
+    --ncb-auth-link: var(--ncb-auth-c);
+    --ncb-auth-warn: #b71c1c;
+    --ncb-auth-warm: #fdecec;
+    --ncb-auth-big: 22px;
+    --ncb-auth-tall: 46px;
+    --ncb-auth-drop: 26px;
+    --ncb-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--ncb-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.ncb-signdesk *,
+.ncb-signdesk *::before,
+.ncb-signdesk *::after {
+    box-sizing: border-box;
+}
+
+.ncb-signdesk p {
+    text-align: inherit;
+}
+
+.ncb-signdesk [hidden] {
+    display: none !important;
+}
+
+.ncb-signdesk-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: ncb-signdesk-fade 0.18s ease-out;
+}
+
+.ncb-signdesk-mode-page .ncb-signdesk-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--ncb-auth-h), color-mix(in srgb, var(--ncb-auth-c) 55%, var(--ncb-auth-h)));
+}
+
+.ncb-signdesk-box {
+    position: relative;
+    width: 100%;
+    background: var(--ncb-auth-ground);
+    animation: ncb-signdesk-pop 0.2s ease-out;
+}
+
+.ncb-signdesk-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.ncb-signdesk-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.ncb-signdesk-brand img,
+.ncb-signdesk-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.ncb-signdesk .ncb-signdesk-title {
+    margin: 0 0 4px;
+    color: var(--ncb-auth-text);
+    font-size: var(--ncb-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.ncb-signdesk .ncb-signdesk-lead {
+    margin: 0 0 18px;
+    color: var(--ncb-auth-muted);
+    font-size: 14px;
+}
+
+.ncb-signdesk-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.ncb-signdesk-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.ncb-signdesk-field label {
+    margin: 0;
+    color: var(--ncb-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ncb-signdesk .ncb-signdesk-field input {
+    width: 100%;
+    height: var(--ncb-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--ncb-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.ncb-signdesk .ncb-signdesk-field input[type='password'],
+.ncb-signdesk .ncb-signdesk-eye + input {
+    padding-right: 58px;
+}
+
+.ncb-signdesk button.ncb-signdesk-eye {
+    position: absolute;
+    top: var(--ncb-auth-drop);
+    right: var(--ncb-auth-near);
+    height: var(--ncb-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--ncb-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ncb-signdesk-hint {
+    color: var(--ncb-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.ncb-signdesk-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.ncb-signdesk-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--ncb-auth-c);
+}
+
+.ncb-signdesk .ncb-signdesk-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.ncb-signdesk a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ncb-signdesk-panel a,
+.ncb-signdesk button.ncb-signdesk-text {
+    color: var(--ncb-auth-link);
+}
+
+.ncb-signdesk-panel a:hover,
+.ncb-signdesk button.ncb-signdesk-text:hover {
+    text-decoration: underline;
+}
+
+.ncb-signdesk a:focus-visible,
+.ncb-signdesk button:focus-visible,
+.ncb-signdesk-agree input:focus-visible {
+    outline: 2px solid var(--ncb-auth-link);
+    outline-offset: 2px;
+}
+
+.ncb-signdesk button.ncb-signdesk-btn,
+.ncb-signdesk a.ncb-signdesk-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ncb-signdesk button.ncb-signdesk-btn {
+    border: 0;
+    background: var(--ncb-auth-c);
+    color: #fff;
+}
+
+.ncb-signdesk button.ncb-signdesk-btn:hover {
+    background: color-mix(in srgb, var(--ncb-auth-c) 86%, #000);
+}
+
+.ncb-signdesk button.ncb-signdesk-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.ncb-signdesk a.ncb-signdesk-ghost {
+    border: 1px solid var(--ncb-auth-line);
+    color: var(--ncb-auth-text);
+}
+
+.ncb-signdesk a.ncb-signdesk-ghost:hover {
+    border-color: var(--ncb-auth-link);
+    text-decoration: none;
+}
+
+.ncb-signdesk button.ncb-signdesk-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ncb-signdesk button.ncb-signdesk-text:disabled {
+    color: var(--ncb-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.ncb-signdesk .ncb-signdesk-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--ncb-auth-muted);
+    font-size: 12.5px;
+}
+
+.ncb-signdesk-or::before,
+.ncb-signdesk-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--ncb-auth-line);
+    content: '';
+}
+
+.ncb-signdesk .ncb-signdesk-foot {
+    margin: 16px 0 0;
+    color: var(--ncb-auth-muted);
+    font-size: 14px;
+}
+
+.ncb-signdesk .ncb-signdesk-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--ncb-auth-warn);
+    background: var(--ncb-auth-warm);
+    color: var(--ncb-auth-warn);
+    font-size: 13.5px;
+}
+
+.ncb-signdesk .ncb-signdesk-sent,
+.ncb-signdesk .ncb-signdesk-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.ncb-signdesk-sent b {
+    overflow-wrap: anywhere;
+}
+
+.ncb-signdesk .ncb-signdesk-note {
+    min-height: 21px;
+    color: var(--ncb-auth-muted);
+}
+
+.ncb-signdesk .ncb-signdesk-note.ncb-signdesk-bad {
+    color: var(--ncb-auth-warn);
+}
+
+.ncb-signdesk input.ncb-signdesk-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--ncb-auth-line);
+    background: var(--ncb-auth-soft);
+    color: var(--ncb-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.ncb-signdesk input.ncb-signdesk-code:focus {
+    border-color: var(--ncb-auth-link);
+    outline: none;
+}
+
+html.ncb-signdesk-open {
+    overflow: hidden;
+}
+
+body.ncb-signdesk-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes ncb-signdesk-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes ncb-signdesk-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ncb-signdesk-shade,
+    .ncb-signdesk-box {
+        animation: none;
+    }
+}
+
+.ncb-signdesk {
+    padding: 16px;
+}
+
+.ncb-signdesk-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    max-width: 800px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.ncb-signdesk-side {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(170deg, var(--ncb-auth-h) 30%, color-mix(in srgb, var(--ncb-auth-c) 70%, var(--ncb-auth-h)));
+    color: #fff;
+}
+
+.ncb-signdesk .ncb-signdesk-slogan {
+    margin: auto 0 16px;
+    padding-top: 32px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.ncb-signdesk .ncb-signdesk-perks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+}
+
+.ncb-signdesk-perks li {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+
+.ncb-signdesk-perks li::before {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--ncb-auth-a);
+    content: '';
+}
+
+.ncb-signdesk-main {
+    padding: 32px 32px 28px;
+}
+
+.ncb-signdesk a.ncb-signdesk-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--ncb-auth-muted);
+}
+
+.ncb-signdesk-x:hover {
+    background: var(--ncb-auth-soft);
+}
+
+.ncb-signdesk button.ncb-signdesk-btn,
+.ncb-signdesk a.ncb-signdesk-ghost,
+.ncb-signdesk .ncb-signdesk-alert,
+.ncb-signdesk input.ncb-signdesk-code {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .ncb-signdesk-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .ncb-signdesk-side {
+        padding: 18px 22px;
+    }
+
+    .ncb-signdesk .ncb-signdesk-slogan,
+    .ncb-signdesk .ncb-signdesk-perks {
+        display: none;
+    }
+
+    .ncb-signdesk-main {
+        padding: 22px 22px 24px;
+    }
+
+    .ncb-signdesk a.ncb-signdesk-x {
+        color: #fff;
+    }
+
+    .ncb-signdesk-x:hover {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.ncb-signdesk {
+    --ncb-auth-drop: 20px;
+    --ncb-auth-near: 0;
+}
+
+.ncb-signdesk .ncb-signdesk-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--ncb-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.ncb-signdesk .ncb-signdesk-field {
+    gap: 0;
+}
+
+.ncb-signdesk .ncb-signdesk-hint {
+    margin-top: 6px;
+}
+
+.ncb-signdesk .ncb-signdesk-field input:focus {
+    border-color: var(--ncb-auth-link);
+    outline: none;
+}
+
+.ncb-signdesk .ncb-signdesk-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: #fff;
+}

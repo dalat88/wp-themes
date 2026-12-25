@@ -1,0 +1,479 @@
+.skli-idcheck {
+    --skli-auth-ground: #fff;
+    --skli-auth-soft: #f2f5f7;
+    --skli-auth-text: #14181d;
+    --skli-auth-muted: #5b6670;
+    --skli-auth-line: #d7dde3;
+    --skli-auth-link: var(--skli-auth-c);
+    --skli-auth-warn: #b71c1c;
+    --skli-auth-warm: #fdecec;
+    --skli-auth-big: 22px;
+    --skli-auth-tall: 46px;
+    --skli-auth-drop: 26px;
+    --skli-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--skli-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.skli-idcheck *,
+.skli-idcheck *::before,
+.skli-idcheck *::after {
+    box-sizing: border-box;
+}
+
+.skli-idcheck p {
+    text-align: inherit;
+}
+
+.skli-idcheck [hidden] {
+    display: none !important;
+}
+
+.skli-idcheck-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: skli-idcheck-fade 0.18s ease-out;
+}
+
+.skli-idcheck-mode-page .skli-idcheck-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--skli-auth-h), color-mix(in srgb, var(--skli-auth-c) 55%, var(--skli-auth-h)));
+}
+
+.skli-idcheck-box {
+    position: relative;
+    width: 100%;
+    background: var(--skli-auth-ground);
+    animation: skli-idcheck-pop 0.2s ease-out;
+}
+
+.skli-idcheck-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.skli-idcheck-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.skli-idcheck-brand img,
+.skli-idcheck-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.skli-idcheck .skli-idcheck-title {
+    margin: 0 0 4px;
+    color: var(--skli-auth-text);
+    font-size: var(--skli-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.skli-idcheck .skli-idcheck-lead {
+    margin: 0 0 18px;
+    color: var(--skli-auth-muted);
+    font-size: 14px;
+}
+
+.skli-idcheck-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.skli-idcheck-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.skli-idcheck-field label {
+    margin: 0;
+    color: var(--skli-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.skli-idcheck .skli-idcheck-field input {
+    width: 100%;
+    height: var(--skli-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--skli-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.skli-idcheck .skli-idcheck-field input[type='password'],
+.skli-idcheck .skli-idcheck-eye + input {
+    padding-right: 58px;
+}
+
+.skli-idcheck button.skli-idcheck-eye {
+    position: absolute;
+    top: var(--skli-auth-drop);
+    right: var(--skli-auth-near);
+    height: var(--skli-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--skli-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.skli-idcheck-hint {
+    color: var(--skli-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.skli-idcheck-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.skli-idcheck-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--skli-auth-c);
+}
+
+.skli-idcheck .skli-idcheck-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.skli-idcheck a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skli-idcheck-panel a,
+.skli-idcheck button.skli-idcheck-text {
+    color: var(--skli-auth-link);
+}
+
+.skli-idcheck-panel a:hover,
+.skli-idcheck button.skli-idcheck-text:hover {
+    text-decoration: underline;
+}
+
+.skli-idcheck a:focus-visible,
+.skli-idcheck button:focus-visible,
+.skli-idcheck-agree input:focus-visible {
+    outline: 2px solid var(--skli-auth-link);
+    outline-offset: 2px;
+}
+
+.skli-idcheck button.skli-idcheck-btn,
+.skli-idcheck a.skli-idcheck-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.skli-idcheck button.skli-idcheck-btn {
+    border: 0;
+    background: var(--skli-auth-c);
+    color: #fff;
+}
+
+.skli-idcheck button.skli-idcheck-btn:hover {
+    background: color-mix(in srgb, var(--skli-auth-c) 86%, #000);
+}
+
+.skli-idcheck button.skli-idcheck-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.skli-idcheck a.skli-idcheck-ghost {
+    border: 1px solid var(--skli-auth-line);
+    color: var(--skli-auth-text);
+}
+
+.skli-idcheck a.skli-idcheck-ghost:hover {
+    border-color: var(--skli-auth-link);
+    text-decoration: none;
+}
+
+.skli-idcheck button.skli-idcheck-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.skli-idcheck button.skli-idcheck-text:disabled {
+    color: var(--skli-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.skli-idcheck .skli-idcheck-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--skli-auth-muted);
+    font-size: 12.5px;
+}
+
+.skli-idcheck-or::before,
+.skli-idcheck-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--skli-auth-line);
+    content: '';
+}
+
+.skli-idcheck .skli-idcheck-foot {
+    margin: 16px 0 0;
+    color: var(--skli-auth-muted);
+    font-size: 14px;
+}
+
+.skli-idcheck .skli-idcheck-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--skli-auth-warn);
+    background: var(--skli-auth-warm);
+    color: var(--skli-auth-warn);
+    font-size: 13.5px;
+}
+
+.skli-idcheck .skli-idcheck-sent,
+.skli-idcheck .skli-idcheck-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.skli-idcheck-sent b {
+    overflow-wrap: anywhere;
+}
+
+.skli-idcheck .skli-idcheck-note {
+    min-height: 21px;
+    color: var(--skli-auth-muted);
+}
+
+.skli-idcheck .skli-idcheck-note.skli-idcheck-bad {
+    color: var(--skli-auth-warn);
+}
+
+.skli-idcheck input.skli-idcheck-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--skli-auth-line);
+    background: var(--skli-auth-soft);
+    color: var(--skli-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.skli-idcheck input.skli-idcheck-code:focus {
+    border-color: var(--skli-auth-link);
+    outline: none;
+}
+
+html.skli-idcheck-open {
+    overflow: hidden;
+}
+
+body.skli-idcheck-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes skli-idcheck-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes skli-idcheck-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skli-idcheck-shade,
+    .skli-idcheck-box {
+        animation: none;
+    }
+}
+
+.skli-idcheck {
+    padding: 16px;
+}
+
+.skli-idcheck-box {
+    margin: auto;
+    max-width: 460px;
+    padding: 24px 30px 28px;
+    border-top: 5px solid var(--skli-auth-c);
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.skli-idcheck a.skli-idcheck-x {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    color: var(--skli-auth-muted);
+}
+
+.skli-idcheck-x:hover {
+    background: var(--skli-auth-soft);
+}
+
+.skli-idcheck-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--skli-auth-h);
+}
+
+.skli-idcheck .skli-idcheck-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    counter-reset: skli-idcheck-step;
+    list-style: none;
+}
+
+.skli-idcheck-steps li {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 3px solid var(--skli-auth-line);
+    color: var(--skli-auth-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    counter-increment: skli-idcheck-step;
+}
+
+.skli-idcheck-steps li::before {
+    content: counter(skli-idcheck-step) '. ';
+}
+
+.skli-idcheck-steps li:first-child,
+.skli-idcheck[data-view='otp'] .skli-idcheck-steps li:nth-child(2) {
+    border-color: var(--skli-auth-c);
+    color: var(--skli-auth-text);
+}
+
+.skli-idcheck[data-view='login'] .skli-idcheck-steps {
+    display: none;
+}
+
+.skli-idcheck[data-view='login'] .skli-idcheck-main {
+    margin-top: 22px;
+}
+
+.skli-idcheck button.skli-idcheck-btn,
+.skli-idcheck a.skli-idcheck-ghost,
+.skli-idcheck input.skli-idcheck-code,
+.skli-idcheck .skli-idcheck-alert {
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    .skli-idcheck-box {
+        padding: 20px 20px 24px;
+    }
+}
+
+.skli-idcheck {
+    --skli-auth-drop: 20px;
+    --skli-auth-near: 0;
+}
+
+.skli-idcheck .skli-idcheck-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--skli-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.skli-idcheck .skli-idcheck-field {
+    gap: 0;
+}
+
+.skli-idcheck .skli-idcheck-hint {
+    margin-top: 6px;
+}
+
+.skli-idcheck .skli-idcheck-field input:focus {
+    border-color: var(--skli-auth-link);
+    outline: none;
+}

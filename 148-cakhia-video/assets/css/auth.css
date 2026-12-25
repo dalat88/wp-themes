@@ -1,0 +1,455 @@
+.ckvd-checkpoint {
+    --ckvd-auth-ground: #fff;
+    --ckvd-auth-soft: #f2f5f7;
+    --ckvd-auth-text: #14181d;
+    --ckvd-auth-muted: #5b6670;
+    --ckvd-auth-line: #d7dde3;
+    --ckvd-auth-link: var(--ckvd-auth-c);
+    --ckvd-auth-warn: #b71c1c;
+    --ckvd-auth-warm: #fdecec;
+    --ckvd-auth-big: 22px;
+    --ckvd-auth-tall: 46px;
+    --ckvd-auth-drop: 26px;
+    --ckvd-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--ckvd-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.ckvd-checkpoint *,
+.ckvd-checkpoint *::before,
+.ckvd-checkpoint *::after {
+    box-sizing: border-box;
+}
+
+.ckvd-checkpoint p {
+    text-align: inherit;
+}
+
+.ckvd-checkpoint [hidden] {
+    display: none !important;
+}
+
+.ckvd-checkpoint-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: ckvd-checkpoint-fade 0.18s ease-out;
+}
+
+.ckvd-checkpoint-mode-page .ckvd-checkpoint-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--ckvd-auth-h), color-mix(in srgb, var(--ckvd-auth-c) 55%, var(--ckvd-auth-h)));
+}
+
+.ckvd-checkpoint-box {
+    position: relative;
+    width: 100%;
+    background: var(--ckvd-auth-ground);
+    animation: ckvd-checkpoint-pop 0.2s ease-out;
+}
+
+.ckvd-checkpoint-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.ckvd-checkpoint-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.ckvd-checkpoint-brand img,
+.ckvd-checkpoint-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-title {
+    margin: 0 0 4px;
+    color: var(--ckvd-auth-text);
+    font-size: var(--ckvd-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-lead {
+    margin: 0 0 18px;
+    color: var(--ckvd-auth-muted);
+    font-size: 14px;
+}
+
+.ckvd-checkpoint-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.ckvd-checkpoint-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.ckvd-checkpoint-field label {
+    margin: 0;
+    color: var(--ckvd-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-field input {
+    width: 100%;
+    height: var(--ckvd-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--ckvd-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-field input[type='password'],
+.ckvd-checkpoint .ckvd-checkpoint-eye + input {
+    padding-right: 58px;
+}
+
+.ckvd-checkpoint button.ckvd-checkpoint-eye {
+    position: absolute;
+    top: var(--ckvd-auth-drop);
+    right: var(--ckvd-auth-near);
+    height: var(--ckvd-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--ckvd-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ckvd-checkpoint-hint {
+    color: var(--ckvd-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.ckvd-checkpoint-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.ckvd-checkpoint-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--ckvd-auth-c);
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.ckvd-checkpoint a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ckvd-checkpoint-panel a,
+.ckvd-checkpoint button.ckvd-checkpoint-text {
+    color: var(--ckvd-auth-link);
+}
+
+.ckvd-checkpoint-panel a:hover,
+.ckvd-checkpoint button.ckvd-checkpoint-text:hover {
+    text-decoration: underline;
+}
+
+.ckvd-checkpoint a:focus-visible,
+.ckvd-checkpoint button:focus-visible,
+.ckvd-checkpoint-agree input:focus-visible {
+    outline: 2px solid var(--ckvd-auth-link);
+    outline-offset: 2px;
+}
+
+.ckvd-checkpoint button.ckvd-checkpoint-btn,
+.ckvd-checkpoint a.ckvd-checkpoint-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ckvd-checkpoint button.ckvd-checkpoint-btn {
+    border: 0;
+    background: var(--ckvd-auth-c);
+    color: #fff;
+}
+
+.ckvd-checkpoint button.ckvd-checkpoint-btn:hover {
+    background: color-mix(in srgb, var(--ckvd-auth-c) 86%, #000);
+}
+
+.ckvd-checkpoint button.ckvd-checkpoint-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.ckvd-checkpoint a.ckvd-checkpoint-ghost {
+    border: 1px solid var(--ckvd-auth-line);
+    color: var(--ckvd-auth-text);
+}
+
+.ckvd-checkpoint a.ckvd-checkpoint-ghost:hover {
+    border-color: var(--ckvd-auth-link);
+    text-decoration: none;
+}
+
+.ckvd-checkpoint button.ckvd-checkpoint-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ckvd-checkpoint button.ckvd-checkpoint-text:disabled {
+    color: var(--ckvd-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--ckvd-auth-muted);
+    font-size: 12.5px;
+}
+
+.ckvd-checkpoint-or::before,
+.ckvd-checkpoint-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--ckvd-auth-line);
+    content: '';
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-foot {
+    margin: 16px 0 0;
+    color: var(--ckvd-auth-muted);
+    font-size: 14px;
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--ckvd-auth-warn);
+    background: var(--ckvd-auth-warm);
+    color: var(--ckvd-auth-warn);
+    font-size: 13.5px;
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-sent,
+.ckvd-checkpoint .ckvd-checkpoint-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.ckvd-checkpoint-sent b {
+    overflow-wrap: anywhere;
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-note {
+    min-height: 21px;
+    color: var(--ckvd-auth-muted);
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-note.ckvd-checkpoint-bad {
+    color: var(--ckvd-auth-warn);
+}
+
+.ckvd-checkpoint input.ckvd-checkpoint-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--ckvd-auth-line);
+    background: var(--ckvd-auth-soft);
+    color: var(--ckvd-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.ckvd-checkpoint input.ckvd-checkpoint-code:focus {
+    border-color: var(--ckvd-auth-link);
+    outline: none;
+}
+
+html.ckvd-checkpoint-open {
+    overflow: hidden;
+}
+
+body.ckvd-checkpoint-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes ckvd-checkpoint-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes ckvd-checkpoint-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ckvd-checkpoint-shade,
+    .ckvd-checkpoint-box {
+        animation: none;
+    }
+}
+
+.ckvd-checkpoint {
+    padding: 16px;
+}
+
+.ckvd-checkpoint-box {
+    margin: auto;
+    max-width: 400px;
+    padding: 28px 26px 24px;
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+}
+
+.ckvd-checkpoint a.ckvd-checkpoint-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--ckvd-auth-muted);
+}
+
+.ckvd-checkpoint-x:hover {
+    background: var(--ckvd-auth-soft);
+}
+
+.ckvd-checkpoint-brand {
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    margin: 0 auto 18px;
+    padding: 8px 18px;
+    border-radius: 12px;
+    background: var(--ckvd-auth-h);
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-title,
+.ckvd-checkpoint .ckvd-checkpoint-lead,
+.ckvd-checkpoint .ckvd-checkpoint-foot {
+    text-align: center;
+}
+
+.ckvd-checkpoint button.ckvd-checkpoint-btn,
+.ckvd-checkpoint a.ckvd-checkpoint-ghost,
+.ckvd-checkpoint .ckvd-checkpoint-alert,
+.ckvd-checkpoint input.ckvd-checkpoint-code {
+    border-radius: 10px;
+}
+
+.ckvd-checkpoint {
+    --ckvd-auth-drop: 20px;
+    --ckvd-auth-near: 0;
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--ckvd-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-field {
+    gap: 0;
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-hint {
+    margin-top: 6px;
+}
+
+.ckvd-checkpoint .ckvd-checkpoint-field input:focus {
+    border-color: var(--ckvd-auth-link);
+    outline: none;
+}
+
+.ckvd-checkpoint {
+    --ckvd-auth-ground: color-mix(in srgb, var(--ckvd-auth-h) 70%, #0b0d11);
+    --ckvd-auth-soft: color-mix(in srgb, var(--ckvd-auth-ground) 88%, #fff);
+    --ckvd-auth-text: #f3f5f7;
+    --ckvd-auth-muted: #aeb7c0;
+    --ckvd-auth-line: color-mix(in srgb, var(--ckvd-auth-ground) 72%, #fff);
+    --ckvd-auth-link: color-mix(in srgb, var(--ckvd-auth-c) 50%, #fff);
+    --ckvd-auth-warn: #ffb4b4;
+    --ckvd-auth-warm: #4a1518;
+    color-scheme: dark;
+}

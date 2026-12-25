@@ -1,0 +1,484 @@
+.ckgd-portal {
+    --ckgd-auth-ground: #fff;
+    --ckgd-auth-soft: #f2f5f7;
+    --ckgd-auth-text: #14181d;
+    --ckgd-auth-muted: #5b6670;
+    --ckgd-auth-line: #d7dde3;
+    --ckgd-auth-link: var(--ckgd-auth-c);
+    --ckgd-auth-warn: #b71c1c;
+    --ckgd-auth-warm: #fdecec;
+    --ckgd-auth-big: 22px;
+    --ckgd-auth-tall: 46px;
+    --ckgd-auth-drop: 26px;
+    --ckgd-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--ckgd-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.ckgd-portal *,
+.ckgd-portal *::before,
+.ckgd-portal *::after {
+    box-sizing: border-box;
+}
+
+.ckgd-portal p {
+    text-align: inherit;
+}
+
+.ckgd-portal [hidden] {
+    display: none !important;
+}
+
+.ckgd-portal-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: ckgd-portal-fade 0.18s ease-out;
+}
+
+.ckgd-portal-mode-page .ckgd-portal-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--ckgd-auth-h), color-mix(in srgb, var(--ckgd-auth-c) 55%, var(--ckgd-auth-h)));
+}
+
+.ckgd-portal-box {
+    position: relative;
+    width: 100%;
+    background: var(--ckgd-auth-ground);
+    animation: ckgd-portal-pop 0.2s ease-out;
+}
+
+.ckgd-portal-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.ckgd-portal-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.ckgd-portal-brand img,
+.ckgd-portal-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.ckgd-portal .ckgd-portal-title {
+    margin: 0 0 4px;
+    color: var(--ckgd-auth-text);
+    font-size: var(--ckgd-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.ckgd-portal .ckgd-portal-lead {
+    margin: 0 0 18px;
+    color: var(--ckgd-auth-muted);
+    font-size: 14px;
+}
+
+.ckgd-portal-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.ckgd-portal-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.ckgd-portal-field label {
+    margin: 0;
+    color: var(--ckgd-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ckgd-portal .ckgd-portal-field input {
+    width: 100%;
+    height: var(--ckgd-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--ckgd-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.ckgd-portal .ckgd-portal-field input[type='password'],
+.ckgd-portal .ckgd-portal-eye + input {
+    padding-right: 58px;
+}
+
+.ckgd-portal button.ckgd-portal-eye {
+    position: absolute;
+    top: var(--ckgd-auth-drop);
+    right: var(--ckgd-auth-near);
+    height: var(--ckgd-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--ckgd-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ckgd-portal-hint {
+    color: var(--ckgd-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.ckgd-portal-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.ckgd-portal-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--ckgd-auth-c);
+}
+
+.ckgd-portal .ckgd-portal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.ckgd-portal a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ckgd-portal-panel a,
+.ckgd-portal button.ckgd-portal-text {
+    color: var(--ckgd-auth-link);
+}
+
+.ckgd-portal-panel a:hover,
+.ckgd-portal button.ckgd-portal-text:hover {
+    text-decoration: underline;
+}
+
+.ckgd-portal a:focus-visible,
+.ckgd-portal button:focus-visible,
+.ckgd-portal-agree input:focus-visible {
+    outline: 2px solid var(--ckgd-auth-link);
+    outline-offset: 2px;
+}
+
+.ckgd-portal button.ckgd-portal-btn,
+.ckgd-portal a.ckgd-portal-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ckgd-portal button.ckgd-portal-btn {
+    border: 0;
+    background: var(--ckgd-auth-c);
+    color: #fff;
+}
+
+.ckgd-portal button.ckgd-portal-btn:hover {
+    background: color-mix(in srgb, var(--ckgd-auth-c) 86%, #000);
+}
+
+.ckgd-portal button.ckgd-portal-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.ckgd-portal a.ckgd-portal-ghost {
+    border: 1px solid var(--ckgd-auth-line);
+    color: var(--ckgd-auth-text);
+}
+
+.ckgd-portal a.ckgd-portal-ghost:hover {
+    border-color: var(--ckgd-auth-link);
+    text-decoration: none;
+}
+
+.ckgd-portal button.ckgd-portal-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ckgd-portal button.ckgd-portal-text:disabled {
+    color: var(--ckgd-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.ckgd-portal .ckgd-portal-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--ckgd-auth-muted);
+    font-size: 12.5px;
+}
+
+.ckgd-portal-or::before,
+.ckgd-portal-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--ckgd-auth-line);
+    content: '';
+}
+
+.ckgd-portal .ckgd-portal-foot {
+    margin: 16px 0 0;
+    color: var(--ckgd-auth-muted);
+    font-size: 14px;
+}
+
+.ckgd-portal .ckgd-portal-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--ckgd-auth-warn);
+    background: var(--ckgd-auth-warm);
+    color: var(--ckgd-auth-warn);
+    font-size: 13.5px;
+}
+
+.ckgd-portal .ckgd-portal-sent,
+.ckgd-portal .ckgd-portal-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.ckgd-portal-sent b {
+    overflow-wrap: anywhere;
+}
+
+.ckgd-portal .ckgd-portal-note {
+    min-height: 21px;
+    color: var(--ckgd-auth-muted);
+}
+
+.ckgd-portal .ckgd-portal-note.ckgd-portal-bad {
+    color: var(--ckgd-auth-warn);
+}
+
+.ckgd-portal input.ckgd-portal-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--ckgd-auth-line);
+    background: var(--ckgd-auth-soft);
+    color: var(--ckgd-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.ckgd-portal input.ckgd-portal-code:focus {
+    border-color: var(--ckgd-auth-link);
+    outline: none;
+}
+
+html.ckgd-portal-open {
+    overflow: hidden;
+}
+
+body.ckgd-portal-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes ckgd-portal-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes ckgd-portal-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ckgd-portal-shade,
+    .ckgd-portal-box {
+        animation: none;
+    }
+}
+
+.ckgd-portal {
+    --ckgd-auth-big: 19px;
+    padding: 16px;
+}
+
+.ckgd-portal-box {
+    margin: auto;
+    max-width: 420px;
+    border-radius: 4px;
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.32);
+}
+
+.ckgd-portal-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 14px 14px 24px;
+    border-radius: 4px 4px 0 0;
+    background: var(--ckgd-auth-h);
+}
+
+.ckgd-portal a.ckgd-portal-x {
+    color: #fff;
+}
+
+.ckgd-portal-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.ckgd-portal-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--ckgd-auth-soft);
+}
+
+.ckgd-portal .ckgd-portal-tabs a {
+    padding: 13px 8px;
+    border-bottom: 3px solid transparent;
+    color: var(--ckgd-auth-muted);
+    font-size: 14.5px;
+    text-align: center;
+}
+
+.ckgd-portal[data-view='login'] .ckgd-portal-tabs a:first-child,
+.ckgd-portal[data-view='register'] .ckgd-portal-tabs a:last-child {
+    border-color: var(--ckgd-auth-c);
+    background: var(--ckgd-auth-ground);
+    color: var(--ckgd-auth-text);
+}
+
+.ckgd-portal-main {
+    padding: 22px 24px 24px;
+}
+
+.ckgd-portal button.ckgd-portal-btn,
+.ckgd-portal a.ckgd-portal-ghost,
+.ckgd-portal input.ckgd-portal-code {
+    border-radius: 4px;
+}
+
+@media (max-width: 480px) {
+    .ckgd-portal {
+        padding: 0;
+    }
+
+    .ckgd-portal-box {
+        margin: 0 0 auto;
+    }
+
+    .ckgd-portal-box,
+    .ckgd-portal-strip {
+        border-radius: 0;
+    }
+}
+
+.ckgd-portal {
+    --ckgd-auth-drop: 20px;
+    --ckgd-auth-near: 0;
+}
+
+.ckgd-portal .ckgd-portal-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--ckgd-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.ckgd-portal .ckgd-portal-field {
+    gap: 0;
+}
+
+.ckgd-portal .ckgd-portal-hint {
+    margin-top: 6px;
+}
+
+.ckgd-portal .ckgd-portal-field input:focus {
+    border-color: var(--ckgd-auth-link);
+    outline: none;
+}
+
+.ckgd-portal {
+    --ckgd-auth-ground: color-mix(in srgb, var(--ckgd-auth-h) 70%, #0b0d11);
+    --ckgd-auth-soft: color-mix(in srgb, var(--ckgd-auth-ground) 88%, #fff);
+    --ckgd-auth-text: #f3f5f7;
+    --ckgd-auth-muted: #aeb7c0;
+    --ckgd-auth-line: color-mix(in srgb, var(--ckgd-auth-ground) 72%, #fff);
+    --ckgd-auth-link: color-mix(in srgb, var(--ckgd-auth-c) 50%, #fff);
+    --ckgd-auth-warn: #ffb4b4;
+    --ckgd-auth-warm: #4a1518;
+    color-scheme: dark;
+}

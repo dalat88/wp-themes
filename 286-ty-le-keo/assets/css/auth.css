@@ -1,0 +1,458 @@
+.tyl-passport {
+    --tyl-auth-ground: #fff;
+    --tyl-auth-soft: #f2f5f7;
+    --tyl-auth-text: #14181d;
+    --tyl-auth-muted: #5b6670;
+    --tyl-auth-line: #d7dde3;
+    --tyl-auth-link: var(--tyl-auth-c);
+    --tyl-auth-warn: #b71c1c;
+    --tyl-auth-warm: #fdecec;
+    --tyl-auth-big: 22px;
+    --tyl-auth-tall: 46px;
+    --tyl-auth-drop: 26px;
+    --tyl-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--tyl-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.tyl-passport *,
+.tyl-passport *::before,
+.tyl-passport *::after {
+    box-sizing: border-box;
+}
+
+.tyl-passport p {
+    text-align: inherit;
+}
+
+.tyl-passport [hidden] {
+    display: none !important;
+}
+
+.tyl-passport-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: tyl-passport-fade 0.18s ease-out;
+}
+
+.tyl-passport-mode-page .tyl-passport-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--tyl-auth-h), color-mix(in srgb, var(--tyl-auth-c) 55%, var(--tyl-auth-h)));
+}
+
+.tyl-passport-box {
+    position: relative;
+    width: 100%;
+    background: var(--tyl-auth-ground);
+    animation: tyl-passport-pop 0.2s ease-out;
+}
+
+.tyl-passport-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.tyl-passport-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.tyl-passport-brand img,
+.tyl-passport-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.tyl-passport .tyl-passport-title {
+    margin: 0 0 4px;
+    color: var(--tyl-auth-text);
+    font-size: var(--tyl-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.tyl-passport .tyl-passport-lead {
+    margin: 0 0 18px;
+    color: var(--tyl-auth-muted);
+    font-size: 14px;
+}
+
+.tyl-passport-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.tyl-passport-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.tyl-passport-field label {
+    margin: 0;
+    color: var(--tyl-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tyl-passport .tyl-passport-field input {
+    width: 100%;
+    height: var(--tyl-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--tyl-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.tyl-passport .tyl-passport-field input[type='password'],
+.tyl-passport .tyl-passport-eye + input {
+    padding-right: 58px;
+}
+
+.tyl-passport button.tyl-passport-eye {
+    position: absolute;
+    top: var(--tyl-auth-drop);
+    right: var(--tyl-auth-near);
+    height: var(--tyl-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--tyl-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tyl-passport-hint {
+    color: var(--tyl-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.tyl-passport-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.tyl-passport-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--tyl-auth-c);
+}
+
+.tyl-passport .tyl-passport-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.tyl-passport a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tyl-passport-panel a,
+.tyl-passport button.tyl-passport-text {
+    color: var(--tyl-auth-link);
+}
+
+.tyl-passport-panel a:hover,
+.tyl-passport button.tyl-passport-text:hover {
+    text-decoration: underline;
+}
+
+.tyl-passport a:focus-visible,
+.tyl-passport button:focus-visible,
+.tyl-passport-agree input:focus-visible {
+    outline: 2px solid var(--tyl-auth-link);
+    outline-offset: 2px;
+}
+
+.tyl-passport button.tyl-passport-btn,
+.tyl-passport a.tyl-passport-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tyl-passport button.tyl-passport-btn {
+    border: 0;
+    background: var(--tyl-auth-c);
+    color: #fff;
+}
+
+.tyl-passport button.tyl-passport-btn:hover {
+    background: color-mix(in srgb, var(--tyl-auth-c) 86%, #000);
+}
+
+.tyl-passport button.tyl-passport-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.tyl-passport a.tyl-passport-ghost {
+    border: 1px solid var(--tyl-auth-line);
+    color: var(--tyl-auth-text);
+}
+
+.tyl-passport a.tyl-passport-ghost:hover {
+    border-color: var(--tyl-auth-link);
+    text-decoration: none;
+}
+
+.tyl-passport button.tyl-passport-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tyl-passport button.tyl-passport-text:disabled {
+    color: var(--tyl-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.tyl-passport .tyl-passport-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--tyl-auth-muted);
+    font-size: 12.5px;
+}
+
+.tyl-passport-or::before,
+.tyl-passport-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--tyl-auth-line);
+    content: '';
+}
+
+.tyl-passport .tyl-passport-foot {
+    margin: 16px 0 0;
+    color: var(--tyl-auth-muted);
+    font-size: 14px;
+}
+
+.tyl-passport .tyl-passport-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--tyl-auth-warn);
+    background: var(--tyl-auth-warm);
+    color: var(--tyl-auth-warn);
+    font-size: 13.5px;
+}
+
+.tyl-passport .tyl-passport-sent,
+.tyl-passport .tyl-passport-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.tyl-passport-sent b {
+    overflow-wrap: anywhere;
+}
+
+.tyl-passport .tyl-passport-note {
+    min-height: 21px;
+    color: var(--tyl-auth-muted);
+}
+
+.tyl-passport .tyl-passport-note.tyl-passport-bad {
+    color: var(--tyl-auth-warn);
+}
+
+.tyl-passport input.tyl-passport-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--tyl-auth-line);
+    background: var(--tyl-auth-soft);
+    color: var(--tyl-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.tyl-passport input.tyl-passport-code:focus {
+    border-color: var(--tyl-auth-link);
+    outline: none;
+}
+
+html.tyl-passport-open {
+    overflow: hidden;
+}
+
+body.tyl-passport-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes tyl-passport-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes tyl-passport-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tyl-passport-shade,
+    .tyl-passport-box {
+        animation: none;
+    }
+}
+
+.tyl-passport {
+    --tyl-auth-big: 26px;
+}
+
+.tyl-passport-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    min-height: 100%;
+    margin: 0 0 0 auto;
+    box-shadow: -18px 0 60px rgba(0, 0, 0, 0.35);
+    animation-name: tyl-passport-slide;
+}
+
+.tyl-passport-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 16px 28px;
+    border-bottom: 3px solid var(--tyl-auth-a);
+    background: var(--tyl-auth-h);
+}
+
+.tyl-passport a.tyl-passport-x {
+    color: #fff;
+}
+
+.tyl-passport-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.tyl-passport-main {
+    flex: 1;
+    padding: 30px 28px;
+}
+
+.tyl-passport-slogan {
+    padding: 14px 28px;
+    border-top: 1px solid var(--tyl-auth-line);
+    color: var(--tyl-auth-muted);
+    font-size: 13px;
+}
+
+.tyl-passport button.tyl-passport-btn,
+.tyl-passport a.tyl-passport-ghost,
+.tyl-passport input.tyl-passport-code {
+    border-radius: 6px;
+}
+
+@keyframes tyl-passport-slide {
+    from {
+        transform: translateX(60px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .tyl-passport-strip {
+        padding-left: 20px;
+    }
+
+    .tyl-passport-main {
+        padding: 24px 20px;
+    }
+
+    .tyl-passport-slogan {
+        padding: 14px 20px;
+    }
+}
+
+.tyl-passport .tyl-passport-field input {
+    border: 0;
+    border-radius: 10px;
+    background: var(--tyl-auth-soft);
+}
+
+.tyl-passport .tyl-passport-field input:focus {
+    outline: 2px solid var(--tyl-auth-link);
+}
+
+.tyl-passport {
+    --tyl-auth-ground: color-mix(in srgb, var(--tyl-auth-c) 6%, #fff);
+    --tyl-auth-soft: color-mix(in srgb, var(--tyl-auth-c) 13%, #fff);
+    --tyl-auth-line: color-mix(in srgb, var(--tyl-auth-c) 30%, #fff);
+    --tyl-auth-link: color-mix(in srgb, var(--tyl-auth-c) 82%, #000);
+}

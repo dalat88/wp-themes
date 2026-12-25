@@ -1,0 +1,464 @@
+.bzvo-lockbox {
+    --bzvo-auth-ground: #fff;
+    --bzvo-auth-soft: #f2f5f7;
+    --bzvo-auth-text: #14181d;
+    --bzvo-auth-muted: #5b6670;
+    --bzvo-auth-line: #d7dde3;
+    --bzvo-auth-link: var(--bzvo-auth-c);
+    --bzvo-auth-warn: #b71c1c;
+    --bzvo-auth-warm: #fdecec;
+    --bzvo-auth-big: 22px;
+    --bzvo-auth-tall: 46px;
+    --bzvo-auth-drop: 26px;
+    --bzvo-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--bzvo-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.bzvo-lockbox *,
+.bzvo-lockbox *::before,
+.bzvo-lockbox *::after {
+    box-sizing: border-box;
+}
+
+.bzvo-lockbox p {
+    text-align: inherit;
+}
+
+.bzvo-lockbox [hidden] {
+    display: none !important;
+}
+
+.bzvo-lockbox-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: bzvo-lockbox-fade 0.18s ease-out;
+}
+
+.bzvo-lockbox-mode-page .bzvo-lockbox-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--bzvo-auth-h), color-mix(in srgb, var(--bzvo-auth-c) 55%, var(--bzvo-auth-h)));
+}
+
+.bzvo-lockbox-box {
+    position: relative;
+    width: 100%;
+    background: var(--bzvo-auth-ground);
+    animation: bzvo-lockbox-pop 0.2s ease-out;
+}
+
+.bzvo-lockbox-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.bzvo-lockbox-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.bzvo-lockbox-brand img,
+.bzvo-lockbox-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.bzvo-lockbox .bzvo-lockbox-title {
+    margin: 0 0 4px;
+    color: var(--bzvo-auth-text);
+    font-size: var(--bzvo-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.bzvo-lockbox .bzvo-lockbox-lead {
+    margin: 0 0 18px;
+    color: var(--bzvo-auth-muted);
+    font-size: 14px;
+}
+
+.bzvo-lockbox-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.bzvo-lockbox-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.bzvo-lockbox-field label {
+    margin: 0;
+    color: var(--bzvo-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bzvo-lockbox .bzvo-lockbox-field input {
+    width: 100%;
+    height: var(--bzvo-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--bzvo-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.bzvo-lockbox .bzvo-lockbox-field input[type='password'],
+.bzvo-lockbox .bzvo-lockbox-eye + input {
+    padding-right: 58px;
+}
+
+.bzvo-lockbox button.bzvo-lockbox-eye {
+    position: absolute;
+    top: var(--bzvo-auth-drop);
+    right: var(--bzvo-auth-near);
+    height: var(--bzvo-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--bzvo-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bzvo-lockbox-hint {
+    color: var(--bzvo-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.bzvo-lockbox-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.bzvo-lockbox-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--bzvo-auth-c);
+}
+
+.bzvo-lockbox .bzvo-lockbox-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.bzvo-lockbox a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bzvo-lockbox-panel a,
+.bzvo-lockbox button.bzvo-lockbox-text {
+    color: var(--bzvo-auth-link);
+}
+
+.bzvo-lockbox-panel a:hover,
+.bzvo-lockbox button.bzvo-lockbox-text:hover {
+    text-decoration: underline;
+}
+
+.bzvo-lockbox a:focus-visible,
+.bzvo-lockbox button:focus-visible,
+.bzvo-lockbox-agree input:focus-visible {
+    outline: 2px solid var(--bzvo-auth-link);
+    outline-offset: 2px;
+}
+
+.bzvo-lockbox button.bzvo-lockbox-btn,
+.bzvo-lockbox a.bzvo-lockbox-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bzvo-lockbox button.bzvo-lockbox-btn {
+    border: 0;
+    background: var(--bzvo-auth-c);
+    color: #fff;
+}
+
+.bzvo-lockbox button.bzvo-lockbox-btn:hover {
+    background: color-mix(in srgb, var(--bzvo-auth-c) 86%, #000);
+}
+
+.bzvo-lockbox button.bzvo-lockbox-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.bzvo-lockbox a.bzvo-lockbox-ghost {
+    border: 1px solid var(--bzvo-auth-line);
+    color: var(--bzvo-auth-text);
+}
+
+.bzvo-lockbox a.bzvo-lockbox-ghost:hover {
+    border-color: var(--bzvo-auth-link);
+    text-decoration: none;
+}
+
+.bzvo-lockbox button.bzvo-lockbox-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bzvo-lockbox button.bzvo-lockbox-text:disabled {
+    color: var(--bzvo-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.bzvo-lockbox .bzvo-lockbox-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--bzvo-auth-muted);
+    font-size: 12.5px;
+}
+
+.bzvo-lockbox-or::before,
+.bzvo-lockbox-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--bzvo-auth-line);
+    content: '';
+}
+
+.bzvo-lockbox .bzvo-lockbox-foot {
+    margin: 16px 0 0;
+    color: var(--bzvo-auth-muted);
+    font-size: 14px;
+}
+
+.bzvo-lockbox .bzvo-lockbox-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--bzvo-auth-warn);
+    background: var(--bzvo-auth-warm);
+    color: var(--bzvo-auth-warn);
+    font-size: 13.5px;
+}
+
+.bzvo-lockbox .bzvo-lockbox-sent,
+.bzvo-lockbox .bzvo-lockbox-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.bzvo-lockbox-sent b {
+    overflow-wrap: anywhere;
+}
+
+.bzvo-lockbox .bzvo-lockbox-note {
+    min-height: 21px;
+    color: var(--bzvo-auth-muted);
+}
+
+.bzvo-lockbox .bzvo-lockbox-note.bzvo-lockbox-bad {
+    color: var(--bzvo-auth-warn);
+}
+
+.bzvo-lockbox input.bzvo-lockbox-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--bzvo-auth-line);
+    background: var(--bzvo-auth-soft);
+    color: var(--bzvo-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.bzvo-lockbox input.bzvo-lockbox-code:focus {
+    border-color: var(--bzvo-auth-link);
+    outline: none;
+}
+
+html.bzvo-lockbox-open {
+    overflow: hidden;
+}
+
+body.bzvo-lockbox-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes bzvo-lockbox-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes bzvo-lockbox-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bzvo-lockbox-shade,
+    .bzvo-lockbox-box {
+        animation: none;
+    }
+}
+
+.bzvo-lockbox {
+    padding: 16px;
+}
+
+.bzvo-lockbox-box {
+    margin: auto;
+    max-width: 460px;
+    padding: 24px 30px 28px;
+    border-top: 5px solid var(--bzvo-auth-c);
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.bzvo-lockbox a.bzvo-lockbox-x {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    color: var(--bzvo-auth-muted);
+}
+
+.bzvo-lockbox-x:hover {
+    background: var(--bzvo-auth-soft);
+}
+
+.bzvo-lockbox-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--bzvo-auth-h);
+}
+
+.bzvo-lockbox .bzvo-lockbox-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    counter-reset: bzvo-lockbox-step;
+    list-style: none;
+}
+
+.bzvo-lockbox-steps li {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 3px solid var(--bzvo-auth-line);
+    color: var(--bzvo-auth-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    counter-increment: bzvo-lockbox-step;
+}
+
+.bzvo-lockbox-steps li::before {
+    content: counter(bzvo-lockbox-step) '. ';
+}
+
+.bzvo-lockbox-steps li:first-child,
+.bzvo-lockbox[data-view='otp'] .bzvo-lockbox-steps li:nth-child(2) {
+    border-color: var(--bzvo-auth-c);
+    color: var(--bzvo-auth-text);
+}
+
+.bzvo-lockbox[data-view='login'] .bzvo-lockbox-steps {
+    display: none;
+}
+
+.bzvo-lockbox[data-view='login'] .bzvo-lockbox-main {
+    margin-top: 22px;
+}
+
+.bzvo-lockbox button.bzvo-lockbox-btn,
+.bzvo-lockbox a.bzvo-lockbox-ghost,
+.bzvo-lockbox input.bzvo-lockbox-code,
+.bzvo-lockbox .bzvo-lockbox-alert {
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    .bzvo-lockbox-box {
+        padding: 20px 20px 24px;
+    }
+}
+
+.bzvo-lockbox .bzvo-lockbox-field input {
+    border: 1px solid var(--bzvo-auth-line);
+    border-radius: 8px;
+    background: var(--bzvo-auth-ground);
+}
+
+.bzvo-lockbox .bzvo-lockbox-field input:focus {
+    border-color: var(--bzvo-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--bzvo-auth-c) 20%, transparent);
+}

@@ -1,0 +1,1008 @@
+.comment-list {
+    list-style: none;
+    padding: 0;
+}
+.comment-respond textarea,
+.comment-respond input:not([type='submit']):not([type='checkbox']) {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--gocu-line);
+    border-radius: var(--gocu-r-sm);
+    background: var(--gocu-surface-2);
+    color: var(--gocu-text);
+}
+.comment-respond input[type='submit'] {
+    background: var(--gocu-brand);
+    color: #fff;
+    border: 0;
+    border-radius: var(--gocu-r-md);
+    padding: 10px 18px;
+    font-weight: 700;
+}
+
+.gocu-murmur {
+    position: relative;
+    contain: size;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--gocu-surface);
+    border: 1px solid var(--gocu-line);
+    border-radius: var(--gocu-radius);
+    box-shadow: var(--gocu-shadow);
+    overflow: hidden;
+}
+.gocu-murmur-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--gocu-line);
+}
+.gocu-murmur-heading h2 {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    min-width: 0;
+    white-space: nowrap;
+}
+.gocu-murmur-heading h2 span {
+    color: var(--gocu-brand);
+}
+.gocu-murmur-heading h2 small {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gocu-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.gocu-murmur-userhall {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.gocu-murmur-userhall[hidden],
+.gocu-murmur-anon[hidden],
+.gocu-murmur-selector[hidden] {
+    display: none;
+}
+.gocu-murmur-own {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 3px 9px 3px 3px;
+    border: 1px solid var(--gocu-line);
+    border-radius: 999px;
+    background: var(--gocu-surface-2);
+    color: var(--gocu-text);
+    font-size: 13px;
+    cursor: pointer;
+}
+.gocu-murmur-own:hover,
+.gocu-murmur-own[aria-expanded='true'] {
+    border-color: var(--gocu-brand);
+}
+.gocu-murmur-own .gocu-murmur-portrait {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+}
+.gocu-murmur-own b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 110px;
+}
+.gocu-murmur-userhall a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gocu-muted);
+}
+.gocu-murmur-userhall a:hover {
+    color: var(--gocu-brand);
+}
+.gocu-murmur-logline {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    margin: 0;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+.gocu-murmur-logline:hover,
+.gocu-murmur-logline:focus-within {
+    scrollbar-color: var(--gocu-line) transparent;
+}
+.gocu-murmur-logline::-webkit-scrollbar {
+    width: 6px;
+}
+.gocu-murmur-logline::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: var(--gocu-r-sm);
+}
+.gocu-murmur-logline:hover::-webkit-scrollbar-thumb {
+    background: var(--gocu-line);
+}
+.gocu-murmur-logline > li[data-id] {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 88%;
+    align-self: flex-start;
+}
+.gocu-murmur-logline > li.gocu-be-me {
+    flex-direction: row-reverse;
+    align-self: flex-end;
+}
+.gocu-murmur-logline > li.gocu-be-cont {
+    margin-top: -5px;
+}
+.gocu-murmur-logline > li.gocu-be-cont .gocu-murmur-portrait {
+    visibility: hidden;
+    height: 0;
+}
+.gocu-murmur-logline > li.gocu-be-cont .gocu-murmur-particulars {
+    display: none;
+}
+.gocu-murmur-portrait {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--gocu-surface-2);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+}
+.gocu-murmur-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #fff;
+    padding: 3px;
+}
+.gocu-murmur-portrait img.gocu-be-photo {
+    object-fit: cover;
+    padding: 0;
+}
+.gocu-murmur-portrait.gocu-be-emoji {
+    font-size: 18px;
+    background: var(--gocu-surface-2);
+    border: 1px solid var(--gocu-line);
+}
+.gocu-murmur-content {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+.gocu-murmur-logline > li.gocu-be-me .gocu-murmur-content {
+    justify-items: end;
+}
+.gocu-murmur-particulars {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--gocu-muted);
+    padding: 0 4px;
+}
+.gocu-murmur-particulars b {
+    color: var(--gocu-brand);
+    font-size: 12px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 150px;
+}
+.gocu-murmur-logline > li.gocu-be-me .gocu-murmur-particulars {
+    flex-direction: row-reverse;
+}
+.gocu-murmur-logline > li.gocu-be-me .gocu-murmur-particulars b {
+    color: var(--gocu-text);
+}
+.gocu-murmur-logline time {
+    font-variant-numeric: tabular-nums;
+}
+.gocu-murmur-writing {
+    padding: 7px 11px;
+    border-radius: var(--gocu-r-xs) var(--gocu-radius) var(--gocu-radius) var(--gocu-radius);
+    background: var(--gocu-surface-2);
+    border: 1px solid var(--gocu-line);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+.gocu-murmur-logline > li.gocu-be-cont .gocu-murmur-writing {
+    border-radius: var(--gocu-radius);
+}
+.gocu-murmur-logline > li.gocu-be-me .gocu-murmur-writing {
+    background: var(--gocu-brand);
+    border-color: var(--gocu-brand);
+    color: #fff;
+    border-radius: var(--gocu-radius) var(--gocu-r-xs) var(--gocu-radius) var(--gocu-radius);
+}
+.gocu-murmur-logline > li.gocu-be-me.gocu-be-cont .gocu-murmur-writing {
+    border-radius: var(--gocu-radius);
+}
+.gocu-murmur-logline > li.gocu-be-system {
+    align-self: center;
+    max-width: 100%;
+    font-size: 12px;
+    color: var(--gocu-muted);
+    text-align: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--gocu-surface-2);
+}
+.gocu-murmur-logline > li.gocu-be-error {
+    color: var(--gocu-live);
+}
+.gocu-murmur-erase {
+    position: absolute;
+    bottom: 4px;
+    right: -24px;
+    width: 20px;
+    height: 20px;
+    border: 0;
+    border-radius: var(--gocu-r-sm);
+    background: none;
+    color: var(--gocu-muted);
+    cursor: pointer;
+    opacity: 0;
+    line-height: 1;
+    font-size: 15px;
+}
+.gocu-murmur-logline > li.gocu-be-me .gocu-murmur-erase {
+    right: auto;
+    left: -24px;
+}
+.gocu-murmur-logline > li:hover .gocu-murmur-erase,
+.gocu-murmur-erase:focus {
+    opacity: 1;
+}
+.gocu-murmur-erase:hover {
+    color: var(--gocu-live);
+}
+.gocu-murmur-novel {
+    position: absolute;
+    left: 50%;
+    bottom: 70px;
+    transform: translateX(-50%);
+    z-index: 2;
+    border: 0;
+    border-radius: 999px;
+    padding: 6px 12px;
+    background: var(--gocu-brand);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: var(--gocu-shadow);
+    cursor: pointer;
+}
+.gocu-murmur-inputs.gocu-be-busy button {
+    opacity: 0.6;
+}
+.gocu-murmur-anon {
+    margin: 0;
+    padding: 0 12px 12px;
+    font-size: 13px;
+    color: var(--gocu-muted);
+    text-align: center;
+}
+.gocu-murmur-anon a {
+    color: var(--gocu-brand);
+    font-weight: 700;
+}
+.gocu-murmur-selector {
+    position: absolute;
+    top: 52px;
+    left: 8px;
+    right: 8px;
+    z-index: 3;
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--gocu-line);
+    border-radius: var(--gocu-radius);
+    background: var(--gocu-surface);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+.gocu-murmur-selector-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+.gocu-murmur-selector-heading button {
+    border: 0;
+    background: none;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--gocu-muted);
+    cursor: pointer;
+}
+.gocu-murmur-selector p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--gocu-muted);
+}
+.gocu-murmur-upload {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px;
+    border: 1px dashed var(--gocu-brand);
+    border-radius: var(--gocu-r-md);
+    color: var(--gocu-brand);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+.gocu-murmur-upload .gocu-tinyicon {
+    width: 17px;
+    height: 17px;
+}
+.gocu-murmur-upload input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.gocu-murmur-variants {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 6px;
+}
+.gocu-murmur-setting {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid var(--gocu-line);
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    overflow: hidden;
+}
+.gocu-murmur-setting:hover {
+    border-color: var(--gocu-brand);
+    box-shadow: 0 0 0 2px var(--gocu-brand-soft);
+}
+.gocu-murmur-setting img {
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+}
+.gocu-murmur-setting.gocu-be-emoji {
+    font-size: 20px;
+    background: var(--gocu-surface-2);
+}
+.gocu-murmur-setting.gocu-be-letter {
+    background: var(--gocu-brand);
+    color: #fff;
+    font-weight: 800;
+}
+.gocu-murmur-selector-notebox:empty {
+    display: none;
+}
+.gocu-murmur-inputs {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    border-top: 1px solid var(--gocu-line);
+}
+.gocu-murmur-inputs input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border-radius: var(--gocu-r-md);
+    border: 1px solid var(--gocu-line);
+    background: var(--gocu-surface-2);
+    color: var(--gocu-text);
+}
+.gocu-murmur-inputs button {
+    width: 40px;
+    border: 0;
+    border-radius: var(--gocu-r-md);
+    background: var(--gocu-brand);
+    display: grid;
+    place-items: center;
+}
+.gocu-murmur-inputs button svg {
+    width: 18px;
+    height: 18px;
+    fill: #fff;
+}
+.gocu-murmur-inputs :disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+@media (max-width: 1024px) {
+    .gocu-murmur {
+        contain: none;
+        height: min(72vh, 520px);
+    }
+}
+
+.gocu-feedbacks-headtext {
+    margin: 18px 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+}
+.gocu-feedbacks-anon {
+    padding: 14px 16px;
+    border: 1px dashed var(--gocu-line);
+    border-radius: var(--gocu-r-md);
+    background: var(--gocu-surface-2);
+    font-size: 14px;
+}
+.gocu-feedbacks-anon a {
+    color: var(--gocu-brand);
+    font-weight: 700;
+}
+.gocu-statement-standby {
+    margin: 0 0 4px;
+    color: var(--gocu-muted);
+    font-size: 13px;
+}
+.gocu-feedbacks-pagebar .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.gocu-feedbacks-pagebar .page-numbers {
+    padding: 6px 11px;
+    border: 1px solid var(--gocu-line);
+    border-radius: var(--gocu-r-sm);
+}
+.gocu-feedbacks-pagebar .current {
+    border-color: var(--gocu-brand);
+    background: var(--gocu-brand);
+    color: #fff;
+}
+.gocu-statement-facebox img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.gocu-feedbacks {
+    margin-top: 28px;
+}
+.gocu-statement {
+    margin: 0 0 12px;
+}
+.gocu-statement .children {
+    list-style: none;
+    padding-left: 28px;
+    margin: 12px 0 0;
+}
+.gocu-statement-content {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    background: var(--gocu-surface);
+    border: 1px solid var(--gocu-line);
+    border-radius: var(--gocu-r-md);
+}
+.gocu-statement-particulars {
+    margin: 0 0 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: baseline;
+}
+.gocu-statement-particulars time {
+    color: var(--gocu-muted);
+    font-size: 12px;
+}
+.gocu-statement-writing p {
+    margin: 0 0 6px;
+}
+.gocu-statement-comeback {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+.comment-respond label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+.comment-respond #cancel-comment-reply-link {
+    font-size: 13px;
+    margin-left: 8px;
+}
+.gocu-statement-facebox {
+    flex: none;
+    overflow: hidden;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--gocu-brand);
+    color: #fff;
+    font-weight: 800;
+}
+.comment-form-cookies-consent {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+}
+.comment-form-cookies-consent label {
+    display: inline;
+    font-weight: 500;
+    margin: 0;
+}
+
+.gocu-userhall {
+    flex: 1 1 100%;
+    grid-column: 1 / -1;
+    width: 100%;
+    padding-bottom: 40px;
+}
+.gocu-userhall-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'photo who stats' 'photo who links';
+    align-items: center;
+    gap: 10px 22px;
+    padding: 26px 28px;
+    border-radius: var(--gocu-r-lg);
+    overflow: hidden;
+    color: color-mix(in srgb, var(--gocu-header-text) 78%, transparent);
+    background:
+        radial-gradient(
+            60% 140% at 100% 0%,
+            color-mix(in srgb, var(--gocu-accent) 16%, transparent) 0%,
+            transparent 60%
+        ),
+        radial-gradient(
+            90% 140% at 0% 0%,
+            var(--gocu-ink-2) 0%,
+            var(--gocu-header) 55%,
+            color-mix(in srgb, var(--gocu-header) 40%, #000) 100%
+        );
+    box-shadow: 0 20px 50px -24px color-mix(in srgb, color-mix(in srgb, var(--gocu-brand) 25%, #000) 60%, transparent);
+}
+.gocu-userhall-hero::before {
+    content: '';
+    position: absolute;
+    right: -60px;
+    bottom: -150px;
+    width: 320px;
+    height: 320px;
+    border: 2px solid rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.gocu-userhall-hero::after {
+    content: '';
+    position: absolute;
+    right: 100px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+.gocu-userhall-photo {
+    grid-area: photo;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+    border-radius: 50%;
+}
+.gocu-userhall-photo input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.gocu-userhall-av {
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    background: hsl(var(--gocu-h, 150) 55% 42%);
+    color: #fff;
+    font-size: 42px;
+    font-weight: 800;
+}
+.gocu-userhall-av img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #fff;
+    padding: 14px;
+}
+.gocu-userhall-av.gocu-be-photo img {
+    object-fit: cover;
+    padding: 0;
+}
+.gocu-userhall-av.gocu-be-emoji {
+    background: #eef3f0;
+    font-size: 50px;
+}
+.gocu-userhall-cam {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gocu-bright);
+    border: 3px solid var(--gocu-header);
+    transition: transform 0.15s;
+}
+.gocu-userhall-photo:hover .gocu-userhall-cam {
+    transform: scale(1.1);
+}
+.gocu-userhall-cam svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: color-mix(in srgb, var(--gocu-brand) 25%, #000);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+}
+.gocu-userhall-who {
+    grid-area: who;
+    position: relative;
+    min-width: 0;
+}
+.gocu-userhall-role {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--gocu-bright) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--gocu-bright) 35%, transparent);
+    color: color-mix(in srgb, var(--gocu-bright) 70%, #fff);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.gocu-userhall-who h2 {
+    margin: 8px 0 2px;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+    font-size: 20px;
+}
+.gocu-userhall-mail {
+    margin: 0;
+    font-size: 14px;
+    word-break: break-all;
+}
+.gocu-userhall-msg {
+    margin: 8px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--gocu-bright) 70%, #fff);
+}
+.gocu-userhall-msg.gocu-be-err {
+    color: color-mix(in srgb, var(--gocu-live) 55%, #fff);
+}
+.gocu-userhall-msg:empty {
+    display: none;
+}
+.gocu-userhall-stats {
+    grid-area: stats;
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 8px;
+    justify-self: end;
+}
+.gocu-userhall-stats li {
+    display: grid;
+    gap: 1px;
+    min-width: 92px;
+    padding: 9px 14px;
+    border-radius: var(--gocu-radius);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+.gocu-userhall-stats b {
+    color: #fff;
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+}
+.gocu-userhall-stats span {
+    font-size: 12px;
+}
+.gocu-userhall-links {
+    grid-area: links;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+}
+.gocu-userhall-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    justify-self: start;
+    min-height: 42px;
+    padding: 0 20px;
+    border: 1px solid var(--gocu-brand);
+    border-radius: var(--gocu-r-md);
+    background: var(--gocu-brand);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        filter 0.15s,
+        transform 0.15s;
+}
+.gocu-userhall-btn:hover {
+    filter: brightness(1.08);
+    color: #fff;
+}
+.gocu-userhall-btn.gocu-be-live {
+    background: var(--gocu-bright);
+    border-color: var(--gocu-bright);
+    color: color-mix(in srgb, var(--gocu-brand) 25%, #000);
+    box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--gocu-bright) 60%, transparent);
+}
+.gocu-userhall-btn.gocu-be-live:hover {
+    color: color-mix(in srgb, var(--gocu-brand) 25%, #000);
+    transform: translateY(-1px);
+}
+.gocu-userhall-btn.gocu-be-live .gocu-speck {
+    background: var(--gocu-live);
+}
+.gocu-userhall-btn.gocu-be-glass {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+.gocu-userhall-btn.gocu-be-glass:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+@media (max-width: 860px) {
+    .gocu-userhall-hero {
+        grid-template-columns: 1fr;
+        grid-template-areas: 'photo' 'who' 'stats' 'links';
+        justify-items: center;
+        text-align: center;
+        padding: 26px 18px 20px;
+    }
+    .gocu-userhall-stats,
+    .gocu-userhall-links {
+        justify-self: center;
+        justify-content: center;
+    }
+}
+
+.gocu-userhall-notice {
+    margin: 14px 0 0;
+    padding: 11px 14px;
+    border-radius: var(--gocu-r-md);
+    font-weight: 600;
+    font-size: 14px;
+    background: var(--gocu-brand-soft);
+    color: var(--gocu-brand);
+    border: 1px solid var(--gocu-brand);
+}
+.gocu-userhall-notice.gocu-be-err {
+    background: color-mix(in srgb, var(--gocu-live) 10%, #fff);
+    color: color-mix(in srgb, var(--gocu-live) 85%, #000);
+    border-color: color-mix(in srgb, var(--gocu-live) 35%, #fff);
+}
+.gocu-userhall-tabs {
+    margin-top: 18px;
+}
+.gocu-userhall-seg {
+    display: inline-flex;
+    gap: 4px;
+    margin-bottom: 14px;
+    padding: 4px;
+    border: 1px solid var(--gocu-line);
+    border-radius: 999px;
+    background: var(--gocu-surface-2);
+}
+.gocu-userhall-seg button {
+    min-height: 34px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--gocu-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.gocu-userhall-seg button[aria-selected='true'] {
+    background: var(--gocu-brand);
+    color: #fff;
+}
+.gocu-userhall-card {
+    display: grid;
+    gap: 14px;
+    max-width: 760px;
+    padding: 22px;
+    background: var(--gocu-surface);
+    border: 1px solid var(--gocu-line);
+    border-radius: var(--gocu-radius);
+}
+.gocu-userhall-card[hidden] {
+    display: none;
+}
+.gocu-userhall-card h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+}
+.gocu-userhall-hint {
+    margin: -6px 0 0;
+    color: var(--gocu-muted);
+    font-size: 13px;
+}
+.gocu-userhall-opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+    gap: 8px;
+}
+.gocu-userhall-opt {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid var(--gocu-line);
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    transition:
+        transform 0.12s,
+        box-shadow 0.12s;
+}
+.gocu-userhall-opt:hover {
+    transform: translateY(-1px);
+    border-color: var(--gocu-brand);
+}
+.gocu-userhall-opt.gocu-be-on {
+    border-color: var(--gocu-brand);
+    box-shadow:
+        0 0 0 3px var(--gocu-brand-soft),
+        0 0 0 1px var(--gocu-brand);
+}
+.gocu-userhall-opt img {
+    width: 64%;
+    height: 64%;
+    object-fit: contain;
+}
+.gocu-userhall-opt.gocu-be-emoji {
+    background: var(--gocu-surface-2);
+    font-size: 20px;
+}
+.gocu-userhall-opt.gocu-be-letter {
+    background: hsl(var(--gocu-h, 150) 55% 42%);
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+}
+.gocu-userhall-field {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gocu-muted);
+}
+.gocu-userhall-field small {
+    font-weight: 500;
+    opacity: 0.8;
+}
+.gocu-userhall-field input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--gocu-line);
+    border-radius: var(--gocu-r-md);
+    background: var(--gocu-surface-2);
+    color: var(--gocu-text);
+    font-size: 15px;
+}
+.gocu-userhall-field input:focus {
+    outline: 0;
+    border-color: var(--gocu-brand);
+    box-shadow: 0 0 0 3px var(--gocu-brand-soft);
+    background: var(--gocu-surface);
+}
+.gocu-userhall-field input:disabled {
+    opacity: 0.7;
+}
+.gocu-userhall-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+@media (max-width: 520px) {
+    .gocu-userhall-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gocu-keyfield {
+    position: relative;
+    display: block;
+}
+.gocu-keyfield input {
+    padding-right: 46px !important;
+}
+.gocu-showpass {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--gocu-r-sm);
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--gocu-muted);
+    cursor: pointer;
+}
+.gocu-showpass:hover {
+    color: var(--gocu-brand);
+}
+.gocu-showpass svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.gocu-showpass-slash {
+    display: none;
+}
+.gocu-showpass[aria-pressed='true'] .gocu-showpass-slash {
+    display: inline;
+}

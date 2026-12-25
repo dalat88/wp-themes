@@ -1,0 +1,490 @@
+.ckar-checkpoint {
+    --ckar-auth-ground: #fff;
+    --ckar-auth-soft: #f2f5f7;
+    --ckar-auth-text: #14181d;
+    --ckar-auth-muted: #5b6670;
+    --ckar-auth-line: #d7dde3;
+    --ckar-auth-link: var(--ckar-auth-c);
+    --ckar-auth-warn: #b71c1c;
+    --ckar-auth-warm: #fdecec;
+    --ckar-auth-big: 22px;
+    --ckar-auth-tall: 46px;
+    --ckar-auth-drop: 26px;
+    --ckar-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--ckar-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.ckar-checkpoint *,
+.ckar-checkpoint *::before,
+.ckar-checkpoint *::after {
+    box-sizing: border-box;
+}
+
+.ckar-checkpoint p {
+    text-align: inherit;
+}
+
+.ckar-checkpoint [hidden] {
+    display: none !important;
+}
+
+.ckar-checkpoint-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: ckar-checkpoint-fade 0.18s ease-out;
+}
+
+.ckar-checkpoint-mode-page .ckar-checkpoint-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--ckar-auth-h), color-mix(in srgb, var(--ckar-auth-c) 55%, var(--ckar-auth-h)));
+}
+
+.ckar-checkpoint-box {
+    position: relative;
+    width: 100%;
+    background: var(--ckar-auth-ground);
+    animation: ckar-checkpoint-pop 0.2s ease-out;
+}
+
+.ckar-checkpoint-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.ckar-checkpoint-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.ckar-checkpoint-brand img,
+.ckar-checkpoint-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.ckar-checkpoint .ckar-checkpoint-title {
+    margin: 0 0 4px;
+    color: var(--ckar-auth-text);
+    font-size: var(--ckar-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.ckar-checkpoint .ckar-checkpoint-lead {
+    margin: 0 0 18px;
+    color: var(--ckar-auth-muted);
+    font-size: 14px;
+}
+
+.ckar-checkpoint-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.ckar-checkpoint-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.ckar-checkpoint-field label {
+    margin: 0;
+    color: var(--ckar-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ckar-checkpoint .ckar-checkpoint-field input {
+    width: 100%;
+    height: var(--ckar-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--ckar-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.ckar-checkpoint .ckar-checkpoint-field input[type='password'],
+.ckar-checkpoint .ckar-checkpoint-eye + input {
+    padding-right: 58px;
+}
+
+.ckar-checkpoint button.ckar-checkpoint-eye {
+    position: absolute;
+    top: var(--ckar-auth-drop);
+    right: var(--ckar-auth-near);
+    height: var(--ckar-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--ckar-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ckar-checkpoint-hint {
+    color: var(--ckar-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.ckar-checkpoint-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.ckar-checkpoint-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--ckar-auth-c);
+}
+
+.ckar-checkpoint .ckar-checkpoint-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.ckar-checkpoint a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ckar-checkpoint-panel a,
+.ckar-checkpoint button.ckar-checkpoint-text {
+    color: var(--ckar-auth-link);
+}
+
+.ckar-checkpoint-panel a:hover,
+.ckar-checkpoint button.ckar-checkpoint-text:hover {
+    text-decoration: underline;
+}
+
+.ckar-checkpoint a:focus-visible,
+.ckar-checkpoint button:focus-visible,
+.ckar-checkpoint-agree input:focus-visible {
+    outline: 2px solid var(--ckar-auth-link);
+    outline-offset: 2px;
+}
+
+.ckar-checkpoint button.ckar-checkpoint-btn,
+.ckar-checkpoint a.ckar-checkpoint-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ckar-checkpoint button.ckar-checkpoint-btn {
+    border: 0;
+    background: var(--ckar-auth-c);
+    color: #fff;
+}
+
+.ckar-checkpoint button.ckar-checkpoint-btn:hover {
+    background: color-mix(in srgb, var(--ckar-auth-c) 86%, #000);
+}
+
+.ckar-checkpoint button.ckar-checkpoint-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.ckar-checkpoint a.ckar-checkpoint-ghost {
+    border: 1px solid var(--ckar-auth-line);
+    color: var(--ckar-auth-text);
+}
+
+.ckar-checkpoint a.ckar-checkpoint-ghost:hover {
+    border-color: var(--ckar-auth-link);
+    text-decoration: none;
+}
+
+.ckar-checkpoint button.ckar-checkpoint-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ckar-checkpoint button.ckar-checkpoint-text:disabled {
+    color: var(--ckar-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.ckar-checkpoint .ckar-checkpoint-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--ckar-auth-muted);
+    font-size: 12.5px;
+}
+
+.ckar-checkpoint-or::before,
+.ckar-checkpoint-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--ckar-auth-line);
+    content: '';
+}
+
+.ckar-checkpoint .ckar-checkpoint-foot {
+    margin: 16px 0 0;
+    color: var(--ckar-auth-muted);
+    font-size: 14px;
+}
+
+.ckar-checkpoint .ckar-checkpoint-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--ckar-auth-warn);
+    background: var(--ckar-auth-warm);
+    color: var(--ckar-auth-warn);
+    font-size: 13.5px;
+}
+
+.ckar-checkpoint .ckar-checkpoint-sent,
+.ckar-checkpoint .ckar-checkpoint-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.ckar-checkpoint-sent b {
+    overflow-wrap: anywhere;
+}
+
+.ckar-checkpoint .ckar-checkpoint-note {
+    min-height: 21px;
+    color: var(--ckar-auth-muted);
+}
+
+.ckar-checkpoint .ckar-checkpoint-note.ckar-checkpoint-bad {
+    color: var(--ckar-auth-warn);
+}
+
+.ckar-checkpoint input.ckar-checkpoint-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--ckar-auth-line);
+    background: var(--ckar-auth-soft);
+    color: var(--ckar-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.ckar-checkpoint input.ckar-checkpoint-code:focus {
+    border-color: var(--ckar-auth-link);
+    outline: none;
+}
+
+html.ckar-checkpoint-open {
+    overflow: hidden;
+}
+
+body.ckar-checkpoint-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes ckar-checkpoint-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes ckar-checkpoint-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ckar-checkpoint-shade,
+    .ckar-checkpoint-box {
+        animation: none;
+    }
+}
+
+.ckar-checkpoint {
+    padding: 16px;
+}
+
+.ckar-checkpoint-box {
+    margin: auto;
+    max-width: 440px;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.36);
+}
+
+.ckar-checkpoint .ckar-checkpoint-poster {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    min-height: 148px;
+    margin: 0;
+    padding: 20px 26px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(120deg, var(--ckar-auth-h), color-mix(in srgb, var(--ckar-auth-c) 78%, var(--ckar-auth-h)));
+    color: #fff;
+}
+
+.ckar-checkpoint .ckar-checkpoint-slogan {
+    margin: 0;
+    color: #fff;
+    font-size: 14.5px;
+    font-style: normal;
+    text-align: left;
+}
+
+.ckar-checkpoint a.ckar-checkpoint-x {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+}
+
+.ckar-checkpoint-x:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.ckar-checkpoint-main {
+    padding: 22px 26px 26px;
+}
+
+.ckar-checkpoint button.ckar-checkpoint-btn,
+.ckar-checkpoint a.ckar-checkpoint-ghost {
+    border-radius: 24px;
+}
+
+.ckar-checkpoint input.ckar-checkpoint-code,
+.ckar-checkpoint .ckar-checkpoint-alert {
+    border-radius: 12px;
+}
+
+@media (max-width: 480px) {
+    .ckar-checkpoint {
+        padding: 0;
+    }
+
+    .ckar-checkpoint-box {
+        margin: auto 0 0;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .ckar-checkpoint .ckar-checkpoint-poster {
+        min-height: 112px;
+        padding: 16px 20px;
+    }
+
+    .ckar-checkpoint-main {
+        padding: 20px;
+    }
+}
+
+.ckar-checkpoint {
+    --ckar-auth-drop: 20px;
+    --ckar-auth-near: 0;
+}
+
+.ckar-checkpoint .ckar-checkpoint-field input {
+    padding-left: 0;
+    border: 0;
+    border-bottom: 2px solid var(--ckar-auth-line);
+    border-radius: 0;
+    background: none;
+}
+
+.ckar-checkpoint .ckar-checkpoint-field {
+    gap: 0;
+}
+
+.ckar-checkpoint .ckar-checkpoint-hint {
+    margin-top: 6px;
+}
+
+.ckar-checkpoint .ckar-checkpoint-field input:focus {
+    border-color: var(--ckar-auth-link);
+    outline: none;
+}
+
+.ckar-checkpoint {
+    --ckar-auth-ground: color-mix(in srgb, var(--ckar-auth-h) 70%, #0b0d11);
+    --ckar-auth-soft: color-mix(in srgb, var(--ckar-auth-ground) 88%, #fff);
+    --ckar-auth-text: #f3f5f7;
+    --ckar-auth-muted: #aeb7c0;
+    --ckar-auth-line: color-mix(in srgb, var(--ckar-auth-ground) 72%, #fff);
+    --ckar-auth-link: color-mix(in srgb, var(--ckar-auth-c) 50%, #fff);
+    --ckar-auth-warn: #ffb4b4;
+    --ckar-auth-warm: #4a1518;
+    color-scheme: dark;
+}

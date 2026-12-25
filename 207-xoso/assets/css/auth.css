@@ -1,0 +1,439 @@
+.xs-idcheck {
+    --xs-auth-ground: #fff;
+    --xs-auth-soft: #f2f5f7;
+    --xs-auth-text: #14181d;
+    --xs-auth-muted: #5b6670;
+    --xs-auth-line: #d7dde3;
+    --xs-auth-link: var(--xs-auth-c);
+    --xs-auth-warn: #b71c1c;
+    --xs-auth-warm: #fdecec;
+    --xs-auth-big: 22px;
+    --xs-auth-tall: 46px;
+    --xs-auth-drop: 26px;
+    --xs-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--xs-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.xs-idcheck *,
+.xs-idcheck *::before,
+.xs-idcheck *::after {
+    box-sizing: border-box;
+}
+
+.xs-idcheck p {
+    text-align: inherit;
+}
+
+.xs-idcheck [hidden] {
+    display: none !important;
+}
+
+.xs-idcheck-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: xs-idcheck-fade 0.18s ease-out;
+}
+
+.xs-idcheck-mode-page .xs-idcheck-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--xs-auth-h), color-mix(in srgb, var(--xs-auth-c) 55%, var(--xs-auth-h)));
+}
+
+.xs-idcheck-box {
+    position: relative;
+    width: 100%;
+    background: var(--xs-auth-ground);
+    animation: xs-idcheck-pop 0.2s ease-out;
+}
+
+.xs-idcheck-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.xs-idcheck-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.xs-idcheck-brand img,
+.xs-idcheck-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.xs-idcheck .xs-idcheck-title {
+    margin: 0 0 4px;
+    color: var(--xs-auth-text);
+    font-size: var(--xs-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.xs-idcheck .xs-idcheck-lead {
+    margin: 0 0 18px;
+    color: var(--xs-auth-muted);
+    font-size: 14px;
+}
+
+.xs-idcheck-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.xs-idcheck-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.xs-idcheck-field label {
+    margin: 0;
+    color: var(--xs-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.xs-idcheck .xs-idcheck-field input {
+    width: 100%;
+    height: var(--xs-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--xs-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.xs-idcheck .xs-idcheck-field input[type='password'],
+.xs-idcheck .xs-idcheck-eye + input {
+    padding-right: 58px;
+}
+
+.xs-idcheck button.xs-idcheck-eye {
+    position: absolute;
+    top: var(--xs-auth-drop);
+    right: var(--xs-auth-near);
+    height: var(--xs-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--xs-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.xs-idcheck-hint {
+    color: var(--xs-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.xs-idcheck-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.xs-idcheck-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--xs-auth-c);
+}
+
+.xs-idcheck .xs-idcheck-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.xs-idcheck a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.xs-idcheck-panel a,
+.xs-idcheck button.xs-idcheck-text {
+    color: var(--xs-auth-link);
+}
+
+.xs-idcheck-panel a:hover,
+.xs-idcheck button.xs-idcheck-text:hover {
+    text-decoration: underline;
+}
+
+.xs-idcheck a:focus-visible,
+.xs-idcheck button:focus-visible,
+.xs-idcheck-agree input:focus-visible {
+    outline: 2px solid var(--xs-auth-link);
+    outline-offset: 2px;
+}
+
+.xs-idcheck button.xs-idcheck-btn,
+.xs-idcheck a.xs-idcheck-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.xs-idcheck button.xs-idcheck-btn {
+    border: 0;
+    background: var(--xs-auth-c);
+    color: #fff;
+}
+
+.xs-idcheck button.xs-idcheck-btn:hover {
+    background: color-mix(in srgb, var(--xs-auth-c) 86%, #000);
+}
+
+.xs-idcheck button.xs-idcheck-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.xs-idcheck a.xs-idcheck-ghost {
+    border: 1px solid var(--xs-auth-line);
+    color: var(--xs-auth-text);
+}
+
+.xs-idcheck a.xs-idcheck-ghost:hover {
+    border-color: var(--xs-auth-link);
+    text-decoration: none;
+}
+
+.xs-idcheck button.xs-idcheck-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.xs-idcheck button.xs-idcheck-text:disabled {
+    color: var(--xs-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.xs-idcheck .xs-idcheck-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--xs-auth-muted);
+    font-size: 12.5px;
+}
+
+.xs-idcheck-or::before,
+.xs-idcheck-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--xs-auth-line);
+    content: '';
+}
+
+.xs-idcheck .xs-idcheck-foot {
+    margin: 16px 0 0;
+    color: var(--xs-auth-muted);
+    font-size: 14px;
+}
+
+.xs-idcheck .xs-idcheck-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--xs-auth-warn);
+    background: var(--xs-auth-warm);
+    color: var(--xs-auth-warn);
+    font-size: 13.5px;
+}
+
+.xs-idcheck .xs-idcheck-sent,
+.xs-idcheck .xs-idcheck-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.xs-idcheck-sent b {
+    overflow-wrap: anywhere;
+}
+
+.xs-idcheck .xs-idcheck-note {
+    min-height: 21px;
+    color: var(--xs-auth-muted);
+}
+
+.xs-idcheck .xs-idcheck-note.xs-idcheck-bad {
+    color: var(--xs-auth-warn);
+}
+
+.xs-idcheck input.xs-idcheck-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--xs-auth-line);
+    background: var(--xs-auth-soft);
+    color: var(--xs-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.xs-idcheck input.xs-idcheck-code:focus {
+    border-color: var(--xs-auth-link);
+    outline: none;
+}
+
+html.xs-idcheck-open {
+    overflow: hidden;
+}
+
+body.xs-idcheck-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes xs-idcheck-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes xs-idcheck-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xs-idcheck-shade,
+    .xs-idcheck-box {
+        animation: none;
+    }
+}
+
+.xs-idcheck {
+    padding: 16px;
+}
+
+.xs-idcheck-box {
+    margin: auto;
+    max-width: 400px;
+    padding: 28px 26px 24px;
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+}
+
+.xs-idcheck a.xs-idcheck-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--xs-auth-muted);
+}
+
+.xs-idcheck-x:hover {
+    background: var(--xs-auth-soft);
+}
+
+.xs-idcheck-brand {
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    margin: 0 auto 18px;
+    padding: 8px 18px;
+    border-radius: 12px;
+    background: var(--xs-auth-h);
+}
+
+.xs-idcheck .xs-idcheck-title,
+.xs-idcheck .xs-idcheck-lead,
+.xs-idcheck .xs-idcheck-foot {
+    text-align: center;
+}
+
+.xs-idcheck button.xs-idcheck-btn,
+.xs-idcheck a.xs-idcheck-ghost,
+.xs-idcheck .xs-idcheck-alert,
+.xs-idcheck input.xs-idcheck-code {
+    border-radius: 10px;
+}
+
+.xs-idcheck .xs-idcheck-field input {
+    border: 0;
+    border-radius: 10px;
+    background: var(--xs-auth-soft);
+}
+
+.xs-idcheck .xs-idcheck-field input:focus {
+    outline: 2px solid var(--xs-auth-link);
+}
+
+.xs-idcheck {
+    --xs-auth-ground: color-mix(in srgb, var(--xs-auth-h) 70%, #0b0d11);
+    --xs-auth-soft: color-mix(in srgb, var(--xs-auth-ground) 88%, #fff);
+    --xs-auth-text: #f3f5f7;
+    --xs-auth-muted: #aeb7c0;
+    --xs-auth-line: color-mix(in srgb, var(--xs-auth-ground) 72%, #fff);
+    --xs-auth-link: color-mix(in srgb, var(--xs-auth-c) 50%, #fff);
+    --xs-auth-warn: #ffb4b4;
+    --xs-auth-warm: #4a1518;
+    color-scheme: dark;
+}

@@ -1,0 +1,470 @@
+.utts-turnstile {
+    --utts-auth-ground: #fff;
+    --utts-auth-soft: #f2f5f7;
+    --utts-auth-text: #14181d;
+    --utts-auth-muted: #5b6670;
+    --utts-auth-line: #d7dde3;
+    --utts-auth-link: var(--utts-auth-c);
+    --utts-auth-warn: #b71c1c;
+    --utts-auth-warm: #fdecec;
+    --utts-auth-big: 22px;
+    --utts-auth-tall: 46px;
+    --utts-auth-drop: 26px;
+    --utts-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--utts-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.utts-turnstile *,
+.utts-turnstile *::before,
+.utts-turnstile *::after {
+    box-sizing: border-box;
+}
+
+.utts-turnstile p {
+    text-align: inherit;
+}
+
+.utts-turnstile [hidden] {
+    display: none !important;
+}
+
+.utts-turnstile-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: utts-turnstile-fade 0.18s ease-out;
+}
+
+.utts-turnstile-mode-page .utts-turnstile-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--utts-auth-h), color-mix(in srgb, var(--utts-auth-c) 55%, var(--utts-auth-h)));
+}
+
+.utts-turnstile-box {
+    position: relative;
+    width: 100%;
+    background: var(--utts-auth-ground);
+    animation: utts-turnstile-pop 0.2s ease-out;
+}
+
+.utts-turnstile-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.utts-turnstile-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.utts-turnstile-brand img,
+.utts-turnstile-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.utts-turnstile .utts-turnstile-title {
+    margin: 0 0 4px;
+    color: var(--utts-auth-text);
+    font-size: var(--utts-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.utts-turnstile .utts-turnstile-lead {
+    margin: 0 0 18px;
+    color: var(--utts-auth-muted);
+    font-size: 14px;
+}
+
+.utts-turnstile-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.utts-turnstile-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.utts-turnstile-field label {
+    margin: 0;
+    color: var(--utts-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.utts-turnstile .utts-turnstile-field input {
+    width: 100%;
+    height: var(--utts-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--utts-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.utts-turnstile .utts-turnstile-field input[type='password'],
+.utts-turnstile .utts-turnstile-eye + input {
+    padding-right: 58px;
+}
+
+.utts-turnstile button.utts-turnstile-eye {
+    position: absolute;
+    top: var(--utts-auth-drop);
+    right: var(--utts-auth-near);
+    height: var(--utts-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--utts-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.utts-turnstile-hint {
+    color: var(--utts-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.utts-turnstile-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.utts-turnstile-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--utts-auth-c);
+}
+
+.utts-turnstile .utts-turnstile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.utts-turnstile a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.utts-turnstile-panel a,
+.utts-turnstile button.utts-turnstile-text {
+    color: var(--utts-auth-link);
+}
+
+.utts-turnstile-panel a:hover,
+.utts-turnstile button.utts-turnstile-text:hover {
+    text-decoration: underline;
+}
+
+.utts-turnstile a:focus-visible,
+.utts-turnstile button:focus-visible,
+.utts-turnstile-agree input:focus-visible {
+    outline: 2px solid var(--utts-auth-link);
+    outline-offset: 2px;
+}
+
+.utts-turnstile button.utts-turnstile-btn,
+.utts-turnstile a.utts-turnstile-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.utts-turnstile button.utts-turnstile-btn {
+    border: 0;
+    background: var(--utts-auth-c);
+    color: #fff;
+}
+
+.utts-turnstile button.utts-turnstile-btn:hover {
+    background: color-mix(in srgb, var(--utts-auth-c) 86%, #000);
+}
+
+.utts-turnstile button.utts-turnstile-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.utts-turnstile a.utts-turnstile-ghost {
+    border: 1px solid var(--utts-auth-line);
+    color: var(--utts-auth-text);
+}
+
+.utts-turnstile a.utts-turnstile-ghost:hover {
+    border-color: var(--utts-auth-link);
+    text-decoration: none;
+}
+
+.utts-turnstile button.utts-turnstile-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.utts-turnstile button.utts-turnstile-text:disabled {
+    color: var(--utts-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.utts-turnstile .utts-turnstile-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--utts-auth-muted);
+    font-size: 12.5px;
+}
+
+.utts-turnstile-or::before,
+.utts-turnstile-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--utts-auth-line);
+    content: '';
+}
+
+.utts-turnstile .utts-turnstile-foot {
+    margin: 16px 0 0;
+    color: var(--utts-auth-muted);
+    font-size: 14px;
+}
+
+.utts-turnstile .utts-turnstile-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--utts-auth-warn);
+    background: var(--utts-auth-warm);
+    color: var(--utts-auth-warn);
+    font-size: 13.5px;
+}
+
+.utts-turnstile .utts-turnstile-sent,
+.utts-turnstile .utts-turnstile-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.utts-turnstile-sent b {
+    overflow-wrap: anywhere;
+}
+
+.utts-turnstile .utts-turnstile-note {
+    min-height: 21px;
+    color: var(--utts-auth-muted);
+}
+
+.utts-turnstile .utts-turnstile-note.utts-turnstile-bad {
+    color: var(--utts-auth-warn);
+}
+
+.utts-turnstile input.utts-turnstile-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--utts-auth-line);
+    background: var(--utts-auth-soft);
+    color: var(--utts-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.utts-turnstile input.utts-turnstile-code:focus {
+    border-color: var(--utts-auth-link);
+    outline: none;
+}
+
+html.utts-turnstile-open {
+    overflow: hidden;
+}
+
+body.utts-turnstile-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes utts-turnstile-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes utts-turnstile-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .utts-turnstile-shade,
+    .utts-turnstile-box {
+        animation: none;
+    }
+}
+
+.utts-turnstile {
+    padding: 16px;
+}
+
+.utts-turnstile-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    max-width: 720px;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.utts-turnstile-main {
+    padding: 30px 30px 28px;
+}
+
+.utts-turnstile-stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 34px 24px;
+    border-left: 3px dashed var(--utts-auth-ground);
+    border-radius: 0 10px 10px 0;
+    background: var(--utts-auth-h);
+    color: #fff;
+}
+
+.utts-turnstile .utts-turnstile-perks {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 13.5px;
+    list-style: none;
+}
+
+.utts-turnstile-perks li {
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.utts-turnstile a.utts-turnstile-x {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    color: #fff;
+}
+
+.utts-turnstile-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.utts-turnstile button.utts-turnstile-btn,
+.utts-turnstile a.utts-turnstile-ghost,
+.utts-turnstile input.utts-turnstile-code,
+.utts-turnstile .utts-turnstile-alert {
+    border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+    .utts-turnstile-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .utts-turnstile-stub {
+        order: -1;
+        padding: 16px 22px;
+        border-bottom: 3px dashed var(--utts-auth-ground);
+        border-left: 0;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .utts-turnstile .utts-turnstile-perks {
+        display: none;
+    }
+
+    .utts-turnstile-main {
+        padding: 22px 22px 24px;
+    }
+}
+
+.utts-turnstile .utts-turnstile-field input {
+    border: 1px solid var(--utts-auth-line);
+    border-left: 4px solid var(--utts-auth-c);
+    border-radius: 3px;
+    background: var(--utts-auth-ground);
+}
+
+.utts-turnstile .utts-turnstile-field input:focus {
+    border-color: var(--utts-auth-link);
+    outline: none;
+    background: var(--utts-auth-soft);
+}

@@ -1,0 +1,490 @@
+.goar-lockbox {
+    --goar-auth-ground: #fff;
+    --goar-auth-soft: #f2f5f7;
+    --goar-auth-text: #14181d;
+    --goar-auth-muted: #5b6670;
+    --goar-auth-line: #d7dde3;
+    --goar-auth-link: var(--goar-auth-c);
+    --goar-auth-warn: #b71c1c;
+    --goar-auth-warm: #fdecec;
+    --goar-auth-big: 22px;
+    --goar-auth-tall: 46px;
+    --goar-auth-drop: 26px;
+    --goar-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--goar-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.goar-lockbox *,
+.goar-lockbox *::before,
+.goar-lockbox *::after {
+    box-sizing: border-box;
+}
+
+.goar-lockbox p {
+    text-align: inherit;
+}
+
+.goar-lockbox [hidden] {
+    display: none !important;
+}
+
+.goar-lockbox-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: goar-lockbox-fade 0.18s ease-out;
+}
+
+.goar-lockbox-mode-page .goar-lockbox-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--goar-auth-h), color-mix(in srgb, var(--goar-auth-c) 55%, var(--goar-auth-h)));
+}
+
+.goar-lockbox-box {
+    position: relative;
+    width: 100%;
+    background: var(--goar-auth-ground);
+    animation: goar-lockbox-pop 0.2s ease-out;
+}
+
+.goar-lockbox-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.goar-lockbox-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.goar-lockbox-brand img,
+.goar-lockbox-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.goar-lockbox .goar-lockbox-title {
+    margin: 0 0 4px;
+    color: var(--goar-auth-text);
+    font-size: var(--goar-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.goar-lockbox .goar-lockbox-lead {
+    margin: 0 0 18px;
+    color: var(--goar-auth-muted);
+    font-size: 14px;
+}
+
+.goar-lockbox-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.goar-lockbox-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.goar-lockbox-field label {
+    margin: 0;
+    color: var(--goar-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.goar-lockbox .goar-lockbox-field input {
+    width: 100%;
+    height: var(--goar-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--goar-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.goar-lockbox .goar-lockbox-field input[type='password'],
+.goar-lockbox .goar-lockbox-eye + input {
+    padding-right: 58px;
+}
+
+.goar-lockbox button.goar-lockbox-eye {
+    position: absolute;
+    top: var(--goar-auth-drop);
+    right: var(--goar-auth-near);
+    height: var(--goar-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--goar-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.goar-lockbox-hint {
+    color: var(--goar-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.goar-lockbox-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.goar-lockbox-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--goar-auth-c);
+}
+
+.goar-lockbox .goar-lockbox-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.goar-lockbox a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.goar-lockbox-panel a,
+.goar-lockbox button.goar-lockbox-text {
+    color: var(--goar-auth-link);
+}
+
+.goar-lockbox-panel a:hover,
+.goar-lockbox button.goar-lockbox-text:hover {
+    text-decoration: underline;
+}
+
+.goar-lockbox a:focus-visible,
+.goar-lockbox button:focus-visible,
+.goar-lockbox-agree input:focus-visible {
+    outline: 2px solid var(--goar-auth-link);
+    outline-offset: 2px;
+}
+
+.goar-lockbox button.goar-lockbox-btn,
+.goar-lockbox a.goar-lockbox-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.goar-lockbox button.goar-lockbox-btn {
+    border: 0;
+    background: var(--goar-auth-c);
+    color: #fff;
+}
+
+.goar-lockbox button.goar-lockbox-btn:hover {
+    background: color-mix(in srgb, var(--goar-auth-c) 86%, #000);
+}
+
+.goar-lockbox button.goar-lockbox-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.goar-lockbox a.goar-lockbox-ghost {
+    border: 1px solid var(--goar-auth-line);
+    color: var(--goar-auth-text);
+}
+
+.goar-lockbox a.goar-lockbox-ghost:hover {
+    border-color: var(--goar-auth-link);
+    text-decoration: none;
+}
+
+.goar-lockbox button.goar-lockbox-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.goar-lockbox button.goar-lockbox-text:disabled {
+    color: var(--goar-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.goar-lockbox .goar-lockbox-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--goar-auth-muted);
+    font-size: 12.5px;
+}
+
+.goar-lockbox-or::before,
+.goar-lockbox-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--goar-auth-line);
+    content: '';
+}
+
+.goar-lockbox .goar-lockbox-foot {
+    margin: 16px 0 0;
+    color: var(--goar-auth-muted);
+    font-size: 14px;
+}
+
+.goar-lockbox .goar-lockbox-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--goar-auth-warn);
+    background: var(--goar-auth-warm);
+    color: var(--goar-auth-warn);
+    font-size: 13.5px;
+}
+
+.goar-lockbox .goar-lockbox-sent,
+.goar-lockbox .goar-lockbox-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.goar-lockbox-sent b {
+    overflow-wrap: anywhere;
+}
+
+.goar-lockbox .goar-lockbox-note {
+    min-height: 21px;
+    color: var(--goar-auth-muted);
+}
+
+.goar-lockbox .goar-lockbox-note.goar-lockbox-bad {
+    color: var(--goar-auth-warn);
+}
+
+.goar-lockbox input.goar-lockbox-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--goar-auth-line);
+    background: var(--goar-auth-soft);
+    color: var(--goar-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.goar-lockbox input.goar-lockbox-code:focus {
+    border-color: var(--goar-auth-link);
+    outline: none;
+}
+
+html.goar-lockbox-open {
+    overflow: hidden;
+}
+
+body.goar-lockbox-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes goar-lockbox-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes goar-lockbox-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .goar-lockbox-shade,
+    .goar-lockbox-box {
+        animation: none;
+    }
+}
+
+.goar-lockbox {
+    padding: 16px;
+}
+
+.goar-lockbox-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    max-width: 800px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.goar-lockbox-side {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(170deg, var(--goar-auth-h) 30%, color-mix(in srgb, var(--goar-auth-c) 70%, var(--goar-auth-h)));
+    color: #fff;
+}
+
+.goar-lockbox .goar-lockbox-slogan {
+    margin: auto 0 16px;
+    padding-top: 32px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.goar-lockbox .goar-lockbox-perks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+}
+
+.goar-lockbox-perks li {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+
+.goar-lockbox-perks li::before {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--goar-auth-a);
+    content: '';
+}
+
+.goar-lockbox-main {
+    padding: 32px 32px 28px;
+}
+
+.goar-lockbox a.goar-lockbox-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--goar-auth-muted);
+}
+
+.goar-lockbox-x:hover {
+    background: var(--goar-auth-soft);
+}
+
+.goar-lockbox button.goar-lockbox-btn,
+.goar-lockbox a.goar-lockbox-ghost,
+.goar-lockbox .goar-lockbox-alert,
+.goar-lockbox input.goar-lockbox-code {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .goar-lockbox-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .goar-lockbox-side {
+        padding: 18px 22px;
+    }
+
+    .goar-lockbox .goar-lockbox-slogan,
+    .goar-lockbox .goar-lockbox-perks {
+        display: none;
+    }
+
+    .goar-lockbox-main {
+        padding: 22px 22px 24px;
+    }
+
+    .goar-lockbox a.goar-lockbox-x {
+        color: #fff;
+    }
+
+    .goar-lockbox-x:hover {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.goar-lockbox .goar-lockbox-field input {
+    border: 1px solid var(--goar-auth-line);
+    border-radius: 8px;
+    background: var(--goar-auth-ground);
+}
+
+.goar-lockbox .goar-lockbox-field input:focus {
+    border-color: var(--goar-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--goar-auth-c) 20%, transparent);
+}

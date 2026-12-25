@@ -1,0 +1,490 @@
+.gosc-access {
+    --gosc-auth-ground: #fff;
+    --gosc-auth-soft: #f2f5f7;
+    --gosc-auth-text: #14181d;
+    --gosc-auth-muted: #5b6670;
+    --gosc-auth-line: #d7dde3;
+    --gosc-auth-link: var(--gosc-auth-c);
+    --gosc-auth-warn: #b71c1c;
+    --gosc-auth-warm: #fdecec;
+    --gosc-auth-big: 22px;
+    --gosc-auth-tall: 46px;
+    --gosc-auth-drop: 26px;
+    --gosc-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--gosc-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.gosc-access *,
+.gosc-access *::before,
+.gosc-access *::after {
+    box-sizing: border-box;
+}
+
+.gosc-access p {
+    text-align: inherit;
+}
+
+.gosc-access [hidden] {
+    display: none !important;
+}
+
+.gosc-access-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: gosc-access-fade 0.18s ease-out;
+}
+
+.gosc-access-mode-page .gosc-access-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--gosc-auth-h), color-mix(in srgb, var(--gosc-auth-c) 55%, var(--gosc-auth-h)));
+}
+
+.gosc-access-box {
+    position: relative;
+    width: 100%;
+    background: var(--gosc-auth-ground);
+    animation: gosc-access-pop 0.2s ease-out;
+}
+
+.gosc-access-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.gosc-access-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.gosc-access-brand img,
+.gosc-access-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.gosc-access .gosc-access-title {
+    margin: 0 0 4px;
+    color: var(--gosc-auth-text);
+    font-size: var(--gosc-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.gosc-access .gosc-access-lead {
+    margin: 0 0 18px;
+    color: var(--gosc-auth-muted);
+    font-size: 14px;
+}
+
+.gosc-access-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.gosc-access-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.gosc-access-field label {
+    margin: 0;
+    color: var(--gosc-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gosc-access .gosc-access-field input {
+    width: 100%;
+    height: var(--gosc-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--gosc-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.gosc-access .gosc-access-field input[type='password'],
+.gosc-access .gosc-access-eye + input {
+    padding-right: 58px;
+}
+
+.gosc-access button.gosc-access-eye {
+    position: absolute;
+    top: var(--gosc-auth-drop);
+    right: var(--gosc-auth-near);
+    height: var(--gosc-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--gosc-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gosc-access-hint {
+    color: var(--gosc-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.gosc-access-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.gosc-access-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--gosc-auth-c);
+}
+
+.gosc-access .gosc-access-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.gosc-access a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gosc-access-panel a,
+.gosc-access button.gosc-access-text {
+    color: var(--gosc-auth-link);
+}
+
+.gosc-access-panel a:hover,
+.gosc-access button.gosc-access-text:hover {
+    text-decoration: underline;
+}
+
+.gosc-access a:focus-visible,
+.gosc-access button:focus-visible,
+.gosc-access-agree input:focus-visible {
+    outline: 2px solid var(--gosc-auth-link);
+    outline-offset: 2px;
+}
+
+.gosc-access button.gosc-access-btn,
+.gosc-access a.gosc-access-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gosc-access button.gosc-access-btn {
+    border: 0;
+    background: var(--gosc-auth-c);
+    color: #fff;
+}
+
+.gosc-access button.gosc-access-btn:hover {
+    background: color-mix(in srgb, var(--gosc-auth-c) 86%, #000);
+}
+
+.gosc-access button.gosc-access-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.gosc-access a.gosc-access-ghost {
+    border: 1px solid var(--gosc-auth-line);
+    color: var(--gosc-auth-text);
+}
+
+.gosc-access a.gosc-access-ghost:hover {
+    border-color: var(--gosc-auth-link);
+    text-decoration: none;
+}
+
+.gosc-access button.gosc-access-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gosc-access button.gosc-access-text:disabled {
+    color: var(--gosc-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.gosc-access .gosc-access-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--gosc-auth-muted);
+    font-size: 12.5px;
+}
+
+.gosc-access-or::before,
+.gosc-access-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--gosc-auth-line);
+    content: '';
+}
+
+.gosc-access .gosc-access-foot {
+    margin: 16px 0 0;
+    color: var(--gosc-auth-muted);
+    font-size: 14px;
+}
+
+.gosc-access .gosc-access-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--gosc-auth-warn);
+    background: var(--gosc-auth-warm);
+    color: var(--gosc-auth-warn);
+    font-size: 13.5px;
+}
+
+.gosc-access .gosc-access-sent,
+.gosc-access .gosc-access-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.gosc-access-sent b {
+    overflow-wrap: anywhere;
+}
+
+.gosc-access .gosc-access-note {
+    min-height: 21px;
+    color: var(--gosc-auth-muted);
+}
+
+.gosc-access .gosc-access-note.gosc-access-bad {
+    color: var(--gosc-auth-warn);
+}
+
+.gosc-access input.gosc-access-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--gosc-auth-line);
+    background: var(--gosc-auth-soft);
+    color: var(--gosc-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.gosc-access input.gosc-access-code:focus {
+    border-color: var(--gosc-auth-link);
+    outline: none;
+}
+
+html.gosc-access-open {
+    overflow: hidden;
+}
+
+body.gosc-access-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes gosc-access-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes gosc-access-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gosc-access-shade,
+    .gosc-access-box {
+        animation: none;
+    }
+}
+
+.gosc-access {
+    padding: 16px;
+}
+
+.gosc-access-box {
+    margin: auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    max-width: 800px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.gosc-access-side {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(170deg, var(--gosc-auth-h) 30%, color-mix(in srgb, var(--gosc-auth-c) 70%, var(--gosc-auth-h)));
+    color: #fff;
+}
+
+.gosc-access .gosc-access-slogan {
+    margin: auto 0 16px;
+    padding-top: 32px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.gosc-access .gosc-access-perks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+}
+
+.gosc-access-perks li {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+
+.gosc-access-perks li::before {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--gosc-auth-a);
+    content: '';
+}
+
+.gosc-access-main {
+    padding: 32px 32px 28px;
+}
+
+.gosc-access a.gosc-access-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--gosc-auth-muted);
+}
+
+.gosc-access-x:hover {
+    background: var(--gosc-auth-soft);
+}
+
+.gosc-access button.gosc-access-btn,
+.gosc-access a.gosc-access-ghost,
+.gosc-access .gosc-access-alert,
+.gosc-access input.gosc-access-code {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .gosc-access-box {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+    }
+
+    .gosc-access-side {
+        padding: 18px 22px;
+    }
+
+    .gosc-access .gosc-access-slogan,
+    .gosc-access .gosc-access-perks {
+        display: none;
+    }
+
+    .gosc-access-main {
+        padding: 22px 22px 24px;
+    }
+
+    .gosc-access a.gosc-access-x {
+        color: #fff;
+    }
+
+    .gosc-access-x:hover {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.gosc-access .gosc-access-field input {
+    border: 1px solid var(--gosc-auth-line);
+    border-radius: 8px;
+    background: var(--gosc-auth-ground);
+}
+
+.gosc-access .gosc-access-field input:focus {
+    border-color: var(--gosc-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--gosc-auth-c) 20%, transparent);
+}

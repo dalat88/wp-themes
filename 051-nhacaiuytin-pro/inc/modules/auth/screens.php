@@ -1,0 +1,155 @@
+<?php
+
+defined('ABSPATH') || exit;
+
+function ncp_auth_field(string $name, string $type, string $label, string $value = '', string $attrs = '', string $hint = ''): string
+{
+    $id = 'ncp-portal-' . str_replace(array('ncp_auth_', '_'), array('', '-'), $name);
+    return '<div class="ncp-portal-field"><label for="' . esc_attr($id) . '">' . esc_html(ncp_auth_text($label)) . '</label>'
+        . '<input id="' . esc_attr($id) . '" type="' . esc_attr($type) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '" ' . $attrs . ' required>'
+        . ($type === 'password' ? '<button class="ncp-portal-eye" type="button" data-ncp-auth-eye aria-label="' . esc_attr(ncp_auth_text('show_password')) . '" aria-pressed="false">' . esc_html(ncp_auth_text('show')) . '</button>' : '')
+        . ($hint !== '' ? '<small class="ncp-portal-hint">' . esc_html(ncp_auth_text($hint)) . '</small>' : '')
+        . '</div>';
+}
+
+function ncp_auth_passwords(string $first, string $second): string
+{
+    return ncp_auth_field($first, 'password', 'password_label', '', 'autocomplete="new-password" minlength="8"', 'password_hint')
+        . ncp_auth_field($second, 'password', 'password2_label', '', 'autocomplete="new-password" minlength="8"');
+}
+
+function ncp_auth_go(string $view, string $label, string $class = ''): string
+{
+    return '<a' . ($class ? ' class="' . esc_attr($class) . '"' : '') . ' href="' . esc_url(ncp_auth_url($view)) . '" data-ncp-auth-go="' . esc_attr($view) . '">' . esc_html(ncp_auth_text($label)) . '</a>';
+}
+
+function ncp_auth_foot(string $text, string $view, string $label): string
+{
+    return '<p class="ncp-portal-foot">' . esc_html(ncp_auth_text($text)) . ' ' . ncp_auth_go($view, $label) . '</p>';
+}
+
+function ncp_auth_other(string $view, string $label): string
+{
+    return '<p class="ncp-portal-or"><span>' . esc_html(ncp_auth_text('or')) . '</span></p>' . ncp_auth_go($view, $label, 'ncp-portal-ghost');
+}
+
+function ncp_auth_agree(): string
+{
+    $links = array();
+    foreach (array('dieu-khoan-su-dung' => 'terms', 'chinh-sach-bao-mat' => 'privacy') as $slug => $label) {
+        $page = get_page_by_path($slug);
+        if ($page && $page->post_status === 'publish') {
+            $links[] = '<a href="' . esc_url(get_permalink($page)) . '" target="_blank" rel="noopener">' . esc_html(ncp_auth_text($label)) . '</a>';
+        }
+    }
+    return '<label class="ncp-portal-agree"><input type="checkbox" name="ncp_auth_agree" value="1" required><span>' . esc_html(ncp_auth_text($links ? 'agree' : 'agree_age')) . ' ' . implode(' ' . esc_html(ncp_auth_text('and')) . ' ', $links) . '</span></label>';
+}
+
+function ncp_auth_form(string $view, array $state, string $fields, string $button, string $otp = ''): string
+{
+    $proof = $otp !== '' && $state['view'] === $view ? $state['proof'] : '';
+    return '<form class="ncp-portal-form" method="post" action="' . esc_url(ncp_auth_url($view)) . '"' . ($otp !== '' ? ' data-ncp-auth-otp="' . esc_attr($otp) . '"' : '') . '>'
+        . $fields
+        . '<input type="hidden" name="redirect_to" value="' . esc_attr($state['to']) . '">'
+        . '<input type="hidden" name="ncp_auth_nonce" value="' . esc_attr(wp_create_nonce('ncp_auth_' . $view)) . '">'
+        . ($otp !== '' ? '<input type="hidden" name="otp_proof" value="' . esc_attr($proof) . '">' : '')
+        . '<button class="ncp-portal-btn" type="submit">' . esc_html(ncp_auth_text($button)) . '</button></form>';
+}
+
+function ncp_auth_panel(string $view, array $state, string $body): string
+{
+    $active = $state['view'] === $view;
+    $alerts = '';
+    if ($active) {
+        foreach ($state['errors']->get_error_messages() as $message) {
+            $alerts .= '<p class="ncp-portal-alert" role="alert">' . esc_html(wp_strip_all_tags($message)) . '</p>';
+        }
+    }
+    return '<section class="ncp-portal-panel" data-ncp-auth-view="' . esc_attr($view) . '"' . ($active ? '' : ' hidden') . '>'
+        . '<h1 class="ncp-portal-title">' . esc_html(ncp_auth_text($view . '_title')) . '</h1>'
+        . '<p class="ncp-portal-lead">' . esc_html(ncp_auth_text($view . '_lead')) . '</p>'
+        . '<div data-ncp-auth-alerts>' . $alerts . '</div>' . $body . '</section>';
+}
+
+function ncp_auth_panels(array $state): string
+{
+    if ($state['view'] === 'setpass') {
+        return ncp_auth_panel('setpass', $state, ncp_auth_form('setpass', $state, '<input type="hidden" name="key" value="' . esc_attr($state['key']) . '">'
+            . '<input type="hidden" name="username" value="' . esc_attr($state['login']) . '" autocomplete="username">' . ncp_auth_passwords('pass1', 'pass2'), 'setpass_button'));
+    }
+    $email = fn (string $view, string $name) => ncp_auth_field($name, 'email', 'email_label', $state['view'] === $view ? $state['email'] : '', 'autocomplete="email" inputmode="email" data-ncp-auth-email');
+    $login = ncp_auth_form('login', $state, ncp_auth_field('log', 'text', 'user_label', $state['view'] === 'login' ? $state['login'] : '', 'autocomplete="username" autocapitalize="none"')
+        . ncp_auth_field('pwd', 'password', 'password_label', '', 'autocomplete="current-password"')
+        . '<p class="ncp-portal-row"><label class="ncp-portal-agree"><input type="checkbox" name="rememberme" value="forever" checked><span>' . esc_html(ncp_auth_text('remember')) . '</span></label>' . ncp_auth_go('lost', 'forgot') . '</p>', 'login_button')
+        . ncp_auth_other('code', 'code_title')
+        . ncp_auth_foot('no_account', 'register', 'register_now');
+    $register = get_option('users_can_register')
+        ? ncp_auth_form('register', $state, ncp_auth_field('user_login', 'text', 'username_label', $state['view'] === 'register' ? $state['login'] : '', 'autocomplete="username" autocapitalize="none" minlength="4" maxlength="24"', 'username_hint')
+            . $email('register', 'user_email') . ncp_auth_passwords('ncp_auth_pass', 'ncp_auth_pass2') . ncp_auth_agree(), 'register_button', 'register')
+        : '<p class="ncp-portal-alert">' . esc_html(ncp_auth_text('registration_closed')) . '</p>';
+    $code = '<form class="ncp-portal-form" data-ncp-auth-code novalidate>'
+        . '<p class="ncp-portal-sent">' . esc_html(ncp_auth_text('otp_to')) . ' <b data-ncp-auth-to></b></p>'
+        . '<input class="ncp-portal-code" type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" aria-label="' . esc_attr(ncp_auth_text('otp_label')) . '">'
+        . '<p class="ncp-portal-note" data-ncp-auth-note role="status"></p>'
+        . '<button class="ncp-portal-btn" type="submit">' . esc_html(ncp_auth_text('otp_button')) . '</button>'
+        . '<p class="ncp-portal-row"><button class="ncp-portal-text" type="button" data-ncp-auth-back>' . esc_html(ncp_auth_text('otp_back')) . '</button>'
+        . '<button class="ncp-portal-text" type="button" data-ncp-auth-resend>' . esc_html(ncp_auth_text('resend')) . '</button></p></form>';
+    return ncp_auth_panel('login', $state, $login)
+        . ncp_auth_panel('register', $state, $register . ncp_auth_foot('have_account', 'login', 'login_now'))
+        . ncp_auth_panel('code', $state, ncp_auth_form('code', $state, $email('code', 'code_email'), 'send_code', 'login') . ncp_auth_other('login', 'with_password') . ncp_auth_foot('no_account', 'register', 'register_now'))
+        . ncp_auth_panel('lost', $state, ncp_auth_form('lost', $state, $email('lost', 'lost_email'), 'send_code', 'reset') . ncp_auth_foot('remembered', 'login', 'login_now'))
+        . ncp_auth_panel('otp', $state, $code);
+}
+
+function ncp_auth_brand(): string
+{
+    $brand = ncp_member_look('logo');
+    if ($brand === '') {
+        $brand = has_custom_logo() ? get_custom_logo() : '<a href="' . esc_url(home_url('/')) . '"><strong>' . esc_html(get_bloginfo('name')) . '</strong></a>';
+    }
+    return '<div class="ncp-portal-brand">' . $brand . '</div>';
+}
+
+function ncp_auth_close(string $mode): string
+{
+    return '<a class="ncp-portal-x" href="' . esc_url(home_url('/')) . '"' . ($mode === 'popup' ? ' data-ncp-auth-close' : '') . ' aria-label="' . esc_attr(ncp_auth_text('close')) . '">&times;</a>';
+}
+
+function ncp_auth_card(string $mode, array $state): string
+{
+    $said = array();
+    foreach (array('sending', 'delivered', 'checking', 'short', 'wrong', 'many', 'wait', 'email', 'site', 'net', 'server', 'resend', 'show', 'hide') as $key) {
+        $said[$key] = ncp_auth_text($key);
+    }
+    $colors = '--ncp-auth-c:' . ncp_member_look('brand') . ';--ncp-auth-h:' . ncp_member_look('header') . ';--ncp-auth-a:' . ncp_member_look('accent');
+    return '<div class="ncp-portal ncp-portal-mode-' . esc_attr($mode) . '" data-ncp-auth data-view="' . esc_attr($state['view']) . '" data-api="' . esc_url(NCP_AUTH_API) . '" style="' . esc_attr($colors) . '">'
+        . '<script type="application/json" data-ncp-auth-text>' . wp_json_encode($said, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '</script>'
+        . '<div class="ncp-portal-shade"' . ($mode === 'popup' ? ' data-ncp-auth-close' : '') . '></div>'
+        . ncp_auth_frame($mode, ncp_auth_panels($state))
+        . '</div>';
+}
+
+function ncp_auth_page(array $state): void
+{
+    if (ncp_pretty_enabled()) {
+        ob_start('ncp_pretty_buffer');
+    }
+    ?><!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo('charset'); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title><?php echo esc_html(ncp_auth_text($state['view'] . '_title') . ' - ' . get_bloginfo('name')); ?></title>
+<?php wp_site_icon(); ?>
+<?php ncp_head_icons(); ?>
+<link rel="preconnect" href="<?php echo esc_url(NCP_AUTH_API); ?>" crossorigin>
+<link rel="stylesheet" href="<?php echo esc_url(ncp_member_asset('css/auth.css')); ?>">
+</head>
+<body class="ncp-portal-page">
+<?php echo ncp_auth_card('page', $state); ?>
+<script src="<?php echo esc_url(ncp_member_asset('js/auth.js')); ?>" defer></script>
+</body>
+</html>
+<?php
+}

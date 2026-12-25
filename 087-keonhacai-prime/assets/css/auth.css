@@ -1,0 +1,452 @@
+.knpr-access {
+    --knpr-auth-ground: #fff;
+    --knpr-auth-soft: #f2f5f7;
+    --knpr-auth-text: #14181d;
+    --knpr-auth-muted: #5b6670;
+    --knpr-auth-line: #d7dde3;
+    --knpr-auth-link: var(--knpr-auth-c);
+    --knpr-auth-warn: #b71c1c;
+    --knpr-auth-warm: #fdecec;
+    --knpr-auth-big: 22px;
+    --knpr-auth-tall: 46px;
+    --knpr-auth-drop: 26px;
+    --knpr-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--knpr-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.knpr-access *,
+.knpr-access *::before,
+.knpr-access *::after {
+    box-sizing: border-box;
+}
+
+.knpr-access p {
+    text-align: inherit;
+}
+
+.knpr-access [hidden] {
+    display: none !important;
+}
+
+.knpr-access-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: knpr-access-fade 0.18s ease-out;
+}
+
+.knpr-access-mode-page .knpr-access-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--knpr-auth-h), color-mix(in srgb, var(--knpr-auth-c) 55%, var(--knpr-auth-h)));
+}
+
+.knpr-access-box {
+    position: relative;
+    width: 100%;
+    background: var(--knpr-auth-ground);
+    animation: knpr-access-pop 0.2s ease-out;
+}
+
+.knpr-access-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.knpr-access-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.knpr-access-brand img,
+.knpr-access-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.knpr-access .knpr-access-title {
+    margin: 0 0 4px;
+    color: var(--knpr-auth-text);
+    font-size: var(--knpr-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.knpr-access .knpr-access-lead {
+    margin: 0 0 18px;
+    color: var(--knpr-auth-muted);
+    font-size: 14px;
+}
+
+.knpr-access-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.knpr-access-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.knpr-access-field label {
+    margin: 0;
+    color: var(--knpr-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.knpr-access .knpr-access-field input {
+    width: 100%;
+    height: var(--knpr-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--knpr-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.knpr-access .knpr-access-field input[type='password'],
+.knpr-access .knpr-access-eye + input {
+    padding-right: 58px;
+}
+
+.knpr-access button.knpr-access-eye {
+    position: absolute;
+    top: var(--knpr-auth-drop);
+    right: var(--knpr-auth-near);
+    height: var(--knpr-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--knpr-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.knpr-access-hint {
+    color: var(--knpr-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.knpr-access-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.knpr-access-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--knpr-auth-c);
+}
+
+.knpr-access .knpr-access-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.knpr-access a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.knpr-access-panel a,
+.knpr-access button.knpr-access-text {
+    color: var(--knpr-auth-link);
+}
+
+.knpr-access-panel a:hover,
+.knpr-access button.knpr-access-text:hover {
+    text-decoration: underline;
+}
+
+.knpr-access a:focus-visible,
+.knpr-access button:focus-visible,
+.knpr-access-agree input:focus-visible {
+    outline: 2px solid var(--knpr-auth-link);
+    outline-offset: 2px;
+}
+
+.knpr-access button.knpr-access-btn,
+.knpr-access a.knpr-access-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.knpr-access button.knpr-access-btn {
+    border: 0;
+    background: var(--knpr-auth-c);
+    color: #fff;
+}
+
+.knpr-access button.knpr-access-btn:hover {
+    background: color-mix(in srgb, var(--knpr-auth-c) 86%, #000);
+}
+
+.knpr-access button.knpr-access-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.knpr-access a.knpr-access-ghost {
+    border: 1px solid var(--knpr-auth-line);
+    color: var(--knpr-auth-text);
+}
+
+.knpr-access a.knpr-access-ghost:hover {
+    border-color: var(--knpr-auth-link);
+    text-decoration: none;
+}
+
+.knpr-access button.knpr-access-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.knpr-access button.knpr-access-text:disabled {
+    color: var(--knpr-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.knpr-access .knpr-access-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--knpr-auth-muted);
+    font-size: 12.5px;
+}
+
+.knpr-access-or::before,
+.knpr-access-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--knpr-auth-line);
+    content: '';
+}
+
+.knpr-access .knpr-access-foot {
+    margin: 16px 0 0;
+    color: var(--knpr-auth-muted);
+    font-size: 14px;
+}
+
+.knpr-access .knpr-access-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--knpr-auth-warn);
+    background: var(--knpr-auth-warm);
+    color: var(--knpr-auth-warn);
+    font-size: 13.5px;
+}
+
+.knpr-access .knpr-access-sent,
+.knpr-access .knpr-access-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.knpr-access-sent b {
+    overflow-wrap: anywhere;
+}
+
+.knpr-access .knpr-access-note {
+    min-height: 21px;
+    color: var(--knpr-auth-muted);
+}
+
+.knpr-access .knpr-access-note.knpr-access-bad {
+    color: var(--knpr-auth-warn);
+}
+
+.knpr-access input.knpr-access-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--knpr-auth-line);
+    background: var(--knpr-auth-soft);
+    color: var(--knpr-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.knpr-access input.knpr-access-code:focus {
+    border-color: var(--knpr-auth-link);
+    outline: none;
+}
+
+html.knpr-access-open {
+    overflow: hidden;
+}
+
+body.knpr-access-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes knpr-access-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes knpr-access-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .knpr-access-shade,
+    .knpr-access-box {
+        animation: none;
+    }
+}
+
+.knpr-access {
+    --knpr-auth-big: 26px;
+}
+
+.knpr-access-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    min-height: 100%;
+    margin: 0 0 0 auto;
+    box-shadow: -18px 0 60px rgba(0, 0, 0, 0.35);
+    animation-name: knpr-access-slide;
+}
+
+.knpr-access-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 16px 28px;
+    border-bottom: 3px solid var(--knpr-auth-a);
+    background: var(--knpr-auth-h);
+}
+
+.knpr-access a.knpr-access-x {
+    color: #fff;
+}
+
+.knpr-access-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.knpr-access-main {
+    flex: 1;
+    padding: 30px 28px;
+}
+
+.knpr-access-slogan {
+    padding: 14px 28px;
+    border-top: 1px solid var(--knpr-auth-line);
+    color: var(--knpr-auth-muted);
+    font-size: 13px;
+}
+
+.knpr-access button.knpr-access-btn,
+.knpr-access a.knpr-access-ghost,
+.knpr-access input.knpr-access-code {
+    border-radius: 6px;
+}
+
+@keyframes knpr-access-slide {
+    from {
+        transform: translateX(60px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .knpr-access-strip {
+        padding-left: 20px;
+    }
+
+    .knpr-access-main {
+        padding: 24px 20px;
+    }
+
+    .knpr-access-slogan {
+        padding: 14px 20px;
+    }
+}
+
+.knpr-access .knpr-access-field input {
+    border: 1px solid var(--knpr-auth-line);
+    border-radius: 8px;
+    background: var(--knpr-auth-ground);
+}
+
+.knpr-access .knpr-access-field input:focus {
+    border-color: var(--knpr-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--knpr-auth-c) 20%, transparent);
+}

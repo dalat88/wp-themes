@@ -1,0 +1,445 @@
+.nwg-turnstile {
+    --nwg-auth-ground: #fff;
+    --nwg-auth-soft: #f2f5f7;
+    --nwg-auth-text: #14181d;
+    --nwg-auth-muted: #5b6670;
+    --nwg-auth-line: #d7dde3;
+    --nwg-auth-link: var(--nwg-auth-c);
+    --nwg-auth-warn: #b71c1c;
+    --nwg-auth-warm: #fdecec;
+    --nwg-auth-big: 22px;
+    --nwg-auth-tall: 46px;
+    --nwg-auth-drop: 26px;
+    --nwg-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--nwg-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.nwg-turnstile *,
+.nwg-turnstile *::before,
+.nwg-turnstile *::after {
+    box-sizing: border-box;
+}
+
+.nwg-turnstile p {
+    text-align: inherit;
+}
+
+.nwg-turnstile [hidden] {
+    display: none !important;
+}
+
+.nwg-turnstile-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: nwg-turnstile-fade 0.18s ease-out;
+}
+
+.nwg-turnstile-mode-page .nwg-turnstile-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--nwg-auth-h), color-mix(in srgb, var(--nwg-auth-c) 55%, var(--nwg-auth-h)));
+}
+
+.nwg-turnstile-box {
+    position: relative;
+    width: 100%;
+    background: var(--nwg-auth-ground);
+    animation: nwg-turnstile-pop 0.2s ease-out;
+}
+
+.nwg-turnstile-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.nwg-turnstile-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.nwg-turnstile-brand img,
+.nwg-turnstile-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.nwg-turnstile .nwg-turnstile-title {
+    margin: 0 0 4px;
+    color: var(--nwg-auth-text);
+    font-size: var(--nwg-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.nwg-turnstile .nwg-turnstile-lead {
+    margin: 0 0 18px;
+    color: var(--nwg-auth-muted);
+    font-size: 14px;
+}
+
+.nwg-turnstile-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.nwg-turnstile-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.nwg-turnstile-field label {
+    margin: 0;
+    color: var(--nwg-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nwg-turnstile .nwg-turnstile-field input {
+    width: 100%;
+    height: var(--nwg-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--nwg-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.nwg-turnstile .nwg-turnstile-field input[type='password'],
+.nwg-turnstile .nwg-turnstile-eye + input {
+    padding-right: 58px;
+}
+
+.nwg-turnstile button.nwg-turnstile-eye {
+    position: absolute;
+    top: var(--nwg-auth-drop);
+    right: var(--nwg-auth-near);
+    height: var(--nwg-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--nwg-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nwg-turnstile-hint {
+    color: var(--nwg-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.nwg-turnstile-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.nwg-turnstile-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--nwg-auth-c);
+}
+
+.nwg-turnstile .nwg-turnstile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.nwg-turnstile a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nwg-turnstile-panel a,
+.nwg-turnstile button.nwg-turnstile-text {
+    color: var(--nwg-auth-link);
+}
+
+.nwg-turnstile-panel a:hover,
+.nwg-turnstile button.nwg-turnstile-text:hover {
+    text-decoration: underline;
+}
+
+.nwg-turnstile a:focus-visible,
+.nwg-turnstile button:focus-visible,
+.nwg-turnstile-agree input:focus-visible {
+    outline: 2px solid var(--nwg-auth-link);
+    outline-offset: 2px;
+}
+
+.nwg-turnstile button.nwg-turnstile-btn,
+.nwg-turnstile a.nwg-turnstile-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nwg-turnstile button.nwg-turnstile-btn {
+    border: 0;
+    background: var(--nwg-auth-c);
+    color: #fff;
+}
+
+.nwg-turnstile button.nwg-turnstile-btn:hover {
+    background: color-mix(in srgb, var(--nwg-auth-c) 86%, #000);
+}
+
+.nwg-turnstile button.nwg-turnstile-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.nwg-turnstile a.nwg-turnstile-ghost {
+    border: 1px solid var(--nwg-auth-line);
+    color: var(--nwg-auth-text);
+}
+
+.nwg-turnstile a.nwg-turnstile-ghost:hover {
+    border-color: var(--nwg-auth-link);
+    text-decoration: none;
+}
+
+.nwg-turnstile button.nwg-turnstile-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nwg-turnstile button.nwg-turnstile-text:disabled {
+    color: var(--nwg-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.nwg-turnstile .nwg-turnstile-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--nwg-auth-muted);
+    font-size: 12.5px;
+}
+
+.nwg-turnstile-or::before,
+.nwg-turnstile-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--nwg-auth-line);
+    content: '';
+}
+
+.nwg-turnstile .nwg-turnstile-foot {
+    margin: 16px 0 0;
+    color: var(--nwg-auth-muted);
+    font-size: 14px;
+}
+
+.nwg-turnstile .nwg-turnstile-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--nwg-auth-warn);
+    background: var(--nwg-auth-warm);
+    color: var(--nwg-auth-warn);
+    font-size: 13.5px;
+}
+
+.nwg-turnstile .nwg-turnstile-sent,
+.nwg-turnstile .nwg-turnstile-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.nwg-turnstile-sent b {
+    overflow-wrap: anywhere;
+}
+
+.nwg-turnstile .nwg-turnstile-note {
+    min-height: 21px;
+    color: var(--nwg-auth-muted);
+}
+
+.nwg-turnstile .nwg-turnstile-note.nwg-turnstile-bad {
+    color: var(--nwg-auth-warn);
+}
+
+.nwg-turnstile input.nwg-turnstile-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--nwg-auth-line);
+    background: var(--nwg-auth-soft);
+    color: var(--nwg-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.nwg-turnstile input.nwg-turnstile-code:focus {
+    border-color: var(--nwg-auth-link);
+    outline: none;
+}
+
+html.nwg-turnstile-open {
+    overflow: hidden;
+}
+
+body.nwg-turnstile-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes nwg-turnstile-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes nwg-turnstile-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nwg-turnstile-shade,
+    .nwg-turnstile-box {
+        animation: none;
+    }
+}
+
+.nwg-turnstile {
+    padding: 16px;
+}
+
+.nwg-turnstile-box {
+    margin: auto;
+    max-width: 400px;
+    padding: 28px 26px 24px;
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+}
+
+.nwg-turnstile a.nwg-turnstile-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--nwg-auth-muted);
+}
+
+.nwg-turnstile-x:hover {
+    background: var(--nwg-auth-soft);
+}
+
+.nwg-turnstile-brand {
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    margin: 0 auto 18px;
+    padding: 8px 18px;
+    border-radius: 12px;
+    background: var(--nwg-auth-h);
+}
+
+.nwg-turnstile .nwg-turnstile-title,
+.nwg-turnstile .nwg-turnstile-lead,
+.nwg-turnstile .nwg-turnstile-foot {
+    text-align: center;
+}
+
+.nwg-turnstile button.nwg-turnstile-btn,
+.nwg-turnstile a.nwg-turnstile-ghost,
+.nwg-turnstile .nwg-turnstile-alert,
+.nwg-turnstile input.nwg-turnstile-code {
+    border-radius: 10px;
+}
+
+.nwg-turnstile {
+    --nwg-auth-tall: 56px;
+    --nwg-auth-drop: 0;
+}
+
+.nwg-turnstile .nwg-turnstile-field input {
+    padding-top: 20px;
+    border: 1px solid var(--nwg-auth-line);
+    border-radius: 10px;
+    background: var(--nwg-auth-ground);
+}
+
+.nwg-turnstile .nwg-turnstile-field label {
+    position: absolute;
+    top: 8px;
+    left: 15px;
+    z-index: 1;
+    color: var(--nwg-auth-muted);
+    font-size: 12px;
+    line-height: 1.3;
+    pointer-events: none;
+}
+
+.nwg-turnstile .nwg-turnstile-field input:focus {
+    border-color: var(--nwg-auth-link);
+    outline: 1px solid var(--nwg-auth-link);
+}

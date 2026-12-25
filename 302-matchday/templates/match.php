@@ -1,0 +1,111 @@
+<?php
+defined('ABSPATH') || exit;
+$ctx = md_ctx();
+$d = $ctx['data'];
+
+if (is_wp_error($d)) {
+    get_header();
+    echo '<div class="md-outer"><section class="md-slab">' . md_empty($d->get_error_message()) . '</section></div>';
+    get_footer();
+    return;
+}
+
+$m = $d['match'];
+$league = $m['league_info'];
+$state = md_state($m);
+$score = md_score($m);
+$home_id = $m['home']['id'];
+$side = fn ($tid) => (int) $tid === $home_id ? 'home' : 'away';
+
+md_jsonld(array(
+    '@context' => 'https://schema.org',
+    '@type' => 'SportsEvent',
+    'name' => $m['home']['name'] . ' vs ' . $m['away']['name'],
+    'sport' => 'Soccer',
+    'startDate' => wp_date(DATE_ATOM, $m['ts'], new DateTimeZone(MD_TZ)),
+    'eventStatus' => match ($state) {
+        'off' => $m['code'] === 'PST' ? 'https://schema.org/EventPostponed' : 'https://schema.org/EventCancelled',
+        default => 'https://schema.org/EventScheduled',
+    },
+    'url' => md_match_url($m),
+    'homeTeam' => array('@type' => 'SportsTeam', 'name' => $m['home']['name'], 'logo' => md_media_url('teams', $m['home']['logo'])),
+    'awayTeam' => array('@type' => 'SportsTeam', 'name' => $m['away']['name'], 'logo' => md_media_url('teams', $m['away']['logo'])),
+    'competitor' => array(
+        array('@type' => 'SportsTeam', 'name' => $m['home']['name']),
+        array('@type' => 'SportsTeam', 'name' => $m['away']['name']),
+    ),
+    'superEvent' => array('@type' => 'SportsEvent', 'name' => $league['name']),
+) + ($m['venue'] ? array('location' => array('@type' => 'Place', 'name' => $m['venue'], 'address' => $m['city'] ?: $m['venue'])) : array()));
+
+$panels = md_match_sections($d);
+
+$live_dates = array(md_today('Ymd', -1), md_today('Ymd'), md_today('Ymd', 1));
+$poll_date = md_time($m['ts'], 'Ymd');
+$poll = in_array($state, array('ns', 'live', 'ht'), true) && in_array($poll_date, $live_dates, true);
+
+get_header();
+?>
+<div class="md-outer md-layout">
+    <div class="md-flow">
+        <?php echo md_breadcrumbs(array(array('Giải đấu', md_url('leagues')), array($league['name'], md_league_url($league)), array($m['home']['name'] . ' vs ' . $m['away']['name']))); ?>
+        <section class="md-resultbox md-at-<?php echo esc_attr($state); ?>"<?php echo $poll ? ' data-live-date="' . esc_attr($poll_date) . '"' : ''; ?>>
+            <p class="md-resultbox-championship"><a href="<?php echo esc_url(md_league_url($league)); ?>"><?php echo md_img('leagues', $league['logo'], 'Logo ' . $league['name'], 20) . esc_html($league['name']); ?></a><?php echo $m['round'] ? ' · ' . esc_html(md_round($m['round'])) : ''; ?></p>
+            <div class="md-resultbox-chief" data-mid="<?php echo (int) $m['id']; ?>" data-ts="<?php echo (int) $m['ts']; ?>" data-state="<?php echo esc_attr($state); ?>">
+                <div class="md-resultbox-squad"><?php echo md_img('teams', $m['home']['logo'], 'Logo ' . $m['home']['name'], 72, array('eager' => true)); ?><h2><?php echo esc_html($m['home']['name']); ?></h2></div>
+                <div class="md-resultbox-middle">
+                    <div class="md-resultbox-goals" data-score><?php echo $score ? '<b>' . $score[0] . '</b><i>-</i><b>' . $score[1] . '</b>' : '<i class="md-encounter-facing">vs</i>'; ?></div>
+                    <span class="md-resultbox-state" data-status><?php echo esc_html($state === 'ns' ? 'Chưa bắt đầu' : md_status_label($m)); ?></span>
+                    <small data-extra><?php
+                        $extra = array();
+                        if ($m['hth'] !== null && $m['code'] !== '1H' && $state !== 'ns') {
+                            $extra[] = 'HT ' . $m['hth'] . '-' . $m['hta'];
+                        }
+                        if ($m['pnh'] !== null) {
+                            $extra[] = 'Pen ' . $m['pnh'] . '-' . $m['pna'];
+                        }
+                        echo esc_html(implode(' · ', $extra));
+                    ?></small>
+                </div>
+                <div class="md-resultbox-squad"><?php echo md_img('teams', $m['away']['logo'], 'Logo ' . $m['away']['name'], 72, array('eager' => true)); ?><h2><?php echo esc_html($m['away']['name']); ?></h2></div>
+            </div>
+            <h2 class="md-resultbox-headtext"><?php echo esc_html($m['home']['name'] . ' vs ' . $m['away']['name']); ?></h2>
+            <ul class="md-resultbox-data">
+                <li><?php echo md_icon('calendar'); ?><time datetime="<?php echo esc_attr(wp_date(DATE_ATOM, $m['ts'], new DateTimeZone(MD_TZ))); ?>"><?php echo esc_html(md_time($m['ts'], 'H:i — d/m/Y')); ?></time></li>
+                <?php if ($m['venue']) : ?><li><?php echo md_icon('ball'); ?><?php echo esc_html($m['venue'] . ($m['city'] ? ', ' . $m['city'] : '')); ?></li><?php endif; ?>
+                <?php if ($m['referee']) : ?><li>Trọng tài: <?php echo esc_html($m['referee']); ?></li><?php endif; ?>
+            </ul>
+        </section>
+
+        <?php
+        $posts = md_match_posts($m['league'], $m['id']);
+        if ($posts) :
+            ?>
+            <section class="md-slab md-mnews"><header class="md-slab-masthead"><h2>Bài nhận định</h2></header><ul class="md-mnews-catalog">
+                <?php foreach ($posts as $p) : ?>
+                    <li><a href="<?php echo esc_url(get_permalink($p)); ?>"><?php echo get_the_post_thumbnail($p, 'thumbnail', array('loading' => 'lazy')); ?><span><b><?php echo esc_html(get_the_title($p)); ?></b><time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM, $p)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y', $p)); ?></time></span></a></li>
+                <?php endforeach; ?>
+            </ul></section>
+        <?php endif; ?>
+        <?php if ($panels) : ?>
+            <section class="md-slab" data-tabs>
+                <div class="md-tabgroup" role="tablist" aria-label="Thông tin trận">
+                    <?php $first = true;
+                    foreach ($panels as $key => [$label]) : ?>
+                        <button type="button" role="tab" id="md-tab-<?php echo esc_attr($key); ?>" aria-controls="<?php echo esc_attr($key); ?>" aria-selected="<?php echo $first ? 'true' : 'false'; ?>"<?php echo $first ? '' : ' tabindex="-1"'; ?>><?php echo esc_html($label); ?></button>
+                    <?php $first = false;
+                    endforeach; ?>
+                </div>
+                <?php $first = true;
+                foreach ($panels as $key => [$label, $html]) : ?>
+                    <div class="md-slab-bulk" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="md-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
+                <?php $first = false;
+                endforeach; ?>
+            </section>
+        <?php else : ?>
+            <section class="md-slab"><?php echo md_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
+        <?php endif; ?>
+    </div>
+    <aside class="md-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+</div>
+<?php
+get_footer();

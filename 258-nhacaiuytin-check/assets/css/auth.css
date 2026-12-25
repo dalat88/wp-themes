@@ -1,0 +1,463 @@
+.ncc-gate {
+    --ncc-auth-ground: #fff;
+    --ncc-auth-soft: #f2f5f7;
+    --ncc-auth-text: #14181d;
+    --ncc-auth-muted: #5b6670;
+    --ncc-auth-line: #d7dde3;
+    --ncc-auth-link: var(--ncc-auth-c);
+    --ncc-auth-warn: #b71c1c;
+    --ncc-auth-warm: #fdecec;
+    --ncc-auth-big: 22px;
+    --ncc-auth-tall: 46px;
+    --ncc-auth-drop: 26px;
+    --ncc-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--ncc-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.ncc-gate *,
+.ncc-gate *::before,
+.ncc-gate *::after {
+    box-sizing: border-box;
+}
+
+.ncc-gate p {
+    text-align: inherit;
+}
+
+.ncc-gate [hidden] {
+    display: none !important;
+}
+
+.ncc-gate-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: ncc-gate-fade 0.18s ease-out;
+}
+
+.ncc-gate-mode-page .ncc-gate-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--ncc-auth-h), color-mix(in srgb, var(--ncc-auth-c) 55%, var(--ncc-auth-h)));
+}
+
+.ncc-gate-box {
+    position: relative;
+    width: 100%;
+    background: var(--ncc-auth-ground);
+    animation: ncc-gate-pop 0.2s ease-out;
+}
+
+.ncc-gate-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.ncc-gate-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.ncc-gate-brand img,
+.ncc-gate-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.ncc-gate .ncc-gate-title {
+    margin: 0 0 4px;
+    color: var(--ncc-auth-text);
+    font-size: var(--ncc-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.ncc-gate .ncc-gate-lead {
+    margin: 0 0 18px;
+    color: var(--ncc-auth-muted);
+    font-size: 14px;
+}
+
+.ncc-gate-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.ncc-gate-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.ncc-gate-field label {
+    margin: 0;
+    color: var(--ncc-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ncc-gate .ncc-gate-field input {
+    width: 100%;
+    height: var(--ncc-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--ncc-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.ncc-gate .ncc-gate-field input[type='password'],
+.ncc-gate .ncc-gate-eye + input {
+    padding-right: 58px;
+}
+
+.ncc-gate button.ncc-gate-eye {
+    position: absolute;
+    top: var(--ncc-auth-drop);
+    right: var(--ncc-auth-near);
+    height: var(--ncc-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--ncc-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ncc-gate-hint {
+    color: var(--ncc-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.ncc-gate-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.ncc-gate-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--ncc-auth-c);
+}
+
+.ncc-gate .ncc-gate-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.ncc-gate a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ncc-gate-panel a,
+.ncc-gate button.ncc-gate-text {
+    color: var(--ncc-auth-link);
+}
+
+.ncc-gate-panel a:hover,
+.ncc-gate button.ncc-gate-text:hover {
+    text-decoration: underline;
+}
+
+.ncc-gate a:focus-visible,
+.ncc-gate button:focus-visible,
+.ncc-gate-agree input:focus-visible {
+    outline: 2px solid var(--ncc-auth-link);
+    outline-offset: 2px;
+}
+
+.ncc-gate button.ncc-gate-btn,
+.ncc-gate a.ncc-gate-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ncc-gate button.ncc-gate-btn {
+    border: 0;
+    background: var(--ncc-auth-c);
+    color: #fff;
+}
+
+.ncc-gate button.ncc-gate-btn:hover {
+    background: color-mix(in srgb, var(--ncc-auth-c) 86%, #000);
+}
+
+.ncc-gate button.ncc-gate-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.ncc-gate a.ncc-gate-ghost {
+    border: 1px solid var(--ncc-auth-line);
+    color: var(--ncc-auth-text);
+}
+
+.ncc-gate a.ncc-gate-ghost:hover {
+    border-color: var(--ncc-auth-link);
+    text-decoration: none;
+}
+
+.ncc-gate button.ncc-gate-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ncc-gate button.ncc-gate-text:disabled {
+    color: var(--ncc-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.ncc-gate .ncc-gate-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--ncc-auth-muted);
+    font-size: 12.5px;
+}
+
+.ncc-gate-or::before,
+.ncc-gate-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--ncc-auth-line);
+    content: '';
+}
+
+.ncc-gate .ncc-gate-foot {
+    margin: 16px 0 0;
+    color: var(--ncc-auth-muted);
+    font-size: 14px;
+}
+
+.ncc-gate .ncc-gate-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--ncc-auth-warn);
+    background: var(--ncc-auth-warm);
+    color: var(--ncc-auth-warn);
+    font-size: 13.5px;
+}
+
+.ncc-gate .ncc-gate-sent,
+.ncc-gate .ncc-gate-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.ncc-gate-sent b {
+    overflow-wrap: anywhere;
+}
+
+.ncc-gate .ncc-gate-note {
+    min-height: 21px;
+    color: var(--ncc-auth-muted);
+}
+
+.ncc-gate .ncc-gate-note.ncc-gate-bad {
+    color: var(--ncc-auth-warn);
+}
+
+.ncc-gate input.ncc-gate-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--ncc-auth-line);
+    background: var(--ncc-auth-soft);
+    color: var(--ncc-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.ncc-gate input.ncc-gate-code:focus {
+    border-color: var(--ncc-auth-link);
+    outline: none;
+}
+
+html.ncc-gate-open {
+    overflow: hidden;
+}
+
+body.ncc-gate-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes ncc-gate-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes ncc-gate-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ncc-gate-shade,
+    .ncc-gate-box {
+        animation: none;
+    }
+}
+
+.ncc-gate {
+    --ncc-auth-big: 19px;
+    padding: 16px;
+}
+
+.ncc-gate-box {
+    margin: auto;
+    max-width: 420px;
+    border-radius: 4px;
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.32);
+}
+
+.ncc-gate-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 14px 14px 24px;
+    border-radius: 4px 4px 0 0;
+    background: var(--ncc-auth-h);
+}
+
+.ncc-gate a.ncc-gate-x {
+    color: #fff;
+}
+
+.ncc-gate-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.ncc-gate-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--ncc-auth-soft);
+}
+
+.ncc-gate .ncc-gate-tabs a {
+    padding: 13px 8px;
+    border-bottom: 3px solid transparent;
+    color: var(--ncc-auth-muted);
+    font-size: 14.5px;
+    text-align: center;
+}
+
+.ncc-gate[data-view='login'] .ncc-gate-tabs a:first-child,
+.ncc-gate[data-view='register'] .ncc-gate-tabs a:last-child {
+    border-color: var(--ncc-auth-c);
+    background: var(--ncc-auth-ground);
+    color: var(--ncc-auth-text);
+}
+
+.ncc-gate-main {
+    padding: 22px 24px 24px;
+}
+
+.ncc-gate button.ncc-gate-btn,
+.ncc-gate a.ncc-gate-ghost,
+.ncc-gate input.ncc-gate-code {
+    border-radius: 4px;
+}
+
+@media (max-width: 480px) {
+    .ncc-gate {
+        padding: 0;
+    }
+
+    .ncc-gate-box {
+        margin: 0 0 auto;
+    }
+
+    .ncc-gate-box,
+    .ncc-gate-strip {
+        border-radius: 0;
+    }
+}
+
+.ncc-gate .ncc-gate-field input {
+    border: 0;
+    border-radius: 10px;
+    background: var(--ncc-auth-soft);
+}
+
+.ncc-gate .ncc-gate-field input:focus {
+    outline: 2px solid var(--ncc-auth-link);
+}
+
+.ncc-gate .ncc-gate-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: #fff;
+}

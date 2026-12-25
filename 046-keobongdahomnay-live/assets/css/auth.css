@@ -1,0 +1,474 @@
+.kbl-lockbox {
+    --kbl-auth-ground: #fff;
+    --kbl-auth-soft: #f2f5f7;
+    --kbl-auth-text: #14181d;
+    --kbl-auth-muted: #5b6670;
+    --kbl-auth-line: #d7dde3;
+    --kbl-auth-link: var(--kbl-auth-c);
+    --kbl-auth-warn: #b71c1c;
+    --kbl-auth-warm: #fdecec;
+    --kbl-auth-big: 22px;
+    --kbl-auth-tall: 46px;
+    --kbl-auth-drop: 26px;
+    --kbl-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--kbl-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.kbl-lockbox *,
+.kbl-lockbox *::before,
+.kbl-lockbox *::after {
+    box-sizing: border-box;
+}
+
+.kbl-lockbox p {
+    text-align: inherit;
+}
+
+.kbl-lockbox [hidden] {
+    display: none !important;
+}
+
+.kbl-lockbox-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: kbl-lockbox-fade 0.18s ease-out;
+}
+
+.kbl-lockbox-mode-page .kbl-lockbox-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--kbl-auth-h), color-mix(in srgb, var(--kbl-auth-c) 55%, var(--kbl-auth-h)));
+}
+
+.kbl-lockbox-box {
+    position: relative;
+    width: 100%;
+    background: var(--kbl-auth-ground);
+    animation: kbl-lockbox-pop 0.2s ease-out;
+}
+
+.kbl-lockbox-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.kbl-lockbox-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.kbl-lockbox-brand img,
+.kbl-lockbox-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.kbl-lockbox .kbl-lockbox-title {
+    margin: 0 0 4px;
+    color: var(--kbl-auth-text);
+    font-size: var(--kbl-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.kbl-lockbox .kbl-lockbox-lead {
+    margin: 0 0 18px;
+    color: var(--kbl-auth-muted);
+    font-size: 14px;
+}
+
+.kbl-lockbox-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.kbl-lockbox-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.kbl-lockbox-field label {
+    margin: 0;
+    color: var(--kbl-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kbl-lockbox .kbl-lockbox-field input {
+    width: 100%;
+    height: var(--kbl-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--kbl-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.kbl-lockbox .kbl-lockbox-field input[type='password'],
+.kbl-lockbox .kbl-lockbox-eye + input {
+    padding-right: 58px;
+}
+
+.kbl-lockbox button.kbl-lockbox-eye {
+    position: absolute;
+    top: var(--kbl-auth-drop);
+    right: var(--kbl-auth-near);
+    height: var(--kbl-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--kbl-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kbl-lockbox-hint {
+    color: var(--kbl-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.kbl-lockbox-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.kbl-lockbox-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--kbl-auth-c);
+}
+
+.kbl-lockbox .kbl-lockbox-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.kbl-lockbox a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.kbl-lockbox-panel a,
+.kbl-lockbox button.kbl-lockbox-text {
+    color: var(--kbl-auth-link);
+}
+
+.kbl-lockbox-panel a:hover,
+.kbl-lockbox button.kbl-lockbox-text:hover {
+    text-decoration: underline;
+}
+
+.kbl-lockbox a:focus-visible,
+.kbl-lockbox button:focus-visible,
+.kbl-lockbox-agree input:focus-visible {
+    outline: 2px solid var(--kbl-auth-link);
+    outline-offset: 2px;
+}
+
+.kbl-lockbox button.kbl-lockbox-btn,
+.kbl-lockbox a.kbl-lockbox-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kbl-lockbox button.kbl-lockbox-btn {
+    border: 0;
+    background: var(--kbl-auth-c);
+    color: #fff;
+}
+
+.kbl-lockbox button.kbl-lockbox-btn:hover {
+    background: color-mix(in srgb, var(--kbl-auth-c) 86%, #000);
+}
+
+.kbl-lockbox button.kbl-lockbox-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.kbl-lockbox a.kbl-lockbox-ghost {
+    border: 1px solid var(--kbl-auth-line);
+    color: var(--kbl-auth-text);
+}
+
+.kbl-lockbox a.kbl-lockbox-ghost:hover {
+    border-color: var(--kbl-auth-link);
+    text-decoration: none;
+}
+
+.kbl-lockbox button.kbl-lockbox-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kbl-lockbox button.kbl-lockbox-text:disabled {
+    color: var(--kbl-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.kbl-lockbox .kbl-lockbox-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--kbl-auth-muted);
+    font-size: 12.5px;
+}
+
+.kbl-lockbox-or::before,
+.kbl-lockbox-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--kbl-auth-line);
+    content: '';
+}
+
+.kbl-lockbox .kbl-lockbox-foot {
+    margin: 16px 0 0;
+    color: var(--kbl-auth-muted);
+    font-size: 14px;
+}
+
+.kbl-lockbox .kbl-lockbox-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--kbl-auth-warn);
+    background: var(--kbl-auth-warm);
+    color: var(--kbl-auth-warn);
+    font-size: 13.5px;
+}
+
+.kbl-lockbox .kbl-lockbox-sent,
+.kbl-lockbox .kbl-lockbox-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.kbl-lockbox-sent b {
+    overflow-wrap: anywhere;
+}
+
+.kbl-lockbox .kbl-lockbox-note {
+    min-height: 21px;
+    color: var(--kbl-auth-muted);
+}
+
+.kbl-lockbox .kbl-lockbox-note.kbl-lockbox-bad {
+    color: var(--kbl-auth-warn);
+}
+
+.kbl-lockbox input.kbl-lockbox-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--kbl-auth-line);
+    background: var(--kbl-auth-soft);
+    color: var(--kbl-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.kbl-lockbox input.kbl-lockbox-code:focus {
+    border-color: var(--kbl-auth-link);
+    outline: none;
+}
+
+html.kbl-lockbox-open {
+    overflow: hidden;
+}
+
+body.kbl-lockbox-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes kbl-lockbox-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes kbl-lockbox-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kbl-lockbox-shade,
+    .kbl-lockbox-box {
+        animation: none;
+    }
+}
+
+.kbl-lockbox {
+    --kbl-auth-big: 19px;
+    padding: 16px;
+}
+
+.kbl-lockbox-box {
+    margin: auto;
+    max-width: 420px;
+    border-radius: 4px;
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.32);
+}
+
+.kbl-lockbox-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 14px 14px 24px;
+    border-radius: 4px 4px 0 0;
+    background: var(--kbl-auth-h);
+}
+
+.kbl-lockbox a.kbl-lockbox-x {
+    color: #fff;
+}
+
+.kbl-lockbox-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.kbl-lockbox-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--kbl-auth-soft);
+}
+
+.kbl-lockbox .kbl-lockbox-tabs a {
+    padding: 13px 8px;
+    border-bottom: 3px solid transparent;
+    color: var(--kbl-auth-muted);
+    font-size: 14.5px;
+    text-align: center;
+}
+
+.kbl-lockbox[data-view='login'] .kbl-lockbox-tabs a:first-child,
+.kbl-lockbox[data-view='register'] .kbl-lockbox-tabs a:last-child {
+    border-color: var(--kbl-auth-c);
+    background: var(--kbl-auth-ground);
+    color: var(--kbl-auth-text);
+}
+
+.kbl-lockbox-main {
+    padding: 22px 24px 24px;
+}
+
+.kbl-lockbox button.kbl-lockbox-btn,
+.kbl-lockbox a.kbl-lockbox-ghost,
+.kbl-lockbox input.kbl-lockbox-code {
+    border-radius: 4px;
+}
+
+@media (max-width: 480px) {
+    .kbl-lockbox {
+        padding: 0;
+    }
+
+    .kbl-lockbox-box {
+        margin: 0 0 auto;
+    }
+
+    .kbl-lockbox-box,
+    .kbl-lockbox-strip {
+        border-radius: 0;
+    }
+}
+
+.kbl-lockbox {
+    --kbl-auth-tall: 56px;
+    --kbl-auth-drop: 0;
+}
+
+.kbl-lockbox .kbl-lockbox-field input {
+    padding-top: 20px;
+    border: 1px solid var(--kbl-auth-line);
+    border-radius: 10px;
+    background: var(--kbl-auth-ground);
+}
+
+.kbl-lockbox .kbl-lockbox-field label {
+    position: absolute;
+    top: 8px;
+    left: 15px;
+    z-index: 1;
+    color: var(--kbl-auth-muted);
+    font-size: 12px;
+    line-height: 1.3;
+    pointer-events: none;
+}
+
+.kbl-lockbox .kbl-lockbox-field input:focus {
+    border-color: var(--kbl-auth-link);
+    outline: 1px solid var(--kbl-auth-link);
+}

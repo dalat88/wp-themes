@@ -1,0 +1,469 @@
+.kql-vestibule {
+    --kql-auth-ground: #fff;
+    --kql-auth-soft: #f2f5f7;
+    --kql-auth-text: #14181d;
+    --kql-auth-muted: #5b6670;
+    --kql-auth-line: #d7dde3;
+    --kql-auth-link: var(--kql-auth-c);
+    --kql-auth-warn: #b71c1c;
+    --kql-auth-warm: #fdecec;
+    --kql-auth-big: 22px;
+    --kql-auth-tall: 46px;
+    --kql-auth-drop: 26px;
+    --kql-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--kql-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.kql-vestibule *,
+.kql-vestibule *::before,
+.kql-vestibule *::after {
+    box-sizing: border-box;
+}
+
+.kql-vestibule p {
+    text-align: inherit;
+}
+
+.kql-vestibule [hidden] {
+    display: none !important;
+}
+
+.kql-vestibule-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: kql-vestibule-fade 0.18s ease-out;
+}
+
+.kql-vestibule-mode-page .kql-vestibule-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--kql-auth-h), color-mix(in srgb, var(--kql-auth-c) 55%, var(--kql-auth-h)));
+}
+
+.kql-vestibule-box {
+    position: relative;
+    width: 100%;
+    background: var(--kql-auth-ground);
+    animation: kql-vestibule-pop 0.2s ease-out;
+}
+
+.kql-vestibule-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.kql-vestibule-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.kql-vestibule-brand img,
+.kql-vestibule-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.kql-vestibule .kql-vestibule-title {
+    margin: 0 0 4px;
+    color: var(--kql-auth-text);
+    font-size: var(--kql-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.kql-vestibule .kql-vestibule-lead {
+    margin: 0 0 18px;
+    color: var(--kql-auth-muted);
+    font-size: 14px;
+}
+
+.kql-vestibule-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.kql-vestibule-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.kql-vestibule-field label {
+    margin: 0;
+    color: var(--kql-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kql-vestibule .kql-vestibule-field input {
+    width: 100%;
+    height: var(--kql-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--kql-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.kql-vestibule .kql-vestibule-field input[type='password'],
+.kql-vestibule .kql-vestibule-eye + input {
+    padding-right: 58px;
+}
+
+.kql-vestibule button.kql-vestibule-eye {
+    position: absolute;
+    top: var(--kql-auth-drop);
+    right: var(--kql-auth-near);
+    height: var(--kql-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--kql-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kql-vestibule-hint {
+    color: var(--kql-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.kql-vestibule-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.kql-vestibule-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--kql-auth-c);
+}
+
+.kql-vestibule .kql-vestibule-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.kql-vestibule a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.kql-vestibule-panel a,
+.kql-vestibule button.kql-vestibule-text {
+    color: var(--kql-auth-link);
+}
+
+.kql-vestibule-panel a:hover,
+.kql-vestibule button.kql-vestibule-text:hover {
+    text-decoration: underline;
+}
+
+.kql-vestibule a:focus-visible,
+.kql-vestibule button:focus-visible,
+.kql-vestibule-agree input:focus-visible {
+    outline: 2px solid var(--kql-auth-link);
+    outline-offset: 2px;
+}
+
+.kql-vestibule button.kql-vestibule-btn,
+.kql-vestibule a.kql-vestibule-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kql-vestibule button.kql-vestibule-btn {
+    border: 0;
+    background: var(--kql-auth-c);
+    color: #fff;
+}
+
+.kql-vestibule button.kql-vestibule-btn:hover {
+    background: color-mix(in srgb, var(--kql-auth-c) 86%, #000);
+}
+
+.kql-vestibule button.kql-vestibule-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.kql-vestibule a.kql-vestibule-ghost {
+    border: 1px solid var(--kql-auth-line);
+    color: var(--kql-auth-text);
+}
+
+.kql-vestibule a.kql-vestibule-ghost:hover {
+    border-color: var(--kql-auth-link);
+    text-decoration: none;
+}
+
+.kql-vestibule button.kql-vestibule-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kql-vestibule button.kql-vestibule-text:disabled {
+    color: var(--kql-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.kql-vestibule .kql-vestibule-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--kql-auth-muted);
+    font-size: 12.5px;
+}
+
+.kql-vestibule-or::before,
+.kql-vestibule-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--kql-auth-line);
+    content: '';
+}
+
+.kql-vestibule .kql-vestibule-foot {
+    margin: 16px 0 0;
+    color: var(--kql-auth-muted);
+    font-size: 14px;
+}
+
+.kql-vestibule .kql-vestibule-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--kql-auth-warn);
+    background: var(--kql-auth-warm);
+    color: var(--kql-auth-warn);
+    font-size: 13.5px;
+}
+
+.kql-vestibule .kql-vestibule-sent,
+.kql-vestibule .kql-vestibule-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.kql-vestibule-sent b {
+    overflow-wrap: anywhere;
+}
+
+.kql-vestibule .kql-vestibule-note {
+    min-height: 21px;
+    color: var(--kql-auth-muted);
+}
+
+.kql-vestibule .kql-vestibule-note.kql-vestibule-bad {
+    color: var(--kql-auth-warn);
+}
+
+.kql-vestibule input.kql-vestibule-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--kql-auth-line);
+    background: var(--kql-auth-soft);
+    color: var(--kql-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.kql-vestibule input.kql-vestibule-code:focus {
+    border-color: var(--kql-auth-link);
+    outline: none;
+}
+
+html.kql-vestibule-open {
+    overflow: hidden;
+}
+
+body.kql-vestibule-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes kql-vestibule-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes kql-vestibule-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kql-vestibule-shade,
+    .kql-vestibule-box {
+        animation: none;
+    }
+}
+
+.kql-vestibule {
+    --kql-auth-big: 26px;
+}
+
+.kql-vestibule-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    min-height: 100%;
+    margin: 0 0 0 auto;
+    box-shadow: -18px 0 60px rgba(0, 0, 0, 0.35);
+    animation-name: kql-vestibule-slide;
+}
+
+.kql-vestibule-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 16px 28px;
+    border-bottom: 3px solid var(--kql-auth-a);
+    background: var(--kql-auth-h);
+}
+
+.kql-vestibule a.kql-vestibule-x {
+    color: #fff;
+}
+
+.kql-vestibule-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.kql-vestibule-main {
+    flex: 1;
+    padding: 30px 28px;
+}
+
+.kql-vestibule-slogan {
+    padding: 14px 28px;
+    border-top: 1px solid var(--kql-auth-line);
+    color: var(--kql-auth-muted);
+    font-size: 13px;
+}
+
+.kql-vestibule button.kql-vestibule-btn,
+.kql-vestibule a.kql-vestibule-ghost,
+.kql-vestibule input.kql-vestibule-code {
+    border-radius: 6px;
+}
+
+@keyframes kql-vestibule-slide {
+    from {
+        transform: translateX(60px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .kql-vestibule-strip {
+        padding-left: 20px;
+    }
+
+    .kql-vestibule-main {
+        padding: 24px 20px;
+    }
+
+    .kql-vestibule-slogan {
+        padding: 14px 20px;
+    }
+}
+
+.kql-vestibule {
+    --kql-auth-tall: 56px;
+    --kql-auth-drop: 0;
+}
+
+.kql-vestibule .kql-vestibule-field input {
+    padding-top: 20px;
+    border: 1px solid var(--kql-auth-line);
+    border-radius: 10px;
+    background: var(--kql-auth-ground);
+}
+
+.kql-vestibule .kql-vestibule-field label {
+    position: absolute;
+    top: 8px;
+    left: 15px;
+    z-index: 1;
+    color: var(--kql-auth-muted);
+    font-size: 12px;
+    line-height: 1.3;
+    pointer-events: none;
+}
+
+.kql-vestibule .kql-vestibule-field input:focus {
+    border-color: var(--kql-auth-link);
+    outline: 1px solid var(--kql-auth-link);
+}

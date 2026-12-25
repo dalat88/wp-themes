@@ -1,0 +1,464 @@
+.bzvi-access {
+    --bzvi-auth-ground: #fff;
+    --bzvi-auth-soft: #f2f5f7;
+    --bzvi-auth-text: #14181d;
+    --bzvi-auth-muted: #5b6670;
+    --bzvi-auth-line: #d7dde3;
+    --bzvi-auth-link: var(--bzvi-auth-c);
+    --bzvi-auth-warn: #b71c1c;
+    --bzvi-auth-warm: #fdecec;
+    --bzvi-auth-big: 22px;
+    --bzvi-auth-tall: 46px;
+    --bzvi-auth-drop: 26px;
+    --bzvi-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--bzvi-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.bzvi-access *,
+.bzvi-access *::before,
+.bzvi-access *::after {
+    box-sizing: border-box;
+}
+
+.bzvi-access p {
+    text-align: inherit;
+}
+
+.bzvi-access [hidden] {
+    display: none !important;
+}
+
+.bzvi-access-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: bzvi-access-fade 0.18s ease-out;
+}
+
+.bzvi-access-mode-page .bzvi-access-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--bzvi-auth-h), color-mix(in srgb, var(--bzvi-auth-c) 55%, var(--bzvi-auth-h)));
+}
+
+.bzvi-access-box {
+    position: relative;
+    width: 100%;
+    background: var(--bzvi-auth-ground);
+    animation: bzvi-access-pop 0.2s ease-out;
+}
+
+.bzvi-access-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.bzvi-access-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.bzvi-access-brand img,
+.bzvi-access-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.bzvi-access .bzvi-access-title {
+    margin: 0 0 4px;
+    color: var(--bzvi-auth-text);
+    font-size: var(--bzvi-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.bzvi-access .bzvi-access-lead {
+    margin: 0 0 18px;
+    color: var(--bzvi-auth-muted);
+    font-size: 14px;
+}
+
+.bzvi-access-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.bzvi-access-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.bzvi-access-field label {
+    margin: 0;
+    color: var(--bzvi-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bzvi-access .bzvi-access-field input {
+    width: 100%;
+    height: var(--bzvi-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--bzvi-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.bzvi-access .bzvi-access-field input[type='password'],
+.bzvi-access .bzvi-access-eye + input {
+    padding-right: 58px;
+}
+
+.bzvi-access button.bzvi-access-eye {
+    position: absolute;
+    top: var(--bzvi-auth-drop);
+    right: var(--bzvi-auth-near);
+    height: var(--bzvi-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--bzvi-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bzvi-access-hint {
+    color: var(--bzvi-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.bzvi-access-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.bzvi-access-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--bzvi-auth-c);
+}
+
+.bzvi-access .bzvi-access-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.bzvi-access a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bzvi-access-panel a,
+.bzvi-access button.bzvi-access-text {
+    color: var(--bzvi-auth-link);
+}
+
+.bzvi-access-panel a:hover,
+.bzvi-access button.bzvi-access-text:hover {
+    text-decoration: underline;
+}
+
+.bzvi-access a:focus-visible,
+.bzvi-access button:focus-visible,
+.bzvi-access-agree input:focus-visible {
+    outline: 2px solid var(--bzvi-auth-link);
+    outline-offset: 2px;
+}
+
+.bzvi-access button.bzvi-access-btn,
+.bzvi-access a.bzvi-access-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bzvi-access button.bzvi-access-btn {
+    border: 0;
+    background: var(--bzvi-auth-c);
+    color: #fff;
+}
+
+.bzvi-access button.bzvi-access-btn:hover {
+    background: color-mix(in srgb, var(--bzvi-auth-c) 86%, #000);
+}
+
+.bzvi-access button.bzvi-access-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.bzvi-access a.bzvi-access-ghost {
+    border: 1px solid var(--bzvi-auth-line);
+    color: var(--bzvi-auth-text);
+}
+
+.bzvi-access a.bzvi-access-ghost:hover {
+    border-color: var(--bzvi-auth-link);
+    text-decoration: none;
+}
+
+.bzvi-access button.bzvi-access-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bzvi-access button.bzvi-access-text:disabled {
+    color: var(--bzvi-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.bzvi-access .bzvi-access-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--bzvi-auth-muted);
+    font-size: 12.5px;
+}
+
+.bzvi-access-or::before,
+.bzvi-access-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--bzvi-auth-line);
+    content: '';
+}
+
+.bzvi-access .bzvi-access-foot {
+    margin: 16px 0 0;
+    color: var(--bzvi-auth-muted);
+    font-size: 14px;
+}
+
+.bzvi-access .bzvi-access-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--bzvi-auth-warn);
+    background: var(--bzvi-auth-warm);
+    color: var(--bzvi-auth-warn);
+    font-size: 13.5px;
+}
+
+.bzvi-access .bzvi-access-sent,
+.bzvi-access .bzvi-access-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.bzvi-access-sent b {
+    overflow-wrap: anywhere;
+}
+
+.bzvi-access .bzvi-access-note {
+    min-height: 21px;
+    color: var(--bzvi-auth-muted);
+}
+
+.bzvi-access .bzvi-access-note.bzvi-access-bad {
+    color: var(--bzvi-auth-warn);
+}
+
+.bzvi-access input.bzvi-access-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--bzvi-auth-line);
+    background: var(--bzvi-auth-soft);
+    color: var(--bzvi-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.bzvi-access input.bzvi-access-code:focus {
+    border-color: var(--bzvi-auth-link);
+    outline: none;
+}
+
+html.bzvi-access-open {
+    overflow: hidden;
+}
+
+body.bzvi-access-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes bzvi-access-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes bzvi-access-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bzvi-access-shade,
+    .bzvi-access-box {
+        animation: none;
+    }
+}
+
+.bzvi-access {
+    padding: 16px;
+}
+
+.bzvi-access-box {
+    margin: auto;
+    max-width: 460px;
+    padding: 24px 30px 28px;
+    border-top: 5px solid var(--bzvi-auth-c);
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.bzvi-access a.bzvi-access-x {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    color: var(--bzvi-auth-muted);
+}
+
+.bzvi-access-x:hover {
+    background: var(--bzvi-auth-soft);
+}
+
+.bzvi-access-brand {
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--bzvi-auth-h);
+}
+
+.bzvi-access .bzvi-access-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    counter-reset: bzvi-access-step;
+    list-style: none;
+}
+
+.bzvi-access-steps li {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 3px solid var(--bzvi-auth-line);
+    color: var(--bzvi-auth-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    counter-increment: bzvi-access-step;
+}
+
+.bzvi-access-steps li::before {
+    content: counter(bzvi-access-step) '. ';
+}
+
+.bzvi-access-steps li:first-child,
+.bzvi-access[data-view='otp'] .bzvi-access-steps li:nth-child(2) {
+    border-color: var(--bzvi-auth-c);
+    color: var(--bzvi-auth-text);
+}
+
+.bzvi-access[data-view='login'] .bzvi-access-steps {
+    display: none;
+}
+
+.bzvi-access[data-view='login'] .bzvi-access-main {
+    margin-top: 22px;
+}
+
+.bzvi-access button.bzvi-access-btn,
+.bzvi-access a.bzvi-access-ghost,
+.bzvi-access input.bzvi-access-code,
+.bzvi-access .bzvi-access-alert {
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    .bzvi-access-box {
+        padding: 20px 20px 24px;
+    }
+}
+
+.bzvi-access .bzvi-access-field input {
+    border: 1px solid var(--bzvi-auth-line);
+    border-radius: 8px;
+    background: var(--bzvi-auth-ground);
+}
+
+.bzvi-access .bzvi-access-field input:focus {
+    border-color: var(--bzvi-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--bzvi-auth-c) 20%, transparent);
+}

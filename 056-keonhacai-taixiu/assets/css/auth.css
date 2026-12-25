@@ -1,0 +1,452 @@
+.knou-lockbox {
+    --knou-auth-ground: #fff;
+    --knou-auth-soft: #f2f5f7;
+    --knou-auth-text: #14181d;
+    --knou-auth-muted: #5b6670;
+    --knou-auth-line: #d7dde3;
+    --knou-auth-link: var(--knou-auth-c);
+    --knou-auth-warn: #b71c1c;
+    --knou-auth-warm: #fdecec;
+    --knou-auth-big: 22px;
+    --knou-auth-tall: 46px;
+    --knou-auth-drop: 26px;
+    --knou-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--knou-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.knou-lockbox *,
+.knou-lockbox *::before,
+.knou-lockbox *::after {
+    box-sizing: border-box;
+}
+
+.knou-lockbox p {
+    text-align: inherit;
+}
+
+.knou-lockbox [hidden] {
+    display: none !important;
+}
+
+.knou-lockbox-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: knou-lockbox-fade 0.18s ease-out;
+}
+
+.knou-lockbox-mode-page .knou-lockbox-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--knou-auth-h), color-mix(in srgb, var(--knou-auth-c) 55%, var(--knou-auth-h)));
+}
+
+.knou-lockbox-box {
+    position: relative;
+    width: 100%;
+    background: var(--knou-auth-ground);
+    animation: knou-lockbox-pop 0.2s ease-out;
+}
+
+.knou-lockbox-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.knou-lockbox-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.knou-lockbox-brand img,
+.knou-lockbox-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.knou-lockbox .knou-lockbox-title {
+    margin: 0 0 4px;
+    color: var(--knou-auth-text);
+    font-size: var(--knou-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.knou-lockbox .knou-lockbox-lead {
+    margin: 0 0 18px;
+    color: var(--knou-auth-muted);
+    font-size: 14px;
+}
+
+.knou-lockbox-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.knou-lockbox-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.knou-lockbox-field label {
+    margin: 0;
+    color: var(--knou-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.knou-lockbox .knou-lockbox-field input {
+    width: 100%;
+    height: var(--knou-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--knou-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.knou-lockbox .knou-lockbox-field input[type='password'],
+.knou-lockbox .knou-lockbox-eye + input {
+    padding-right: 58px;
+}
+
+.knou-lockbox button.knou-lockbox-eye {
+    position: absolute;
+    top: var(--knou-auth-drop);
+    right: var(--knou-auth-near);
+    height: var(--knou-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--knou-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.knou-lockbox-hint {
+    color: var(--knou-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.knou-lockbox-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.knou-lockbox-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--knou-auth-c);
+}
+
+.knou-lockbox .knou-lockbox-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.knou-lockbox a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.knou-lockbox-panel a,
+.knou-lockbox button.knou-lockbox-text {
+    color: var(--knou-auth-link);
+}
+
+.knou-lockbox-panel a:hover,
+.knou-lockbox button.knou-lockbox-text:hover {
+    text-decoration: underline;
+}
+
+.knou-lockbox a:focus-visible,
+.knou-lockbox button:focus-visible,
+.knou-lockbox-agree input:focus-visible {
+    outline: 2px solid var(--knou-auth-link);
+    outline-offset: 2px;
+}
+
+.knou-lockbox button.knou-lockbox-btn,
+.knou-lockbox a.knou-lockbox-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.knou-lockbox button.knou-lockbox-btn {
+    border: 0;
+    background: var(--knou-auth-c);
+    color: #fff;
+}
+
+.knou-lockbox button.knou-lockbox-btn:hover {
+    background: color-mix(in srgb, var(--knou-auth-c) 86%, #000);
+}
+
+.knou-lockbox button.knou-lockbox-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.knou-lockbox a.knou-lockbox-ghost {
+    border: 1px solid var(--knou-auth-line);
+    color: var(--knou-auth-text);
+}
+
+.knou-lockbox a.knou-lockbox-ghost:hover {
+    border-color: var(--knou-auth-link);
+    text-decoration: none;
+}
+
+.knou-lockbox button.knou-lockbox-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.knou-lockbox button.knou-lockbox-text:disabled {
+    color: var(--knou-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.knou-lockbox .knou-lockbox-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--knou-auth-muted);
+    font-size: 12.5px;
+}
+
+.knou-lockbox-or::before,
+.knou-lockbox-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--knou-auth-line);
+    content: '';
+}
+
+.knou-lockbox .knou-lockbox-foot {
+    margin: 16px 0 0;
+    color: var(--knou-auth-muted);
+    font-size: 14px;
+}
+
+.knou-lockbox .knou-lockbox-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--knou-auth-warn);
+    background: var(--knou-auth-warm);
+    color: var(--knou-auth-warn);
+    font-size: 13.5px;
+}
+
+.knou-lockbox .knou-lockbox-sent,
+.knou-lockbox .knou-lockbox-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.knou-lockbox-sent b {
+    overflow-wrap: anywhere;
+}
+
+.knou-lockbox .knou-lockbox-note {
+    min-height: 21px;
+    color: var(--knou-auth-muted);
+}
+
+.knou-lockbox .knou-lockbox-note.knou-lockbox-bad {
+    color: var(--knou-auth-warn);
+}
+
+.knou-lockbox input.knou-lockbox-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--knou-auth-line);
+    background: var(--knou-auth-soft);
+    color: var(--knou-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.knou-lockbox input.knou-lockbox-code:focus {
+    border-color: var(--knou-auth-link);
+    outline: none;
+}
+
+html.knou-lockbox-open {
+    overflow: hidden;
+}
+
+body.knou-lockbox-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes knou-lockbox-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes knou-lockbox-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .knou-lockbox-shade,
+    .knou-lockbox-box {
+        animation: none;
+    }
+}
+
+.knou-lockbox {
+    --knou-auth-big: 26px;
+}
+
+.knou-lockbox-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    min-height: 100%;
+    margin: 0 0 0 auto;
+    box-shadow: -18px 0 60px rgba(0, 0, 0, 0.35);
+    animation-name: knou-lockbox-slide;
+}
+
+.knou-lockbox-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 16px 28px;
+    border-bottom: 3px solid var(--knou-auth-a);
+    background: var(--knou-auth-h);
+}
+
+.knou-lockbox a.knou-lockbox-x {
+    color: #fff;
+}
+
+.knou-lockbox-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.knou-lockbox-main {
+    flex: 1;
+    padding: 30px 28px;
+}
+
+.knou-lockbox-slogan {
+    padding: 14px 28px;
+    border-top: 1px solid var(--knou-auth-line);
+    color: var(--knou-auth-muted);
+    font-size: 13px;
+}
+
+.knou-lockbox button.knou-lockbox-btn,
+.knou-lockbox a.knou-lockbox-ghost,
+.knou-lockbox input.knou-lockbox-code {
+    border-radius: 6px;
+}
+
+@keyframes knou-lockbox-slide {
+    from {
+        transform: translateX(60px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .knou-lockbox-strip {
+        padding-left: 20px;
+    }
+
+    .knou-lockbox-main {
+        padding: 24px 20px;
+    }
+
+    .knou-lockbox-slogan {
+        padding: 14px 20px;
+    }
+}
+
+.knou-lockbox .knou-lockbox-field input {
+    border: 1px solid var(--knou-auth-line);
+    border-radius: 8px;
+    background: var(--knou-auth-ground);
+}
+
+.knou-lockbox .knou-lockbox-field input:focus {
+    border-color: var(--knou-auth-link);
+    outline: 3px solid color-mix(in srgb, var(--knou-auth-c) 20%, transparent);
+}

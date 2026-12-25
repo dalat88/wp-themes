@@ -1,0 +1,474 @@
+.knl-portal {
+    --knl-auth-ground: #fff;
+    --knl-auth-soft: #f2f5f7;
+    --knl-auth-text: #14181d;
+    --knl-auth-muted: #5b6670;
+    --knl-auth-line: #d7dde3;
+    --knl-auth-link: var(--knl-auth-c);
+    --knl-auth-warn: #b71c1c;
+    --knl-auth-warm: #fdecec;
+    --knl-auth-big: 22px;
+    --knl-auth-tall: 46px;
+    --knl-auth-drop: 26px;
+    --knl-auth-near: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    overflow-y: auto;
+    color: var(--knl-auth-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.knl-portal *,
+.knl-portal *::before,
+.knl-portal *::after {
+    box-sizing: border-box;
+}
+
+.knl-portal p {
+    text-align: inherit;
+}
+
+.knl-portal [hidden] {
+    display: none !important;
+}
+
+.knl-portal-shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.62);
+    animation: knl-portal-fade 0.18s ease-out;
+}
+
+.knl-portal-mode-page .knl-portal-shade {
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(150deg, var(--knl-auth-h), color-mix(in srgb, var(--knl-auth-c) 55%, var(--knl-auth-h)));
+}
+
+.knl-portal-box {
+    position: relative;
+    width: 100%;
+    background: var(--knl-auth-ground);
+    animation: knl-portal-pop 0.2s ease-out;
+}
+
+.knl-portal-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.knl-portal-brand a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+.knl-portal-brand img,
+.knl-portal-brand svg {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.knl-portal .knl-portal-title {
+    margin: 0 0 4px;
+    color: var(--knl-auth-text);
+    font-size: var(--knl-auth-big);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.knl-portal .knl-portal-lead {
+    margin: 0 0 18px;
+    color: var(--knl-auth-muted);
+    font-size: 14px;
+}
+
+.knl-portal-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.knl-portal-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+}
+
+.knl-portal-field label {
+    margin: 0;
+    color: var(--knl-auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.knl-portal .knl-portal-field input {
+    width: 100%;
+    height: var(--knl-auth-tall);
+    margin: 0;
+    padding: 0 14px;
+    color: var(--knl-auth-text);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.knl-portal .knl-portal-field input[type='password'],
+.knl-portal .knl-portal-eye + input {
+    padding-right: 58px;
+}
+
+.knl-portal button.knl-portal-eye {
+    position: absolute;
+    top: var(--knl-auth-drop);
+    right: var(--knl-auth-near);
+    height: var(--knl-auth-tall);
+    min-width: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--knl-auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.knl-portal-hint {
+    color: var(--knl-auth-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.knl-portal-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.knl-portal-agree input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--knl-auth-c);
+}
+
+.knl-portal .knl-portal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.knl-portal a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.knl-portal-panel a,
+.knl-portal button.knl-portal-text {
+    color: var(--knl-auth-link);
+}
+
+.knl-portal-panel a:hover,
+.knl-portal button.knl-portal-text:hover {
+    text-decoration: underline;
+}
+
+.knl-portal a:focus-visible,
+.knl-portal button:focus-visible,
+.knl-portal-agree input:focus-visible {
+    outline: 2px solid var(--knl-auth-link);
+    outline-offset: 2px;
+}
+
+.knl-portal button.knl-portal-btn,
+.knl-portal a.knl-portal-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.knl-portal button.knl-portal-btn {
+    border: 0;
+    background: var(--knl-auth-c);
+    color: #fff;
+}
+
+.knl-portal button.knl-portal-btn:hover {
+    background: color-mix(in srgb, var(--knl-auth-c) 86%, #000);
+}
+
+.knl-portal button.knl-portal-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.knl-portal a.knl-portal-ghost {
+    border: 1px solid var(--knl-auth-line);
+    color: var(--knl-auth-text);
+}
+
+.knl-portal a.knl-portal-ghost:hover {
+    border-color: var(--knl-auth-link);
+    text-decoration: none;
+}
+
+.knl-portal button.knl-portal-text {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.knl-portal button.knl-portal-text:disabled {
+    color: var(--knl-auth-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.knl-portal .knl-portal-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--knl-auth-muted);
+    font-size: 12.5px;
+}
+
+.knl-portal-or::before,
+.knl-portal-or::after {
+    flex: 1;
+    height: 1px;
+    background: var(--knl-auth-line);
+    content: '';
+}
+
+.knl-portal .knl-portal-foot {
+    margin: 16px 0 0;
+    color: var(--knl-auth-muted);
+    font-size: 14px;
+}
+
+.knl-portal .knl-portal-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--knl-auth-warn);
+    background: var(--knl-auth-warm);
+    color: var(--knl-auth-warn);
+    font-size: 13.5px;
+}
+
+.knl-portal .knl-portal-sent,
+.knl-portal .knl-portal-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.knl-portal-sent b {
+    overflow-wrap: anywhere;
+}
+
+.knl-portal .knl-portal-note {
+    min-height: 21px;
+    color: var(--knl-auth-muted);
+}
+
+.knl-portal .knl-portal-note.knl-portal-bad {
+    color: var(--knl-auth-warn);
+}
+
+.knl-portal input.knl-portal-code {
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 2px solid var(--knl-auth-line);
+    background: var(--knl-auth-soft);
+    color: var(--knl-auth-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.knl-portal input.knl-portal-code:focus {
+    border-color: var(--knl-auth-link);
+    outline: none;
+}
+
+html.knl-portal-open {
+    overflow: hidden;
+}
+
+body.knl-portal-page {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+@keyframes knl-portal-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes knl-portal-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .knl-portal-shade,
+    .knl-portal-box {
+        animation: none;
+    }
+}
+
+.knl-portal {
+    padding: 16px;
+}
+
+.knl-portal-box {
+    margin: auto;
+    max-width: 440px;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.36);
+}
+
+.knl-portal .knl-portal-poster {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    min-height: 148px;
+    margin: 0;
+    padding: 20px 26px;
+    background:
+        url('../img/auth-art.svg') center / cover no-repeat,
+        linear-gradient(120deg, var(--knl-auth-h), color-mix(in srgb, var(--knl-auth-c) 78%, var(--knl-auth-h)));
+    color: #fff;
+}
+
+.knl-portal .knl-portal-slogan {
+    margin: 0;
+    color: #fff;
+    font-size: 14.5px;
+    font-style: normal;
+    text-align: left;
+}
+
+.knl-portal a.knl-portal-x {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+}
+
+.knl-portal-x:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.knl-portal-main {
+    padding: 22px 26px 26px;
+}
+
+.knl-portal button.knl-portal-btn,
+.knl-portal a.knl-portal-ghost {
+    border-radius: 24px;
+}
+
+.knl-portal input.knl-portal-code,
+.knl-portal .knl-portal-alert {
+    border-radius: 12px;
+}
+
+@media (max-width: 480px) {
+    .knl-portal {
+        padding: 0;
+    }
+
+    .knl-portal-box {
+        margin: auto 0 0;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .knl-portal .knl-portal-poster {
+        min-height: 112px;
+        padding: 16px 20px;
+    }
+
+    .knl-portal-main {
+        padding: 20px;
+    }
+}
+
+.knl-portal .knl-portal-field input {
+    border: 0;
+    border-radius: 10px;
+    background: var(--knl-auth-soft);
+}
+
+.knl-portal .knl-portal-field input:focus {
+    outline: 2px solid var(--knl-auth-link);
+}
+
+.knl-portal {
+    --knl-auth-ground: color-mix(in srgb, var(--knl-auth-h) 70%, #0b0d11);
+    --knl-auth-soft: color-mix(in srgb, var(--knl-auth-ground) 88%, #fff);
+    --knl-auth-text: #f3f5f7;
+    --knl-auth-muted: #aeb7c0;
+    --knl-auth-line: color-mix(in srgb, var(--knl-auth-ground) 72%, #fff);
+    --knl-auth-link: color-mix(in srgb, var(--knl-auth-c) 50%, #fff);
+    --knl-auth-warn: #ffb4b4;
+    --knl-auth-warm: #4a1518;
+    color-scheme: dark;
+}
