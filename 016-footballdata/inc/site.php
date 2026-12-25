@@ -114,7 +114,7 @@ const S290_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '651e52552d80',
+    'content' => '71affb69e52f',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

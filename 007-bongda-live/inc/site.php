@@ -384,5 +384,5 @@ const BDLV_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '6bd479b95df2',
+    'content' => 'b309b7b8dd4d',
 );
