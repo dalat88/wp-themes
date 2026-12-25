@@ -81,3 +81,7 @@ $now = s122_fb_round_now($rounds);
         </div>
     </section>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s122-prose s122-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

@@ -5,8 +5,8 @@ const S263_STORE = '322-cupc2';
 const S263_SITE = array(
     'brand' => 'CupC2',
     'color' => '#14110f',
-    'title' => 'Cúp C2 Europa League: lịch, kết quả, bảng xếp hạng',
-    'desc' => 'Lịch cúp C2 theo giờ Việt Nam, kết quả lượt vừa đá và bảng phân hạng 36 đội cháy sáng theo điểm. Có danh sách ghi bàn và hai trận chung kết gần đây.',
+    'title' => 'CupC2 | Europa League theo lượt và bảng phân hạng',
+    'desc' => 'Xem cách biệt một điểm sau lượt sáu và tìm giờ thi đấu của nhóm bám đuổi ở lượt bảy Europa League.',
     'about' => 'CupC2 thức cùng các đêm Europa League: lịch từng lượt, kết quả và bảng phân hạng ba mươi sáu đội.',
     'load' => array(
         'helpers',
@@ -128,7 +128,7 @@ const S263_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'b0c56e9d2388',
+    'content' => '7f700c639ef9',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

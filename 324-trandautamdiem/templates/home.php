@@ -51,3 +51,7 @@ $past = s239_stories(s239_day(-1), 5);
     <?php echo s239_posts_zone('Tờ chương trình', 3); ?>
     <?php echo s239_od_note(); ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s239-prose s239-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

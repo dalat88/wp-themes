@@ -5,8 +5,8 @@ const S122_STORE = '323-bang-xep-hang-ngoai-hang-anh';
 const S122_SITE = array(
     'brand' => 'Hai Mươi Đội',
     'color' => '#1e0a2e',
-    'title' => 'Hai Mươi Đội: bảng xếp hạng Ngoại hạng Anh',
-    'desc' => 'Bảng xếp hạng Ngoại hạng Anh gói trong một màn hình: hai mươi tầng, mỗi tầng một đội, chấm màu chỉ suất châu Âu và suất xuống hạng, kèm lịch vòng này.',
+    'title' => 'Hai Mươi Đội | Bảng xếp hạng Ngoại hạng Anh',
+    'desc' => 'Đọc khoảng cách tại ba vạch của bảng Ngoại hạng Anh và tra lịch trước khi các đội bước vào vòng mới.',
     'about' => 'Hai Mươi Đội chỉ theo một giải là Ngoại hạng Anh. Cả bảng nằm gọn trong một màn hình, bấm số tầng để xem đội đang ở đó.',
     'load' => array(
         'helpers',
@@ -101,7 +101,7 @@ const S122_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'dd2e9cd3730c',
+    'content' => '1b0dd9b0dd3b',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',
