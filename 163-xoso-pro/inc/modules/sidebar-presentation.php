@@ -298,6 +298,9 @@ function xoso_pro_render_sidebar_calendar() {
 }
 
 function xoso_pro_sidebar_assets() {
+	if ( function_exists( 'generate_xoso_current_embed' ) && generate_xoso_current_embed() ) {
+		return;
+	}
 	$uri = get_stylesheet_directory_uri();
 	wp_enqueue_style(
 		'xp-sidebar-presentation',

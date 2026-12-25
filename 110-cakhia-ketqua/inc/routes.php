@@ -150,8 +150,8 @@ add_action( 'template_redirect', function () {
 	}
 	if ( 'match' === $ctx['view'] ) {
 		$canon = ckkq_url_match( $ctx['match'] );
-		$req   = home_url( add_query_arg( [] ) );
-		if ( untrailingslashit( strtok( $req, '?' ) ) !== untrailingslashit( $canon ) ) {
+		$req   = (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+		if ( untrailingslashit( $req ) !== untrailingslashit( (string) wp_parse_url( $canon, PHP_URL_PATH ) ) ) {
 			wp_safe_redirect( $canon, 301 );
 			exit;
 		}

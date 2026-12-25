@@ -1359,8 +1359,9 @@ function xoso_pro_render_north_archive_footer( $items ) {
 		'Xem <a href="'
 			. esc_url( add_query_arg( 'mien', 'mb', generate_xoso_page_link( 'thong-ke/dau-duoi-dac-biet' ) ) )
 			. '">thống kê đầu đuôi đặc biệt</a>',
-		'Khám phá <a href="' . esc_url( generate_xoso_category_link( 'soi-cau-xsmb' ) )
-			. '">bài soi cầu miền Bắc mới nhất</a>',
+		get_term_by( 'slug', 'soi-cau-xsmb', 'category' )
+			? 'Khám phá <a href="' . esc_url( generate_xoso_category_link( 'soi-cau-xsmb' ) ) . '">bài soi cầu miền Bắc mới nhất</a>'
+			: '<a href="' . esc_url( generate_xoso_page_link( 'thong-ke-cau/cau-bach-thu' ) ) . '">Cầu bạch thủ</a>',
 	);
 	echo '<nav class="xp-result-navigation xp-north-related" aria-label="Xem thêm về XSMB"><h3>⇒ Ngoài ra bạn có thể xem thêm:</h3><ul>';
 	foreach ( $links as $link ) {
@@ -1372,3 +1373,18 @@ function xoso_pro_render_north_archive_footer( $items ) {
 function xoso_url_number_directory( $scope ) {
 	xs40_tool_link( 'tra-cuu-so', Xoso_Statistics40::scope( $scope ) ?: 'mien-bac', 'Mở công cụ tra cứu số' );
 }
+
+// Keep old bookmarks working only if WordPress has no matching resource.
+add_action( 'template_redirect', static function () {
+	if ( ! is_404() || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) ) {
+		return;
+	}
+	$path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+	$old  = wp_parse_url( home_url( '/soi-cau-xsmb/' ), PHP_URL_PATH );
+	if ( untrailingslashit( (string) $path ) === untrailingslashit( (string) $old ) ) {
+		$target = generate_xoso_page_link( 'thong-ke-cau/cau-bach-thu' );
+		if ( wp_safe_redirect( $target, 302 ) ) {
+			exit;
+		}
+	}
+}, -200 );

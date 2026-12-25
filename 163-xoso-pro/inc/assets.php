@@ -18,6 +18,9 @@ add_action(
 );
 
 add_action( 'wp_enqueue_scripts', function () {
+	if ( function_exists( 'generate_xoso_current_embed' ) && generate_xoso_current_embed() ) {
+		return;
+	}
 	$uri = get_stylesheet_directory_uri();
 	wp_enqueue_style( 'xp-theme-consistency', $uri . '/assets/css/theme-consistency.css', array( 'xp-layout' ), null );
 	wp_enqueue_script( 'xp-result-print', $uri . '/assets/js/result-print.js', array(), null, array( 'in_footer' => true, 'strategy' => 'defer' ) );
