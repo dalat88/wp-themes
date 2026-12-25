@@ -100,7 +100,7 @@ function ncu_comment(WP_Comment $comment, array $args, int $depth): void
     $id = (int) $comment->comment_ID;
     ?>
     <li id="comment-<?php echo $id; ?>" <?php comment_class('ncu-opinion', $comment); ?>>
-        <article class="ncu-opinion-content">
+        <article class="ncu-opinion-inner">
             <span class="ncu-opinion-faceimg" aria-hidden="true"><?php echo ncu_member_face((int) $comment->user_id, (string) get_comment_author($comment), 36); ?></span>
             <div>
                 <p class="ncu-opinion-detail"><b><?php echo esc_html(get_comment_author($comment)); ?></b>

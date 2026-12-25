@@ -5,8 +5,8 @@ const S192_STORE = '296-api-bong-da';
 const S192_SITE = array(
     'brand' => 'Cổng Cỏ',
     'color' => '#0a0a23',
-    'title' => 'API bóng đá: đường dẫn, mẫu JSON và cách đọc | Cổng Cỏ',
-    'desc' => 'Tài liệu API bóng đá bằng tiếng Việt: danh sách đường dẫn, mẫu JSON đọc từ nguồn, nghĩa từng trường, mã trạng thái trận và cách lưu đệm hợp lý.',
+    'title' => 'Cổng Cỏ | Đọc API bóng đá từ tệp JSON đến màn hình trận',
+    'desc' => 'Quan sát tệp trực tiếp trả về tổng trận bằng 0 và tra vị trí từng trường.',
     'about' => 'Cổng Cỏ mô tả các tệp JSON mà chính trang này đang gọi để dựng lịch, tỷ số và bảng xếp hạng.',
     'load' => array(
         'helpers',
@@ -85,7 +85,7 @@ const S192_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '2b39d4f6adcb',
+    'content' => 'dda93b23aa95',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

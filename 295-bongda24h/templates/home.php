@@ -59,3 +59,7 @@ echo s203_live('gio', (string) ob_get_clean(), true, s203_day());
     echo s203_posts_zone('Bài đọc', 4);
     ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s203-prose s203-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

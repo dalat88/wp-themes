@@ -4,10 +4,10 @@ $ctx = ncu_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="ncu-shellbox">
+<div class="ncu-outer">
     <?php echo ncu_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . ncu_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="ncu-block"><?php echo ncu_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="ncu-pane"><?php echo ncu_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="ncu-leaguegrid" aria-label="Giải đấu nổi bật">
             <?php foreach (ncu_featured() as $id => $f) :

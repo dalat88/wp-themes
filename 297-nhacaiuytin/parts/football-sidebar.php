@@ -46,7 +46,7 @@ if (!empty($ncu_side['tables'])) :
         $first_name = $first_name ?: $l['name'];
         $first = false;
     }
-    echo '<section class="ncu-block ncu-wing-bxh"><header class="ncu-block-crown"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
-        . '<div class="ncu-block-content"><div data-tabs><div class="ncu-insignias" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
+    echo '<section class="ncu-pane ncu-wing-bxh"><header class="ncu-pane-crown"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
+        . '<div class="ncu-pane-inner"><div data-tabs><div class="ncu-insignias" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
 endif;
 

@@ -22,7 +22,7 @@ $players = function (array $rows, string $sort = 'goals', int $limit = 0): strin
     if (!$rows) {
         return ncu_empty('Chưa có dữ liệu.');
     }
-    $html = '<div class="ncu-chart-shellbox"><table class="ncu-chart"><thead><tr><th>#</th><th class="ncu-at-team">Cầu thủ</th>'
+    $html = '<div class="ncu-chart-outer"><table class="ncu-chart"><thead><tr><th>#</th><th class="ncu-at-team">Cầu thủ</th>'
         . '<th>Trận</th><th class="ncu-at-wide">Phút</th><th>Bàn</th><th>KT</th><th class="ncu-at-wide">B+KT</th><th class="ncu-at-wide">Phút/bàn</th></tr></thead><tbody>';
     foreach ($rows as $i => $p) {
         $goals = (int) $p['goals'];
@@ -62,8 +62,8 @@ $leaders = function (array $rows, string $key, string $unit): string {
 
 get_header();
 ?>
-<div class="ncu-shellbox ncu-mosaic">
-    <div class="ncu-flow">
+<div class="ncu-outer ncu-mesh">
+    <div class="ncu-listfeed">
         <?php echo ncu_breadcrumbs(array(array('Giải đấu', ncu_url('leagues')), array($league['name']))); ?>
         <header class="ncu-jacket">
             <?php echo ncu_img('leagues', $league['logo'], 'Logo ' . $league['name'], 72, array('eager' => true)); ?>
@@ -109,7 +109,7 @@ get_header();
         ?>
 
         <?php if (is_wp_error($season)) : ?>
-            <section class="ncu-block"><?php echo ncu_empty($season->get_error_message()); ?></section>
+            <section class="ncu-pane"><?php echo ncu_empty($season->get_error_message()); ?></section>
         <?php else :
             $fixtures = $season['fixtures'];
             $upcoming = array_values(array_filter($fixtures, fn ($m) => in_array(ncu_state($m), array('ns', 'live', 'ht'), true)));
@@ -155,7 +155,7 @@ get_header();
             }
 
             echo $open('bang-xep-hang');
-            echo '<section class="ncu-block"><header class="ncu-block-crown"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="ncu-block-content">'
+            echo '<section class="ncu-pane"><header class="ncu-pane-crown"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="ncu-pane-inner">'
                 . ($season['standings'] ? ncu_tables($season['standings']) : ncu_empty('Chưa có bảng xếp hạng.')) . '</div></section>';
             echo '</div>';
 
@@ -172,31 +172,31 @@ get_header();
                 echo ncu_card('Nhiều bàn thắng nhất', $list($stats['highest'], 'Chưa có dữ liệu.'));
                 echo '</div>';
                 $few = count($stats['home']) > 100 ? array('limit' => 50) : array();
-                echo '<section class="ncu-block" data-tabs><header class="ncu-block-crown"><h2>Thành tích sân nhà / sân khách</h2></header>'
+                echo '<section class="ncu-pane" data-tabs><header class="ncu-pane-crown"><h2>Thành tích sân nhà / sân khách</h2></header>'
                     . '<div class="ncu-tabbox" role="tablist" aria-label="Sân"><button type="button" role="tab" id="ncu-tab-home" aria-controls="ncu-bxh-home" aria-selected="true">Sân nhà</button>'
                     . '<button type="button" role="tab" id="ncu-tab-away" aria-controls="ncu-bxh-away" aria-selected="false" tabindex="-1">Sân khách</button></div>'
-                    . '<div class="ncu-block-content" role="tabpanel" id="ncu-bxh-home" aria-labelledby="ncu-tab-home">' . ncu_table($stats['home'], $few) . '</div>'
-                    . '<div class="ncu-block-content" role="tabpanel" id="ncu-bxh-away" aria-labelledby="ncu-tab-away" hidden>' . ncu_table($stats['away'], $few) . '</div></section>';
+                    . '<div class="ncu-pane-inner" role="tabpanel" id="ncu-bxh-home" aria-labelledby="ncu-tab-home">' . ncu_table($stats['home'], $few) . '</div>'
+                    . '<div class="ncu-pane-inner" role="tabpanel" id="ncu-bxh-away" aria-labelledby="ncu-tab-away" hidden>' . ncu_table($stats['away'], $few) . '</div></section>';
             } else {
                 echo ncu_card('Thống kê mùa giải', ncu_empty('Chưa có trận đấu nào kết thúc.'));
             }
             echo '</div>';
 
             echo $open('vua-pha-luoi');
-            echo '<section class="ncu-block" data-tabs><header class="ncu-block-crown"><h2>Thống kê cầu thủ</h2></header>' . ncu_scorers_note($season['scorers'], $season['standings'])
+            echo '<section class="ncu-pane" data-tabs><header class="ncu-pane-crown"><h2>Thống kê cầu thủ</h2></header>' . ncu_scorers_note($season['scorers'], $season['standings'])
                 . '<div class="ncu-tabbox" role="tablist" aria-label="Xếp hạng cầu thủ">'
                 . '<button type="button" role="tab" id="ncu-tab-goals" aria-controls="ncu-players-goals" aria-selected="true">Vua phá lưới</button>'
                 . '<button type="button" role="tab" id="ncu-tab-assists" aria-controls="ncu-players-assists" aria-selected="false" tabindex="-1">Kiến tạo</button>'
                 . '<button type="button" role="tab" id="ncu-tab-ga" aria-controls="ncu-players-ga" aria-selected="false" tabindex="-1">Bàn + kiến tạo</button></div>'
-                . '<div class="ncu-block-content" role="tabpanel" id="ncu-players-goals" aria-labelledby="ncu-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
-                . '<div class="ncu-block-content" role="tabpanel" id="ncu-players-assists" aria-labelledby="ncu-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
-                . '<div class="ncu-block-content" role="tabpanel" id="ncu-players-ga" aria-labelledby="ncu-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
+                . '<div class="ncu-pane-inner" role="tabpanel" id="ncu-players-goals" aria-labelledby="ncu-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
+                . '<div class="ncu-pane-inner" role="tabpanel" id="ncu-players-assists" aria-labelledby="ncu-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
+                . '<div class="ncu-pane-inner" role="tabpanel" id="ncu-players-ga" aria-labelledby="ncu-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
             echo '</div>';
 
             echo '</div>';
         endif; ?>
     </div>
-    <aside class="ncu-colbox"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="ncu-column"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

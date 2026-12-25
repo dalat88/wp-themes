@@ -5,8 +5,8 @@ const S203_STORE = '295-bongda24h';
 const S203_SITE = array(
     'brand' => 'BongDa24h',
     'color' => '#12263f',
-    'title' => 'Bóng đá hôm nay: lịch, tỷ số và kết quả | BongDa24h',
-    'desc' => 'Bóng đá hôm nay gói trong một mặt đồng hồ: bao nhiêu trận đã xong, đang đá, sắp đá. Bấm ngày trên vành để xem kết quả cũ hoặc lịch sáu ngày tới.',
+    'title' => 'BongDa24h | Lịch đêm nay và kết quả vừa xong',
+    'desc' => 'Đọc lại cuộc ngược dòng của Chapelton rồi chọn trận tối trên vành ngày.',
     'about' => 'BongDa24h chia bóng đá theo ngày: trận đã xong, trận đang đá và trận sắp tới giờ. Mọi mốc giờ tính theo Việt Nam, số liệu đọc từ api.383.im.',
     'load' => array(
         'helpers',
@@ -110,7 +110,7 @@ const S203_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'd58f93f99f6a',
+    'content' => 'f05437c00444',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

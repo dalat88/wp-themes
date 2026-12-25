@@ -457,7 +457,7 @@ function ncu_post_match_panel(int $post_id): string
             $next .= ncu_match_html($up[0], array('date' => true));
         }
     }
-    return '<section class="ncu-block ncu-postside"><header class="ncu-block-crown"><h2>Thông tin trận đấu</h2><a href="' . esc_url(ncu_match_url($m)) . '">Chi tiết <span aria-hidden="true">→</span></a></header><div class="ncu-block-content">'
+    return '<section class="ncu-pane ncu-postside"><header class="ncu-pane-crown"><h2>Thông tin trận đấu</h2><a href="' . esc_url(ncu_match_url($m)) . '">Chi tiết <span aria-hidden="true">→</span></a></header><div class="ncu-pane-inner">'
         . ncu_post_overview($d) . '<dl class="ncu-postside-facts">' . $dl . '</dl>'
         . ($next ? '<h3 class="ncu-postside-small">Trận tiếp theo cùng giải</h3><div class="ncu-cluster-catalog">' . $next . '</div>' : '') . '</div></section>';
 }

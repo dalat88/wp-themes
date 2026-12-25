@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="ncu-shellbox">
+<div class="ncu-outer">
     <?php echo ncu_page_top(
         $single ? array(array('Xem trực tiếp', ncu_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo ncuc_chat_box(ncu_chat_room($current), (string) ncu_ctx()['canonical']); ?>
     </section>
 
-    <section class="ncu-block">
-        <header class="ncu-block-crown"><h2>Đang phát<span class="ncu-nowplaying-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="ncu-block-content">
-            <div class="ncu-nowplaying-mosaic" data-stream-list>
+    <section class="ncu-pane">
+        <header class="ncu-pane-crown"><h2>Đang phát<span class="ncu-nowplaying-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="ncu-pane-inner">
+            <div class="ncu-nowplaying-mesh" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => ncu_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="ncu-block ncu-primer" data-sched>
-        <header class="ncu-block-crown">
+    <section class="ncu-pane ncu-primer" data-sched>
+        <header class="ncu-pane-crown">
             <h2>Lịch phát sóng<span class="ncu-nowplaying-n ncu-at-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="ncu-primer-ledge ncu-refine" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="ncu-block-content"><?php echo ncu_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="ncu-pane-inner"><?php echo ncu_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="ncu-primer-catalog">
                 <?php

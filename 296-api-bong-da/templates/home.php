@@ -89,3 +89,7 @@ const rows = file.matches.map((row) =&gt;
         <?php echo s192_chapters(); ?>
     </section>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s192-prose s192-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

@@ -4,8 +4,8 @@ $ncu_q = trim(get_search_query(false));
 $ncu_type = ncu_search_type();
 get_header();
 ?>
-<div class="ncu-shellbox ncu-mosaic">
-    <div class="ncu-flow">
+<div class="ncu-outer ncu-mesh">
+    <div class="ncu-listfeed">
         <?php echo ncu_page_top(
             array(array('Tìm kiếm')),
             $ncu_q !== '' ? 'Kết quả tìm kiếm: ' . $ncu_q : 'Tìm kiếm',
@@ -21,11 +21,11 @@ get_header();
         if ($ncu_q !== '') {
             echo ncu_search_body($ncu_q, $ncu_type);
         } else {
-            echo '<section class="ncu-block">' . ncu_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
+            echo '<section class="ncu-pane">' . ncu_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
         }
         ?>
     </div>
-    <aside class="ncu-colbox"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="ncu-column"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

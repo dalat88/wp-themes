@@ -98,7 +98,7 @@ function s192_asset_version(string $rel): string
   'assets/css/admin.css' => '823915540352',
   'assets/css/base.css' => '9b2cc336ab77',
   'assets/css/fonts.css' => '4eb792089e33',
-  'assets/css/theme.css' => 'a01a9e3285f4',
+  'assets/css/theme.css' => '26b3f131e13d',
   'assets/css/visits.css' => '85b7c0eef2f1',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => '0c8a89ff0274',

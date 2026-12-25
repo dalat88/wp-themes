@@ -118,7 +118,7 @@
             var x = el('button', 'ncu-murmur-deletebtn', '×');
             x.type = 'button';
             x.setAttribute('aria-label', 'Xoá tin nhắn');
-            $('.ncu-murmur-content', li).appendChild(x);
+            $('.ncu-murmur-inner', li).appendChild(x);
         };
         var add = function (m) {
             if ($('[data-id="' + m.id + '"]', log)) {
@@ -132,7 +132,7 @@
             li.dataset.id = m.id;
             li.dataset.u = m.u;
             li.dataset.at = m.at;
-            var body = el('div', 'ncu-murmur-content');
+            var body = el('div', 'ncu-murmur-inner');
             var meta = el('span', 'ncu-murmur-detail');
             var time = el('time', '', hhmm(m.at));
             time.dateTime = new Date(m.at * 1000).toISOString();

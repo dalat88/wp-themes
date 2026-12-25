@@ -6,8 +6,8 @@ if (!$ncu_groups) {
     return;
 }
 ?>
-<section class="ncu-block ncu-worldlist" data-directory>
-    <header class="ncu-block-crown">
+<section class="ncu-pane ncu-worldlist" data-directory>
+    <header class="ncu-pane-crown">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="ncu-narrowbox">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$ncu_groups) {
             <input type="search" id="ncu-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="ncu-block-content ncu-worldlist-groups">
+    <div class="ncu-pane-inner ncu-worldlist-groups">
         <?php foreach ($ncu_groups as $g) : ?>
             <details class="ncu-homeland" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo ncu_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

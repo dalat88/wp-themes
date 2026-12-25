@@ -5,7 +5,7 @@ $d = $ctx['data'];
 
 if (is_wp_error($d)) {
     get_header();
-    echo '<div class="ncu-shellbox"><section class="ncu-block">' . ncu_empty($d->get_error_message()) . '</section></div>';
+    echo '<div class="ncu-outer"><section class="ncu-pane">' . ncu_empty($d->get_error_message()) . '</section></div>';
     get_footer();
     return;
 }
@@ -45,8 +45,8 @@ $poll = in_array($state, array('ns', 'live', 'ht'), true) && in_array($poll_date
 
 get_header();
 ?>
-<div class="ncu-shellbox ncu-mosaic">
-    <div class="ncu-flow">
+<div class="ncu-outer ncu-mesh">
+    <div class="ncu-listfeed">
         <?php echo ncu_breadcrumbs(array(array('Giải đấu', ncu_url('leagues')), array($league['name'], ncu_league_url($league)), array($m['home']['name'] . ' vs ' . $m['away']['name']))); ?>
         <section class="ncu-tallybox ncu-at-<?php echo esc_attr($state); ?>"<?php echo $poll ? ' data-live-date="' . esc_attr($poll_date) . '"' : ''; ?>>
             <p class="ncu-tallybox-tourney"><a href="<?php echo esc_url(ncu_league_url($league)); ?>"><?php echo ncu_img('leagues', $league['logo'], 'Logo ' . $league['name'], 20) . esc_html($league['name']); ?></a><?php echo $m['round'] ? ' · ' . esc_html(ncu_round($m['round'])) : ''; ?></p>
@@ -80,14 +80,14 @@ get_header();
         $posts = ncu_match_posts($m['league'], $m['id']);
         if ($posts) :
             ?>
-            <section class="ncu-block ncu-mnews"><header class="ncu-block-crown"><h2>Bài nhận định</h2></header><ul class="ncu-mnews-catalog">
+            <section class="ncu-pane ncu-mnews"><header class="ncu-pane-crown"><h2>Bài nhận định</h2></header><ul class="ncu-mnews-catalog">
                 <?php foreach ($posts as $p) : ?>
                     <li><a href="<?php echo esc_url(get_permalink($p)); ?>"><?php echo get_the_post_thumbnail($p, 'thumbnail', array('loading' => 'lazy')); ?><span><b><?php echo esc_html(get_the_title($p)); ?></b><time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM, $p)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y', $p)); ?></time></span></a></li>
                 <?php endforeach; ?>
             </ul></section>
         <?php endif; ?>
         <?php if ($panels) : ?>
-            <section class="ncu-block" data-tabs>
+            <section class="ncu-pane" data-tabs>
                 <div class="ncu-tabbox" role="tablist" aria-label="Thông tin trận">
                     <?php $first = true;
                     foreach ($panels as $key => [$label]) : ?>
@@ -97,15 +97,15 @@ get_header();
                 </div>
                 <?php $first = true;
                 foreach ($panels as $key => [$label, $html]) : ?>
-                    <div class="ncu-block-content" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="ncu-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
+                    <div class="ncu-pane-inner" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="ncu-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
                 <?php $first = false;
                 endforeach; ?>
             </section>
         <?php else : ?>
-            <section class="ncu-block"><?php echo ncu_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
+            <section class="ncu-pane"><?php echo ncu_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
         <?php endif; ?>
     </div>
-    <aside class="ncu-colbox"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="ncu-column"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

@@ -6,14 +6,14 @@ $date = $ctx['date'];
 [$from, $to, $default] = NCU_DAY_WINDOWS[$view];
 get_header();
 ?>
-<div class="ncu-shellbox ncu-mosaic">
-    <div class="ncu-flow">
+<div class="ncu-outer ncu-mesh">
+    <div class="ncu-listfeed">
         <?php echo ncu_page_top(array(array($view === 'results' ? 'Kết quả bóng đá' : 'Lịch thi đấu')), $ctx['h1'] ?? $ctx['title'], ncu_seo_text($view, 'short'), ' data-day-title'); ?>
         <?php echo ncu_day_nav($view, $date, $from, $to, $default); ?>
         <?php echo ncu_day_card($view, $date); ?>
         <?php echo ncu_intro($view); ?>
     </div>
-    <aside class="ncu-colbox"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="ncu-column"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

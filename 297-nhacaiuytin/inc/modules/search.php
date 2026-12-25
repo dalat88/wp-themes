@@ -280,10 +280,10 @@ function ncu_search_body(string $q, string $type): string
         $counts[$k] = $found['total'];
         if ($type === 'tat-ca' && $found['total']) {
             $more = $found['total'] > count($found['items']) ? '<a class="ncu-results-showall" href="' . esc_url(ncu_search_url($q, $k)) . '">Xem tất cả ' . $found['total'] . ' →</a>' : '';
-            $html .= '<section class="ncu-block ncu-results"><header class="ncu-results-crown"><h3>' . esc_html(NCU_SEARCH_TYPES[$k]) . ' <span>' . $found['total'] . '</span></h3>' . $more . '</header>' . ncu_search_render($k, $found, true) . '</section>';
+            $html .= '<section class="ncu-pane ncu-results"><header class="ncu-results-crown"><h3>' . esc_html(NCU_SEARCH_TYPES[$k]) . ' <span>' . $found['total'] . '</span></h3>' . $more . '</header>' . ncu_search_render($k, $found, true) . '</section>';
         } elseif ($k === $type) {
             $html = $found['total']
-                ? '<section class="ncu-block ncu-results ncu-at-full">' . ncu_search_render($k, $found) . '</section>'
+                ? '<section class="ncu-pane ncu-results ncu-at-full">' . ncu_search_render($k, $found) . '</section>'
                 : '';
         }
     }
@@ -294,7 +294,7 @@ function ncu_search_body(string $q, string $type): string
     }
     $tabs .= '</nav>';
     if ($html === '') {
-        $html = '<section class="ncu-block">' . ncu_empty($type === 'tat-ca'
+        $html = '<section class="ncu-pane">' . ncu_empty($type === 'tat-ca'
             ? 'Không tìm thấy kết quả cho “' . $q . '”. Thử tên đội không dấu (ví dụ: ha noi, man city) hoặc tên giải.'
             : 'Không có ' . mb_strtolower(NCU_SEARCH_TYPES[$type]) . ' khớp “' . $q . '”. Xem các mục khác ở thanh lọc phía trên.') . '</section>';
     }

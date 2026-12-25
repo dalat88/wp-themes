@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 get_header();
 ?>
-<div class="ncu-shellbox">
-    <section class="ncu-block ncu-rescue">
+<div class="ncu-outer">
+    <section class="ncu-pane ncu-rescue">
         <p class="ncu-rescue-pin">404</p>
         <h2>Không tìm thấy trang</h2>
         <p>Đường dẫn có thể đã thay đổi hoặc trận đấu/giải đấu không tồn tại.</p>

@@ -402,7 +402,7 @@ function ncu_design_page(): void
                 <aside class="ncu-studio-preview" aria-label="Xem trước">
                     <div class="ncu-outlook" data-preview data-radius-var="<?php echo esc_attr(NCU_CSS_VARS['radius']); ?>">
                         <div class="ncu-outlook-crown"><b><?php echo esc_html($d['logo_text']); ?><i><?php echo esc_html($d['logo_hi']); ?></i></b><span>Tỷ số</span><span class="ncu-at-on">Trực tiếp</span><span>Lịch</span></div>
-                        <div class="ncu-outlook-content">
+                        <div class="ncu-outlook-inner">
                             <div class="ncu-outlook-plate">
                                 <div class="ncu-outlook-tier"><em>LIVE 67'</em><span>Arsenal</span><strong>2 - 1</strong><span>Chelsea</span></div>
                                 <div class="ncu-outlook-tier"><em class="ncu-at-time">21:00</em><span>Real Madrid</span><strong class="ncu-at-vs">vs</strong><span>Barcelona</span></div>

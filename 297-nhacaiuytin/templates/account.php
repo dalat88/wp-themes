@@ -14,7 +14,7 @@ wp_enqueue_script('ncu-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="ncu-shellbox ncu-holder" data-account data-api="<?php echo esc_url(rest_url('ncuc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="ncu-outer ncu-holder" data-account data-api="<?php echo esc_url(rest_url('ncuc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('ncuc_account_crumbs', ''); ?>
 
     <section class="ncu-holder-hero">

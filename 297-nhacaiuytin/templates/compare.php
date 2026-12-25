@@ -3,8 +3,8 @@ defined('ABSPATH') || exit;
 $ctx = ncu_ctx();
 get_header();
 ?>
-<div class="ncu-shellbox ncu-mosaic">
-    <div class="ncu-flow">
+<div class="ncu-outer ncu-mesh">
+    <div class="ncu-listfeed">
         <?php echo ncu_page_top(array(array(NCU_SEO_PAGES['compare']['label'])), $ctx['h1'] ?? $ctx['title'], ncu_seo_text('compare', 'short')); ?>
         <?php $rows = ncu_mk_next(24);
         $list = array_slice(array_values(array_filter($rows, fn ($m) => count($m['src']) > 1)), 0, 24); ?>
@@ -13,11 +13,11 @@ get_header();
                 <li><b><?php echo esc_html($book); ?></b><span><em><?php echo esc_html(number_format($s['margin'], 1, ',', '')); ?>%</em>biên 1X2</span><span><em><?php echo (int) round($s['best']); ?>%</em>giá tốt nhất</span><span><em><?php echo (int) $s['n']; ?></em>trận</span></li>
             <?php endforeach; ?>
         </ul>
-        <section class="ncu-block"><?php echo $list ? implode('', array_map('ncu_mk_compare_card', $list)) : ncu_empty('Chưa có trận nào có giá từ hai nguồn trở lên.'); ?></section>
+        <section class="ncu-pane"><?php echo $list ? implode('', array_map('ncu_mk_compare_card', $list)) : ncu_empty('Chưa có trận nào có giá từ hai nguồn trở lên.'); ?></section>
         <p class="ncu-pricelist-note">Tên nguồn ghi đúng như nguồn dữ liệu cung cấp. Ô tô nền là giá cao nhất. Biên thấp không chứng minh một đơn vị đáng tin. Chỉ để tham khảo, 18+.</p>
         <?php echo ncu_intro('compare'); ?>
     </div>
-    <aside class="ncu-colbox"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="ncu-column"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

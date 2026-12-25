@@ -7,14 +7,14 @@ add_action('after_setup_theme', function () {
     add_theme_support('html5', array('search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script'));
     add_theme_support('responsive-embeds');
     add_theme_support('custom-logo', array('height' => 40, 'width' => 180, 'flex-width' => true, 'flex-height' => true));
-    add_image_size('ncu-block', 640, 360, true);
+    add_image_size('ncu-pane', 640, 360, true);
 }, 20);
 
 add_action('widgets_init', function () {
     register_sidebar(array(
         'name' => 'Cột phải (bài viết)',
         'id' => 'ncu-side',
-        'before_widget' => '<section id="%1$s" class="ncu-block widget %2$s"><div class="ncu-block-content">',
+        'before_widget' => '<section id="%1$s" class="ncu-pane widget %2$s"><div class="ncu-pane-inner">',
         'after_widget' => '</div></section>',
         'before_title' => '<h2 class="ncu-addon-subject">',
         'after_title' => '</h2>',

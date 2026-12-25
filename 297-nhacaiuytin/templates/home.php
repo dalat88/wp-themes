@@ -7,7 +7,7 @@ $sample = array_values(array_filter($rows, fn ($m) => count(array_filter(array_c
 $inplay = ncu_mk_inplay();
 get_header();
 ?>
-<div class="ncu-shellbox ncu-flow">
+<div class="ncu-outer ncu-listfeed">
     <section class="ncu-foreword">
         <div>
             <h2>Nhà cái uy tín là nơi bạn kiểm tra được, không phải nơi được khen nhiều</h2>
@@ -20,7 +20,7 @@ get_header();
     <?php echo ncu_checklist(); ?>
     <?php if ($sources) : ?>
         <header class="ncu-sechead"><h2>Các nguồn giá, đo từ <?php echo count($rows); ?> trận trong 48 giờ tới</h2><a href="<?php echo esc_url(ncu_url('compare')); ?>">Xem từng trận <span aria-hidden="true">→</span></a></header>
-        <div class="ncu-measure"><section class="ncu-block ncu-origins">
+        <div class="ncu-measure"><section class="ncu-pane ncu-origins">
             <table class="ncu-chart">
                 <thead><tr><th class="ncu-at-team">Nguồn</th><th>Trận</th><th>Biên 1X2</th><th>Giá cao nhất</th></tr></thead>
                 <tbody>
@@ -31,21 +31,21 @@ get_header();
             </table>
             <p class="ncu-pricelist-note">Tên nguồn ghi đúng như nguồn dữ liệu cung cấp. Biên thấp nghĩa là giá sát hơn; nó không chứng minh đơn vị đó an toàn.</p>
         </section>
-        <?php echo $sample ? '<section class="ncu-block">' . ncu_mk_compare_card($sample) . '</section>' : ''; ?></div>
+        <?php echo $sample ? '<section class="ncu-pane">' . ncu_mk_compare_card($sample) . '</section>' : ''; ?></div>
     <?php endif; ?>
     <div class="ncu-trio">
         <?php echo ncu_topic('canh-bao', 'Cảnh báo') . ncu_topic('chon-loc', 'Chọn lọc') . ncu_topic('hieu-bang-gia', 'Hiểu bảng giá'); ?>
     </div>
-    <div class="ncu-mosaic">
-        <div class="ncu-flow">
+    <div class="ncu-mesh">
+        <div class="ncu-listfeed">
             <?php echo $rows ? ncu_card('Tỷ lệ các trận đáng chú ý', ncu_mk_table(array_slice($rows, 0, 14), ncu_price_head(), 'ncu_price_row'), ncu_url('odds')) : ''; ?>
             <?php if ($inplay) : ?>
-                <section class="ncu-block"><header class="ncu-block-crown"><h2><?php echo esc_html(NCU_SEO_PAGES['inplay']['label']); ?> <small><span data-count-live><?php echo count($inplay); ?></span> trận đang đá</small></h2><a href="<?php echo esc_url(ncu_url('inplay')); ?>">Xem hết <span aria-hidden="true">→</span></a></header><div data-inplay="6"><?php echo ncu_mk_inplay_html(6); ?></div></section>
+                <section class="ncu-pane"><header class="ncu-pane-crown"><h2><?php echo esc_html(NCU_SEO_PAGES['inplay']['label']); ?> <small><span data-count-live><?php echo count($inplay); ?></span> trận đang đá</small></h2><a href="<?php echo esc_url(ncu_url('inplay')); ?>">Xem hết <span aria-hidden="true">→</span></a></header><div data-inplay="6"><?php echo ncu_mk_inplay_html(6); ?></div></section>
             <?php endif; ?>
             <?php echo ncu_mk_posts('Cẩm nang mới'); ?>
             <?php echo ncu_intro('home'); ?>
         </div>
-        <aside class="ncu-colbox">
+        <aside class="ncu-column">
             <?php echo ncu_card(NCU_SEO_PAGES['moves']['label'], ncu_mk_moves_list(array_slice(ncu_mk_moves(ncu_mk_followed($rows)), 0, 6)), ncu_url('moves')); ?>
             <?php get_template_part('parts/football-sidebar'); ?>
         </aside>

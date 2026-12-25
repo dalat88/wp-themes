@@ -213,14 +213,14 @@ function ncu_odds_card(string $date, bool $rest = false): string
     if ($rest) {
         $html = '';
     } else {
-        $html = '<section class="ncu-block" data-day-card="' . esc_attr($date) . '">';
+        $html = '<section class="ncu-pane" data-day-card="' . esc_attr($date) . '">';
         if (is_wp_error($odds)) {
             return $html . ncu_empty($odds->get_error_message()) . '</section>';
         }
         if (!$odds['groups']) {
             return $html . ncu_empty('Chưa có tỷ lệ cho ngày này.') . '</section>';
         }
-        $html .= '<div class="ncu-block-content ncu-clusters"><div class="ncu-oddshead" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="ncu-oddshead-pricelist"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="ncu-oddshead-pricelist"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="ncu-oddshead-pricelist"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
+        $html .= '<div class="ncu-pane-inner ncu-clusters"><div class="ncu-oddshead" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="ncu-oddshead-pricelist"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="ncu-oddshead-pricelist"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="ncu-oddshead-pricelist"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
     }
     if (is_wp_error($odds)) {
         return $html;
@@ -263,14 +263,14 @@ function ncu_day_card(string $view, string $date): string
 {
     $feed = ncu_match_feed('fixtures/' . str_replace('-', '', $date) . '.json');
     $live = $date === ncu_today() || $date === ncu_today('Y-m-d', -1);
-    $html = '<section class="ncu-block" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
+    $html = '<section class="ncu-pane" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
     if (is_wp_error($feed)) {
         return $html . ncu_empty($feed->get_error_message()) . '</section>';
     }
     $results = $view === 'results';
     $matches = $results ? array_values(array_filter($feed['matches'], fn ($m) => in_array(ncu_state($m), array('done', 'off', 'live', 'ht'), true))) : $feed['matches'];
     return $html . ncu_filters(ncu_count_states($matches))
-        . '<div class="ncu-block-content ncu-clusters">' . ncu_match_groups(ncu_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
+        . '<div class="ncu-pane-inner ncu-clusters">' . ncu_match_groups(ncu_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
 }
 
 function ncu_date_label(string $ymd): string
@@ -389,7 +389,7 @@ function ncu_table(array $rows, array $opts = array()): string
             $cells
         );
     }
-    $html = '<div class="ncu-chart-shellbox"><table class="ncu-chart' . ($compact ? ' ncu-chart ncu-at-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
+    $html = '<div class="ncu-chart-outer"><table class="ncu-chart' . ($compact ? ' ncu-chart ncu-at-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
     return $html;
 }
 
@@ -481,9 +481,9 @@ function ncu_h1(): string
 
 function ncu_card(string $title, string $body, string $more_url = '', string $more = 'Xem tất cả', string $class = ''): string
 {
-    return '<section class="ncu-block' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="ncu-block-crown"><h2>' . esc_html($title) . '</h2>'
+    return '<section class="ncu-pane' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="ncu-pane-crown"><h2>' . esc_html($title) . '</h2>'
         . ($more_url ? '<a href="' . esc_url($more_url) . '">' . esc_html($more) . ' <span aria-hidden="true">→</span></a>' : '')
-        . '</header><div class="ncu-block-content">' . $body . '</div></section>';
+        . '</header><div class="ncu-pane-inner">' . $body . '</div></section>';
 }
 
 function ncu_match_list(array $matches, string $empty): string
@@ -531,7 +531,7 @@ function ncu_round_block(array $season, int $league_id, string $kind, ?int $pick
         array_push($names, ...array_map('strval', array_keys($labels, $round, true)));
     }
     if (!$names) {
-        return '<section class="ncu-block"><header class="ncu-block-crown"><h2>' . esc_html(NCU_LEAGUE_TABS[$kind]) . '</h2></header><div class="ncu-block-content">' . ncu_empty('Chưa có trận đấu.') . '</div></section>';
+        return '<section class="ncu-pane"><header class="ncu-pane-crown"><h2>' . esc_html(NCU_LEAGUE_TABS[$kind]) . '</h2></header><div class="ncu-pane-inner">' . ncu_empty('Chưa có trận đấu.') . '</div></section>';
     }
     $default = $schedule ? ($next ?? end($names)) : ($last ?? $names[0]);
     $index = $pick !== null && isset($names[$pick]) ? $pick : (int) array_search($default, $names, true);
@@ -550,9 +550,9 @@ function ncu_round_block(array $season, int $league_id, string $kind, ?int $pick
     $body = $pick === null && ($schedule ? $next === null : $last === null)
         ? ncu_empty($schedule ? 'Chưa có lịch thi đấu mới — chọn vòng ở trên để xem lại.' : 'Chưa có kết quả.')
         : ncu_match_list($schedule ? $matches : array_reverse($matches), 'Không có trận đấu.');
-    return '<section class="ncu-block" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
-        . '<header class="ncu-block-crown"><h2>' . esc_html(NCU_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
-        . '<div class="ncu-block-content">' . $body . '</div></section>';
+    return '<section class="ncu-pane" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
+        . '<header class="ncu-pane-crown"><h2>' . esc_html(NCU_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
+        . '<div class="ncu-pane-inner">' . $body . '</div></section>';
 }
 
 function ncu_icon(string $name): string
