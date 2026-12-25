@@ -80,3 +80,7 @@ $cats = s149_post_cats();
     </header>
     <?php echo $hot['items'] ? s149_live('hot', '<div class="s149-calls-set">' . implode('', array_map('s149_ui_event', $hot['items'])) . '</div>') : s149_state($hot, 'Chưa có trận lớn nào trong hai ngày tới.'); ?>
 </section>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s149-prose s149-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

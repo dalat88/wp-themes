@@ -242,5 +242,5 @@ const SVAT_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '6ec07b13d778',
+    'content' => 'd5691476746a',
 );

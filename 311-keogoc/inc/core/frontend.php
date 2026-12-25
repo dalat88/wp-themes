@@ -98,7 +98,7 @@ function s228_asset_version(string $rel): string
   'assets/css/admin.css' => '4de7b658e2ef',
   'assets/css/base.css' => '583196287632',
   'assets/css/fonts.css' => '5836cbb4e39f',
-  'assets/css/theme.css' => 'deb881123415',
+  'assets/css/theme.css' => '1cd1b57c273b',
   'assets/css/visits.css' => 'c54c81f94aaf',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => 'a78ba9a91462',

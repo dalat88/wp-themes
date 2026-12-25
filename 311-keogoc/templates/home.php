@@ -42,3 +42,7 @@ $clips = s228_videos('latest', 3);
     echo s228_section('Video vừa đăng', $clips['items'] ? s228_video_grid($clips) : '');
     ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s228-prose s228-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

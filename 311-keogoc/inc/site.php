@@ -5,8 +5,8 @@ const S228_STORE = '311-keogoc';
 const S228_SITE = array(
     'brand' => 'KeoGoc',
     'color' => '#276221',
-    'title' => 'Kèo phạt góc hôm nay: mốc góc và giá tài xỉu',
-    'desc' => 'Kèo phạt góc gom từ các trận có mở mốc góc trong hôm nay và ngày mai: mốc cả trận, mốc hiệp một, chấp góc và đội được chờ nhiều góc hơn.',
+    'title' => 'KeoGoc | Phạt góc cả trận, hiệp một và chấp góc',
+    'desc' => 'So mốc phạt góc giữa các cặp đấu, nhận diện phần chấp của chủ và khách, kiểm tra giờ cập nhật bảng giá trên KeoGoc.',
     'about' => 'KeoGoc chỉ để mắt tới những quả đá ở cột cờ và những tấm thẻ. Trang ghi lại mốc và giá, không nhận cược.',
     'load' => array(
         'helpers',
@@ -124,7 +124,7 @@ const S228_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '2d73d431a76c',
+    'content' => 'cdf7dd737596',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

@@ -559,3 +559,9 @@ add_action('admin_notices', static function () {
     );
 });
 
+
+add_action('generate_before_footer', static function () {
+    $ctx = svat_ctx();
+    if (empty($ctx['page_html'])) return;
+    echo '<div class="m7-wrap m7-seobox"><div class="m7-card m7-seobox-page">' . $ctx['page_html'] . '</div></div>';
+});

@@ -5,8 +5,8 @@ const S172_STORE = '310-nba';
 const S172_SITE = array(
     'brand' => 'Hiệp Bốn',
     'color' => '#0a0a12',
-    'title' => 'NBA hôm nay: tỷ số, điểm từng hiệp | Hiệp Bốn',
-    'desc' => 'Tỷ số NBA sáng nay theo giờ Việt Nam: điểm bốn hiệp, cách biệt sau mỗi hiệp, giờ các trận kế tiếp và bài giải thích luật, draft, quỹ lương.',
+    'title' => 'Hiệp Bốn | NBA theo từng hiệp và điểm chơi thêm',
+    'desc' => 'Kiểm tra mốc hòa 90–90 trước khi Boston vượt Portland ở hiệp phụ.',
     'about' => 'Hiệp Bốn treo điểm NBA lên một bảng duy nhất: ai dẫn sau hiệp nào, thắng bao nhiêu, trận kế tiếp mấy giờ.',
     'load' => array(
         'helpers',
@@ -90,7 +90,7 @@ const S172_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '7c22892962d4',
+    'content' => '37f226bdf506',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

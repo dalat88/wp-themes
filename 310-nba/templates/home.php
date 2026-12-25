@@ -47,3 +47,7 @@ ob_start();
     echo s172_period(4, 'Đọc giữa hai hiệp', s172_post_grid(s172_posts(8)), (string) get_permalink((int) get_option('page_for_posts')), 'Toàn bộ bài');
     ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s172-prose s172-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

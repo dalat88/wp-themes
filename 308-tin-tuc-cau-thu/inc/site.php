@@ -5,8 +5,8 @@ const S149_STORE = '308-tin-tuc-cau-thu';
 const S149_SITE = array(
     'brand' => 'Số Áo',
     'color' => '#0077b6',
-    'title' => 'Tin tức cầu thủ: số áo, bàn thắng, đội hình | Số Áo',
-    'desc' => 'Tin tức cầu thủ kể bằng con số sau lưng áo: ai được chấm điểm cao, ai dẫn đầu ghi bàn, đội hình ra sân và bài về vị trí, thể lực, hợp đồng, danh hiệu.',
+    'title' => 'Số Áo | Tin cầu thủ từ đội hình và dữ liệu từng trận',
+    'desc' => 'Đối chiếu áo 47 của Aston Villa và áo 9 của Marseille qua hai cú sút trúng đích.',
     'about' => 'Số Áo viết về người mặc áo: họ đá ở đâu, làm được gì mỗi trận và sống bằng nghề này ra sao.',
     'load' => array(
         'helpers',
@@ -97,7 +97,7 @@ const S149_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'ac3db6fae7c8',
+    'content' => 'a94ff361b104',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',
