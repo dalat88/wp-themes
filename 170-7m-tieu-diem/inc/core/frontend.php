@@ -96,7 +96,7 @@ function svtd_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '08e2e27875e2',
-  'assets/css/app.css' => '3e731e0861ca',
+  'assets/css/app.css' => 'e131d4a2b235',
   'assets/css/auth.css' => 'dcd09388e8d1',
   'assets/css/fonts.css' => 'dd0a0057ce9d',
   'assets/css/login.css' => '965e1a31e73e',

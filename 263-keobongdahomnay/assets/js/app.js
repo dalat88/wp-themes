@@ -90,7 +90,7 @@
                     panel.hidden = !on;
                 }
             });
-            var label = $('[data-side-league]', box.closest('.kbh-unit') || box);
+            var label = $('[data-side-league]', box.closest('.kbh-module') || box);
             if (label && tab.title) {
                 label.textContent = tab.title;
             }
@@ -101,7 +101,7 @@
         tabs.forEach(function (tab, i) {
             tab.addEventListener('click', function () {
                 select(tab);
-                if (box.classList.contains('kbh-unit') && !box.closest('.kbh-comppane') && history.replaceState) {
+                if (box.classList.contains('kbh-module') && !box.closest('.kbh-comppane') && history.replaceState) {
                     history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
                 }
             });

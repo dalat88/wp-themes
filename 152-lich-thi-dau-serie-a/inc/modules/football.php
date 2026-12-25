@@ -105,7 +105,7 @@ function s118_fb_event(array $m, array $teams, array $league): array
     return s118_event(array(
         'phase' => str_starts_with($raw, 'Regular Season') ? 'main' : (preg_match('/final|play.?offs?|relegation|promotion/i', $raw) ? 'extra' : ''), 'given' => in_array($m['sts'], array('AWD', 'WO'), true),
         'id' => (int) $m['id'], 'ts' => (int) $m['ts'], 'state' => $state, 'label' => $label, 'league' => $league, 'hot' => (int) ($m['hs'] ?? 0), 'season' => (int) ($m['ss'] ?? 0),
-        'round' => s118_fb_round((string) ($m['rd'] ?? '')), 'venue' => trim(str_replace('|', ', ', (string) ($m['vid'] ?? '')), ', '), 'note' => $note, 'half' => array($m['hth'] ?? '', $m['hta'] ?? ''),
+        'round' => s118_fb_round((string) ($m['rd'] ?? '')), 'venue' => trim((string) preg_replace('/\s+/', ' ', strtr((string) ($m['vid'] ?? ''), array('|' => ', ', '（' => ' (', '）' => ')'))), ', '), 'note' => $note, 'half' => array($m['hth'] ?? '', $m['hta'] ?? ''),
         'home' => $home + array('score' => $state === 'unk' ? '' : $m['gh'], 'win' => (string) ($m['hw'] ?? '') === '1'),
         'away' => $away + array('score' => $state === 'unk' ? '' : $m['ga'], 'win' => (string) ($m['aw'] ?? '') === '1'),
         'url' => (int) $m['ts'] < s118_day_ts(s118_day(8)) && (int) $m['ts'] > s118_day_ts(s118_day(-180)) ? s118_url('match', array($lid, (int) $m['id'], $home['name'] . ' vs ' . $away['name'])) : '',

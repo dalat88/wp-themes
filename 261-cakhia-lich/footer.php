@@ -2,6 +2,14 @@
 defined( 'ABSPATH' ) || exit;
 $ckli_tops = array_filter( array_map( 'ckli_league', array_slice( ckli_top_league_ids(), 0, 10 ) ) );
 ?>
+<?php
+if (is_front_page()) {
+    $copy = get_post_field('post_content',(int)get_option('page_on_front'));
+    if ($copy) echo '<section class="ckli-wrap ckli-page-copy"><div class="ckli-card ckli-prose">' . apply_filters('the_content',$copy) . '</div></section>';
+} else {
+    ckli_page_content_block();
+}
+?>
 </main>
 <footer class="ckli-ftr">
 	<div class="ckli-wrap">

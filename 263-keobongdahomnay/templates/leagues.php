@@ -4,10 +4,10 @@ $ctx = kbh_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="kbh-outer">
+<div class="kbh-envelope">
     <?php echo kbh_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . kbh_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="kbh-unit"><?php echo kbh_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="kbh-module"><?php echo kbh_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="kbh-tourneygrid" aria-label="Giải đấu nổi bật">
             <?php foreach (kbh_featured() as $id => $f) :

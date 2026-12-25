@@ -14,7 +14,7 @@ wp_enqueue_script('kbh-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="kbh-outer kbh-homebase" data-account data-api="<?php echo esc_url(rest_url('kbhc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="kbh-envelope kbh-homebase" data-account data-api="<?php echo esc_url(rest_url('kbhc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('kbhc_account_crumbs', ''); ?>
 
     <section class="kbh-homebase-hero">

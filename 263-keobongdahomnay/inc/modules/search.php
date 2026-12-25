@@ -280,10 +280,10 @@ function kbh_search_body(string $q, string $type): string
         $counts[$k] = $found['total'];
         if ($type === 'tat-ca' && $found['total']) {
             $more = $found['total'] > count($found['items']) ? '<a class="kbh-answers-rest" href="' . esc_url(kbh_search_url($q, $k)) . '">Xem tất cả ' . $found['total'] . ' →</a>' : '';
-            $html .= '<section class="kbh-unit kbh-answers"><header class="kbh-answers-caption"><h3>' . esc_html(KBH_SEARCH_TYPES[$k]) . ' <span>' . $found['total'] . '</span></h3>' . $more . '</header>' . kbh_search_render($k, $found, true) . '</section>';
+            $html .= '<section class="kbh-module kbh-answers"><header class="kbh-answers-caption"><h3>' . esc_html(KBH_SEARCH_TYPES[$k]) . ' <span>' . $found['total'] . '</span></h3>' . $more . '</header>' . kbh_search_render($k, $found, true) . '</section>';
         } elseif ($k === $type) {
             $html = $found['total']
-                ? '<section class="kbh-unit kbh-answers kbh-by-full">' . kbh_search_render($k, $found) . '</section>'
+                ? '<section class="kbh-module kbh-answers kbh-by-full">' . kbh_search_render($k, $found) . '</section>'
                 : '';
         }
     }
@@ -294,7 +294,7 @@ function kbh_search_body(string $q, string $type): string
     }
     $tabs .= '</nav>';
     if ($html === '') {
-        $html = '<section class="kbh-unit">' . kbh_empty($type === 'tat-ca'
+        $html = '<section class="kbh-module">' . kbh_empty($type === 'tat-ca'
             ? 'Không tìm thấy kết quả cho “' . $q . '”. Thử tên đội không dấu (ví dụ: ha noi, man city) hoặc tên giải.'
             : 'Không có ' . mb_strtolower(KBH_SEARCH_TYPES[$type]) . ' khớp “' . $q . '”. Xem các mục khác ở thanh lọc phía trên.') . '</section>';
     }

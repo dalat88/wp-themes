@@ -100,7 +100,7 @@ function kbh_comment(WP_Comment $comment, array $args, int $depth): void
     $id = (int) $comment->comment_ID;
     ?>
     <li id="comment-<?php echo $id; ?>" <?php comment_class('kbh-response', $comment); ?>>
-        <article class="kbh-response-bulk">
+        <article class="kbh-response-middle">
             <span class="kbh-response-photoid" aria-hidden="true"><?php echo kbh_member_face((int) $comment->user_id, (string) get_comment_author($comment), 36); ?></span>
             <div>
                 <p class="kbh-response-particulars"><b><?php echo esc_html(get_comment_author($comment)); ?></b>

@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 get_header();
 ?>
-<div class="kbh-outer">
-    <section class="kbh-unit kbh-resetkey">
+<div class="kbh-envelope">
+    <section class="kbh-module kbh-resetkey">
         <p class="kbh-resetkey-cipher">404</p>
         <h2>Không tìm thấy trang</h2>
         <p>Đường dẫn có thể đã thay đổi hoặc trận đấu/giải đấu không tồn tại.</p>

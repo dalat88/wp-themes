@@ -50,3 +50,7 @@ echo s205_live('bill', (string) ob_get_clean());
     echo s205_posts_zone('Góc đọc', 4);
     ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s205-prose s205-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

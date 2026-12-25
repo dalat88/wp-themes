@@ -96,7 +96,7 @@ function svli_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '09d42757b377',
-  'assets/css/app.css' => '7262ca9c3d89',
+  'assets/css/app.css' => '2747c611a17a',
   'assets/css/auth.css' => 'dcd09388e8d1',
   'assets/css/fonts.css' => 'dd0a0057ce9d',
   'assets/css/login.css' => '965e1a31e73e',

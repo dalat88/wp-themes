@@ -6,8 +6,8 @@ if (!$kbh_groups) {
     return;
 }
 ?>
-<section class="kbh-unit kbh-globe" data-directory>
-    <header class="kbh-unit-caption">
+<section class="kbh-module kbh-globe" data-directory>
+    <header class="kbh-module-caption">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="kbh-narrowbox">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$kbh_groups) {
             <input type="search" id="kbh-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="kbh-unit-bulk kbh-globe-groups">
+    <div class="kbh-module-middle kbh-globe-groups">
         <?php foreach ($kbh_groups as $g) : ?>
             <details class="kbh-countrypart" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo kbh_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

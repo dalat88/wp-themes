@@ -6,8 +6,8 @@ $league = $ctx['league'] ?? null;
 $is_index = get_query_var('kbh_slug') === '';
 get_header();
 ?>
-<div class="kbh-outer kbh-mesh">
-    <div class="kbh-flow">
+<div class="kbh-envelope kbh-matrix">
+    <div class="kbh-listfeed">
         <?php echo kbh_page_top($is_index ? array(array('Bảng xếp hạng')) : array(array('Bảng xếp hạng', kbh_url('standings')), array($league['name'])), $is_index ? 'Bảng xếp hạng bóng đá' : 'Bảng xếp hạng ' . $league['name'], kbh_seo_text('standings', 'short')); ?>
         <nav class="kbh-tablets" aria-label="Giải nổi bật">
             <?php foreach (kbh_featured() as $id => $l) :
@@ -18,11 +18,11 @@ get_header();
                     : '<span class="kbh-tablet" aria-disabled="true">' . kbh_img('leagues', $id, 'Logo ' . $l['name'], 20) . esc_html($l['name']) . '</span>';
             endforeach; ?>
         </nav>
-        <section class="kbh-unit">
+        <section class="kbh-module">
             <?php if (is_wp_error($data)) : ?>
                 <?php echo kbh_empty($data->get_error_message()); ?>
             <?php else : ?>
-                <header class="kbh-unit-caption kbh-by-league">
+                <header class="kbh-module-caption kbh-by-league">
                     <h2><?php echo kbh_img('leagues', $data['league']['logo'], 'Logo ' . $data['league']['name'], 32) . esc_html($data['league']['name']); ?></h2>
                     <?php if (count($data['seasons']) > 1) : ?>
                         <form method="get" class="kbh-selectbox" action="<?php echo esc_url($is_index ? kbh_url('standings') : kbh_standings_url($data['league'])); ?>">
@@ -36,8 +36,8 @@ get_header();
                         </form>
                     <?php endif; ?>
                 </header>
-                <div class="kbh-unit-bulk"><?php echo kbh_tables($data['groups']); ?></div>
-                <p class="kbh-unit-bedrock"><a href="<?php echo esc_url(kbh_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
+                <div class="kbh-module-middle"><?php echo kbh_tables($data['groups']); ?></div>
+                <p class="kbh-module-bedrock"><a href="<?php echo esc_url(kbh_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
             <?php endif; ?>
         </section>
         <?php
@@ -47,7 +47,7 @@ get_header();
         }
         ?>
     </div>
-    <aside class="kbh-pillar"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="kbh-stackcol"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

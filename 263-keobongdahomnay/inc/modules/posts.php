@@ -457,7 +457,7 @@ function kbh_post_match_panel(int $post_id): string
             $next .= kbh_match_html($up[0], array('date' => true));
         }
     }
-    return '<section class="kbh-unit kbh-textside"><header class="kbh-unit-caption"><h2>Thông tin trận đấu</h2><a href="' . esc_url(kbh_match_url($m)) . '">Chi tiết <span aria-hidden="true">→</span></a></header><div class="kbh-unit-bulk">'
+    return '<section class="kbh-module kbh-textside"><header class="kbh-module-caption"><h2>Thông tin trận đấu</h2><a href="' . esc_url(kbh_match_url($m)) . '">Chi tiết <span aria-hidden="true">→</span></a></header><div class="kbh-module-middle">'
         . kbh_post_overview($d) . '<dl class="kbh-textside-aboutbox">' . $dl . '</dl>'
         . ($next ? '<h3 class="kbh-textside-minor">Trận tiếp theo cùng giải</h3><div class="kbh-set-roster">' . $next . '</div>' : '') . '</div></section>';
 }

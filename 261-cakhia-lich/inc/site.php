@@ -206,5 +206,5 @@ const CKLI_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => 'e49937e0a982',
+    'content' => '92b08926e3ac',
 );

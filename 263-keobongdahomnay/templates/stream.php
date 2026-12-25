@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="kbh-outer">
+<div class="kbh-envelope">
     <?php echo kbh_page_top(
         $single ? array(array('Xem trực tiếp', kbh_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo kbhc_chat_box(kbh_chat_room($current), (string) kbh_ctx()['canonical']); ?>
     </section>
 
-    <section class="kbh-unit">
-        <header class="kbh-unit-caption"><h2>Đang phát<span class="kbh-onstream-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="kbh-unit-bulk">
-            <div class="kbh-onstream-mesh" data-stream-list>
+    <section class="kbh-module">
+        <header class="kbh-module-caption"><h2>Đang phát<span class="kbh-onstream-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="kbh-module-middle">
+            <div class="kbh-onstream-matrix" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => kbh_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="kbh-unit kbh-primer" data-sched>
-        <header class="kbh-unit-caption">
+    <section class="kbh-module kbh-primer" data-sched>
+        <header class="kbh-module-caption">
             <h2>Lịch phát sóng<span class="kbh-onstream-n kbh-by-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="kbh-primer-track kbh-sifter" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="kbh-unit-bulk"><?php echo kbh_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="kbh-module-middle"><?php echo kbh_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="kbh-primer-roster">
                 <?php

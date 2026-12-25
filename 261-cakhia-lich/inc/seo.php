@@ -16,20 +16,20 @@ function ckli_seo() {
 			if ( $m ) {
 				$vs = $m['home']['name'] . ' vs ' . $m['away']['name'];
 				$t  = 'Trực tiếp ' . $vs . ' ' . $m['time'] . ' ' . gmdate( 'd/m', $m['ts'] + 7 * 3600 ) . ' – ' . $m['league']['name'] . ' | ' . $brand;
-				$d  = 'Xem trực tiếp ' . $vs . ' lúc ' . $m['time'] . ' ngày ' . gmdate( 'd/m/Y', $m['ts'] + 7 * 3600 ) . ' (' . $m['league']['name'] . '). Link xem bóng đá ' . $brand . ' full HD, không giật lag, cập nhật tỉ số trực tiếp.';
+				$d  = 'Xem trực tiếp ' . $vs . ' lúc ' . $m['time'] . ' ngày ' . gmdate( 'd/m/Y', $m['ts'] + 7 * 3600 ) . ' (' . $m['league']['name'] . '). Kiểm tra lịch và trạng thái trận trên ' . $brand . '.';
 			}
 			break;
 		case 'live':
-			$t = 'Trực tiếp bóng đá hôm nay – Link xem bóng đá HD | ' . $brand;
-			$d = 'Danh sách các trận bóng đá đang diễn ra trực tiếp. Xem live bóng đá miễn phí, tốc độ cao, tỉ số cập nhật từng phút tại ' . $brand . '.';
+			$t = 'Các phòng đang trực tiếp' . ' | ' . $brand;
+			$d = 'Đọc tên môn bên cạnh bình luận viên trước khi mở phòng.';
 			break;
 		case 'schedule':
-			$t = 'Lịch thi đấu bóng đá hôm nay, ngày mai mới nhất | ' . $brand;
-			$d = 'Lịch thi đấu bóng đá hôm nay và các ngày tới: Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Cúp C1, V-League… cập nhật liên tục.';
+			$t = 'Lịch thi đấu theo giờ Việt Nam' . ' | ' . $brand;
+			$d = 'Tìm trận sau nửa đêm bằng thẻ ngày kế tiếp.';
 			break;
 		case 'results':
-			$t = 'Kết quả bóng đá hôm nay mới nhất | ' . $brand;
-			$d = 'Kết quả bóng đá hôm nay, tỉ số các trận vừa kết thúc của tất cả giải đấu lớn nhỏ trên thế giới.';
+			$t = 'Kết quả bóng đá theo giờ khai cuộc' . ' | ' . $brand;
+			$d = 'Tìm lại tỷ số trận khởi tranh từ đêm trước.';
 			break;
 		case 'standings':
 			$l = $ctx['league'] ?? null;
@@ -42,17 +42,17 @@ function ckli_seo() {
 			$d = 'Xem trực tiếp ' . $l['name'] . ', lịch thi đấu, kết quả và bảng xếp hạng ' . $l['name'] . ' mới nhất tại ' . $brand . '.';
 			break;
 		case 'video':
-			$t = 'Video bóng đá – Highlights, bản tin mới nhất | ' . $brand;
-			$d = 'Xem video highlights bóng đá, bàn thắng đẹp, bản tin thể thao mới nhất được cập nhật liên tục tại ' . $brand . '.';
+			$t = 'Video bóng đá theo thời lượng' . ' | ' . $brand;
+			$d = 'Phân biệt clip một tình huống với bản tổng hợp trận.';
 			break;
 		case 'leagues':
-			$t = 'Tất cả giải đấu bóng đá | ' . $brand;
-			$d = 'Danh sách giải đấu bóng đá đang diễn ra trên ' . $brand . '.';
+			$t = 'Lịch các giải đang thi đấu' . ' | ' . $brand;
+			$d = 'Xem khoảng giờ của một lượt đấu và tìm thêm lịch cúp.';
 			break;
 		default:
 			if ( is_front_page() ) {
-				$t = get_theme_mod( 'ckli_home_title', $brand . ' – Lịch thi đấu Cakhia' );
-				$d = get_theme_mod( 'ckli_home_desc', $brand . ' – lịch thi đấu, tỷ số và bảng xếp hạng theo giờ Việt Nam.' );
+				$t = 'CaKhia Lịch theo giờ khởi tranh';
+				$d = 'Tìm trận vừa với giờ rảnh hoặc lọc nhanh theo tên đội.';
 			}
 	}
 	return [ $t, $d ];

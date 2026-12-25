@@ -96,7 +96,7 @@ function svpu_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => 'd915caf7c122',
-  'assets/css/app.css' => '77aa7d685344',
+  'assets/css/app.css' => '95599f041fea',
   'assets/css/auth.css' => '60f49f97b92a',
   'assets/css/fonts.css' => 'dd0a0057ce9d',
   'assets/css/login.css' => '965e1a31e73e',

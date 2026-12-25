@@ -96,7 +96,7 @@ function svat_asset_version(string $rel): string
 {
     static $versions = array (
   'assets/css/admin.css' => '6f351c1e399c',
-  'assets/css/app.css' => '65da3ee8d61c',
+  'assets/css/app.css' => 'e02758824f1b',
   'assets/css/auth.css' => '18230594a339',
   'assets/css/fonts.css' => 'dd0a0057ce9d',
   'assets/css/login.css' => '965e1a31e73e',

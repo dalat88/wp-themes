@@ -8,6 +8,9 @@ $rounds = s270_fb_rounds($season['items']);
 $now = $rounds ? s270_fb_round_now($rounds) : '';
 $set = $rounds[$now] ?? array();
 $shown = array_column($set, 'id');
+$until = $set ? max(array_column($set, 'ts')) : 0;
+$late = array_filter($season['items'], fn ($e) => in_array($e['state'], array('live', 'ns'), true) && $e['ts'] < $until && !in_array($e['id'], $shown, true));
+usort($late, fn ($a, $b) => $a['ts'] <=> $b['ts']);
 $last = array_slice(array_filter(array_reverse(s270_event_pick($season['items'], 'ft')), fn ($e) => !in_array($e['id'], $shown, true)), 0, 7);
 $n = s270_fb_totals($season['items']);
 $runs = s270_runs(s270_fb_teams(340)['items']);
@@ -33,6 +36,14 @@ $tuck = $top && (int) ($rows[6]['pts'] ?? $top) < .7 * $top;
         <div class="s270-kerb"></div>
     </section>
     <div class="s270-holder s270-quarter-body">
+        <?php if ($late) : ?>
+            <section>
+                <header class="s270-quarter-head">
+                    <h2>Đá bù trước vòng tới</h2>
+                </header>
+                <?php echo s270_live('late', '<div class="s270-fronts">' . implode('', array_map('s270_ui_event', $late)) . '</div>', (bool) array_filter($late, fn ($e) => abs($e['ts'] - time()) < 4 * HOUR_IN_SECONDS)); ?>
+            </section>
+        <?php endif; ?>
         <section>
             <header class="s270-quarter-head">
                 <h2><?php echo esc_html($now !== '' ? $now : 'Vòng tới'); ?>, nhà nào gặp nhà nào</h2>

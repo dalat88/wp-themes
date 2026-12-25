@@ -5,8 +5,8 @@ const S205_STORE = '262-ketquanow';
 const S205_SITE = array(
     'brand' => 'KetQuaNow',
     'color' => '#111111',
-    'title' => 'Kết quả bóng đá hôm nay và đêm qua | KetQuaNow',
-    'desc' => 'Kết quả bóng đá in thành từng tờ bill theo giải: tên trận, giờ đá, tỷ số hiệp một và tổng bàn ở cuối. Có trận đêm qua, bảng điểm và video xem lại.',
+    'title' => 'KetQuaNow | Kết quả bóng đá từ giờ nghỉ đến hết trận',
+    'desc' => 'Tìm trận đổi chiều bằng hai mốc tỷ số rồi xem tổng bàn trong ngày.',
     'about' => 'KetQuaNow in kết quả mỗi giải thành một tờ bill, cuối bill cộng tổng bàn. Tỷ số lấy từ api.383.im, trận chưa chốt thì chưa được in.',
     'load' => array(
         'helpers',
@@ -111,7 +111,7 @@ const S205_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '0867aee9753b',
+    'content' => '3847d088e456',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

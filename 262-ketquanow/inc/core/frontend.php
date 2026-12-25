@@ -98,7 +98,7 @@ function s205_asset_version(string $rel): string
   'assets/css/admin.css' => 'bc84794a0cbe',
   'assets/css/base.css' => 'b03453cfe26b',
   'assets/css/fonts.css' => 'fb68cef54b3b',
-  'assets/css/theme.css' => '074de7ee754e',
+  'assets/css/theme.css' => '568a0e6fa1a9',
   'assets/css/visits.css' => '1709cb4ee9f9',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => 'b12555976516',

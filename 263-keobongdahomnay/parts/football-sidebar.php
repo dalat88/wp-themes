@@ -46,7 +46,7 @@ if (!empty($kbh_side['tables'])) :
         $first_name = $first_name ?: $l['name'];
         $first = false;
     }
-    echo '<section class="kbh-unit kbh-beside-bxh"><header class="kbh-unit-caption"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
-        . '<div class="kbh-unit-bulk"><div data-tabs><div class="kbh-badges" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
+    echo '<section class="kbh-module kbh-beside-bxh"><header class="kbh-module-caption"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
+        . '<div class="kbh-module-middle"><div data-tabs><div class="kbh-badges" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
 endif;
 

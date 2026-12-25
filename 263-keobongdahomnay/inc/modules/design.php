@@ -402,7 +402,7 @@ function kbh_design_page(): void
                 <aside class="kbh-control-preview" aria-label="Xem trước">
                     <div class="kbh-foresight" data-preview data-radius-var="<?php echo esc_attr(KBH_CSS_VARS['radius']); ?>">
                         <div class="kbh-foresight-caption"><b><?php echo esc_html($d['logo_text']); ?><i><?php echo esc_html($d['logo_hi']); ?></i></b><span>Tỷ số</span><span class="kbh-by-on">Trực tiếp</span><span>Lịch</span></div>
-                        <div class="kbh-foresight-bulk">
+                        <div class="kbh-foresight-middle">
                             <div class="kbh-foresight-tile">
                                 <div class="kbh-foresight-record"><em>LIVE 67'</em><span>Arsenal</span><strong>2 - 1</strong><span>Chelsea</span></div>
                                 <div class="kbh-foresight-record"><em class="kbh-by-time">21:00</em><span>Real Madrid</span><strong class="kbh-by-vs">vs</strong><span>Barcelona</span></div>
