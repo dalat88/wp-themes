@@ -45,10 +45,10 @@ $heading = match (true) {
     default => 'Xổ số ' . gom_lottery_name($data['target']),
 };
 ?>
-<div class="gom-shellbox">
+<div class="gom-outer">
     <?php echo gom_page_top($crumbs, $heading, $lead); ?>
-    <div class="gom-mesh">
-        <div class="gom-flow">
+    <div class="gom-matrix">
+        <div class="gom-listfeed">
             <nav class="gom-tabstack gom-as-links" aria-label="Chọn miền">
                 <?php foreach (array_merge(array_keys(gom_lot_regions()), array('vietlott')) as $key) :
                     $on = $key === (in_array($page, array('vietlott', 'vlgame', 'vlky'), true) ? 'vietlott' : ($data['target'] ?? '')); ?>
@@ -91,8 +91,8 @@ $heading = match (true) {
                 echo gom_lot_vl_card($data['draw'], true);
             } elseif ($page === 'province') {
                 foreach ($data['draws'] as $i => $draw) {
-                    echo '<section class="gom-unit gom-lot"><header class="gom-unit-caption"><h2>' . esc_html(gom_lot_province($data['target'])['code']) . ' <small>' . esc_html(gom_date_label($draw['d'])) . '</small></h2>'
-                        . '<a href="' . esc_url(gom_lottery_url($region, $draw['d'])) . '">Cả ' . esc_html(gom_lottery_name($region)) . '</a></header><div class="gom-lot-bulk">' . gom_lot_table($draw) . ($i === 0 ? gom_lot_heads($draw) : '') . '</div></section>';
+                    echo '<section class="gom-module gom-lot"><header class="gom-module-caption"><h2>' . esc_html(gom_lot_province($data['target'])['code']) . ' <small>' . esc_html(gom_date_label($draw['d'])) . '</small></h2>'
+                        . '<a href="' . esc_url(gom_lottery_url($region, $draw['d'])) . '">Cả ' . esc_html(gom_lottery_name($region)) . '</a></header><div class="gom-lot-middle">' . gom_lot_table($draw) . ($i === 0 ? gom_lot_heads($draw) : '') . '</div></section>';
                 }
                 echo gom_card('Tỉnh khác', gom_lot_provinces_nav());
             } else {
@@ -106,7 +106,7 @@ $heading = match (true) {
             }
             ?>
         </div>
-        <aside class="gom-lane"><?php echo gom_lot_side(); ?></aside>
+        <aside class="gom-vertical"><?php echo gom_lot_side(); ?></aside>
     </div>
 </div>
 <?php

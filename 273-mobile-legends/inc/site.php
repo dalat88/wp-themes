@@ -5,8 +5,8 @@ const S189_STORE = '273-mobile-legends';
 const S189_SITE = array(
     'brand' => 'Năm Người Một Đường',
     'color' => '#15173d',
-    'title' => 'Mobile Legends: lịch MPL, tỷ số MLBB | Năm Người Một Đường',
-    'desc' => 'Lịch Mobile Legends theo giờ Việt Nam, tỷ số MPL Indonesia, Philippines, Malaysia, Campuchia, năm đội thắng nhiều và bài đọc về đường, tướng, cấm chọn.',
+    'title' => 'Năm Người Một Đường | Lịch Mobile Legends và kết quả BO3',
+    'desc' => 'Tìm hai trận của Team Secret trong ngày và đối chiếu số ván của đội.',
     'about' => 'Năm Người Một Đường xếp các trận Mobile Legends thành thẻ dọc, vuốt ngang để xem. Chấm tròn dưới mỗi thẻ là số ván đã thắng.',
     'load' => array(
         'helpers',
@@ -77,7 +77,7 @@ const S189_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'c6bc8829a286',
+    'content' => '995928d8a343',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

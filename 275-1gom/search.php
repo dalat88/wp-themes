@@ -4,8 +4,8 @@ $gom_q = trim(get_search_query(false));
 $gom_type = gom_search_type();
 get_header();
 ?>
-<div class="gom-shellbox gom-mesh">
-    <div class="gom-flow">
+<div class="gom-outer gom-matrix">
+    <div class="gom-listfeed">
         <?php echo gom_page_top(
             array(array('Tìm kiếm')),
             $gom_q !== '' ? 'Kết quả tìm kiếm: ' . $gom_q : 'Tìm kiếm',
@@ -21,11 +21,11 @@ get_header();
         if ($gom_q !== '') {
             echo gom_search_body($gom_q, $gom_type);
         } else {
-            echo '<section class="gom-unit">' . gom_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
+            echo '<section class="gom-module">' . gom_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
         }
         ?>
     </div>
-    <aside class="gom-lane"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="gom-vertical"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

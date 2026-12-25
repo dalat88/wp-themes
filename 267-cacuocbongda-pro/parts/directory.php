@@ -6,8 +6,8 @@ if (!$ccp_groups) {
     return;
 }
 ?>
-<section class="ccp-tray ccp-nations" data-directory>
-    <header class="ccp-tray-lintel">
+<section class="ccp-section ccp-nations" data-directory>
+    <header class="ccp-section-lintel">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="ccp-filterset">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$ccp_groups) {
             <input type="search" id="ccp-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="ccp-tray-middle ccp-nations-groups">
+    <div class="ccp-section-content ccp-nations-groups">
         <?php foreach ($ccp_groups as $g) : ?>
             <details class="ccp-nationrow" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo ccp_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

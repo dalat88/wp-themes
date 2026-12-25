@@ -280,10 +280,10 @@ function gom_search_body(string $q, string $type): string
         $counts[$k] = $found['total'];
         if ($type === 'tat-ca' && $found['total']) {
             $more = $found['total'] > count($found['items']) ? '<a class="gom-founds-rest" href="' . esc_url(gom_search_url($q, $k)) . '">Xem tất cả ' . $found['total'] . ' →</a>' : '';
-            $html .= '<section class="gom-unit gom-founds"><header class="gom-founds-caption"><h3>' . esc_html(GOM_SEARCH_TYPES[$k]) . ' <span>' . $found['total'] . '</span></h3>' . $more . '</header>' . gom_search_render($k, $found, true) . '</section>';
+            $html .= '<section class="gom-module gom-founds"><header class="gom-founds-caption"><h3>' . esc_html(GOM_SEARCH_TYPES[$k]) . ' <span>' . $found['total'] . '</span></h3>' . $more . '</header>' . gom_search_render($k, $found, true) . '</section>';
         } elseif ($k === $type) {
             $html = $found['total']
-                ? '<section class="gom-unit gom-founds gom-as-full">' . gom_search_render($k, $found) . '</section>'
+                ? '<section class="gom-module gom-founds gom-as-full">' . gom_search_render($k, $found) . '</section>'
                 : '';
         }
     }
@@ -294,7 +294,7 @@ function gom_search_body(string $q, string $type): string
     }
     $tabs .= '</nav>';
     if ($html === '') {
-        $html = '<section class="gom-unit">' . gom_empty($type === 'tat-ca'
+        $html = '<section class="gom-module">' . gom_empty($type === 'tat-ca'
             ? 'Không tìm thấy kết quả cho “' . $q . '”. Thử tên đội không dấu (ví dụ: ha noi, man city) hoặc tên giải.'
             : 'Không có ' . mb_strtolower(GOM_SEARCH_TYPES[$type]) . ' khớp “' . $q . '”. Xem các mục khác ở thanh lọc phía trên.') . '</section>';
     }

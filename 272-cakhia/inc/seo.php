@@ -16,20 +16,20 @@ function ck_seo() {
 			if ( $m ) {
 				$vs = $m['home']['name'] . ' vs ' . $m['away']['name'];
 				$t  = 'Trực tiếp ' . $vs . ' ' . $m['time'] . ' ' . gmdate( 'd/m', $m['ts'] + 7 * 3600 ) . ' – ' . $m['league']['name'] . ' | ' . $brand;
-				$d  = 'Xem trực tiếp ' . $vs . ' lúc ' . $m['time'] . ' ngày ' . gmdate( 'd/m/Y', $m['ts'] + 7 * 3600 ) . ' (' . $m['league']['name'] . '). Link xem bóng đá ' . $brand . ' full HD, không giật lag, cập nhật tỉ số trực tiếp.';
+				$d  = 'Xem trực tiếp ' . $vs . ' lúc ' . $m['time'] . ' ngày ' . gmdate( 'd/m/Y', $m['ts'] + 7 * 3600 ) . ' (' . $m['league']['name'] . '). Kiểm tra lịch và trạng thái trận trên ' . $brand . '.';
 			}
 			break;
 		case 'live':
-			$t = 'Trực tiếp bóng đá hôm nay – Link xem bóng đá HD | ' . $brand;
-			$d = 'Danh sách các trận bóng đá đang diễn ra trực tiếp. Xem live bóng đá miễn phí, tốc độ cao, tỉ số cập nhật từng phút tại ' . $brand . '.';
+			$t = 'Phòng có bình luận viên và trận đang đá' . ' | ' . $brand;
+			$d = 'Đọc riêng hai con số trước khi chọn phòng cho nhóm bạn.';
 			break;
 		case 'schedule':
-			$t = 'Lịch thi đấu bóng đá hôm nay, ngày mai mới nhất | ' . $brand;
-			$d = 'Lịch thi đấu bóng đá hôm nay và các ngày tới: Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Cúp C1, V-League… cập nhật liên tục.';
+			$t = 'Lịch bóng đá theo giờ Việt Nam' . ' | ' . $brand;
+			$d = 'Giữ cả ngày và giờ khi hẹn bạn ở xa xem trận khuya.';
 			break;
 		case 'results':
-			$t = 'Kết quả bóng đá hôm nay mới nhất | ' . $brand;
-			$d = 'Kết quả bóng đá hôm nay, tỉ số các trận vừa kết thúc của tất cả giải đấu lớn nhỏ trên thế giới.';
+			$t = 'Kết quả bóng đá theo ngày' . ' | ' . $brand;
+			$d = 'Xem trạng thái và tỷ số khi bạn rời phòng trước giờ kết thúc.';
 			break;
 		case 'standings':
 			$l = $ctx['league'] ?? null;
@@ -42,12 +42,12 @@ function ck_seo() {
 			$d = 'Xem trực tiếp ' . $l['name'] . ', lịch thi đấu, kết quả và bảng xếp hạng ' . $l['name'] . ' mới nhất tại ' . $brand . '.';
 			break;
 		case 'video':
-			$t = 'Video bóng đá – Highlights, bản tin mới nhất | ' . $brand;
-			$d = 'Xem video highlights bóng đá, bàn thắng đẹp, bản tin thể thao mới nhất được cập nhật liên tục tại ' . $brand . '.';
+			$t = 'Video trận đấu và bản tin' . ' | ' . $brand;
+			$d = 'Chọn đoạn phim theo tên đội và thời lượng.';
 			break;
 		case 'leagues':
-			$t = 'Tất cả giải đấu bóng đá | ' . $brand;
-			$d = 'Danh sách giải đấu bóng đá đang diễn ra trên ' . $brand . '.';
+			$t = 'Chọn trận từ danh sách giải' . ' | ' . $brand;
+			$d = 'Mở cùng một giải để tìm cặp đấu cả nhóm muốn xem.';
 			break;
 		default:
 			if ( ck_is_sk_archive() ) {
@@ -58,8 +58,8 @@ function ck_seo() {
 				$t   = get_the_title( $pid ) . ' | ' . $brand;
 				$d   = wp_strip_all_tags( get_the_excerpt( $pid ) );
 			} elseif ( is_front_page() ) {
-				$t = get_theme_mod( 'ck_home_title', $brand . ' – Trực tiếp bóng đá hôm nay, xem bóng đá Full HD' );
-				$d = get_theme_mod( 'ck_home_desc', $brand . ' – kênh xem trực tiếp bóng đá miễn phí, link xem bóng đá tốc độ cao không quảng cáo che màn hình, bình luận tiếng Việt, cập nhật lịch thi đấu, kết quả và bảng xếp hạng nhanh nhất.' );
+				$t = 'CaKhia TV và các phòng trực tiếp trong ngày';
+				$d = 'Tìm đúng trận bóng đá khi phòng bình luận đang mở môn khác.';
 			}
 	}
 	return [ $t, $d ];

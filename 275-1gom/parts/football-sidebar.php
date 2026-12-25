@@ -46,7 +46,7 @@ if (!empty($gom_side['tables'])) :
         $first_name = $first_name ?: $l['name'];
         $first = false;
     }
-    echo '<section class="gom-unit gom-wing-bxh"><header class="gom-unit-caption"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
-        . '<div class="gom-unit-bulk"><div data-tabs><div class="gom-shields" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
+    echo '<section class="gom-module gom-wing-bxh"><header class="gom-module-caption"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
+        . '<div class="gom-module-middle"><div data-tabs><div class="gom-shields" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
 endif;
 

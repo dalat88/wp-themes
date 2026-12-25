@@ -6,8 +6,8 @@ if (!$gom_groups) {
     return;
 }
 ?>
-<section class="gom-unit gom-worldmap" data-directory>
-    <header class="gom-unit-caption">
+<section class="gom-module gom-worldmap" data-directory>
+    <header class="gom-module-caption">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="gom-siftbox">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$gom_groups) {
             <input type="search" id="gom-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="gom-unit-bulk gom-worldmap-groups">
+    <div class="gom-module-middle gom-worldmap-groups">
         <?php foreach ($gom_groups as $g) : ?>
             <details class="gom-landname" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo gom_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

@@ -40,7 +40,7 @@ echo s218_live('today', $html, true, s218_day());
 ?>
 <section class="s218-holder s218-hours">
     <h2>Giờ thi đấu dồn vào lúc nào</h2>
-    <div class="s218-hours-roll">
+    <div class="s218-hours-roll" data-scroll>
         <svg viewBox="0 0 1200 190" role="img" aria-label="Số trận bắt đầu theo từng giờ trong ngày hôm nay">
             <?php foreach ($hours as $h => $n) : ?>
                 <?php $tall = round(120 * $n / $most, 1); ?>
@@ -48,7 +48,7 @@ echo s218_live('today', $html, true, s218_day());
                 <?php if ($n) : ?>
                     <text class="s218-hour-n" x="<?php echo 50 * $h + 25; ?>" y="<?php echo 142 - $tall; ?>"><?php echo $n; ?></text>
                 <?php endif; ?>
-                <text class="s218-hour-h" x="<?php echo 50 * $h + 25; ?>" y="178"><?php echo $h; ?>h</text>
+                <text class="s218-hour-h"<?php echo $h === (int) s218_time('G') ? ' aria-current="time"' : ''; ?> x="<?php echo 50 * $h + 25; ?>" y="178"><?php echo $h; ?>h</text>
             <?php endforeach; ?>
         </svg>
     </div>

@@ -22,7 +22,7 @@ $players = function (array $rows, string $sort = 'goals', int $limit = 0): strin
     if (!$rows) {
         return gom_empty('Chưa có dữ liệu.');
     }
-    $html = '<div class="gom-sheet-shellbox"><table class="gom-sheet"><thead><tr><th>#</th><th class="gom-as-team">Cầu thủ</th>'
+    $html = '<div class="gom-sheet-outer"><table class="gom-sheet"><thead><tr><th>#</th><th class="gom-as-team">Cầu thủ</th>'
         . '<th>Trận</th><th class="gom-as-wide">Phút</th><th>Bàn</th><th>KT</th><th class="gom-as-wide">B+KT</th><th class="gom-as-wide">Phút/bàn</th></tr></thead><tbody>';
     foreach ($rows as $i => $p) {
         $goals = (int) $p['goals'];
@@ -62,8 +62,8 @@ $leaders = function (array $rows, string $key, string $unit): string {
 
 get_header();
 ?>
-<div class="gom-shellbox gom-mesh">
-    <div class="gom-flow">
+<div class="gom-outer gom-matrix">
+    <div class="gom-listfeed">
         <?php echo gom_breadcrumbs(array(array('Giải đấu', gom_url('leagues')), array($league['name']))); ?>
         <header class="gom-front">
             <?php echo gom_img('leagues', $league['logo'], 'Logo ' . $league['name'], 72, array('eager' => true)); ?>
@@ -109,7 +109,7 @@ get_header();
         ?>
 
         <?php if (is_wp_error($season)) : ?>
-            <section class="gom-unit"><?php echo gom_empty($season->get_error_message()); ?></section>
+            <section class="gom-module"><?php echo gom_empty($season->get_error_message()); ?></section>
         <?php else :
             $fixtures = $season['fixtures'];
             $upcoming = array_values(array_filter($fixtures, fn ($m) => in_array(gom_state($m), array('ns', 'live', 'ht'), true)));
@@ -155,7 +155,7 @@ get_header();
             }
 
             echo $open('bang-xep-hang');
-            echo '<section class="gom-unit"><header class="gom-unit-caption"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="gom-unit-bulk">'
+            echo '<section class="gom-module"><header class="gom-module-caption"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="gom-module-middle">'
                 . ($season['standings'] ? gom_tables($season['standings']) : gom_empty('Chưa có bảng xếp hạng.')) . '</div></section>';
             echo '</div>';
 
@@ -172,31 +172,31 @@ get_header();
                 echo gom_card('Nhiều bàn thắng nhất', $list($stats['highest'], 'Chưa có dữ liệu.'));
                 echo '</div>';
                 $few = count($stats['home']) > 100 ? array('limit' => 50) : array();
-                echo '<section class="gom-unit" data-tabs><header class="gom-unit-caption"><h2>Thành tích sân nhà / sân khách</h2></header>'
+                echo '<section class="gom-module" data-tabs><header class="gom-module-caption"><h2>Thành tích sân nhà / sân khách</h2></header>'
                     . '<div class="gom-tabstack" role="tablist" aria-label="Sân"><button type="button" role="tab" id="gom-tab-home" aria-controls="gom-bxh-home" aria-selected="true">Sân nhà</button>'
                     . '<button type="button" role="tab" id="gom-tab-away" aria-controls="gom-bxh-away" aria-selected="false" tabindex="-1">Sân khách</button></div>'
-                    . '<div class="gom-unit-bulk" role="tabpanel" id="gom-bxh-home" aria-labelledby="gom-tab-home">' . gom_table($stats['home'], $few) . '</div>'
-                    . '<div class="gom-unit-bulk" role="tabpanel" id="gom-bxh-away" aria-labelledby="gom-tab-away" hidden>' . gom_table($stats['away'], $few) . '</div></section>';
+                    . '<div class="gom-module-middle" role="tabpanel" id="gom-bxh-home" aria-labelledby="gom-tab-home">' . gom_table($stats['home'], $few) . '</div>'
+                    . '<div class="gom-module-middle" role="tabpanel" id="gom-bxh-away" aria-labelledby="gom-tab-away" hidden>' . gom_table($stats['away'], $few) . '</div></section>';
             } else {
                 echo gom_card('Thống kê mùa giải', gom_empty('Chưa có trận đấu nào kết thúc.'));
             }
             echo '</div>';
 
             echo $open('vua-pha-luoi');
-            echo '<section class="gom-unit" data-tabs><header class="gom-unit-caption"><h2>Thống kê cầu thủ</h2></header>' . gom_scorers_note($season['scorers'], $season['standings'])
+            echo '<section class="gom-module" data-tabs><header class="gom-module-caption"><h2>Thống kê cầu thủ</h2></header>' . gom_scorers_note($season['scorers'], $season['standings'])
                 . '<div class="gom-tabstack" role="tablist" aria-label="Xếp hạng cầu thủ">'
                 . '<button type="button" role="tab" id="gom-tab-goals" aria-controls="gom-players-goals" aria-selected="true">Vua phá lưới</button>'
                 . '<button type="button" role="tab" id="gom-tab-assists" aria-controls="gom-players-assists" aria-selected="false" tabindex="-1">Kiến tạo</button>'
                 . '<button type="button" role="tab" id="gom-tab-ga" aria-controls="gom-players-ga" aria-selected="false" tabindex="-1">Bàn + kiến tạo</button></div>'
-                . '<div class="gom-unit-bulk" role="tabpanel" id="gom-players-goals" aria-labelledby="gom-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
-                . '<div class="gom-unit-bulk" role="tabpanel" id="gom-players-assists" aria-labelledby="gom-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
-                . '<div class="gom-unit-bulk" role="tabpanel" id="gom-players-ga" aria-labelledby="gom-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
+                . '<div class="gom-module-middle" role="tabpanel" id="gom-players-goals" aria-labelledby="gom-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
+                . '<div class="gom-module-middle" role="tabpanel" id="gom-players-assists" aria-labelledby="gom-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
+                . '<div class="gom-module-middle" role="tabpanel" id="gom-players-ga" aria-labelledby="gom-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
             echo '</div>';
 
             echo '</div>';
         endif; ?>
     </div>
-    <aside class="gom-lane"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="gom-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

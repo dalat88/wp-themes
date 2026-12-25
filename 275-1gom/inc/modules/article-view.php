@@ -15,7 +15,7 @@ function gom_article_table(array $head, array $rows): string
     if (!$rows) {
         return '';
     }
-    return '<div class="gom-sheet-shellbox"><table class="gom-oversize gom-matchfacts"><thead><tr>' . implode('', array_map(fn ($c) => '<th>' . esc_html($c) . '</th>', $head)) . '</tr></thead><tbody>'
+    return '<div class="gom-sheet-outer"><table class="gom-oversize gom-matchfacts"><thead><tr>' . implode('', array_map(fn ($c) => '<th>' . esc_html($c) . '</th>', $head)) . '</tr></thead><tbody>'
         . implode('', array_map(fn ($r) => '<tr><th scope="row">' . esc_html((string) array_shift($r)) . '</th>' . implode('', array_map(fn ($c) => '<td>' . (is_array($c) ? gom_odd($c[0], $c[1]) : esc_html((string) $c)) . '</td>', $r)) . '</tr>', $rows)) . '</tbody></table></div>';
 }
 

@@ -93,3 +93,7 @@ $gears = s266_gearbox($rounds, $now, $rows, $set);
     <?php endif; ?>
     <?php echo s266_posts_zone('Thuyết minh kèm bản vẽ', 4); ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s266-prose s266-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

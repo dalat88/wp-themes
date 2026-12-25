@@ -71,3 +71,11 @@ function s189_lanes(array $past, int $max): string
     }
     return $html;
 }
+
+/* The results archive can contain absolute links from an earlier Local site. */
+add_filter('clean_url', static function ($url, $original, $context) {
+    if ($context !== 'display' || !preg_match('~^https?://t273[.]localhost:8960(/tran/[0-9]{8}-[0-9]+-[a-z0-9-]+/?)$~D', $original, $path)) {
+        return $url;
+    }
+    return esc_attr(home_url($path[1]));
+}, 10, 3);

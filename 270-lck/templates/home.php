@@ -65,3 +65,7 @@ $read = (string) get_permalink((int) get_option('page_for_posts'));
         <?php echo s183_post_grid($reads, 's183-slabs'); ?>
     </section>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s183-prose s183-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="ccp-container">
+<div class="ccp-holder">
     <?php echo ccp_page_top(
         $single ? array(array('Xem trực tiếp', ccp_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo ccpc_chat_box(ccp_chat_room($current), (string) ccp_ctx()['canonical']); ?>
     </section>
 
-    <section class="ccp-tray">
-        <header class="ccp-tray-lintel"><h2>Đang phát<span class="ccp-broadcasting-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="ccp-tray-middle">
-            <div class="ccp-broadcasting-mesh" data-stream-list>
+    <section class="ccp-section">
+        <header class="ccp-section-lintel"><h2>Đang phát<span class="ccp-broadcasting-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="ccp-section-content">
+            <div class="ccp-broadcasting-matrix" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => ccp_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="ccp-tray ccp-howto" data-sched>
-        <header class="ccp-tray-lintel">
+    <section class="ccp-section ccp-howto" data-sched>
+        <header class="ccp-section-lintel">
             <h2>Lịch phát sóng<span class="ccp-broadcasting-n ccp-sta-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="ccp-howto-ledge ccp-sieve" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="ccp-tray-middle"><?php echo ccp_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="ccp-section-content"><?php echo ccp_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="ccp-howto-series">
                 <?php

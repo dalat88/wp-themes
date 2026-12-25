@@ -402,7 +402,7 @@ function gom_design_page(): void
                 <aside class="gom-engine-preview" aria-label="Xem trước">
                     <div class="gom-outlook" data-preview data-radius-var="<?php echo esc_attr(GOM_CSS_VARS['radius']); ?>">
                         <div class="gom-outlook-caption"><b><?php echo esc_html($d['logo_text']); ?><i><?php echo esc_html($d['logo_hi']); ?></i></b><span>Tỷ số</span><span class="gom-as-on">Trực tiếp</span><span>Lịch</span></div>
-                        <div class="gom-outlook-bulk">
+                        <div class="gom-outlook-middle">
                             <div class="gom-outlook-tile">
                                 <div class="gom-outlook-rowline"><em>LIVE 67'</em><span>Arsenal</span><strong>2 - 1</strong><span>Chelsea</span></div>
                                 <div class="gom-outlook-rowline"><em class="gom-as-time">21:00</em><span>Real Madrid</span><strong class="gom-as-vs">vs</strong><span>Barcelona</span></div>

@@ -72,7 +72,7 @@ function ccp_chalkboard( array $m ): string {
 	return '<section class="ccp-chalk" data-margin><header><h2>Bảng phấn: giá nói gì?</h2><p>'
 		. ( $m ? 'Giá 1X2 thật của trận ' . esc_html( $names[0] . ' – ' . $names[2] ) . '. ' : '' )
 		. 'Sửa ba ô giá để tự tính với trận khác.</p></header>'
-		. '<div class="ccp-tableau-container"><table><thead><tr><th>Cửa</th><th>Thập phân</th><th>Hồng Kông</th><th>Malaysia</th><th>Indonesia</th><th>1 ÷ giá</th><th>Xác suất sau khi bỏ biên</th></tr></thead><tbody>'
+		. '<div class="ccp-tableau-holder"><table><thead><tr><th>Cửa</th><th>Thập phân</th><th>Hồng Kông</th><th>Malaysia</th><th>Indonesia</th><th>1 ÷ giá</th><th>Xác suất sau khi bỏ biên</th></tr></thead><tbody>'
 		. $html . '</tbody></table></div>' . '<output data-margin-out>Biên lời <b>'
 		. number_format( $margin, 1, ',', '' )
 		. '%</b>. Nếu giá phản ánh đúng khả năng, cứ 100 điểm đặt đều ba cửa thì về dài hạn nhận lại khoảng <b>'
@@ -88,7 +88,7 @@ function ccp_odds_to_chance( array $rows ): string {
 			. '</td><td class="ccp-share">' . ccp_mk_chance( $m ) . '</td><td class="ccp-margin">'
 			. number_format( ccp_mk_margin( $prices ), 1, ',', '' ) . '%</td></tr>';
 	}
-	return '<div class="ccp-tableau-container"><table class="ccp-reading"><thead><tr><th>Giờ</th><th>Trận đấu</th><th>Giá 1X2</th><th>Khả năng chủ · hòa · khách</th><th>Biên</th></tr></thead><tbody>'
+	return '<div class="ccp-tableau-holder"><table class="ccp-reading"><thead><tr><th>Giờ</th><th>Trận đấu</th><th>Giá 1X2</th><th>Khả năng chủ · hòa · khách</th><th>Biên</th></tr></thead><tbody>'
 		. $html . '</tbody></table></div>';
 }
 

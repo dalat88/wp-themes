@@ -100,7 +100,7 @@ function gom_comment(WP_Comment $comment, array $args, int $depth): void
     $id = (int) $comment->comment_ID;
     ?>
     <li id="comment-<?php echo $id; ?>" <?php comment_class('gom-feedback', $comment); ?>>
-        <article class="gom-feedback-bulk">
+        <article class="gom-feedback-middle">
             <span class="gom-feedback-avapic" aria-hidden="true"><?php echo gom_member_face((int) $comment->user_id, (string) get_comment_author($comment), 36); ?></span>
             <div>
                 <p class="gom-feedback-detail"><b><?php echo esc_html(get_comment_author($comment)); ?></b>

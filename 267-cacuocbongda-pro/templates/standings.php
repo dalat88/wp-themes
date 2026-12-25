@@ -6,8 +6,8 @@ $league = $ctx['league'] ?? null;
 $is_index = get_query_var('ccp_slug') === '';
 get_header();
 ?>
-<div class="ccp-container ccp-mesh">
-    <div class="ccp-flow">
+<div class="ccp-holder ccp-matrix">
+    <div class="ccp-listfeed">
         <?php echo ccp_page_top($is_index ? array(array('Bảng xếp hạng')) : array(array('Bảng xếp hạng', ccp_url('standings')), array($league['name'])), $is_index ? 'Bảng xếp hạng bóng đá' : 'Bảng xếp hạng ' . $league['name'], ccp_seo_text('standings', 'short')); ?>
         <nav class="ccp-lozenges" aria-label="Giải nổi bật">
             <?php foreach (ccp_featured() as $id => $l) :
@@ -18,11 +18,11 @@ get_header();
                     : '<span class="ccp-lozenge" aria-disabled="true">' . ccp_img('leagues', $id, 'Logo ' . $l['name'], 20) . esc_html($l['name']) . '</span>';
             endforeach; ?>
         </nav>
-        <section class="ccp-tray">
+        <section class="ccp-section">
             <?php if (is_wp_error($data)) : ?>
                 <?php echo ccp_empty($data->get_error_message()); ?>
             <?php else : ?>
-                <header class="ccp-tray-lintel ccp-sta-league">
+                <header class="ccp-section-lintel ccp-sta-league">
                     <h2><?php echo ccp_img('leagues', $data['league']['logo'], 'Logo ' . $data['league']['name'], 32) . esc_html($data['league']['name']); ?></h2>
                     <?php if (count($data['seasons']) > 1) : ?>
                         <form method="get" class="ccp-selectbox" action="<?php echo esc_url($is_index ? ccp_url('standings') : ccp_standings_url($data['league'])); ?>">
@@ -36,8 +36,8 @@ get_header();
                         </form>
                     <?php endif; ?>
                 </header>
-                <div class="ccp-tray-middle"><?php echo ccp_tables($data['groups']); ?></div>
-                <p class="ccp-tray-closing"><a href="<?php echo esc_url(ccp_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
+                <div class="ccp-section-content"><?php echo ccp_tables($data['groups']); ?></div>
+                <p class="ccp-section-closing"><a href="<?php echo esc_url(ccp_league_url($data['league'])); ?>">Lịch thi đấu, kết quả <?php echo esc_html($data['league']['name']); ?> →</a></p>
             <?php endif; ?>
         </section>
         <?php
@@ -47,7 +47,7 @@ get_header();
         }
         ?>
     </div>
-    <aside class="ccp-lane"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="ccp-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

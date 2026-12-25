@@ -94,3 +94,7 @@ $first = $next['items'][0] ?? null;
     <?php echo count($clips['items']) > 1 ? s274_section('Phim chiếu ven kênh', s274_video_grid($clips), s274_url('club-clips'), 'Thêm video', 's274-banks') : ''; ?>
     <?php echo s274_posts_zone('Nhật ký trên thuyền', 4); ?>
 </div>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s274-prose s274-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

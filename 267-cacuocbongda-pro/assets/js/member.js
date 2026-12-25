@@ -118,7 +118,7 @@
             var x = el('button', 'ccp-voice-deletebtn', '×');
             x.type = 'button';
             x.setAttribute('aria-label', 'Xoá tin nhắn');
-            $('.ccp-voice-middle', li).appendChild(x);
+            $('.ccp-voice-content', li).appendChild(x);
         };
         var add = function (m) {
             if ($('[data-id="' + m.id + '"]', log)) {
@@ -132,7 +132,7 @@
             li.dataset.id = m.id;
             li.dataset.u = m.u;
             li.dataset.at = m.at;
-            var body = el('div', 'ccp-voice-middle');
+            var body = el('div', 'ccp-voice-content');
             var meta = el('span', 'ccp-voice-about');
             var time = el('time', '', hhmm(m.at));
             time.dateTime = new Date(m.at * 1000).toISOString();

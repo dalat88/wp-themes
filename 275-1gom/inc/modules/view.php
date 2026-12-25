@@ -213,14 +213,14 @@ function gom_odds_card(string $date, bool $rest = false): string
     if ($rest) {
         $html = '';
     } else {
-        $html = '<section class="gom-unit" data-day-card="' . esc_attr($date) . '">';
+        $html = '<section class="gom-module" data-day-card="' . esc_attr($date) . '">';
         if (is_wp_error($odds)) {
             return $html . gom_empty($odds->get_error_message()) . '</section>';
         }
         if (!$odds['groups']) {
             return $html . gom_empty('Chưa có tỷ lệ cho ngày này.') . '</section>';
         }
-        $html .= '<div class="gom-unit-bulk gom-bunches"><div class="gom-oddstop" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="gom-oddstop-pricing"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="gom-oddstop-pricing"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="gom-oddstop-pricing"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
+        $html .= '<div class="gom-module-middle gom-bunches"><div class="gom-oddstop" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="gom-oddstop-pricing"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="gom-oddstop-pricing"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="gom-oddstop-pricing"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
     }
     if (is_wp_error($odds)) {
         return $html;
@@ -263,14 +263,14 @@ function gom_day_card(string $view, string $date): string
 {
     $feed = gom_match_feed('fixtures/' . str_replace('-', '', $date) . '.json');
     $live = $date === gom_today() || $date === gom_today('Y-m-d', -1);
-    $html = '<section class="gom-unit" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
+    $html = '<section class="gom-module" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
     if (is_wp_error($feed)) {
         return $html . gom_empty($feed->get_error_message()) . '</section>';
     }
     $results = $view === 'results';
     $matches = $results ? array_values(array_filter($feed['matches'], fn ($m) => in_array(gom_state($m), array('done', 'off', 'live', 'ht'), true))) : $feed['matches'];
     return $html . gom_filters(gom_count_states($matches))
-        . '<div class="gom-unit-bulk gom-bunches">' . gom_match_groups(gom_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
+        . '<div class="gom-module-middle gom-bunches">' . gom_match_groups(gom_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
 }
 
 function gom_date_label(string $ymd): string
@@ -389,7 +389,7 @@ function gom_table(array $rows, array $opts = array()): string
             $cells
         );
     }
-    $html = '<div class="gom-sheet-shellbox"><table class="gom-sheet' . ($compact ? ' gom-sheet gom-as-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
+    $html = '<div class="gom-sheet-outer"><table class="gom-sheet' . ($compact ? ' gom-sheet gom-as-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
     return $html;
 }
 
@@ -481,9 +481,9 @@ function gom_h1(): string
 
 function gom_card(string $title, string $body, string $more_url = '', string $more = 'Xem tất cả', string $class = ''): string
 {
-    return '<section class="gom-unit' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="gom-unit-caption"><h2>' . esc_html($title) . '</h2>'
+    return '<section class="gom-module' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="gom-module-caption"><h2>' . esc_html($title) . '</h2>'
         . ($more_url ? '<a href="' . esc_url($more_url) . '">' . esc_html($more) . ' <span aria-hidden="true">→</span></a>' : '')
-        . '</header><div class="gom-unit-bulk">' . $body . '</div></section>';
+        . '</header><div class="gom-module-middle">' . $body . '</div></section>';
 }
 
 function gom_match_list(array $matches, string $empty): string
@@ -531,7 +531,7 @@ function gom_round_block(array $season, int $league_id, string $kind, ?int $pick
         array_push($names, ...array_map('strval', array_keys($labels, $round, true)));
     }
     if (!$names) {
-        return '<section class="gom-unit"><header class="gom-unit-caption"><h2>' . esc_html(GOM_LEAGUE_TABS[$kind]) . '</h2></header><div class="gom-unit-bulk">' . gom_empty('Chưa có trận đấu.') . '</div></section>';
+        return '<section class="gom-module"><header class="gom-module-caption"><h2>' . esc_html(GOM_LEAGUE_TABS[$kind]) . '</h2></header><div class="gom-module-middle">' . gom_empty('Chưa có trận đấu.') . '</div></section>';
     }
     $default = $schedule ? ($next ?? end($names)) : ($last ?? $names[0]);
     $index = $pick !== null && isset($names[$pick]) ? $pick : (int) array_search($default, $names, true);
@@ -550,9 +550,9 @@ function gom_round_block(array $season, int $league_id, string $kind, ?int $pick
     $body = $pick === null && ($schedule ? $next === null : $last === null)
         ? gom_empty($schedule ? 'Chưa có lịch thi đấu mới — chọn vòng ở trên để xem lại.' : 'Chưa có kết quả.')
         : gom_match_list($schedule ? $matches : array_reverse($matches), 'Không có trận đấu.');
-    return '<section class="gom-unit" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
-        . '<header class="gom-unit-caption"><h2>' . esc_html(GOM_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
-        . '<div class="gom-unit-bulk">' . $body . '</div></section>';
+    return '<section class="gom-module" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
+        . '<header class="gom-module-caption"><h2>' . esc_html(GOM_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
+        . '<div class="gom-module-middle">' . $body . '</div></section>';
 }
 
 function gom_icon(string $name): string

@@ -5,8 +5,8 @@ const S266_STORE = '271-bundesligavn';
 const S266_SITE = array(
     'brand' => 'BundesligaVN',
     'color' => '#101820',
-    'title' => 'Bundesliga 2026/27: lịch đấu, bảng xếp hạng, highlight',
-    'desc' => 'Bundesliga vẽ như một cỗ máy: 34 vòng là 34 răng, 18 đội ăn khớp từng cuối tuần. Lịch giờ Việt Nam, bảng điểm, vua phá lưới và video bàn thắng.',
+    'title' => 'BundesligaVN | Lịch 34 vòng và bảng điểm giải Đức',
+    'desc' => 'Theo răng đỏ đến vòng 15 và xem khoảng cách của bốn đội đầu.',
     'about' => 'BundesligaVN tháo giải vô địch Đức ra từng chi tiết để bạn dễ nhìn: cặp đấu, điểm, bàn thắng và video.',
     'load' => array(
         'helpers',
@@ -133,7 +133,7 @@ const S266_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '000f1bd1e2f2',
+    'content' => 'b9a4181cbf9b',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

@@ -46,7 +46,7 @@ if (!empty($ccp_side['tables'])) :
         $first_name = $first_name ?: $l['name'];
         $first = false;
     }
-    echo '<section class="ccp-tray ccp-beside-bxh"><header class="ccp-tray-lintel"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
-        . '<div class="ccp-tray-middle"><div data-tabs><div class="ccp-insignias" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
+    echo '<section class="ccp-section ccp-beside-bxh"><header class="ccp-section-lintel"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
+        . '<div class="ccp-section-content"><div data-tabs><div class="ccp-insignias" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
 endif;
 

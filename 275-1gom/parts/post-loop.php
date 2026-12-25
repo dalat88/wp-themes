@@ -4,7 +4,8 @@ get_header();
 ?>
 <div class="gom-shellbox gom-mesh">
     <div class="gom-flow">
-        <?php echo gom_page_top(array(array($args['title'])), $args['title'], $args['lead'] ?? ''); ?>
+        <?php echo gom_page_top(array(array($args['title'])), $args['title'], is_category() ? '' : ($args['lead'] ?? '')); ?>
+        <?php if (is_category() && !empty($args['lead'])) : ?><section class="gom-prose"><p><?php echo esc_html(trim($args['lead'])); ?></p></section><?php endif; ?>
         <?php if (have_posts()) : ?>
             <div class="gom-records">
                 <?php while (have_posts()) {

@@ -22,7 +22,7 @@ foreach (array('mn', 'mt', 'mb') as $region) {
 }
 get_header();
 ?>
-<div class="gom-shellbox">
+<div class="gom-outer">
     <?php if (gom_design('home_banner')) : ?>
         <ul class="gom-now" aria-label="Đang diễn ra">
             <li><a href="<?php echo esc_url(gom_url('live')); ?>"><?php echo gom_icon('ball'); ?><span>Bóng đá</span><b><i data-count-live><?php echo (int) $count['live']; ?></i> trận đang đá</b><small><?php echo (int) $count['all']; ?> trận hôm nay</small></a></li>
@@ -37,17 +37,17 @@ get_header();
         </ul>
     <?php endif; ?>
     <div class="gom-owner">
-        <div class="gom-flow">
+        <div class="gom-listfeed">
             <?php if (is_wp_error($feed)) : ?>
                 <?php echo gom_card('Trận đấu hôm nay', gom_empty($feed->get_error_message())); ?>
             <?php else : ?>
-                <section class="gom-unit" data-live-date="<?php echo esc_attr($today); ?>" data-filterable>
-                    <header class="gom-unit-caption">
+                <section class="gom-module" data-live-date="<?php echo esc_attr($today); ?>" data-filterable>
+                    <header class="gom-module-caption">
                         <h2>Bóng đá hôm nay <small><?php echo esc_html(gom_date_label($ctx['date'])); ?></small></h2>
                         <nav class="gom-dayjump" aria-label="Ngày khác"><a href="<?php echo esc_url(gom_url('results')); ?>">← Kết quả</a><a href="<?php echo esc_url(gom_url('fixtures')); ?>">Lịch thi đấu →</a></nav>
                     </header>
                     <?php echo gom_filters($count); ?>
-                    <div class="gom-unit-bulk gom-bunches"><?php echo gom_match_groups(gom_group_by_league($feed['matches'], $feed['leagues']), array('view' => 'home', 'empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
+                    <div class="gom-module-middle gom-bunches"><?php echo gom_match_groups(gom_group_by_league($feed['matches'], $feed['leagues']), array('view' => 'home', 'empty' => 'Hôm nay chưa có trận đấu nào.')); ?></div>
                 </section>
             <?php endif; ?>
             <?php
@@ -59,7 +59,7 @@ get_header();
             update_post_thumbnail_cache($news);
             if ($news->have_posts()) {
                 ob_start();
-                echo '<div class="gom-records">';
+                echo '<div class="gom-items">';
                 while ($news->have_posts()) {
                     $news->the_post();
                     get_template_part('parts/post-card');

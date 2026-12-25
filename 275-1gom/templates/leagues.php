@@ -4,10 +4,10 @@ $ctx = gom_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="gom-shellbox">
+<div class="gom-outer">
     <?php echo gom_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . gom_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="gom-unit"><?php echo gom_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="gom-module"><?php echo gom_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="gom-leaguewall" aria-label="Giải đấu nổi bật">
             <?php foreach (gom_featured() as $id => $f) :

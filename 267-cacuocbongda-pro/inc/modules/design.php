@@ -402,7 +402,7 @@ function ccp_design_page(): void
                 <aside class="ccp-staff-preview" aria-label="Xem trước">
                     <div class="ccp-outlook" data-preview data-radius-var="<?php echo esc_attr(CCP_CSS_VARS['radius']); ?>">
                         <div class="ccp-outlook-lintel"><b><?php echo esc_html($d['logo_text']); ?><i><?php echo esc_html($d['logo_hi']); ?></i></b><span>Tỷ số</span><span class="ccp-sta-on">Trực tiếp</span><span>Lịch</span></div>
-                        <div class="ccp-outlook-middle">
+                        <div class="ccp-outlook-content">
                             <div class="ccp-outlook-tile">
                                 <div class="ccp-outlook-rowline"><em>LIVE 67'</em><span>Arsenal</span><strong>2 - 1</strong><span>Chelsea</span></div>
                                 <div class="ccp-outlook-rowline"><em class="ccp-sta-time">21:00</em><span>Real Madrid</span><strong class="ccp-sta-vs">vs</strong><span>Barcelona</span></div>

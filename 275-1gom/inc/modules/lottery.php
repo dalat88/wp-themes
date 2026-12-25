@@ -292,10 +292,10 @@ function gom_lot_card(array $draw, bool $full = false): string
     $today = $draw['d'] === gom_lot_today();
     $running = $today && !gom_lot_draw_complete($draw);
     $url = add_query_arg(array('r' => $draw['region'], 'full' => (int) $full), rest_url('gom/v1/lottery'));
-    return '<section class="gom-unit gom-lot"' . ($running ? ' data-lot-url="' . esc_url($url) . '"' : '') . '>'
-        . '<header class="gom-unit-caption"><h2><a href="' . esc_url(gom_lottery_url($draw['region'])) . '">' . esc_html($info['short']) . '</a> <small>' . esc_html(gom_date_label($draw['d'])) . '</small></h2>'
+    return '<section class="gom-module gom-lot"' . ($running ? ' data-lot-url="' . esc_url($url) . '"' : '') . '>'
+        . '<header class="gom-module-caption"><h2><a href="' . esc_url(gom_lottery_url($draw['region'])) . '">' . esc_html($info['short']) . '</a> <small>' . esc_html(gom_date_label($draw['d'])) . '</small></h2>'
         . ($running ? '<span class="gom-lot-onlive"><i class="gom-pin"></i>Đang quay</span>' : '<button type="button" class="gom-lozenge" data-lot-digits aria-pressed="false">2 số cuối</button>')
-        . '</header><div class="gom-lot-bulk">' . gom_lot_table($draw) . ($full ? gom_lot_heads($draw) : '') . '</div></section>';
+        . '</header><div class="gom-lot-middle">' . gom_lot_table($draw) . ($full ? gom_lot_heads($draw) : '') . '</div></section>';
 }
 
 function gom_lot_vl_money($value): string
@@ -369,9 +369,9 @@ function gom_lot_vl_prizes(array $v): string
 function gom_lot_vl_card(array $v, bool $full = false): string
 {
     $v = $full ? gom_lot_vl_full($v) : $v;
-    return '<section class="gom-unit"><header class="gom-unit-caption"><h2><a href="' . esc_url(gom_lot_vl_url($v['game'])) . '">' . esc_html(gom_lot_vl_games()[$v['game']]['name']) . '</a> <small>' . esc_html(gom_date_label($v['d'])) . '</small></h2>'
+    return '<section class="gom-module"><header class="gom-module-caption"><h2><a href="' . esc_url(gom_lot_vl_url($v['game'])) . '">' . esc_html(gom_lot_vl_games()[$v['game']]['name']) . '</a> <small>' . esc_html(gom_date_label($v['d'])) . '</small></h2>'
         . ($v['ky'] !== '' ? '<a class="gom-lot-ky" href="' . esc_url(gom_lot_vl_url($v['game'], $v['ky'])) . '">Kỳ ' . esc_html($v['ky']) . '</a>' : '')
-        . '</header><div class="gom-unit-bulk">' . gom_lot_vl_result($v) . ($full ? gom_lot_vl_prizes($v) : '') . '</div></section>';
+        . '</header><div class="gom-module-middle">' . gom_lot_vl_result($v) . ($full ? gom_lot_vl_prizes($v) : '') . '</div></section>';
 }
 
 function gom_lot_vl_past(array $draws): string

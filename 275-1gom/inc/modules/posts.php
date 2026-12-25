@@ -457,7 +457,7 @@ function gom_post_match_panel(int $post_id): string
             $next .= gom_match_html($up[0], array('date' => true));
         }
     }
-    return '<section class="gom-unit gom-readside"><header class="gom-unit-caption"><h2>Thông tin trận đấu</h2><a href="' . esc_url(gom_match_url($m)) . '">Chi tiết <span aria-hidden="true">→</span></a></header><div class="gom-unit-bulk">'
+    return '<section class="gom-module gom-readside"><header class="gom-module-caption"><h2>Thông tin trận đấu</h2><a href="' . esc_url(gom_match_url($m)) . '">Chi tiết <span aria-hidden="true">→</span></a></header><div class="gom-module-middle">'
         . gom_post_overview($d) . '<dl class="gom-readside-data">' . $dl . '</dl>'
         . ($next ? '<h3 class="gom-readside-under">Trận tiếp theo cùng giải</h3><div class="gom-batch-catalog">' . $next . '</div>' : '') . '</div></section>';
 }

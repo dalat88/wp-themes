@@ -26,4 +26,4 @@ get_header();
 <?php gohu_board($matches,$leagues); ?>
 
 </div>
-<?php get_footer();
+<?php echo gohu_intro('home'); get_footer();

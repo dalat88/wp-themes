@@ -5,7 +5,7 @@ $d = $ctx['data'];
 
 if (is_wp_error($d)) {
     get_header();
-    echo '<div class="ccp-container"><section class="ccp-tray">' . ccp_empty($d->get_error_message()) . '</section></div>';
+    echo '<div class="ccp-holder"><section class="ccp-section">' . ccp_empty($d->get_error_message()) . '</section></div>';
     get_footer();
     return;
 }
@@ -45,8 +45,8 @@ $poll = in_array($state, array('ns', 'live', 'ht'), true) && in_array($poll_date
 
 get_header();
 ?>
-<div class="ccp-container ccp-mesh">
-    <div class="ccp-flow">
+<div class="ccp-holder ccp-matrix">
+    <div class="ccp-listfeed">
         <?php echo ccp_breadcrumbs(array(array('Giải đấu', ccp_url('leagues')), array($league['name'], ccp_league_url($league)), array($m['home']['name'] . ' vs ' . $m['away']['name']))); ?>
         <section class="ccp-scoredesk ccp-sta-<?php echo esc_attr($state); ?>"<?php echo $poll ? ' data-live-date="' . esc_attr($poll_date) . '"' : ''; ?>>
             <p class="ccp-scoredesk-tourney"><a href="<?php echo esc_url(ccp_league_url($league)); ?>"><?php echo ccp_img('leagues', $league['logo'], 'Logo ' . $league['name'], 20) . esc_html($league['name']); ?></a><?php echo $m['round'] ? ' · ' . esc_html(ccp_round($m['round'])) : ''; ?></p>
@@ -80,14 +80,14 @@ get_header();
         $posts = ccp_match_posts($m['league'], $m['id']);
         if ($posts) :
             ?>
-            <section class="ccp-tray ccp-mnews"><header class="ccp-tray-lintel"><h2>Bài nhận định</h2></header><ul class="ccp-mnews-series">
+            <section class="ccp-section ccp-mnews"><header class="ccp-section-lintel"><h2>Bài nhận định</h2></header><ul class="ccp-mnews-series">
                 <?php foreach ($posts as $p) : ?>
                     <li><a href="<?php echo esc_url(get_permalink($p)); ?>"><?php echo get_the_post_thumbnail($p, 'thumbnail', array('loading' => 'lazy')); ?><span><b><?php echo esc_html(get_the_title($p)); ?></b><time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM, $p)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y', $p)); ?></time></span></a></li>
                 <?php endforeach; ?>
             </ul></section>
         <?php endif; ?>
         <?php if ($panels) : ?>
-            <section class="ccp-tray" data-tabs>
+            <section class="ccp-section" data-tabs>
                 <div class="ccp-tabholder" role="tablist" aria-label="Thông tin trận">
                     <?php $first = true;
                     foreach ($panels as $key => [$label]) : ?>
@@ -97,15 +97,15 @@ get_header();
                 </div>
                 <?php $first = true;
                 foreach ($panels as $key => [$label, $html]) : ?>
-                    <div class="ccp-tray-middle" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="ccp-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
+                    <div class="ccp-section-content" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="ccp-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
                 <?php $first = false;
                 endforeach; ?>
             </section>
         <?php else : ?>
-            <section class="ccp-tray"><?php echo ccp_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
+            <section class="ccp-section"><?php echo ccp_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
         <?php endif; ?>
     </div>
-    <aside class="ccp-lane"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="ccp-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

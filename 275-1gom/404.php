@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 get_header();
 ?>
-<div class="gom-shellbox">
-    <section class="gom-unit gom-recover">
+<div class="gom-outer">
+    <section class="gom-module gom-recover">
         <p class="gom-recover-sixer">404</p>
         <h2>Không tìm thấy trang</h2>
         <p>Đường dẫn có thể đã thay đổi hoặc trận đấu/giải đấu không tồn tại.</p>

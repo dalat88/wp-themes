@@ -22,7 +22,7 @@ $players = function (array $rows, string $sort = 'goals', int $limit = 0): strin
     if (!$rows) {
         return ccp_empty('Chưa có dữ liệu.');
     }
-    $html = '<div class="ccp-tableau-container"><table class="ccp-tableau"><thead><tr><th>#</th><th class="ccp-sta-team">Cầu thủ</th>'
+    $html = '<div class="ccp-tableau-holder"><table class="ccp-tableau"><thead><tr><th>#</th><th class="ccp-sta-team">Cầu thủ</th>'
         . '<th>Trận</th><th class="ccp-sta-wide">Phút</th><th>Bàn</th><th>KT</th><th class="ccp-sta-wide">B+KT</th><th class="ccp-sta-wide">Phút/bàn</th></tr></thead><tbody>';
     foreach ($rows as $i => $p) {
         $goals = (int) $p['goals'];
@@ -62,8 +62,8 @@ $leaders = function (array $rows, string $key, string $unit): string {
 
 get_header();
 ?>
-<div class="ccp-container ccp-mesh">
-    <div class="ccp-flow">
+<div class="ccp-holder ccp-matrix">
+    <div class="ccp-listfeed">
         <?php echo ccp_breadcrumbs(array(array('Giải đấu', ccp_url('leagues')), array($league['name']))); ?>
         <header class="ccp-front">
             <?php echo ccp_img('leagues', $league['logo'], 'Logo ' . $league['name'], 72, array('eager' => true)); ?>
@@ -109,7 +109,7 @@ get_header();
         ?>
 
         <?php if (is_wp_error($season)) : ?>
-            <section class="ccp-tray"><?php echo ccp_empty($season->get_error_message()); ?></section>
+            <section class="ccp-section"><?php echo ccp_empty($season->get_error_message()); ?></section>
         <?php else :
             $fixtures = $season['fixtures'];
             $upcoming = array_values(array_filter($fixtures, fn ($m) => in_array(ccp_state($m), array('ns', 'live', 'ht'), true)));
@@ -155,7 +155,7 @@ get_header();
             }
 
             echo $open('bang-xep-hang');
-            echo '<section class="ccp-tray"><header class="ccp-tray-lintel"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="ccp-tray-middle">'
+            echo '<section class="ccp-section"><header class="ccp-section-lintel"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="ccp-section-content">'
                 . ($season['standings'] ? ccp_tables($season['standings']) : ccp_empty('Chưa có bảng xếp hạng.')) . '</div></section>';
             echo '</div>';
 
@@ -172,31 +172,31 @@ get_header();
                 echo ccp_card('Nhiều bàn thắng nhất', $list($stats['highest'], 'Chưa có dữ liệu.'));
                 echo '</div>';
                 $few = count($stats['home']) > 100 ? array('limit' => 50) : array();
-                echo '<section class="ccp-tray" data-tabs><header class="ccp-tray-lintel"><h2>Thành tích sân nhà / sân khách</h2></header>'
+                echo '<section class="ccp-section" data-tabs><header class="ccp-section-lintel"><h2>Thành tích sân nhà / sân khách</h2></header>'
                     . '<div class="ccp-tabholder" role="tablist" aria-label="Sân"><button type="button" role="tab" id="ccp-tab-home" aria-controls="ccp-bxh-home" aria-selected="true">Sân nhà</button>'
                     . '<button type="button" role="tab" id="ccp-tab-away" aria-controls="ccp-bxh-away" aria-selected="false" tabindex="-1">Sân khách</button></div>'
-                    . '<div class="ccp-tray-middle" role="tabpanel" id="ccp-bxh-home" aria-labelledby="ccp-tab-home">' . ccp_table($stats['home'], $few) . '</div>'
-                    . '<div class="ccp-tray-middle" role="tabpanel" id="ccp-bxh-away" aria-labelledby="ccp-tab-away" hidden>' . ccp_table($stats['away'], $few) . '</div></section>';
+                    . '<div class="ccp-section-content" role="tabpanel" id="ccp-bxh-home" aria-labelledby="ccp-tab-home">' . ccp_table($stats['home'], $few) . '</div>'
+                    . '<div class="ccp-section-content" role="tabpanel" id="ccp-bxh-away" aria-labelledby="ccp-tab-away" hidden>' . ccp_table($stats['away'], $few) . '</div></section>';
             } else {
                 echo ccp_card('Thống kê mùa giải', ccp_empty('Chưa có trận đấu nào kết thúc.'));
             }
             echo '</div>';
 
             echo $open('vua-pha-luoi');
-            echo '<section class="ccp-tray" data-tabs><header class="ccp-tray-lintel"><h2>Thống kê cầu thủ</h2></header>' . ccp_scorers_note($season['scorers'], $season['standings'])
+            echo '<section class="ccp-section" data-tabs><header class="ccp-section-lintel"><h2>Thống kê cầu thủ</h2></header>' . ccp_scorers_note($season['scorers'], $season['standings'])
                 . '<div class="ccp-tabholder" role="tablist" aria-label="Xếp hạng cầu thủ">'
                 . '<button type="button" role="tab" id="ccp-tab-goals" aria-controls="ccp-players-goals" aria-selected="true">Vua phá lưới</button>'
                 . '<button type="button" role="tab" id="ccp-tab-assists" aria-controls="ccp-players-assists" aria-selected="false" tabindex="-1">Kiến tạo</button>'
                 . '<button type="button" role="tab" id="ccp-tab-ga" aria-controls="ccp-players-ga" aria-selected="false" tabindex="-1">Bàn + kiến tạo</button></div>'
-                . '<div class="ccp-tray-middle" role="tabpanel" id="ccp-players-goals" aria-labelledby="ccp-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
-                . '<div class="ccp-tray-middle" role="tabpanel" id="ccp-players-assists" aria-labelledby="ccp-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
-                . '<div class="ccp-tray-middle" role="tabpanel" id="ccp-players-ga" aria-labelledby="ccp-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
+                . '<div class="ccp-section-content" role="tabpanel" id="ccp-players-goals" aria-labelledby="ccp-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
+                . '<div class="ccp-section-content" role="tabpanel" id="ccp-players-assists" aria-labelledby="ccp-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
+                . '<div class="ccp-section-content" role="tabpanel" id="ccp-players-ga" aria-labelledby="ccp-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
             echo '</div>';
 
             echo '</div>';
         endif; ?>
     </div>
-    <aside class="ccp-lane"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="ccp-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

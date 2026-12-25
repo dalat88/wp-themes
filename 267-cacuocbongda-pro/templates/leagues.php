@@ -4,10 +4,10 @@ $ctx = ccp_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="ccp-container">
+<div class="ccp-holder">
     <?php echo ccp_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . ccp_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="ccp-tray"><?php echo ccp_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="ccp-section"><?php echo ccp_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="ccp-leaguegrid" aria-label="Giải đấu nổi bật">
             <?php foreach (ccp_featured() as $id => $f) :

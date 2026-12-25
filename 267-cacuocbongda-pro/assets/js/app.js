@@ -90,7 +90,7 @@
                     panel.hidden = !on;
                 }
             });
-            var label = $('[data-side-league]', box.closest('.ccp-tray') || box);
+            var label = $('[data-side-league]', box.closest('.ccp-section') || box);
             if (label && tab.title) {
                 label.textContent = tab.title;
             }
@@ -101,7 +101,7 @@
         tabs.forEach(function (tab, i) {
             tab.addEventListener('click', function () {
                 select(tab);
-                if (box.classList.contains('ccp-tray') && !box.closest('.ccp-tourneypane') && history.replaceState) {
+                if (box.classList.contains('ccp-section') && !box.closest('.ccp-tourneypane') && history.replaceState) {
                     history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
                 }
             });

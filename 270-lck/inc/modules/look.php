@@ -43,3 +43,11 @@ function s183_ladder(array $rank): string
     }
     return $html === '' ? '' : '<ol class="s183-ladder">' . $html . '</ol>';
 }
+
+/* The results archive can contain absolute links from an earlier Local site. */
+add_filter('clean_url', static function ($url, $original, $context) {
+    if ($context !== 'display' || !preg_match('~^https?://t270[.]localhost:8960(/tran/[0-9]{8}-[0-9]+-[a-z0-9-]+/?)$~D', $original, $path)) {
+        return $url;
+    }
+    return esc_attr(home_url($path[1]));
+}, 10, 3);

@@ -50,10 +50,82 @@ const GOM_SITE = array(
     ),
     'seo' => array(
         'home' => array(
-            'title' => '1GOM — Tỷ số bóng đá, kết quả xổ số, esports, trực tiếp',
-            'desc' => '1GOM gom tỷ số bóng đá trực tuyến, lịch thi đấu, kết quả xổ số ba miền, lịch esports và kênh trực tiếp về một trang, theo giờ Việt Nam.',
-            'short' => 'Bóng đá, xổ số, esports và trực tiếp trên một trang.',
-            'keys' => '1gom, tỷ số bóng đá, kết quả xổ số, esports, xem trực tiếp',
+            'title' => '1GOM hôm nay theo từng sự kiện',
+            'desc' => 'Tách số trận trong ngày, kênh đang phát và giờ quay xổ số.',
+            'short' => 'Tách số trận trong ngày, kênh đang phát và giờ quay xổ số.',
+            'keys' => '1GOM hôm nay theo từng sự kiện',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số 1GOM và giờ hẹn',
+            'desc' => 'Nhận ra trận sắp đá khi đang đợi kết quả sân khác.',
+            'short' => 'Nhận ra trận sắp đá khi đang đợi kết quả sân khác.',
+            'keys' => 'Tỷ số 1GOM và giờ hẹn',
+        ),
+        'stream' => array(
+            'title' => 'Phòng trực tiếp nhiều môn | 1GOM',
+            'desc' => 'Kiểm tra phòng sau khi quay lại từ giờ nghỉ.',
+            'short' => 'Kiểm tra phòng sau khi quay lại từ giờ nghỉ.',
+            'keys' => 'Phòng trực tiếp nhiều môn',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch thi đấu theo trạng thái | 1GOM',
+            'desc' => 'Tìm trận vừa chuyển khỏi nhóm sắp ra sân.',
+            'short' => 'Tìm trận vừa chuyển khỏi nhóm sắp ra sân.',
+            'keys' => 'Lịch thi đấu theo trạng thái',
+        ),
+        'results' => array(
+            'title' => 'Kết quả bóng đá theo cặp đấu | 1GOM',
+            'desc' => 'Dò đúng lượt gặp khi tên đội trẻ gần giống đội chính.',
+            'short' => 'Dò đúng lượt gặp khi tên đội trẻ gần giống đội chính.',
+            'keys' => 'Kết quả bóng đá theo cặp đấu',
+        ),
+        'odds' => array(
+            'title' => 'Tỷ lệ trước trận theo từng cột | 1GOM',
+            'desc' => 'Phân biệt mốc tổng bàn với tỷ số trên sân.',
+            'short' => 'Phân biệt mốc tổng bàn với tỷ số trên sân.',
+            'keys' => 'Tỷ lệ trước trận theo từng cột',
+        ),
+        'standings' => array(
+            'title' => 'Bảng điểm sau trận hòa | 1GOM',
+            'desc' => 'Kiểm tra số trận của hai đội trước khi tính điểm mới.',
+            'short' => 'Kiểm tra số trận của hai đội trước khi tính điểm mới.',
+            'keys' => 'Bảng điểm sau trận hòa',
+        ),
+        'leagues' => array(
+            'title' => 'Danh sách giải bóng đá | 1GOM',
+            'desc' => 'Tìm trận cúp xen giữa các vòng của giải quốc nội.',
+            'short' => 'Tìm trận cúp xen giữa các vòng của giải quốc nội.',
+            'keys' => 'Danh sách giải bóng đá',
+        ),
+        'news' => array(
+            'title' => 'Tin tức và hướng dẫn trên 1GOM',
+            'desc' => 'Chọn chuyên mục theo môn hoặc theo thao tác cần tra.',
+            'short' => 'Chọn chuyên mục theo môn hoặc theo thao tác cần tra.',
+            'keys' => 'Tin tức và hướng dẫn trên 1GOM',
+        ),
+        'lottery' => array(
+            'title' => 'Xổ số và bảng lô tô | 1GOM',
+            'desc' => 'Đọc lại dãy 01251 khi hai số cuối được tách riêng.',
+            'short' => 'Đọc lại dãy 01251 khi hai số cuối được tách riêng.',
+            'keys' => 'Xổ số và bảng lô tô',
+        ),
+        'lotstats' => array(
+            'title' => 'Thống kê số kỳ chưa về | 1GOM',
+            'desc' => 'So quãng ngày và số lần quay ở đúng đài.',
+            'short' => 'So quãng ngày và số lần quay ở đúng đài.',
+            'keys' => 'Thống kê số kỳ chưa về',
+        ),
+        'ticket' => array(
+            'title' => 'Dò vé theo dãy số đầy đủ | 1GOM',
+            'desc' => 'Kiểm tra ngày và đài trước khi dò năm hoặc sáu số.',
+            'short' => 'Kiểm tra ngày và đài trước khi dò năm hoặc sáu số.',
+            'keys' => 'Dò vé theo dãy số đầy đủ',
+        ),
+        'esports' => array(
+            'title' => 'Esports theo giải và trò chơi | 1GOM',
+            'desc' => 'Tìm đúng loạt khi hai môn cùng hẹn 15 giờ.',
+            'short' => 'Tìm đúng loạt khi hai môn cùng hẹn 15 giờ.',
+            'keys' => 'Esports theo giải và trò chơi',
         ),
     ),
     'palettes' => array(
@@ -367,5 +439,5 @@ const GOM_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '53b528ac3510',
+    'content' => 'dbeda7fef60f',
 );

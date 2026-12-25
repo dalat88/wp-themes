@@ -5,8 +5,8 @@ const S274_STORE = '268-mancityvn';
 const S274_SITE = array(
     'brand' => 'ManCityVN',
     'color' => '#6cabdd',
-    'title' => 'Manchester City: lịch, kết quả và thứ hạng Man City',
-    'desc' => 'Theo Man City như đi dọc một dòng kênh: lịch thi đấu giờ Việt Nam, tỷ số từng trận, thứ hạng, đội hình và người ghi bàn. Trang do người hâm mộ làm.',
+    'title' => 'ManCityVN | Manchester City qua từng đấu trường',
+    'desc' => 'Xem hai chuyến làm khách cuối năm và tìm thành tích xa nhà ở Ngoại hạng Anh.',
     'about' => 'ManCityVN vẽ mùa giải của Manchester City thành một dòng kênh. Mỗi cây cầu bắc qua kênh là một đối thủ đã gặp.',
     'load' => array(
         'helpers',
@@ -120,7 +120,7 @@ const S274_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '0b99f629c9dd',
+    'content' => '8d5fa835bb19',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

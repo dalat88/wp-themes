@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 get_header();
 ?>
-<div class="ccp-container">
-    <section class="ccp-tray ccp-missing">
+<div class="ccp-holder">
+    <section class="ccp-section ccp-missing">
         <p class="ccp-missing-passcode">404</p>
         <h2>Không tìm thấy trang</h2>
         <p>Đường dẫn có thể đã thay đổi hoặc trận đấu/giải đấu không tồn tại.</p>

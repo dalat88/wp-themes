@@ -56,7 +56,7 @@ function gom_shell_foot_cols(bool $icons = false): string
         foreach ($col['kids'] as $kid) {
             $links .= '<li><a href="' . esc_url($kid['url']) . '">' . ($icons ? gom_menu_icon($kid['url']) : '') . esc_html($kid['label']) . '</a></li>';
         }
-        $html .= $links === '' ? '' : '<nav class="gom-closing-lane" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
+        $html .= $links === '' ? '' : '<nav class="gom-closing-vertical" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
     }
     return $html;
 }
@@ -72,7 +72,7 @@ function gom_shell_social(): string
 
 function gom_shell_foot_bottom(): string
 {
-    return '<div class="gom-closing-bottom"><p class="gom-closing-prose">© ' . esc_html(gom_today('Y') . ' ' . gom_brand() . '. ' . gom_design('footer_note')) . '</p>'
+    return '<div class="gom-closing-bottom"><p class="gom-closing-wording">© ' . esc_html(gom_today('Y') . ' ' . gom_brand() . '. ' . gom_design('footer_note')) . '</p>'
         . '<nav class="gom-closing-terms" aria-label="Chính sách">' . gom_menu_links('legal') . '</nav>'
         . '<a class="gom-closing-grow" href="#main" aria-label="Lên đầu trang">' . gom_icon('up') . '</a></div>';
 }

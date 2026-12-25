@@ -55,3 +55,7 @@ $read = (string) get_permalink((int) get_option('page_for_posts'));
         </ul>
     </section>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s189-prose s189-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

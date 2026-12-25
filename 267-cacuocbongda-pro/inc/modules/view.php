@@ -213,14 +213,14 @@ function ccp_odds_card(string $date, bool $rest = false): string
     if ($rest) {
         $html = '';
     } else {
-        $html = '<section class="ccp-tray" data-day-card="' . esc_attr($date) . '">';
+        $html = '<section class="ccp-section" data-day-card="' . esc_attr($date) . '">';
         if (is_wp_error($odds)) {
             return $html . ccp_empty($odds->get_error_message()) . '</section>';
         }
         if (!$odds['groups']) {
             return $html . ccp_empty('Chưa có tỷ lệ cho ngày này.') . '</section>';
         }
-        $html .= '<div class="ccp-tray-middle ccp-clusters"><div class="ccp-ratehead" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="ccp-ratehead-tariff"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="ccp-ratehead-tariff"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="ccp-ratehead-tariff"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
+        $html .= '<div class="ccp-section-content ccp-clusters"><div class="ccp-ratehead" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="ccp-ratehead-tariff"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="ccp-ratehead-tariff"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="ccp-ratehead-tariff"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
     }
     if (is_wp_error($odds)) {
         return $html;
@@ -263,14 +263,14 @@ function ccp_day_card(string $view, string $date): string
 {
     $feed = ccp_match_feed('fixtures/' . str_replace('-', '', $date) . '.json');
     $live = $date === ccp_today() || $date === ccp_today('Y-m-d', -1);
-    $html = '<section class="ccp-tray" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
+    $html = '<section class="ccp-section" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
     if (is_wp_error($feed)) {
         return $html . ccp_empty($feed->get_error_message()) . '</section>';
     }
     $results = $view === 'results';
     $matches = $results ? array_values(array_filter($feed['matches'], fn ($m) => in_array(ccp_state($m), array('done', 'off', 'live', 'ht'), true))) : $feed['matches'];
     return $html . ccp_filters(ccp_count_states($matches))
-        . '<div class="ccp-tray-middle ccp-clusters">' . ccp_match_groups(ccp_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
+        . '<div class="ccp-section-content ccp-clusters">' . ccp_match_groups(ccp_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
 }
 
 function ccp_date_label(string $ymd): string
@@ -389,7 +389,7 @@ function ccp_table(array $rows, array $opts = array()): string
             $cells
         );
     }
-    $html = '<div class="ccp-tableau-container"><table class="ccp-tableau' . ($compact ? ' ccp-tableau ccp-sta-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
+    $html = '<div class="ccp-tableau-holder"><table class="ccp-tableau' . ($compact ? ' ccp-tableau ccp-sta-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
     return $html;
 }
 
@@ -481,9 +481,9 @@ function ccp_h1(): string
 
 function ccp_card(string $title, string $body, string $more_url = '', string $more = 'Xem tất cả', string $class = ''): string
 {
-    return '<section class="ccp-tray' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="ccp-tray-lintel"><h2>' . esc_html($title) . '</h2>'
+    return '<section class="ccp-section' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="ccp-section-lintel"><h2>' . esc_html($title) . '</h2>'
         . ($more_url ? '<a href="' . esc_url($more_url) . '">' . esc_html($more) . ' <span aria-hidden="true">→</span></a>' : '')
-        . '</header><div class="ccp-tray-middle">' . $body . '</div></section>';
+        . '</header><div class="ccp-section-content">' . $body . '</div></section>';
 }
 
 function ccp_match_list(array $matches, string $empty): string
@@ -531,7 +531,7 @@ function ccp_round_block(array $season, int $league_id, string $kind, ?int $pick
         array_push($names, ...array_map('strval', array_keys($labels, $round, true)));
     }
     if (!$names) {
-        return '<section class="ccp-tray"><header class="ccp-tray-lintel"><h2>' . esc_html(CCP_LEAGUE_TABS[$kind]) . '</h2></header><div class="ccp-tray-middle">' . ccp_empty('Chưa có trận đấu.') . '</div></section>';
+        return '<section class="ccp-section"><header class="ccp-section-lintel"><h2>' . esc_html(CCP_LEAGUE_TABS[$kind]) . '</h2></header><div class="ccp-section-content">' . ccp_empty('Chưa có trận đấu.') . '</div></section>';
     }
     $default = $schedule ? ($next ?? end($names)) : ($last ?? $names[0]);
     $index = $pick !== null && isset($names[$pick]) ? $pick : (int) array_search($default, $names, true);
@@ -550,9 +550,9 @@ function ccp_round_block(array $season, int $league_id, string $kind, ?int $pick
     $body = $pick === null && ($schedule ? $next === null : $last === null)
         ? ccp_empty($schedule ? 'Chưa có lịch thi đấu mới — chọn vòng ở trên để xem lại.' : 'Chưa có kết quả.')
         : ccp_match_list($schedule ? $matches : array_reverse($matches), 'Không có trận đấu.');
-    return '<section class="ccp-tray" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
-        . '<header class="ccp-tray-lintel"><h2>' . esc_html(CCP_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
-        . '<div class="ccp-tray-middle">' . $body . '</div></section>';
+    return '<section class="ccp-section" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
+        . '<header class="ccp-section-lintel"><h2>' . esc_html(CCP_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
+        . '<div class="ccp-section-content">' . $body . '</div></section>';
 }
 
 function ccp_icon(string $name): string

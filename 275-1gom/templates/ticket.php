@@ -5,11 +5,11 @@ $data = $ctx['data'];
 $result = $data['result'];
 get_header();
 ?>
-<div class="gom-shellbox">
+<div class="gom-outer">
     <?php echo gom_page_top(array(array('Xổ số', gom_url('lottery')), array('Dò vé số')), 'Dò vé số', gom_seo_text('ticket', 'short')); ?>
-    <div class="gom-mesh">
-        <div class="gom-flow">
-            <section class="gom-unit">
+    <div class="gom-matrix">
+        <div class="gom-listfeed">
+            <section class="gom-module">
                 <form class="gom-lot-formbox" method="get" action="<?php echo esc_url(gom_url('ticket')); ?>">
                     <label>Số trên vé<input name="ve" inputmode="numeric" pattern="[0-9]{5,6}" maxlength="6" required autocomplete="off" placeholder="5 hoặc 6 chữ số" value="<?php echo esc_attr($data['ticket']); ?>"></label>
                     <label>Đài mở thưởng
@@ -48,9 +48,9 @@ get_header();
                     </div>
                 <?php endif; ?>
             </section>
-            <section class="gom-unit">
-                <header class="gom-unit-caption"><h2>Cơ cấu giải cho vé 10.000đ</h2></header>
-                <div class="gom-unit-bulk gom-two">
+            <section class="gom-module">
+                <header class="gom-module-caption"><h2>Cơ cấu giải cho vé 10.000đ</h2></header>
+                <div class="gom-module-middle gom-two">
                     <?php foreach (array('mb' => 'Miền Bắc', 'mn' => 'Miền Trung, miền Nam') as $region => $label) : ?>
                         <table class="gom-lot-prizes">
                             <caption><?php echo esc_html($label); ?></caption>
@@ -66,7 +66,7 @@ get_header();
             </section>
             <?php echo gom_intro('ticket'); ?>
         </div>
-        <aside class="gom-lane"><?php echo gom_lot_side(); ?></aside>
+        <aside class="gom-vertical"><?php echo gom_lot_side(); ?></aside>
     </div>
 </div>
 <?php

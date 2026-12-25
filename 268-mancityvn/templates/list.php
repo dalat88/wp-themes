@@ -9,6 +9,9 @@ $lead = is_search() ? $wp_query->found_posts . ' bài khớp từ khoá.' : ($te
 <div class="s274-holder s274-canvas s274-canvas-list">
     <?php echo s274_page_head($title, $lead, is_search() ? s274_search_form() : ''); ?>
     <?php echo s274_cat_nav($term ? $term->slug : ''); ?>
+    <?php if (is_home() && !is_paged() && ($copy = get_post_field('post_content', (int) get_option('page_for_posts')))) : ?>
+        <div class="s274-prose"><?php echo apply_filters('the_content', $copy); ?></div>
+    <?php endif; ?>
     <?php if (have_posts()) : ?>
         <?php echo s274_post_grid(array_map('s274_post_item', $wp_query->posts)); ?>
         <?php echo s274_pages_links(); ?>

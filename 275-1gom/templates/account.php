@@ -14,7 +14,7 @@ wp_enqueue_script('gom-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="gom-shellbox gom-private" data-account data-api="<?php echo esc_url(rest_url('gomc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="gom-outer gom-private" data-account data-api="<?php echo esc_url(rest_url('gomc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('gomc_account_crumbs', ''); ?>
 
     <section class="gom-private-hero">

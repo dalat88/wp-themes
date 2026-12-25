@@ -52,10 +52,76 @@ const GOHU_SITE = array(
     ),
     'seo' => array(
         'home' => array(
-            'title' => '1GOM Hub – 1GOM hôm nay',
-            'desc' => 'Trung tâm bốn chuyên mục và trận nổi bật. Bóng đá, xổ số, esports và lịch trực tiếp.',
-            'short' => 'Trung tâm bốn chuyên mục và trận nổi bật',
-            'keys' => '1GOM hôm nay',
+            'title' => '1GOM Hub theo môn và giờ phát',
+            'desc' => 'Phân biệt hai trận cùng lúc 14 giờ trên lịch bóng đá và danh sách kênh.',
+            'short' => 'Phân biệt hai trận cùng lúc 14 giờ trên lịch bóng đá và danh sách kênh.',
+            'keys' => '1GOM Hub theo môn và giờ phát',
+        ),
+        'live' => array(
+            'title' => 'Tỷ số 1GOM theo sân bóng | 1GOM Hub',
+            'desc' => 'Vì sao có kênh mở trong lúc danh sách bóng đá trống.',
+            'short' => 'Vì sao có kênh mở trong lúc danh sách bóng đá trống.',
+            'keys' => 'Tỷ số 1GOM theo sân bóng',
+        ),
+        'stream' => array(
+            'title' => 'Chọn phòng trực tiếp trên 1GOM Hub',
+            'desc' => 'Tìm đúng đội trước khi thử lại nguồn đang phát.',
+            'short' => 'Tìm đúng đội trước khi thử lại nguồn đang phát.',
+            'keys' => 'Chọn phòng trực tiếp trên 1GOM Hub',
+        ),
+        'fixtures' => array(
+            'title' => 'Lịch bóng đá theo giải | 1GOM Hub',
+            'desc' => 'Dò giờ của Wofoo Tai Po và Eastern ở Senior Shield.',
+            'short' => 'Dò giờ của Wofoo Tai Po và Eastern ở Senior Shield.',
+            'keys' => 'Lịch bóng đá theo giải',
+        ),
+        'results' => array(
+            'title' => 'Kết quả bóng đá đã khép lại | 1GOM Hub',
+            'desc' => 'Chọn ngày và tìm đúng trạng thái trận.',
+            'short' => 'Chọn ngày và tìm đúng trạng thái trận.',
+            'keys' => 'Kết quả bóng đá đã khép lại',
+        ),
+        'odds' => array(
+            'title' => 'Đối chiếu giá theo loại hàng | 1GOM Hub',
+            'desc' => 'Tách mốc tổng bàn khỏi ba giá 1X2.',
+            'short' => 'Tách mốc tổng bàn khỏi ba giá 1X2.',
+            'keys' => 'Đối chiếu giá theo loại hàng',
+        ),
+        'standings' => array(
+            'title' => 'Bảng xếp hạng sau khi xem trận | 1GOM Hub',
+            'desc' => 'Nhận ra trận cúp không cộng điểm vào giải vô địch.',
+            'short' => 'Nhận ra trận cúp không cộng điểm vào giải vô địch.',
+            'keys' => 'Bảng xếp hạng sau khi xem trận',
+        ),
+        'leagues' => array(
+            'title' => 'Tìm giải qua nơi thi đấu | 1GOM Hub',
+            'desc' => 'Đối chiếu quốc gia, cấp đấu và cặp đối thủ.',
+            'short' => 'Đối chiếu quốc gia, cấp đấu và cặp đối thủ.',
+            'keys' => 'Tìm giải qua nơi thi đấu',
+        ),
+        'lottery' => array(
+            'title' => 'Xổ số theo đài mở thưởng | 1GOM Hub',
+            'desc' => 'Đọc đủ dãy số trước khi nhìn hai chữ số cuối.',
+            'short' => 'Đọc đủ dãy số trước khi nhìn hai chữ số cuối.',
+            'keys' => 'Xổ số theo đài mở thưởng',
+        ),
+        'lotstats' => array(
+            'title' => 'Thống kê hai cặp cùng ngày xuất hiện | 1GOM Hub',
+            'desc' => 'Tìm điểm khác ở cột quãng dài nhất của 26 và 30.',
+            'short' => 'Tìm điểm khác ở cột quãng dài nhất của 26 và 30.',
+            'keys' => 'Thống kê hai cặp cùng ngày xuất hiện',
+        ),
+        'ticket' => array(
+            'title' => 'Dò vé số theo ngày in | 1GOM Hub',
+            'desc' => 'Kiểm tra ngày mặc định và giữ đủ số đầu vé.',
+            'short' => 'Kiểm tra ngày mặc định và giữ đủ số đầu vé.',
+            'keys' => 'Dò vé số theo ngày in',
+        ),
+        'esports' => array(
+            'title' => 'Esports theo tên trò chơi | 1GOM Hub',
+            'desc' => 'Tìm loạt Team Secret gặp Evil giữa ba môn cùng buổi.',
+            'short' => 'Tìm loạt Team Secret gặp Evil giữa ba môn cùng buổi.',
+            'keys' => 'Esports theo tên trò chơi',
         ),
     ),
     'palettes' => array(
@@ -350,5 +416,5 @@ const GOHU_SITE = array(
         'xs' => '207-xoso',
         'xtt' => '068-xosotructiep',
     ),
-    'content' => '1d43c0f8bac2',
+    'content' => 'c17697abce92',
 );

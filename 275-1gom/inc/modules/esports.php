@@ -111,7 +111,7 @@ function gom_guide_list(array $events): string
 
 function gom_live_grid(array $events): string
 {
-    return '<div class="gom-broadcasting-mesh">' . implode('', array_map('gom_stream_card', $events)) . '</div>';
+    return '<div class="gom-broadcasting-matrix">' . implode('', array_map('gom_stream_card', $events)) . '</div>';
 }
 
 function gom_esports_card(int $live = 3, int $next = 6): string

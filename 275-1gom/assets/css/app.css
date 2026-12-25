@@ -92,8 +92,8 @@ body {
 img {
     max-width: 100%;
 }
-.gom-prose img:not(.gom-readbox *),
-.gom-prose video {
+.gom-wording img:not(.gom-readbox *),
+.gom-wording video {
     height: auto;
 }
 a {
@@ -708,7 +708,7 @@ html.gom-sealed {
     flex: 1;
     padding: 12px 24px 48px;
 }
-.gom-shellbox {
+.gom-outer {
     width: 100%;
     max-width: var(--gom-container);
     margin: 0 auto;
@@ -730,20 +730,20 @@ html.gom-sealed {
     }
 }
 
-.gom-mesh {
+.gom-matrix {
     display: grid;
     gap: 20px;
     grid-template-columns: minmax(0, 1fr) 320px;
     align-items: start;
 }
-.gom-flow {
+.gom-listfeed {
     min-width: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     align-content: start;
 }
-.gom-lane {
+.gom-vertical {
     display: grid;
     gap: 16px;
     min-width: 0;
@@ -751,15 +751,15 @@ html.gom-sealed {
     top: calc(var(--gom-stick) + 16px);
 }
 @media (max-width: 1279px) {
-    .gom-mesh {
+    .gom-matrix {
         grid-template-columns: minmax(0, 1fr) 290px;
     }
 }
 @media (max-width: 900px) {
-    .gom-mesh {
+    .gom-matrix {
         grid-template-columns: minmax(0, 1fr);
     }
-    .gom-lane {
+    .gom-vertical {
         position: static;
     }
 }
@@ -821,7 +821,7 @@ html.gom-sealed {
     }
 }
 
-.gom-unit {
+.gom-module {
     background: var(--gom-surface);
     border: 1px solid var(--gom-line);
     border-radius: var(--gom-radius);
@@ -829,7 +829,7 @@ html.gom-sealed {
     overflow: clip;
     container-type: inline-size;
 }
-.gom-unit-caption {
+.gom-module-caption {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -839,7 +839,7 @@ html.gom-sealed {
     padding: 10px 16px;
     border-bottom: 1px solid var(--gom-line);
 }
-.gom-unit-caption h2 {
+.gom-module-caption h2 {
     display: flex;
     align-items: baseline;
     gap: 10px;
@@ -847,12 +847,12 @@ html.gom-sealed {
     font-size: 15px;
     font-weight: 700;
 }
-.gom-unit-caption h2 small {
+.gom-module-caption h2 small {
     font-size: 12px;
     font-weight: 500;
     color: var(--gom-muted);
 }
-.gom-unit-caption > a {
+.gom-module-caption > a {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -864,31 +864,31 @@ html.gom-sealed {
     font-weight: 600;
     color: var(--gom-text);
 }
-.gom-unit-caption > a:hover {
+.gom-module-caption > a:hover {
     background: var(--gom-ink);
     color: #fff;
 }
-.gom-unit-caption.gom-as-league h2 {
+.gom-module-caption.gom-as-league h2 {
     font-size: 16px;
 }
-.gom-unit-bulk {
+.gom-module-middle {
     padding: 14px 16px 16px;
 }
-.gom-unit-sidenote {
+.gom-module-sidenote {
     margin: 0;
     padding: 10px 16px;
     color: var(--gom-muted);
     font-size: 13px;
     line-height: 1.5;
 }
-.gom-unit-closing {
+.gom-module-closing {
     margin: 0;
     padding: 12px 16px;
     border-top: 1px solid var(--gom-line);
     font-weight: 600;
     font-size: 13px;
 }
-.gom-unit-closing a {
+.gom-module-closing a {
     color: var(--gom-brand);
 }
 .gom-secondline {
@@ -901,20 +901,20 @@ html.gom-sealed {
     font-weight: 700;
     margin-bottom: 10px;
 }
-.gom-lane .widget {
+.gom-vertical .widget {
     padding: 14px 16px;
     background: var(--gom-surface);
     border: 1px solid var(--gom-line);
     border-radius: var(--gom-radius);
 }
-.gom-lane .widget :is(h2, h3, .wp-block-heading, .wp-block-search__label) {
+.gom-vertical .widget :is(h2, h3, .wp-block-heading, .wp-block-search__label) {
     font: inherit;
     font-size: 15px;
     font-weight: 700;
     margin: 0 0 8px;
     color: var(--gom-text);
 }
-.gom-lane .widget :is(ul, ol) {
+.gom-vertical .widget :is(ul, ol) {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -922,17 +922,17 @@ html.gom-sealed {
     gap: 6px;
     font-size: 13px;
 }
-.gom-lane .widget a {
+.gom-vertical .widget a {
     color: var(--gom-text);
 }
-.gom-lane .widget a:hover {
+.gom-vertical .widget a:hover {
     color: var(--gom-brand);
 }
-.gom-lane .wp-block-search__inside-wrapper {
+.gom-vertical .wp-block-search__inside-wrapper {
     display: flex;
     gap: 6px;
 }
-.gom-lane .wp-block-search__input {
+.gom-vertical .wp-block-search__input {
     flex: 1;
     min-width: 0;
     height: 38px;
@@ -943,7 +943,7 @@ html.gom-sealed {
     color: var(--gom-text);
     font-size: 13px;
 }
-.gom-lane .wp-block-search__button {
+.gom-vertical .wp-block-search__button {
     height: 38px;
     margin: 0;
     padding: 0 14px;
@@ -1265,7 +1265,7 @@ html.gom-sealed {
 .gom-comppanes:not(:has(> .gom-leagueset:target)) > #tong-quan {
     display: block;
 }
-[data-round].gom-as-loading .gom-unit-bulk,
+[data-round].gom-as-loading .gom-module-middle,
 [data-day-card].gom-as-loading {
     opacity: 0.45;
     transition: opacity 0.15s;
@@ -1448,7 +1448,7 @@ html.gom-sealed {
 .gom-bunches {
     display: block;
 }
-.gom-unit-bulk.gom-bunches {
+.gom-module-middle.gom-bunches {
     padding: 12px 0 0;
 }
 .gom-batch + .gom-batch {
@@ -1777,14 +1777,14 @@ a.gom-gamebox:hover {
     }
 }
 
-.gom-lane .gom-unit-caption {
+.gom-vertical .gom-module-caption {
     min-height: 46px;
     padding: 8px 14px;
 }
-.gom-lane .gom-unit-caption h2 {
+.gom-vertical .gom-module-caption h2 {
     font-size: 14px;
 }
-.gom-lane .gom-unit-bulk {
+.gom-vertical .gom-module-middle {
     padding: 4px 14px 12px;
 }
 .gom-wing-bxh h2 span {
@@ -1869,12 +1869,12 @@ a.gom-gamebox:hover {
     width: 20px;
     height: 20px;
 }
-.gom-lane .gom-sheet td,
-.gom-lane .gom-sheet th {
+.gom-vertical .gom-sheet td,
+.gom-vertical .gom-sheet th {
     padding: 6px 4px;
 }
 
-.gom-sheet-shellbox {
+.gom-sheet-outer {
     overflow-x: auto;
 }
 .gom-sheet {
@@ -2961,7 +2961,7 @@ a.gom-gamebox:hover {
     font-size: 14px;
 }
 
-.gom-records {
+.gom-items {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 14px;
@@ -2977,7 +2977,7 @@ a.gom-gamebox:hover {
         border-color 0.15s,
         transform 0.15s;
 }
-.gom-unit .gom-record {
+.gom-module .gom-record {
     box-shadow: none;
 }
 .gom-record-picmini {
@@ -3006,7 +3006,7 @@ a.gom-gamebox:hover {
     height: 40px;
     opacity: 0.4;
 }
-.gom-record-bulk {
+.gom-record-middle {
     padding: 12px 14px 14px;
     display: grid;
     gap: 6px;
@@ -3058,43 +3058,43 @@ a.gom-gamebox:hover {
     font-size: 13px;
     margin: 10px 0 0;
 }
-.gom-prose {
+.gom-wording {
     line-height: 1.75;
     overflow-wrap: anywhere;
     position: relative;
     font-size: 15px;
 }
-.gom-prose h2:not(.gom-readbox *) {
+.gom-wording h2:not(.gom-readbox *) {
     margin: 1.6em 0 0.6em;
     font-size: 18px;
 }
-.gom-prose h3:not(.gom-readbox *) {
+.gom-wording h3:not(.gom-readbox *) {
     margin: 1.4em 0 0.5em;
     font-size: 16px;
 }
-.gom-prose a:not(.gom-readbox *, .gom-toc *) {
+.gom-wording a:not(.gom-readbox *, .gom-toc *) {
     color: var(--gom-brand);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
-.gom-prose img:not(.gom-readbox *) {
+.gom-wording img:not(.gom-readbox *) {
     border-radius: var(--gom-r-md);
 }
-.gom-prose blockquote {
+.gom-wording blockquote {
     margin: 1.4em 0;
     padding: 4px 18px;
     border-left: 4px solid var(--gom-brand);
     background: var(--gom-surface-2);
     border-radius: 0 var(--gom-r-md) var(--gom-r-md) 0;
 }
-.gom-prose table:not(.gom-readbox *) {
+.gom-wording table:not(.gom-readbox *) {
     width: 100%;
     border-collapse: collapse;
     font-size: 14px;
     display: block;
     overflow-x: auto;
 }
-.gom-prose :is(th, td):not(.gom-readbox *) {
+.gom-wording :is(th, td):not(.gom-readbox *) {
     overflow-wrap: break-word;
     border: 1px solid var(--gom-line);
     padding: 8px 10px;
@@ -3105,42 +3105,42 @@ a.gom-gamebox:hover {
     border: 1px solid var(--gom-line);
     border-radius: var(--gom-r-md);
 }
-.gom-prose .gom-tablewrap table {
+.gom-wording .gom-tablewrap table {
     display: table;
     margin: 0;
     min-width: 100%;
 }
-.gom-prose .gom-tablewrap :is(th, td) {
+.gom-wording .gom-tablewrap :is(th, td) {
     border-width: 0 0 1px;
     padding: 10px 14px;
     text-align: left;
 }
-.gom-prose .gom-tablewrap th {
+.gom-wording .gom-tablewrap th {
     background: var(--gom-surface-2);
     font-weight: 700;
     font-size: 13px;
     white-space: nowrap;
 }
-.gom-prose .gom-tablewrap tbody tr:last-child td {
+.gom-wording .gom-tablewrap tbody tr:last-child td {
     border-bottom: 0;
 }
-.gom-prose .gom-tablewrap tbody tr:nth-child(even) td {
+.gom-wording .gom-tablewrap tbody tr:nth-child(even) td {
     background: color-mix(in srgb, var(--gom-surface-2) 55%, transparent);
 }
-.gom-prose .gom-tablewrap td:first-child {
+.gom-wording .gom-tablewrap td:first-child {
     font-weight: 600;
 }
-.gom-prose code {
+.gom-wording code {
     padding: 1px 6px;
     border-radius: var(--gom-r-sm);
     background: var(--gom-surface-2);
     font-size: 0.9em;
     white-space: nowrap;
 }
-.gom-prose figure {
+.gom-wording figure {
     margin: 1.4em 0;
 }
-.gom-prose figcaption {
+.gom-wording figcaption {
     font-size: 13px;
     color: var(--gom-muted);
     text-align: center;
@@ -3769,12 +3769,12 @@ html.gom-as-locked {
     font-weight: 800;
     vertical-align: 2px;
 }
-.gom-broadcasting-mesh {
+.gom-broadcasting-matrix {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
     gap: 10px;
 }
-.gom-broadcasting-mesh > .gom-noneyet {
+.gom-broadcasting-matrix > .gom-noneyet {
     grid-column: 1 / -1;
 }
 .gom-channel {
@@ -3911,7 +3911,7 @@ html.gom-as-locked {
     color: var(--gom-live-text);
 }
 
-.gom-unit + .gom-lesson {
+.gom-module + .gom-lesson {
     margin-top: 16px;
 }
 .gom-lesson-ledge {
@@ -4207,8 +4207,8 @@ html.gom-as-locked {
 .gom-ratio.gom-as-lo {
     background: var(--gom-live-fill);
 }
-.gom-unit-y,
-.gom-unit-r {
+.gom-module-y,
+.gom-module-r {
     display: inline-block;
     width: 9px;
     height: 12px;
@@ -4217,7 +4217,7 @@ html.gom-as-locked {
     margin-right: 2px;
     vertical-align: middle;
 }
-.gom-unit-r {
+.gom-module-r {
     background: var(--gom-live);
 }
 .gom-secondline .gom-visual {
@@ -4269,7 +4269,7 @@ html.gom-as-locked {
     margin-left: 6px;
 }
 
-.gom-prose-edit {
+.gom-wording-edit {
     position: absolute;
     top: 10px;
     right: 12px;
@@ -4288,7 +4288,7 @@ html.gom-as-locked {
 }
 .gom-readbox > .gom-values,
 .gom-readbox > .gom-batch-catalog,
-.gom-readbox > .gom-sheet-shellbox {
+.gom-readbox > .gom-sheet-outer {
     border: 1px solid var(--gom-line);
     border-radius: var(--gom-r-md);
     padding: 6px 12px;
@@ -4362,10 +4362,10 @@ html.gom-as-locked {
     font-size: 12px;
     color: var(--gom-muted);
 }
-.gom-readbox > .gom-factcard + .gom-sheet-shellbox {
+.gom-readbox > .gom-factcard + .gom-sheet-outer {
     margin-top: 10px;
 }
-.gom-readbox > .gom-sheet-shellbox:has(.gom-matchfacts) {
+.gom-readbox > .gom-sheet-outer:has(.gom-matchfacts) {
     padding: 0;
     overflow: hidden;
 }
@@ -4671,7 +4671,7 @@ html.gom-as-locked {
 .gom-oversize.gom-as-cs td {
     min-width: 52px;
 }
-.gom-movebox .gom-sheet-shellbox {
+.gom-movebox .gom-sheet-outer {
     margin-bottom: 18px;
     border-radius: var(--gom-r-md);
     border: 1px solid var(--gom-line);
@@ -4819,7 +4819,7 @@ html.gom-as-locked {
     background: var(--gom-surface-3);
 }
 
-.gom-shellbox > .gom-route {
+.gom-outer > .gom-route {
     margin-bottom: 12px;
 }
 
@@ -4850,7 +4850,7 @@ html.gom-as-locked {
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
-.gom-shellbox > .gom-pageintro {
+.gom-outer > .gom-pageintro {
     margin-bottom: 14px;
 }
 @media (max-width: 600px) {
@@ -4874,7 +4874,7 @@ html.gom-as-locked {
     height: auto;
     border-radius: 0;
 }
-.gom-chronicle > .gom-prose,
+.gom-chronicle > .gom-wording,
 .gom-chronicle > .gom-articlestrip,
 .gom-chronicle > .gom-chronicle-detail,
 .gom-chronicle > .gom-chips,
@@ -4882,7 +4882,7 @@ html.gom-as-locked {
     margin-left: clamp(16px, 3vw, 28px);
     margin-right: clamp(16px, 3vw, 28px);
 }
-.gom-chronicle > .gom-prose {
+.gom-chronicle > .gom-wording {
     padding: 6px 0 4px;
 }
 .gom-chronicle > .gom-chronicle-detail {
@@ -5106,7 +5106,7 @@ html.gom-as-locked {
     color: var(--gom-live-text);
 }
 
-.gom-unit.gom-prose {
+.gom-module.gom-wording {
     padding: 0 10px;
 }
 .gom-tabstack,

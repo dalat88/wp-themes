@@ -5,8 +5,8 @@ const S183_STORE = '270-lck';
 const S183_SITE = array(
     'brand' => 'Đấu Trường Hàn',
     'color' => '#f4f4f4',
-    'title' => 'LCK 2026: kết quả, lịch và thành tích đội | Đấu Trường Hàn',
-    'desc' => 'Kết quả LCK từ nhóm Legend, nhóm Rise, play-in tới chung kết tổng, lịch theo giờ Việt Nam và số loạt thắng của từng đội. Không có trận thì ghi rõ.',
+    'title' => 'Đấu Trường Hàn | Lịch và kết quả LCK theo nhánh',
+    'desc' => 'Phân biệt hai lần Gen.G thắng Hanwha Life Esports 3–1 trong tháng Chín.',
     'about' => 'Một trang chỉ nói về LCK. Giữa hai mùa giải, chúng tôi giữ kết quả mùa cũ ở trang đầu cho tới khi lịch mới có thật.',
     'load' => array(
         'helpers',
@@ -88,7 +88,7 @@ const S183_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => 'a4ddc0b24ccb',
+    'content' => '312b0ff41d3f',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

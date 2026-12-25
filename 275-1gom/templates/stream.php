@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="gom-shellbox">
+<div class="gom-outer">
     <?php echo gom_page_top(
         $single ? array(array('Xem trực tiếp', gom_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo gomc_chat_box(gom_chat_room($current), (string) gom_ctx()['canonical']); ?>
     </section>
 
-    <section class="gom-unit">
-        <header class="gom-unit-caption"><h2>Đang phát<span class="gom-broadcasting-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="gom-unit-bulk">
-            <div class="gom-broadcasting-mesh" data-stream-list>
+    <section class="gom-module">
+        <header class="gom-module-caption"><h2>Đang phát<span class="gom-broadcasting-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="gom-module-middle">
+            <div class="gom-broadcasting-matrix" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => gom_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="gom-unit gom-lesson" data-sched>
-        <header class="gom-unit-caption">
+    <section class="gom-module gom-lesson" data-sched>
+        <header class="gom-module-caption">
             <h2>Lịch phát sóng<span class="gom-broadcasting-n gom-as-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="gom-lesson-ledge gom-narrow" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="gom-unit-bulk"><?php echo gom_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="gom-module-middle"><?php echo gom_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="gom-lesson-catalog">
                 <?php

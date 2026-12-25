@@ -14,7 +14,7 @@ wp_enqueue_script('ccp-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="ccp-container ccp-myself" data-account data-api="<?php echo esc_url(rest_url('ccpc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="ccp-holder ccp-myself" data-account data-api="<?php echo esc_url(rest_url('ccpc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('ccpc_account_crumbs', ''); ?>
 
     <section class="ccp-myself-hero">
