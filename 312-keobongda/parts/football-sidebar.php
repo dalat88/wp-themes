@@ -46,7 +46,7 @@ if (!empty($kbo_side['tables'])) :
         $first_name = $first_name ?: $l['name'];
         $first = false;
     }
-    echo '<section class="kbo-unit kbo-edge-bxh"><header class="kbo-unit-masthead"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
-        . '<div class="kbo-unit-inner"><div data-tabs><div class="kbo-shields" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
+    echo '<section class="kbo-module kbo-edge-bxh"><header class="kbo-module-masthead"><h2>Bảng xếp hạng <span data-side-league>' . esc_html($first_name) . '</span></h2></header>'
+        . '<div class="kbo-module-core"><div data-tabs><div class="kbo-shields" role="tablist" aria-label="Chọn giải">' . $tabs . '</div>' . $panels . '</div></div></section>';
 endif;
 

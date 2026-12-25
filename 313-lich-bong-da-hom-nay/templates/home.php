@@ -40,3 +40,7 @@ $lanes = s112_lanes($hot['items'], 10);
         <?php echo s112_post_grid($reads, 's112-pieces-run'); ?>
     </section>
 <?php endif; ?>
+
+<?php if ($copy = get_post_field('post_content', (int) get_option('page_on_front'))) : ?>
+<div class="s112-prose s112-reading"><?php echo apply_filters('the_content', $copy); ?></div>
+<?php endif; ?>

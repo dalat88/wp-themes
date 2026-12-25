@@ -5,7 +5,7 @@ $d = $ctx['data'];
 
 if (is_wp_error($d)) {
     get_header();
-    echo '<div class="kbo-shellbox"><section class="kbo-unit">' . kbo_empty($d->get_error_message()) . '</section></div>';
+    echo '<div class="kbo-outer"><section class="kbo-module">' . kbo_empty($d->get_error_message()) . '</section></div>';
     get_footer();
     return;
 }
@@ -45,8 +45,8 @@ $poll = in_array($state, array('ns', 'live', 'ht'), true) && in_array($poll_date
 
 get_header();
 ?>
-<div class="kbo-shellbox kbo-mesh">
-    <div class="kbo-newsline">
+<div class="kbo-outer kbo-matrix">
+    <div class="kbo-channel">
         <?php echo kbo_breadcrumbs(array(array('Giải đấu', kbo_url('leagues')), array($league['name'], kbo_league_url($league)), array($m['home']['name'] . ' vs ' . $m['away']['name']))); ?>
         <section class="kbo-scoreunit kbo-at-<?php echo esc_attr($state); ?>"<?php echo $poll ? ' data-live-date="' . esc_attr($poll_date) . '"' : ''; ?>>
             <p class="kbo-scoreunit-championship"><a href="<?php echo esc_url(kbo_league_url($league)); ?>"><?php echo kbo_img('leagues', $league['logo'], 'Logo ' . $league['name'], 20) . esc_html($league['name']); ?></a><?php echo $m['round'] ? ' · ' . esc_html(kbo_round($m['round'])) : ''; ?></p>
@@ -80,14 +80,14 @@ get_header();
         $posts = kbo_match_posts($m['league'], $m['id']);
         if ($posts) :
             ?>
-            <section class="kbo-unit kbo-mnews"><header class="kbo-unit-masthead"><h2>Bài nhận định</h2></header><ul class="kbo-mnews-catalog">
+            <section class="kbo-module kbo-mnews"><header class="kbo-module-masthead"><h2>Bài nhận định</h2></header><ul class="kbo-mnews-catalog">
                 <?php foreach ($posts as $p) : ?>
                     <li><a href="<?php echo esc_url(get_permalink($p)); ?>"><?php echo get_the_post_thumbnail($p, 'thumbnail', array('loading' => 'lazy')); ?><span><b><?php echo esc_html(get_the_title($p)); ?></b><time datetime="<?php echo esc_attr(get_the_date(DATE_ATOM, $p)); ?>"><?php echo esc_html(get_the_date('H:i d/m/Y', $p)); ?></time></span></a></li>
                 <?php endforeach; ?>
             </ul></section>
         <?php endif; ?>
         <?php if ($panels) : ?>
-            <section class="kbo-unit" data-tabs>
+            <section class="kbo-module" data-tabs>
                 <div class="kbo-tabgroup" role="tablist" aria-label="Thông tin trận">
                     <?php $first = true;
                     foreach ($panels as $key => [$label]) : ?>
@@ -97,15 +97,15 @@ get_header();
                 </div>
                 <?php $first = true;
                 foreach ($panels as $key => [$label, $html]) : ?>
-                    <div class="kbo-unit-inner" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="kbo-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
+                    <div class="kbo-module-core" role="tabpanel" id="<?php echo esc_attr($key); ?>" aria-labelledby="kbo-tab-<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>><?php echo $html; ?></div>
                 <?php $first = false;
                 endforeach; ?>
             </section>
         <?php else : ?>
-            <section class="kbo-unit"><?php echo kbo_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
+            <section class="kbo-module"><?php echo kbo_empty('Thông tin chi tiết sẽ được cập nhật gần giờ bóng lăn.'); ?></section>
         <?php endif; ?>
     </div>
-    <aside class="kbo-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="kbo-colbox"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

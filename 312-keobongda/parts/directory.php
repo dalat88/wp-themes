@@ -6,8 +6,8 @@ if (!$kbo_groups) {
     return;
 }
 ?>
-<section class="kbo-unit kbo-countries" data-directory>
-    <header class="kbo-unit-masthead">
+<section class="kbo-module kbo-countries" data-directory>
+    <header class="kbo-module-masthead">
         <h2><?php echo esc_html($args['title'] ?? 'Tất cả giải đấu'); ?></h2>
         <label class="kbo-narrowbox">
             <span class="screen-reader-text">Tìm giải hoặc quốc gia</span>
@@ -15,7 +15,7 @@ if (!$kbo_groups) {
             <input type="search" id="kbo-dir-q" name="q" placeholder="Tìm giải, quốc gia…" data-directory-search autocomplete="off">
         </label>
     </header>
-    <div class="kbo-unit-inner kbo-countries-groups">
+    <div class="kbo-module-core kbo-countries-groups">
         <?php foreach ($kbo_groups as $g) : ?>
             <details class="kbo-nationrow" data-directory-group>
                 <summary aria-haspopup="dialog"><?php echo kbo_img('flags', $g['flag'], 'Cờ ' . $g['country'], 18); ?><span><?php echo esc_html($g['country']); ?></span><small><?php echo count($g['leagues']); ?> giải</small></summary>

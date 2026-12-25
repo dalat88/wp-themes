@@ -56,7 +56,7 @@ function kbo_shell_foot_cols(bool $icons = false): string
         foreach ($col['kids'] as $kid) {
             $links .= '<li><a href="' . esc_url($kid['url']) . '">' . ($icons ? kbo_menu_icon($kid['url']) : '') . esc_html($kid['label']) . '</a></li>';
         }
-        $html .= $links === '' ? '' : '<nav class="kbo-ending-vertical" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
+        $html .= $links === '' ? '' : '<nav class="kbo-ending-colbox" aria-label="' . esc_attr($col['label']) . '"><h2>' . esc_html($col['label']) . '</h2><ul>' . $links . '</ul></nav>';
     }
     return $html;
 }
@@ -72,7 +72,7 @@ function kbo_shell_social(): string
 
 function kbo_shell_foot_bottom(): string
 {
-    return '<div class="kbo-ending-bottom"><p class="kbo-ending-passage">© ' . esc_html(kbo_today('Y') . ' ' . kbo_brand() . '. ' . kbo_design('footer_note')) . '</p>'
+    return '<div class="kbo-ending-bottom"><p class="kbo-ending-writing">© ' . esc_html(kbo_today('Y') . ' ' . kbo_brand() . '. ' . kbo_design('footer_note')) . '</p>'
         . '<nav class="kbo-ending-policy" aria-label="Chính sách">' . kbo_menu_links('legal') . '</nav>'
         . '<a class="kbo-ending-grow" href="#main" aria-label="Lên đầu trang">' . kbo_icon('up') . '</a></div>';
 }

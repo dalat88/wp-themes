@@ -147,7 +147,7 @@ function kbo_mk_board(string $date, bool $rest, callable $group, string $head = 
 {
     $odds = kbo_odds(str_replace('-', '', $date));
     $note = is_wp_error($odds) ? $odds->get_error_message() : ($odds['groups'] ? '' : 'Chưa có tỷ lệ cho ngày này.');
-    $open = '<section class="kbo-unit kbo-scoreboard" data-day-card="' . esc_attr($date) . '">';
+    $open = '<section class="kbo-module kbo-scoreboard" data-day-card="' . esc_attr($date) . '">';
     if ($note !== '') {
         return $rest ? '' : $open . kbo_empty($note) . '</section>';
     }
@@ -357,7 +357,7 @@ function kbo_mk_extra_tabs(array $rows): string
     $panels .= '<div role="tabpanel" id="kbo-pricing-ty-so" aria-labelledby="kbo-pricing-ty-so-tab" hidden>'
         . ($scores ? kbo_mk_table($scores, '<tr><th>Giờ</th><th>Trận đấu</th><th class="kbo-pricing-first" colspan="8">Tám tỷ số có giá thấp nhất</th></tr>', fn ($m) => '<tr><td class="kbo-pricing-time">' . kbo_mk_when($m) . '</td><td class="kbo-pricing-match">' . kbo_mk_teams($m) . '</td>'
             . implode('', array_map(fn ($c, $i) => '<td' . ($i ? '' : ' class="kbo-pricing-first"') . '><small>' . esc_html(str_replace(':', '-', (string) $c[0])) . '</small>' . esc_html((string) $c[1]) . '</td>', $m['odds']['cs'], array_keys($m['odds']['cs']))) . '</tr>') : kbo_empty('Chưa có tỷ lệ cho thị trường này.')) . '</div>';
-    return '<section class="kbo-unit" data-tabs><div class="kbo-tabgroup" role="tablist" aria-label="Thị trường">' . $tabs . '</div>' . $panels . '</section>';
+    return '<section class="kbo-module" data-tabs><div class="kbo-tabgroup" role="tablist" aria-label="Thị trường">' . $tabs . '</div>' . $panels . '</section>';
 }
 
 add_filter('kbo_match_sections', function (array $panels, array $d): array {
@@ -386,7 +386,7 @@ add_filter('kbo_match_sections', function (array $panels, array $d): array {
             $rows .= '<tr><th scope="row">' . esc_html($label) . '</th><td><small>Mức</small>' . kbo_odd($line, null, 'kbo-at-line') . '</td><td><small>' . $sides[0] . '</small>' . kbo_odd($a, $oa) . '</td><td><small>' . $sides[1] . '</small>' . kbo_odd($b, $ob) . '</td></tr>';
         }
     }
-    $html = $rows === '' ? '' : '<div class="kbo-table-shellbox"><table class="kbo-massive"><tbody>' . $rows . '</tbody></table></div>';
+    $html = $rows === '' ? '' : '<div class="kbo-table-outer"><table class="kbo-massive"><tbody>' . $rows . '</tbody></table></div>';
     foreach (array('h1_mw' => 'Kết quả hiệp 1', 'dc' => 'Cơ hội kép', 'btts' => 'Hai đội ghi bàn', 'oe' => 'Tổng bàn lẻ / chẵn', 'htft' => 'Hiệp 1 / cả trận', 'cs' => 'Tỷ số chính xác') as $mk => $label) {
         if (!empty($x[$mk])) {
             $html .= '<h3 class="kbo-movebox-headtext">' . esc_html($label) . '</h3><ul class="kbo-selected">' . implode('', array_map(fn ($v, $p) => '<li><span>' . esc_html($name((string) $v)) . '</span>' . kbo_odd($p[0], $p[1]) . '</li>', array_keys($x[$mk]), $x[$mk])) . '</ul>';
@@ -404,7 +404,7 @@ function kbo_mk_scorers_table(array $rows, bool $league = false): string
             . '<span><b>' . esc_html((string) $p['name']) . '</b><small>' . kbo_img('teams', $p['team_logo'] ?: $p['team_id'], 'Logo ' . $p['team_name'], 14) . esc_html((string) $p['team_name']) . ($league ? ' · ' . esc_html($p['league']['short']) : '') . '</small></span></td>'
             . '<td><b>' . $goals . '</b></td><td>' . (int) $p['assists'] . '</td><td>' . (int) $p['apps'] . '</td><td class="kbo-at-wide">' . ($goals ? (int) round((int) $p['mins'] / $goals) . "'" : '–') . '</td></tr>';
     }
-    return '<div class="kbo-table-shellbox"><table class="kbo-table"><thead><tr><th>#</th><th class="kbo-at-team">Cầu thủ</th><th>Bàn</th><th>KT</th><th>Trận</th><th class="kbo-at-wide">Phút/bàn</th></tr></thead><tbody>' . $html . '</tbody></table></div>';
+    return '<div class="kbo-table-outer"><table class="kbo-table"><thead><tr><th>#</th><th class="kbo-at-team">Cầu thủ</th><th>Bàn</th><th>KT</th><th>Trận</th><th class="kbo-at-wide">Phút/bàn</th></tr></thead><tbody>' . $html . '</tbody></table></div>';
 }
 
 function kbo_mk_trends_table(int $limit = 0): string
@@ -420,7 +420,7 @@ function kbo_mk_trends_table(int $limit = 0): string
             . '<td><b>' . esc_html(number_format($s['sum']['goals'] / $n, 2, ',', '')) . '</b></td>' . $bar($pct('over')) . $bar($pct('btts')) . $bar($pct('home')) . $bar($pct('draw')) . $bar($pct('away')) . '</tr>';
     }
     return $html === '' ? kbo_empty('Chưa đủ trận đã đá để thống kê.')
-        : '<div class="kbo-table-shellbox"><table class="kbo-table kbo-at-trends"><thead><tr><th class="kbo-at-team">Giải</th><th>Bàn/trận</th><th>Trên 2,5</th><th>Hai đội ghi</th><th>Chủ thắng</th><th>Hòa</th><th>Khách thắng</th></tr></thead><tbody>' . $html . '</tbody></table></div>';
+        : '<div class="kbo-table-outer"><table class="kbo-table kbo-at-trends"><thead><tr><th class="kbo-at-team">Giải</th><th>Bàn/trận</th><th>Trên 2,5</th><th>Hai đội ghi</th><th>Chủ thắng</th><th>Hòa</th><th>Khách thắng</th></tr></thead><tbody>' . $html . '</tbody></table></div>';
 }
 
 function kbo_mk_duration(string $iso): string
@@ -462,7 +462,7 @@ function kbo_mk_posts(string $title, int $limit = 6): string
     }
     wp_reset_postdata();
     $html = (string) ob_get_clean();
-    return $html === '' ? '' : kbo_card($title, '<div class="kbo-items">' . $html . '</div>', kbo_url('news'));
+    return $html === '' ? '' : kbo_card($title, '<div class="kbo-articles">' . $html . '</div>', kbo_url('news'));
 }
 
 function kbo_mk_scorers_list(int $limit = 8): string

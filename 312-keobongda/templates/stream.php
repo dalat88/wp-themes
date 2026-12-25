@@ -16,7 +16,7 @@ foreach ($schedule as $e) {
 }
 get_header();
 ?>
-<div class="kbo-shellbox">
+<div class="kbo-outer">
     <?php echo kbo_page_top(
         $single ? array(array('Xem trực tiếp', kbo_url('stream')), array($match)) : array(array('Xem trực tiếp')),
         $single ? 'Trực tiếp ' . $match : 'Xem trực tiếp',
@@ -75,10 +75,10 @@ get_header();
         <?php echo kboc_chat_box(kbo_chat_room($current), (string) kbo_ctx()['canonical']); ?>
     </section>
 
-    <section class="kbo-unit">
-        <header class="kbo-unit-masthead"><h2>Đang phát<span class="kbo-nowplaying-n" data-stream-count><?php echo count($live); ?></span></h2></header>
-        <div class="kbo-unit-inner">
-            <div class="kbo-nowplaying-mesh" data-stream-list>
+    <section class="kbo-module">
+        <header class="kbo-module-masthead"><h2>Đang phát<span class="kbo-nowplaying-n" data-stream-count><?php echo count($live); ?></span></h2></header>
+        <div class="kbo-module-core">
+            <div class="kbo-nowplaying-matrix" data-stream-list>
                 <?php
                 echo $live
                     ? implode('', array_map(fn ($e) => kbo_stream_card($e, $current && !$upcoming && $e['id'] === $current['id']), $live))
@@ -88,8 +88,8 @@ get_header();
         </div>
     </section>
 
-    <section class="kbo-unit kbo-manual" data-sched>
-        <header class="kbo-unit-masthead">
+    <section class="kbo-module kbo-manual" data-sched>
+        <header class="kbo-module-masthead">
             <h2>Lịch phát sóng<span class="kbo-nowplaying-n kbo-at-brand" data-sched-total><?php echo count($schedule); ?></span></h2>
             <?php if ($schedule) : ?>
                 <div class="kbo-manual-beam kbo-finder" role="group" aria-label="Lọc môn">
@@ -104,7 +104,7 @@ get_header();
             <?php endif; ?>
         </header>
         <?php if (!$schedule) : ?>
-            <div class="kbo-unit-inner"><?php echo kbo_empty('Chưa có lịch phát sóng mới.'); ?></div>
+            <div class="kbo-module-core"><?php echo kbo_empty('Chưa có lịch phát sóng mới.'); ?></div>
         <?php else : ?>
             <ol class="kbo-manual-catalog">
                 <?php

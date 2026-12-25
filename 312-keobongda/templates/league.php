@@ -22,7 +22,7 @@ $players = function (array $rows, string $sort = 'goals', int $limit = 0): strin
     if (!$rows) {
         return kbo_empty('Chưa có dữ liệu.');
     }
-    $html = '<div class="kbo-table-shellbox"><table class="kbo-table"><thead><tr><th>#</th><th class="kbo-at-team">Cầu thủ</th>'
+    $html = '<div class="kbo-table-outer"><table class="kbo-table"><thead><tr><th>#</th><th class="kbo-at-team">Cầu thủ</th>'
         . '<th>Trận</th><th class="kbo-at-wide">Phút</th><th>Bàn</th><th>KT</th><th class="kbo-at-wide">B+KT</th><th class="kbo-at-wide">Phút/bàn</th></tr></thead><tbody>';
     foreach ($rows as $i => $p) {
         $goals = (int) $p['goals'];
@@ -62,8 +62,8 @@ $leaders = function (array $rows, string $key, string $unit): string {
 
 get_header();
 ?>
-<div class="kbo-shellbox kbo-mesh">
-    <div class="kbo-newsline">
+<div class="kbo-outer kbo-matrix">
+    <div class="kbo-channel">
         <?php echo kbo_breadcrumbs(array(array('Giải đấu', kbo_url('leagues')), array($league['name']))); ?>
         <header class="kbo-front">
             <?php echo kbo_img('leagues', $league['logo'], 'Logo ' . $league['name'], 72, array('eager' => true)); ?>
@@ -109,7 +109,7 @@ get_header();
         ?>
 
         <?php if (is_wp_error($season)) : ?>
-            <section class="kbo-unit"><?php echo kbo_empty($season->get_error_message()); ?></section>
+            <section class="kbo-module"><?php echo kbo_empty($season->get_error_message()); ?></section>
         <?php else :
             $fixtures = $season['fixtures'];
             $upcoming = array_values(array_filter($fixtures, fn ($m) => in_array(kbo_state($m), array('ns', 'live', 'ht'), true)));
@@ -155,7 +155,7 @@ get_header();
             }
 
             echo $open('bang-xep-hang');
-            echo '<section class="kbo-unit"><header class="kbo-unit-masthead"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="kbo-unit-inner">'
+            echo '<section class="kbo-module"><header class="kbo-module-masthead"><h2>Bảng xếp hạng ' . esc_html($league['name']) . '</h2></header><div class="kbo-module-core">'
                 . ($season['standings'] ? kbo_tables($season['standings']) : kbo_empty('Chưa có bảng xếp hạng.')) . '</div></section>';
             echo '</div>';
 
@@ -172,31 +172,31 @@ get_header();
                 echo kbo_card('Nhiều bàn thắng nhất', $list($stats['highest'], 'Chưa có dữ liệu.'));
                 echo '</div>';
                 $few = count($stats['home']) > 100 ? array('limit' => 50) : array();
-                echo '<section class="kbo-unit" data-tabs><header class="kbo-unit-masthead"><h2>Thành tích sân nhà / sân khách</h2></header>'
+                echo '<section class="kbo-module" data-tabs><header class="kbo-module-masthead"><h2>Thành tích sân nhà / sân khách</h2></header>'
                     . '<div class="kbo-tabgroup" role="tablist" aria-label="Sân"><button type="button" role="tab" id="kbo-tab-home" aria-controls="kbo-bxh-home" aria-selected="true">Sân nhà</button>'
                     . '<button type="button" role="tab" id="kbo-tab-away" aria-controls="kbo-bxh-away" aria-selected="false" tabindex="-1">Sân khách</button></div>'
-                    . '<div class="kbo-unit-inner" role="tabpanel" id="kbo-bxh-home" aria-labelledby="kbo-tab-home">' . kbo_table($stats['home'], $few) . '</div>'
-                    . '<div class="kbo-unit-inner" role="tabpanel" id="kbo-bxh-away" aria-labelledby="kbo-tab-away" hidden>' . kbo_table($stats['away'], $few) . '</div></section>';
+                    . '<div class="kbo-module-core" role="tabpanel" id="kbo-bxh-home" aria-labelledby="kbo-tab-home">' . kbo_table($stats['home'], $few) . '</div>'
+                    . '<div class="kbo-module-core" role="tabpanel" id="kbo-bxh-away" aria-labelledby="kbo-tab-away" hidden>' . kbo_table($stats['away'], $few) . '</div></section>';
             } else {
                 echo kbo_card('Thống kê mùa giải', kbo_empty('Chưa có trận đấu nào kết thúc.'));
             }
             echo '</div>';
 
             echo $open('vua-pha-luoi');
-            echo '<section class="kbo-unit" data-tabs><header class="kbo-unit-masthead"><h2>Thống kê cầu thủ</h2></header>' . kbo_scorers_note($season['scorers'], $season['standings'])
+            echo '<section class="kbo-module" data-tabs><header class="kbo-module-masthead"><h2>Thống kê cầu thủ</h2></header>' . kbo_scorers_note($season['scorers'], $season['standings'])
                 . '<div class="kbo-tabgroup" role="tablist" aria-label="Xếp hạng cầu thủ">'
                 . '<button type="button" role="tab" id="kbo-tab-goals" aria-controls="kbo-players-goals" aria-selected="true">Vua phá lưới</button>'
                 . '<button type="button" role="tab" id="kbo-tab-assists" aria-controls="kbo-players-assists" aria-selected="false" tabindex="-1">Kiến tạo</button>'
                 . '<button type="button" role="tab" id="kbo-tab-ga" aria-controls="kbo-players-ga" aria-selected="false" tabindex="-1">Bàn + kiến tạo</button></div>'
-                . '<div class="kbo-unit-inner" role="tabpanel" id="kbo-players-goals" aria-labelledby="kbo-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
-                . '<div class="kbo-unit-inner" role="tabpanel" id="kbo-players-assists" aria-labelledby="kbo-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
-                . '<div class="kbo-unit-inner" role="tabpanel" id="kbo-players-ga" aria-labelledby="kbo-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
+                . '<div class="kbo-module-core" role="tabpanel" id="kbo-players-goals" aria-labelledby="kbo-tab-goals">' . $players($season['scorers'], 'goals', 30) . '</div>'
+                . '<div class="kbo-module-core" role="tabpanel" id="kbo-players-assists" aria-labelledby="kbo-tab-assists" hidden>' . $players($season['scorers'], 'assists', 30) . '</div>'
+                . '<div class="kbo-module-core" role="tabpanel" id="kbo-players-ga" aria-labelledby="kbo-tab-ga" hidden>' . $players($season['scorers'], 'ga', 30) . '</div></section>';
             echo '</div>';
 
             echo '</div>';
         endif; ?>
     </div>
-    <aside class="kbo-vertical"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
+    <aside class="kbo-colbox"><?php get_template_part('parts/football-sidebar', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

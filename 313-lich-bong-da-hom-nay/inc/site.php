@@ -6,7 +6,7 @@ const S112_SITE = array(
     'brand' => 'Giờ Bóng Lăn',
     'color' => '#111418',
     'title' => 'Lịch bóng đá hôm nay theo từng giờ | Giờ Bóng Lăn',
-    'desc' => 'Lịch bóng đá hôm nay trải trên một trục giờ từ sáng tới khuya. Kéo ngang để thấy giờ nào có trận, đội nào đá và tỷ số đang chạy.',
+    'desc' => 'Tìm giờ khai cuộc kế tiếp, xem trận cùng giờ và chuyển ngày khi theo dõi bóng đá qua nửa đêm.',
     'about' => 'Giờ Bóng Lăn đặt mọi trận trong ngày lên một trục giờ. Vạch cam là lúc này, bên phải vạch là những trận bạn còn kịp xem.',
     'load' => array(
         'helpers',
@@ -83,7 +83,7 @@ const S112_SITE = array(
             'page' => 'nguon-du-lieu',
         ),
     ),
-    'content' => '77b044df9a54',
+    'content' => '53298099c9f5',
     'owners' => array(
         'bd' => '106-bongdalu-child',
         'ck' => '272-cakhia',

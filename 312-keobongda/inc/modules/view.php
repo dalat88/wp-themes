@@ -213,14 +213,14 @@ function kbo_odds_card(string $date, bool $rest = false): string
     if ($rest) {
         $html = '';
     } else {
-        $html = '<section class="kbo-unit" data-day-card="' . esc_attr($date) . '">';
+        $html = '<section class="kbo-module" data-day-card="' . esc_attr($date) . '">';
         if (is_wp_error($odds)) {
             return $html . kbo_empty($odds->get_error_message()) . '</section>';
         }
         if (!$odds['groups']) {
             return $html . kbo_empty('Chưa có tỷ lệ cho ngày này.') . '</section>';
         }
-        $html .= '<div class="kbo-unit-inner kbo-clusters"><div class="kbo-pricehead" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="kbo-pricehead-pricing"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="kbo-pricehead-pricing"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="kbo-pricehead-pricing"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
+        $html .= '<div class="kbo-module-core kbo-clusters"><div class="kbo-pricehead" aria-hidden="true"><span>Giờ</span><span>Trận đấu</span><span class="kbo-pricehead-pricing"><b>1X2</b><i>1</i><i>X</i><i>2</i></span><span class="kbo-pricehead-pricing"><b>Châu Á</b><i>Kèo</i><i>Chủ</i><i>Khách</i></span><span class="kbo-pricehead-pricing"><b>Tài xỉu</b><i>Kèo</i><i>Tài</i><i>Xỉu</i></span></div>';
     }
     if (is_wp_error($odds)) {
         return $html;
@@ -263,14 +263,14 @@ function kbo_day_card(string $view, string $date): string
 {
     $feed = kbo_match_feed('fixtures/' . str_replace('-', '', $date) . '.json');
     $live = $date === kbo_today() || $date === kbo_today('Y-m-d', -1);
-    $html = '<section class="kbo-unit" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
+    $html = '<section class="kbo-module" data-day-card="' . esc_attr($date) . '"' . ($live ? ' data-live-date="' . esc_attr(str_replace('-', '', $date)) . '"' : '') . ' data-filterable>';
     if (is_wp_error($feed)) {
         return $html . kbo_empty($feed->get_error_message()) . '</section>';
     }
     $results = $view === 'results';
     $matches = $results ? array_values(array_filter($feed['matches'], fn ($m) => in_array(kbo_state($m), array('done', 'off', 'live', 'ht'), true))) : $feed['matches'];
     return $html . kbo_filters(kbo_count_states($matches))
-        . '<div class="kbo-unit-inner kbo-clusters">' . kbo_match_groups(kbo_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
+        . '<div class="kbo-module-core kbo-clusters">' . kbo_match_groups(kbo_group_by_league($matches, $feed['leagues']), array('view' => $view, 'empty' => $results ? 'Chưa có kết quả cho ngày này.' : 'Không có trận đấu trong ngày này.')) . '</div></section>';
 }
 
 function kbo_date_label(string $ymd): string
@@ -389,7 +389,7 @@ function kbo_table(array $rows, array $opts = array()): string
             $cells
         );
     }
-    $html = '<div class="kbo-table-shellbox"><table class="kbo-table' . ($compact ? ' kbo-table kbo-at-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
+    $html = '<div class="kbo-table-outer"><table class="kbo-table' . ($compact ? ' kbo-table kbo-at-compact' : '') . '"><thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
     return $html;
 }
 
@@ -481,9 +481,9 @@ function kbo_h1(): string
 
 function kbo_card(string $title, string $body, string $more_url = '', string $more = 'Xem tất cả', string $class = ''): string
 {
-    return '<section class="kbo-unit' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="kbo-unit-masthead"><h2>' . esc_html($title) . '</h2>'
+    return '<section class="kbo-module' . ($class ? ' ' . esc_attr($class) : '') . '"><header class="kbo-module-masthead"><h2>' . esc_html($title) . '</h2>'
         . ($more_url ? '<a href="' . esc_url($more_url) . '">' . esc_html($more) . ' <span aria-hidden="true">→</span></a>' : '')
-        . '</header><div class="kbo-unit-inner">' . $body . '</div></section>';
+        . '</header><div class="kbo-module-core">' . $body . '</div></section>';
 }
 
 function kbo_match_list(array $matches, string $empty): string
@@ -531,7 +531,7 @@ function kbo_round_block(array $season, int $league_id, string $kind, ?int $pick
         array_push($names, ...array_map('strval', array_keys($labels, $round, true)));
     }
     if (!$names) {
-        return '<section class="kbo-unit"><header class="kbo-unit-masthead"><h2>' . esc_html(KBO_LEAGUE_TABS[$kind]) . '</h2></header><div class="kbo-unit-inner">' . kbo_empty('Chưa có trận đấu.') . '</div></section>';
+        return '<section class="kbo-module"><header class="kbo-module-masthead"><h2>' . esc_html(KBO_LEAGUE_TABS[$kind]) . '</h2></header><div class="kbo-module-core">' . kbo_empty('Chưa có trận đấu.') . '</div></section>';
     }
     $default = $schedule ? ($next ?? end($names)) : ($last ?? $names[0]);
     $index = $pick !== null && isset($names[$pick]) ? $pick : (int) array_search($default, $names, true);
@@ -550,9 +550,9 @@ function kbo_round_block(array $season, int $league_id, string $kind, ?int $pick
     $body = $pick === null && ($schedule ? $next === null : $last === null)
         ? kbo_empty($schedule ? 'Chưa có lịch thi đấu mới — chọn vòng ở trên để xem lại.' : 'Chưa có kết quả.')
         : kbo_match_list($schedule ? $matches : array_reverse($matches), 'Không có trận đấu.');
-    return '<section class="kbo-unit" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
-        . '<header class="kbo-unit-masthead"><h2>' . esc_html(KBO_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
-        . '<div class="kbo-unit-inner">' . $body . '</div></section>';
+    return '<section class="kbo-module" data-round="' . esc_attr($kind) . '" data-lg="' . $league_id . '" data-mua="' . (int) $season['season'] . '">'
+        . '<header class="kbo-module-masthead"><h2>' . esc_html(KBO_LEAGUE_TABS[$kind]) . '</h2>' . $pager . '</header>'
+        . '<div class="kbo-module-core">' . $body . '</div></section>';
 }
 
 function kbo_icon(string $name): string

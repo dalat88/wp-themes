@@ -14,7 +14,7 @@ wp_enqueue_script('kbo-member');
 get_header();
 ?>
 <?php $tab = $data['tab']; ?>
-<div class="kbo-shellbox kbo-membership" data-account data-api="<?php echo esc_url(rest_url('kboc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
+<div class="kbo-outer kbo-membership" data-account data-api="<?php echo esc_url(rest_url('kboc/v1/chat/avatar')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
     <?php echo apply_filters('kboc_account_crumbs', ''); ?>
 
     <section class="kbo-membership-hero">

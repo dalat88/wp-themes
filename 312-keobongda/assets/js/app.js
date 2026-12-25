@@ -90,7 +90,7 @@
                     panel.hidden = !on;
                 }
             });
-            var label = $('[data-side-league]', box.closest('.kbo-unit') || box);
+            var label = $('[data-side-league]', box.closest('.kbo-module') || box);
             if (label && tab.title) {
                 label.textContent = tab.title;
             }
@@ -101,7 +101,7 @@
         tabs.forEach(function (tab, i) {
             tab.addEventListener('click', function () {
                 select(tab);
-                if (box.classList.contains('kbo-unit') && !box.closest('.kbo-cupset') && history.replaceState) {
+                if (box.classList.contains('kbo-module') && !box.closest('.kbo-cupset') && history.replaceState) {
                     history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
                 }
             });

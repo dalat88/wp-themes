@@ -4,8 +4,8 @@ $kbo_q = trim(get_search_query(false));
 $kbo_type = kbo_search_type();
 get_header();
 ?>
-<div class="kbo-shellbox kbo-mesh">
-    <div class="kbo-newsline">
+<div class="kbo-outer kbo-matrix">
+    <div class="kbo-channel">
         <?php echo kbo_page_top(
             array(array('Tìm kiếm')),
             $kbo_q !== '' ? 'Kết quả tìm kiếm: ' . $kbo_q : 'Tìm kiếm',
@@ -21,11 +21,11 @@ get_header();
         if ($kbo_q !== '') {
             echo kbo_search_body($kbo_q, $kbo_type);
         } else {
-            echo '<section class="kbo-unit">' . kbo_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
+            echo '<section class="kbo-module">' . kbo_empty('Nhập tên đội bóng hoặc giải đấu để bắt đầu tìm kiếm.') . '</section>';
         }
         ?>
     </div>
-    <aside class="kbo-vertical"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
+    <aside class="kbo-colbox"><?php get_template_part('parts/blog-aside', null, array('side' => 'all')); ?></aside>
 </div>
 <?php
 get_footer();

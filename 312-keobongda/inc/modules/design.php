@@ -402,7 +402,7 @@ function kbo_design_page(): void
                 <aside class="kbo-office-preview" aria-label="Xem trước">
                     <div class="kbo-foresight" data-preview data-radius-var="<?php echo esc_attr(KBO_CSS_VARS['radius']); ?>">
                         <div class="kbo-foresight-masthead"><b><?php echo esc_html($d['logo_text']); ?><i><?php echo esc_html($d['logo_hi']); ?></i></b><span>Tỷ số</span><span class="kbo-at-on">Trực tiếp</span><span>Lịch</span></div>
-                        <div class="kbo-foresight-inner">
+                        <div class="kbo-foresight-core">
                             <div class="kbo-foresight-plate">
                                 <div class="kbo-foresight-lineitem"><em>LIVE 67'</em><span>Arsenal</span><strong>2 - 1</strong><span>Chelsea</span></div>
                                 <div class="kbo-foresight-lineitem"><em class="kbo-at-time">21:00</em><span>Real Madrid</span><strong class="kbo-at-vs">vs</strong><span>Barcelona</span></div>

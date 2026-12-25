@@ -63,6 +63,6 @@ function kbo_league_tabs( array $rows, int $limit ): string {
 	}
 	return $tabs === ''
 		? ''
-		: '<section class="kbo-unit kbo-contests" data-tabs><div class="kbo-contests-beam" role="tablist" aria-label="Chọn giải">'
+		: '<section class="kbo-module kbo-contests" data-tabs><div class="kbo-contests-beam" role="tablist" aria-label="Chọn giải">'
 			. $tabs . '</div>' . $panels . '</section>';
 }

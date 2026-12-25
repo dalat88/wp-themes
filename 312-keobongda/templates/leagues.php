@@ -4,10 +4,10 @@ $ctx = kbo_ctx();
 $catalog = $ctx['data'];
 get_header();
 ?>
-<div class="kbo-shellbox">
+<div class="kbo-outer">
     <?php echo kbo_page_top(array(array('Giải đấu')), 'Giải đấu bóng đá', count($catalog) . ' giải đấu. ' . kbo_seo_text('leagues', 'short')); ?>
     <?php if (!$catalog) : ?>
-        <section class="kbo-unit"><?php echo kbo_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
+        <section class="kbo-module"><?php echo kbo_empty('Nguồn dữ liệu tạm thời gián đoạn.'); ?></section>
     <?php else : ?>
         <section class="kbo-cupgrid" aria-label="Giải đấu nổi bật">
             <?php foreach (kbo_featured() as $id => $f) :

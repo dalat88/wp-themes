@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 get_header();
 ?>
-<div class="kbo-shellbox">
-    <section class="kbo-unit kbo-resetkey">
+<div class="kbo-outer">
+    <section class="kbo-module kbo-resetkey">
         <p class="kbo-resetkey-figure">404</p>
         <h2>Không tìm thấy trang</h2>
         <p>Đường dẫn có thể đã thay đổi hoặc trận đấu/giải đấu không tồn tại.</p>

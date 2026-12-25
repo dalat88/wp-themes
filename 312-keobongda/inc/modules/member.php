@@ -100,7 +100,7 @@ function kbo_comment(WP_Comment $comment, array $args, int $depth): void
     $id = (int) $comment->comment_ID;
     ?>
     <li id="comment-<?php echo $id; ?>" <?php comment_class('kbo-remark', $comment); ?>>
-        <article class="kbo-remark-inner">
+        <article class="kbo-remark-core">
             <span class="kbo-remark-avapic" aria-hidden="true"><?php echo kbo_member_face((int) $comment->user_id, (string) get_comment_author($comment), 36); ?></span>
             <div>
                 <p class="kbo-remark-detail"><b><?php echo esc_html(get_comment_author($comment)); ?></b>
