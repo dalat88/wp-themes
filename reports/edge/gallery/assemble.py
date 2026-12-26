@@ -1,6 +1,8 @@
 from pathlib import Path
 import os,json,hashlib,shutil
 def assemble(here,out):
+ from verified_badges import prepare
+ prepare(out/'site')
  dest=out/'site/parts'
  dest.mkdir(exist_ok=True)
  for h in json.loads((out/'bundles.json').read_bytes())['parts']:

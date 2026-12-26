@@ -1,4 +1,4 @@
-import {roundSlug,calendarYears,sites,routeView,leagueId,event,esportsData,sportData,lottoCode,lottery,filterLinks} from './shared.mjs'
+import {windowData,roundSlug,calendarYears,sites,routeView,leagueId,event,esportsData,sportData,lottoCode,lottery,filterLinks} from './shared.mjs'
 import routing from './contracts.json' with {type:'json'}
 import fixtureIndex from './fixture-index.json' with {type:'json'}
 import {detail,schedule,fixtureList} from './detail.mjs'
@@ -76,7 +76,9 @@ export async function resolve(st,route,u,t){
   if(info||base!=='truc-tiep-bong-da'||!fixtureIndex[item.split('-').at(-1)])return info
   return resolve(st,'tran-dau/'+item+'/',u,t)
  }
- if(view==='es-match'||view==='es-day'||view==='es-results'||t.profile==='esports'&&base==='esports'){
+ if(['es-results','es-leagues','es-teams','sport-stats'].includes(view)&&!item)
+  return windowData(st,view,d,key=>source(key).then(JSON.parse),u.searchParams.get('league'))
+ if(view==='es-match'||view==='es-day'||t.profile==='esports'&&base==='esports'){
   const pair=item.match(/^(\d{8})-(\d{4,12})(?:-|$)/)
   if(item&&!validDate(item)&&!pair)return
   const ymd=pair?.[1]||day

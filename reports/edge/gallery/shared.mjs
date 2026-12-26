@@ -51,7 +51,7 @@ export async function event(source,item){
   }catch{}
  }
 }
-export function esportsData(st,j,id,day){
+export function esportsData(st,j,id,day,collect){
  if(j.meta?.date_key!==day||j.meta.sport!=='esports'||j.meta.type!=='daily_5stage'||j.schema.matches.slice(0,16).join()!=='id,sec,ts,dt,status,name,slug,vg,vt,lg,sr,tr,type,bo,op,rs')return
  const g=({'029':'dota-2','057':'cs-go','213':'league-of-legends','243':'valorant','262':'mlbb','043':'league-of-legends','259':'league-of-legends'})[st]
  const accept=(game,lg)=>game&&lg&&(!g||game===g)&&(st!=='043'||/\bLPL\b/i.test(lg))&&(st!=='259'||/\bLCK\b/i.test(lg))
@@ -68,6 +68,7 @@ export function esportsData(st,j,id,day){
   const vg=j.videogames[r[7]],lg=j.leagues[r[9]]
   if(!accept(vg?.[2],lg?.[1])||!Number(r[2]))continue
   const teams=(r[14]||[]).map(k=>j.actors[k]).filter(x=>x?.[2])
+  if(collect){collect.set(r[0],{r,teams,vg,lg});continue}
   const pts=new Map(r[15]||[])
   const score=teams.length===2&&['running','finished'].includes(r[4])&&teams.every(x=>Number.isInteger(pts.get(x[0])))?teams.map(x=>pts.get(x[0])).join(' – '):''
   const title=teams.length===2?teams.map(x=>x[2]).join(' – '):lg[1]
@@ -131,4 +132,80 @@ export function roundSlug(label){
 export function calendarYears(lg){
  const years=String(lg[7]||'').split('|').filter(x=>/^[a-z0-9]+:[A-Z]*L/i.test(x)).map(x=>2000+parseInt(x.split(':')[0],36)).sort((a,b)=>b-a)
  return [...new Set([lg[6],years[0]])].filter(Boolean)
+}
+
+
+// These are records in the selected feed window, never a season-wide ranking.
+export async function windowData(st,view,date,load,league){
+ const sport=view==='sport-stats'
+ const offsets=sport?[-3,-2,-1,0,1]:[-2,-1,0]
+ const days=offsets.map(n=>new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10).replaceAll('-',''))
+ const records=new Map(),seen=[],stamp=[]
+ const feeds=await Promise.all(days.map(async day=>{
+  try{return await load((sport?'sports/':'esports/')+day)}catch{return null}
+ }))
+ for(const [index,feed] of feeds.entries()){
+  const day=days[index]
+  if(!feed)continue
+  if(sport){
+   if(feed.s!=='sports'||feed.ymd!==day||!feed.data)continue
+   for(const name of st==='299'?['basketball']:sites[st].sports||[]){
+    for(const x of feed.data[name]?.it||[]){
+     if(x.k!==name||!x.i||!x.ts||!x.l?.i||!x.l.n||!x.h?.n||!x.a?.n)continue
+     if(st==='299'&&x.l.n!=='NBA'||league&&league!==String(x.l.i))continue
+     if(!days.slice(1).includes(vn(x.ts).slice(0,10).replaceAll('-','')))continue
+     records.set(name+'/'+x.i,x)
+    }
+   }
+  }else{
+   if(feed.meta?.date_key!==day||feed.meta.sport!=='esports'||feed.meta.type!=='daily_5stage')continue
+   esportsData(st,feed,null,day,records)
+  }
+  seen.push(day);stamp.push(feed.u||feed.meta?.updated_at||day)
+ }
+ if(!seen.length)return
+ const groups=new Map()
+ const group=(key,init)=>{if(!groups.has(key))groups.set(key,init);return groups.get(key)}
+ const rows=[]
+ let title
+ if(sport){
+  title='Thống kê theo giải'
+  for(const x of records.values()){
+   const g=group(x.k+'/'+x.l.i,{label:sportNames[x.k]+' · '+x.l.n,n:0,done:0,live:0,next:0})
+   g.n++
+   if(x.st==='finished')g.done++
+   if(x.st==='live')g.live++
+   if(x.st==='scheduled'&&x.ts*1000>Date.now())g.next++
+  }
+  if(groups.size)rows.push(cell('Môn · Giải','Trận','Đã xong','Đang đấu lúc ghi nhận','Sắp đấu'))
+  for(const g of groups.values())rows.push(cell(g.label,g.n,g.done,g.live,g.next))
+ }else{
+  const games=[...records.values()].sort((a,b)=>b.r[2]-a.r[2])
+  const done=games.filter(x=>x.r[4]==='finished')
+  if(view==='es-leagues'){
+   title='Giải Esports'
+   for(const {lg,vg}of games)group(vg[0]+'/'+lg[0],{label:vg[1]+' · '+lg[1],n:0}).n++
+   for(const g of [...groups.values()].slice(0,60))rows.push(cell(g.label,g.n+' trận'))
+  }else if(view==='es-teams'){
+   title='Thành tích đội'
+   for(const {r,teams,vg}of done.slice(0,600)){
+    if(teams.length!==2||!r[14].includes(r[16]))continue
+    for(const [ix,key] of r[14].entries()){
+     const g=group(vg[0]+'/'+key,{name:teams[ix][2],game:vg[1],w:0,l:0})
+     if(key===r[16])g.w++;else g.l++
+    }
+   }
+   if(groups.size)rows.push(cell('Game','Đội','Thắng','Thua'))
+   for(const g of [...groups.values()].sort((a,b)=>b.w-a.w||a.l-b.l).slice(0,40))rows.push(cell(g.game,g.name,g.w,g.l))
+  }else{
+   title='Kết quả Esports'
+   for(const {r,teams,lg,vg} of done.slice(0,80)){
+    const scores=new Map(r[15]||[])
+    const score=teams.length===2&&teams.every(t=>Number.isInteger(scores.get(t[0])))?teams.map(t=>scores.get(t[0])).join(' – '):'—'
+    rows.push(cell(vn(r[2]),vg[1]+' · '+lg[1],teams.map(t=>t[2]).join(' – '),score).replace('<tr>','<tr data-es-id="'+r[0]+'">'))
+   }
+  }
+ }
+ const period=seen.map(s=>s.slice(6)+'/'+s.slice(4,6)+'/'+s.slice(0,4)).join(', ')
+ return {origin:'WINDOW',title,stamp:stamp.sort()[0],body:'<p>Tệp nguồn đã đọc · '+esc(period)+'</p>'+(rows.length?table(rows):'<p>Chưa có bản ghi phù hợp trong phạm vi này.</p>')}
 }

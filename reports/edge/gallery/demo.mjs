@@ -98,7 +98,7 @@ async function render(req,env,u,p,st,site){
   }catch{}
  }
  const dated=u.searchParams.has('ngay')||u.searchParams.has('date')
- const refresh=/^(xo-so-mien-(bac|trung|nam)|xsmb|xsmt|xsmn)$/.test(base)||(base&&['es-day','fixtures','results','sport-day','lot-day','lottery','lot-province','vl-game','club-next','club-done','rounds','live'].includes(view))||(base==='ty-so-truc-tiep'&&site.profile==='operator_information')||(st==='074'&&base==='lich-v-league')||isMarket(base)||!present||dated||/^(lich-thi-dau|ket-qua-bong-da|ket-qua|esports)\/$/.test(route)||route.split('/').length>2&&!route.startsWith('category/')
+ const refresh=/^(xo-so-mien-(bac|trung|nam)|xsmb|xsmt|xsmn)$/.test(base)||(base&&['club-table','es-results','es-leagues','es-teams','sport-stats','es-day','fixtures','results','sport-day','lot-day','lottery','lot-province','vl-game','club-next','club-done','rounds','live'].includes(view))||(base==='ty-so-truc-tiep'&&site.profile==='operator_information')||(st==='074'&&base==='lich-v-league')||isMarket(base)||!present||dated||/^(lich-thi-dau|ket-qua-bong-da|ket-qua|esports)\/$/.test(route)||route.split('/').length>2&&!route.startsWith('category/')
  let result
  if(refresh)try{result=await resolve(st,route,u,site)}catch{}
 
