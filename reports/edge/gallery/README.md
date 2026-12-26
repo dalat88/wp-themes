@@ -23,3 +23,9 @@ Kiểm tra sau sửa tỷ lệ và BXH ngày 26/12/2026 bằng market-test.cjs r
 Dùng assemble.py cùng contracts.json và fixture-index.json đã đối chiếu với route WordPress. Hai tệp chứa cấu hình định tuyến và ID, không chứa nội dung trận. fixture-index.py chỉ trích xuất một phần từ cache, không ghi đè chỉ mục phát hành bằng kết quả chưa đối chiếu. Khi đổi catalog, xác minh lại ID giải, hai đội, ngày và mùa theo nguồn trước khi thay chỉ mục.
 
 Kiểm tra Local qua qa.py review all, qa.py review và verify-live.py với thư mục bằng chứng. API_SUMMARY bao gồm lịch, cache còn hiệu lực, thông tin đang đấu hoặc bảng mùa trước. Đọc nhãn thời gian trên từng khối. Chỉ dùng bản sạch để phát hành sau khi duyệt, không đưa site/samples, cache, tệp kiểm thử hoặc dữ liệu gốc lên GitHub. Chỉ mục và nội dung API tách riêng. Không chạy upload.py hoặc distribute.py để cập nhật bộ đọc.
+
+## Bản vá ZIP 1.6.2
+
+Sau khi tạo gói 1.6.1 đã xác minh, chạy patch162.py với thư mục ZIP gốc, thư mục vá mới và đường dẫn packages.json gốc. Công cụ chỉ xử lý 119 gói dùng bộ đọc hậu tố cũ. Chỉ mục chỉ chứa ID và ngày. Giữ nguyên quyền API, yêu cầu bật API trong WordPress và giấy phép từng tài nguyên. Kiểm thử kích hoạt, cache trống, lịch thay thế và chi tiết trận trong WordPress riêng. Đối chiếu checksum và quét Gitleaks trước khi phát hành.
+
+Chạy package-overlay.py với thư mục Worker sạch gốc, thư mục vá và đích mới. Chỉ chuyển bản phân phối sau khi kiểm chứng 119 object mới dưới data/theme. Gói 1.6.1 ban đầu dùng để phục hồi, không trộn manifest cũ vào lần phát hành mới.
