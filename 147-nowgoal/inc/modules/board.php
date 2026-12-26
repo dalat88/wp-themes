@@ -1,6 +1,17 @@
 <?php
 defined('ABSPATH') || exit;
 
+// The first board shows the next 24 hours. Other days stay available on demand.
+add_filter('nwg_api_page_feeds', static function (array $feeds, string $page): array {
+    if ($page !== '') {
+        return $feeds;
+    }
+    return array_values(array_diff($feeds, [
+        'odds/' . nwg_today('Ymd', -1) . '.json',
+        'odds/' . nwg_today('Ymd', 2) . '.json',
+    ]));
+}, 20, 2);
+
 add_filter('nwg_fx_tail', function (string $html, array $m): string {
     $ctx = nwg_ctx();
     if ($ctx['view'] !== 'home') {
