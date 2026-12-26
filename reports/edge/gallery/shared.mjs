@@ -74,7 +74,11 @@ export function esportsData(st,j,id,day,collect){
   const title=teams.length===2?teams.map(x=>x[2]).join(' – '):lg[1]
   if(teams.length!==2)short=true
   info={key:r[0],league:lg[0],sport:vg[2],title}
-  rows.push(cell(vn(r[2]),vg[1]+' · '+lg[1],teams.map(x=>x[2]).join(' – '),score||r[4]))
+  const route=Object.keys(sites[st].views).find(k=>sites[st].views[k]==='es-match')
+  const key=String(r[0])
+  if(!/^\d{4,12}$/.test(key))continue
+  const anchor=!id&&route&&/^\d{8}$/.test(day)?'<a href="/'+esc(st)+'/'+esc(route)+'/'+day+'-'+key+'-match/">'+esc(title)+'</a>':esc(title)
+  rows.push('<tr data-event="'+key+'"><td>'+esc(vn(r[2]))+'</td><td>'+esc(vg[1]+' · '+lg[1])+'</td><td>'+anchor+'</td><td>'+esc(score||r[4])+'</td></tr>')
  }
  if(rows.length)return {...(id?info:{title:'Esports · '+j.meta.date}),origin:id&&short?'ES_SCHEDULE':'ESPORTS',stamp:j.meta.updated_at,body:table(rows)}
 }
