@@ -96,3 +96,22 @@ function s270_match_head(array $m): string
     }
     return '<div class="s270-corner s270-is-' . esc_attr($e['state']) . '">' . $shop($e['home'], 'left') . '<div class="s270-corner-road"><span>' . esc_html($e['state'] === 'ns' ? s270_day_label(s270_time('Y-m-d', $e['ts'])) : $e['label']) . '</span><strong>' . esc_html($e['state'] === 'ns' ? s270_time('H:i', $e['ts']) : s270_event_score($e, '-')) . '</strong></div>' . $shop($e['away'], 'right') . '<ul>' . $plates . '</ul></div>';
 }
+
+// Prioritize the local typefaces used in the first viewport on this homepage.
+add_action('wp_head', static function () {
+    if (!is_front_page()) {
+        return;
+    }
+    $fonts = array(
+        'be-vietnam-pro-400-latin.woff2',
+        'be-vietnam-pro-600-latin.woff2',
+        'signika-latin.woff2',
+        'be-vietnam-pro-800-latin.woff2',
+        'signika-vietnamese.woff2',
+        'be-vietnam-pro-400-vietnamese.woff2',
+    );
+    foreach ($fonts as $font) {
+        $url = get_stylesheet_directory_uri() . '/assets/fonts/' . $font;
+        echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url($url) . '">' . "\n";
+    }
+}, 0);

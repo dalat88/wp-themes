@@ -158,6 +158,15 @@ function tls_streams_schedule()
 
 function tls_stream_img(string $url, string $alt, int $size): string
 {
+    // Upstream refused these images. Preserve the team name and use the bundled placeholder.
+    if ($url !== '' && in_array(basename((string) wp_parse_url($url, PHP_URL_PATH)), array(
+        '3800f094b0bb8ac1e4ad737b9adf27f505f2dfc3d7ec49cf373c1bdf48.webp',
+        'VOID_Masters_2026.jpg',
+        'big_1792261121Jon3i.png',
+        '250px-Incheon_Heungkuk_Life_Pink_Spiders_logo.png',
+    ), true)) {
+        $url = '';
+    }
     if ($url && str_contains($url, '/_next/image')) {
         $url = preg_replace('/([?&]w=)\d+/', '${1}' . ($size > 48 ? 256 : 96), $url);
     }

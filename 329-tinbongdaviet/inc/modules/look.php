@@ -72,3 +72,22 @@ function s256_view_stories(array $args, string $tail): ?array
         'index' => (bool) $list['items'], 'ttl' => 300,
     ) + ($tail !== '' ? array('title' => 'Tin bóng đá Việt Nam ' . s256_weekday($day) . ' ' . s256_time('d/m/Y', s256_day_ts($day)), 'lead' => count($list['items']) . ' tấm tranh in từ kết quả trong ngày.') : array());
 }
+
+// Prioritize the local typefaces used in the first viewport on this homepage.
+add_action('wp_head', static function () {
+    if (!is_front_page()) {
+        return;
+    }
+    $fonts = array(
+        'be-vietnam-pro-400-latin.woff2',
+        'oswald-latin.woff2',
+        'be-vietnam-pro-600-latin.woff2',
+        'be-vietnam-pro-800-latin.woff2',
+        'oswald-vietnamese.woff2',
+        'be-vietnam-pro-400-vietnamese.woff2',
+    );
+    foreach ($fonts as $font) {
+        $url = get_stylesheet_directory_uri() . '/assets/fonts/' . $font;
+        echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url($url) . '">' . "\n";
+    }
+}, 0);

@@ -168,3 +168,20 @@ function s229_match_head(array $m): string
     $meta = array_filter(array($e['league']['name'], $e['round'], $e['venue'], $m['referee'] !== '' ? 'Trọng tài ' . $m['referee'] : '', !empty($odds['early']) && !empty($odds['od']['mw']) ? 'Giá trước trận' : ''));
     return '<div class="s229-tally s229-is-' . $e['state'] . '"><div class="s229-tally-trays">' . $side($e['home'], 0) . $side($e['away'], 2) . '<p class="s229-tally-big">' . esc_html($e['home']['score'] !== '' ? $e['home']['score'] . ':' . $e['away']['score'] : s229_time('H:i', $e['ts'])) . '</p></div><p class="s229-tally-meta">' . esc_html(($e['state'] === 'ns' ? s229_day_label(s229_time('Y-m-d', $e['ts'])) : $e['label']) . ' · ' . implode(' · ', $meta)) . '</p></div>';
 }
+
+// Prioritize the local typefaces used in the first viewport on this homepage.
+add_action('wp_head', static function () {
+    if (!is_front_page()) {
+        return;
+    }
+    $fonts = array(
+        'inter-latin.woff2',
+        'plus-jakarta-latin.woff2',
+        'inter-vietnamese.woff2',
+        'plus-jakarta-vietnamese.woff2',
+    );
+    foreach ($fonts as $font) {
+        $url = get_stylesheet_directory_uri() . '/assets/fonts/' . $font;
+        echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url($url) . '">' . "\n";
+    }
+}, 0);

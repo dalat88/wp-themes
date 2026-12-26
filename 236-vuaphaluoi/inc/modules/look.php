@@ -143,3 +143,20 @@ function s283_match_head(array $m): string
     $meta = array_filter(array($e['round'], $e['venue'], $m['referee'] !== '' ? 'Trọng tài ' . $m['referee'] : '', $e['note']));
     return '<div class="s283-snapshot s283-is-' . $e['state'] . '"><p class="s283-snapshot-top"><b>' . ($e['league']['url'] !== '' ? '<a href="' . esc_url($e['league']['url']) . '">' . esc_html($e['league']['name']) . '</a>' : esc_html($e['league']['name'])) . '</b><span>' . esc_html($e['state'] === 'ns' ? s283_day_label(s283_time('Y-m-d', $e['ts'])) . ' lúc ' . s283_time('H:i', $e['ts']) : $e['label'] . ', ' . s283_time('H:i d/m/Y', $e['ts'])) . '</span></p>' . $row($e['home']) . $row($e['away']) . '<p class="s283-snapshot-meta">' . esc_html(implode(', ', $meta)) . '</p></div>';
 }
+
+// Prioritize the local typefaces used in the first viewport on this homepage.
+add_action('wp_head', static function () {
+    if (!is_front_page()) {
+        return;
+    }
+    $fonts = array(
+        'saira-latin.woff2',
+        'oswald-latin.woff2',
+        'saira-vietnamese.woff2',
+        'oswald-vietnamese.woff2',
+    );
+    foreach ($fonts as $font) {
+        $url = get_stylesheet_directory_uri() . '/assets/fonts/' . $font;
+        echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url($url) . '">' . "\n";
+    }
+}, 0);

@@ -76,3 +76,20 @@ add_action('s185_content_imported', static function () {
         }
     }
 });
+
+// Prioritize the local typefaces used in the first viewport on this homepage.
+add_action('wp_head', static function () {
+    if (!is_front_page()) {
+        return;
+    }
+    $fonts = array(
+        'signika-latin.woff2',
+        'manrope-latin.woff2',
+        'manrope-vietnamese.woff2',
+        'signika-vietnamese.woff2',
+    );
+    foreach ($fonts as $font) {
+        $url = get_stylesheet_directory_uri() . '/assets/fonts/' . $font;
+        echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url($url) . '">' . "\n";
+    }
+}, 0);

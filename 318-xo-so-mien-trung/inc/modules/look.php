@@ -57,3 +57,20 @@ function s155_coast(): string
     };
     return '<div class="s155-coast"><svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C120 0 210 20 330 62s210 60 340 22 210-60 330-34"/></svg><ol class="s155-coast-sea">' . implode('', array_map($node, S155_COAST)) . '</ol><h3>Trên cao nguyên</h3><ol class="s155-coast-high">' . implode('', array_map($node, S155_HIGHLAND)) . '</ol></div>';
 }
+
+// Prioritize the local typefaces used in the first viewport on this homepage.
+add_action('wp_head', static function () {
+    if (!is_front_page()) {
+        return;
+    }
+    $fonts = array(
+        'quicksand-latin.woff2',
+        'signika-latin.woff2',
+        'signika-vietnamese.woff2',
+        'quicksand-vietnamese.woff2',
+    );
+    foreach ($fonts as $font) {
+        $url = get_stylesheet_directory_uri() . '/assets/fonts/' . $font;
+        echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url($url) . '">' . "\n";
+    }
+}, 0);

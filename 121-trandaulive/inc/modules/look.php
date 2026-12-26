@@ -144,3 +144,18 @@ function s249_match_head(array $m): string
     $meta = array_filter(array($e['league']['name'], $e['round'], s249_time('H:i d/m/Y', $e['ts']), $e['venue'], $m['referee'] !== '' ? 'Trọng tài ' . $m['referee'] : '', $e['note']));
     return '<div class="s249-official s249-is-' . esc_attr($e['state']) . '">' . $team($e['home']) . '<div class="s249-official-led"><span class="s249-sr">' . esc_html($led) . '</span>' . s249_led($led) . '<b>' . esc_html($e['state'] === 'ns' ? 'Chưa bóng lăn' : $e['label']) . '</b></div>' . $team($e['away']) . ($m['events'] ? s249_tallies($m) : '') . '<p>' . esc_html(implode(' · ', $meta)) . '</p></div>';
 }
+
+// Prioritize the local typefaces used in the first viewport on this homepage.
+add_action('wp_head', static function () {
+    if (!is_front_page()) {
+        return;
+    }
+    $fonts = array(
+        'saira-latin.woff2',
+        'saira-vietnamese.woff2',
+    );
+    foreach ($fonts as $font) {
+        $url = get_stylesheet_directory_uri() . '/assets/fonts/' . $font;
+        echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url($url) . '">' . "\n";
+    }
+}, 0);
