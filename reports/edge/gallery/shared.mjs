@@ -94,6 +94,11 @@ export function sportData(st,j,day,league,prior,base){
   }
   for(const x of [...merged.values()].sort((a,b)=>a.ts-b.ts)){
    if(['ket-qua','da-xong'].includes(base)&&x.st!=='finished')continue
+   if(st==='195'&&sport==='formula-1'){
+    if(!x.x?.event||league&&String(x.l?.i)!==league)continue
+    rows.push(cell(vn(x.ts),x.x.event,x.x.session,x.x.circuit,x.ss).replace('<tr>','<tr data-sport="formula-1" data-event="'+esc(x.i)+'">'))
+    continue
+   }
    if(st==='299'&&base!=='bong-ro-cac-giai'&&x.l?.n!=='NBA'||x.k!==sport||!x.h?.n||!x.a?.n||!x.l?.n||!x.ts||league&&String(x.l.i)!==league&&x.l.n!==league)continue
    const sc=x.sc
    const value=sc?.ok&&Number.isInteger(sc.h)&&Number.isInteger(sc.a)&&x.ss!=='NS'?sc.h+' – '+sc.a:''

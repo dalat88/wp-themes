@@ -56,6 +56,25 @@ function s180_view_sport_wait(array $args, string $tail): ?array
         return null;
     }
     $sport = (string) $args['sport'];
-    $list = s180_sp_span(-1, 1, array($sport));
-    return array('html' => ($list['items'] ? s180_stamp($list) . '<div data-board>' . s180_filters($list['items']) . s180_by_day($list['items']) . '<p class="s180-panelboard-none" data-none hidden>Không có trận nào khớp bộ lọc.</p></div>' : ($list['state'] === 'error' ? s180_state($list, '') : s180_sport_gap($sport))) . (!empty($args['tool']) ? s180_tool((string) $args['tool']) : ''), 'index' => (bool) $list['items'] || !empty($args['tool']), 'ttl' => 600);
+    $day = isset($_GET['ngay']) && is_string($_GET['ngay']) ? wp_unslash($_GET['ngay']) : s180_day();
+    if (!s180_day_ok($day)) {
+        return null;
+    }
+    $feed = S180_Feed::get(s180_sp_path($day));
+    $source = $feed['data'] ?? array();
+    $rows = array();
+    if (($source['ymd'] ?? '') === str_replace('-', '', $day)) {
+        foreach ($source['data']['formula-1']['it'] ?? array() as $race) {
+            $id = (int) ($race['i'] ?? 0);
+            $ts = (int) ($race['ts'] ?? 0);
+            $info = $race['x'] ?? array();
+            if (!$id || ($race['k'] ?? '') !== 'formula-1' || empty($info['event']) || !$ts || s180_time('Y-m-d', $ts) !== $day) {
+                continue;
+            }
+            $fields = array(s180_time('d/m/Y H:i', $ts), $info['event'], $info['session'] ?? '', $info['circuit'] ?? '', $race['ss'] ?? '');
+            $rows[$id] = '<tr data-sport="formula-1" data-event="' . $id . '"><td>' . implode('</td><td>', array_map('esc_html', $fields)) . '</td></tr>';
+        }
+    }
+    $html = $rows ? s180_state($feed, '') . '<div style="overflow-x:auto"><table><tbody>' . implode('', $rows) . '</tbody></table></div>' : s180_none($feed, 'Chưa có lịch F1 cho ngày đã chọn.');
+    return array('html' => $html . (!empty($args['tool']) ? s180_tool((string) $args['tool']) : ''), 'index' => (bool) $rows || !empty($args['tool']), 'ttl' => 600);
 }
