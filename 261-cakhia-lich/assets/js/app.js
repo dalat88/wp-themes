@@ -590,6 +590,12 @@
         this.stop();
         this.links = [];
         this.idx = 0;
+        if (API.includes('?tc-api=')) {
+            // The Local adapter supplies scores only. Never request a media token.
+            this.srv.textContent = 'Nguồn phát chưa được cấp quyền trên Local';
+            this.say('Trình phát đang khóa');
+            return;
+        }
         this.srv.innerHTML =
             '<span class="ckli-servers-l">Nguồn phát:</span><button type="button" class="ckli-srv ckli-on" disabled>Đang dò tín hiệu…</button>';
         var s = state(m);
@@ -963,6 +969,7 @@
         return st === 'PEND' ? 'PST' : ['FT', 'NS', 'HT', '1H', '2H'].indexOf(st) > -1 ? st : st ? 'LIVE' : 'NS';
     }
     function pollRooms() {
+        if (API.includes('?tc-api=')) return;
         getJSON('video/livestream.json', 20000)
             .then(function (feed) {
                 var map = {};

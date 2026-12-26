@@ -105,7 +105,7 @@ function ckpr_asset_version(string $rel): string
   'assets/css/visits.css' => 'db7375ad942a',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => '4e17f37c34f1',
-  'assets/js/app.js' => 'e94040dca1bb',
+  'assets/js/app.js' => 'e46f45e40260',
   'assets/js/auth.js' => '2df9d6968422',
   'assets/js/member.js' => '6c5a823c4e3c',
   'assets/js/visits.js' => 'e35b351ef26d',

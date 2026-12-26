@@ -105,7 +105,7 @@ function ckkq_asset_version(string $rel): string
   'assets/css/visits.css' => '1f491d295396',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => '140cd9a48082',
-  'assets/js/app.js' => '7ed2e6789366',
+  'assets/js/app.js' => '399cee3a6ea0',
   'assets/js/auth.js' => 'e1d896a375cc',
   'assets/js/member.js' => '89dfbd66fdaa',
   'assets/js/visits.js' => 'e35b351ef26d',

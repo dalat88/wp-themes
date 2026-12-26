@@ -104,7 +104,7 @@ function ck_asset_version(string $rel): string
   'assets/css/visits.css' => '748b4ab95a2e',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => 'cbb52e8f2937',
-  'assets/js/app.js' => '4bed14d817e1',
+  'assets/js/app.js' => '9742a43104d2',
   'assets/js/auth.js' => '8903d6c6857e',
   'assets/js/member.js' => 'e8aaeebdf10c',
   'assets/js/visits.js' => 'e35b351ef26d',

@@ -105,7 +105,7 @@ function ckli_asset_version(string $rel): string
   'assets/css/visits.css' => '386575212187',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => 'd2b3ee66ada7',
-  'assets/js/app.js' => 'e474efaa0dfc',
+  'assets/js/app.js' => '2fc2f95bc832',
   'assets/js/auth.js' => '2d5b1995c71b',
   'assets/js/member.js' => '581ae29db74d',
   'assets/js/visits.js' => 'e35b351ef26d',

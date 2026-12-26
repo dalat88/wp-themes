@@ -105,7 +105,7 @@ function ckst_asset_version(string $rel): string
   'assets/css/visits.css' => '6a69739ab0f1',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => '7cdcdf9830fc',
-  'assets/js/app.js' => 'd19ab1997905',
+  'assets/js/app.js' => '534d30759967',
   'assets/js/auth.js' => '04aaf0f4ebf5',
   'assets/js/member.js' => '0ce0f597416f',
   'assets/js/visits.js' => 'e35b351ef26d',

@@ -105,7 +105,7 @@ function ckdd_asset_version(string $rel): string
   'assets/css/visits.css' => 'c45147be562c',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => '3745c96c77d2',
-  'assets/js/app.js' => '9b40a49b40cd',
+  'assets/js/app.js' => 'd7e42c18973b',
   'assets/js/auth.js' => 'c537a355d442',
   'assets/js/member.js' => '2d513a8b1b2d',
   'assets/js/visits.js' => 'e35b351ef26d',

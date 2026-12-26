@@ -105,7 +105,7 @@ function ckgd_asset_version(string $rel): string
   'assets/css/visits.css' => '7af9ba508995',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => 'c04aee910cc0',
-  'assets/js/app.js' => 'dfb6988fc922',
+  'assets/js/app.js' => 'e0c27fc260e1',
   'assets/js/auth.js' => 'd4defbcaa3a4',
   'assets/js/member.js' => '911fe1a3ddd1',
   'assets/js/visits.js' => 'e35b351ef26d',

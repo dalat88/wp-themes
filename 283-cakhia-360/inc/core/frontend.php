@@ -105,7 +105,7 @@ function ckts_asset_version(string $rel): string
   'assets/css/visits.css' => '042de78cdff5',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => '3fa60fdbe884',
-  'assets/js/app.js' => '7c09e812d173',
+  'assets/js/app.js' => 'd85854561afc',
   'assets/js/auth.js' => 'f7adc828f8fe',
   'assets/js/member.js' => '6c06ae4a90b5',
   'assets/js/visits.js' => 'e35b351ef26d',

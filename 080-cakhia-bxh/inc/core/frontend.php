@@ -105,7 +105,7 @@ function ckbx_asset_version(string $rel): string
   'assets/css/visits.css' => '064e8b31d408',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => 'c10625fdf086',
-  'assets/js/app.js' => '1d4b38f5d8bf',
+  'assets/js/app.js' => 'e84ce1863273',
   'assets/js/auth.js' => 'f0e9bf296557',
   'assets/js/member.js' => '3ab2a61c6735',
   'assets/js/visits.js' => 'e35b351ef26d',

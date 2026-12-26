@@ -105,7 +105,7 @@ function ckar_asset_version(string $rel): string
   'assets/css/visits.css' => '40dab39c6893',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => '3213e2c36c61',
-  'assets/js/app.js' => '681bf1b1f01a',
+  'assets/js/app.js' => '04da819ec98e',
   'assets/js/auth.js' => '76ff6de68b3f',
   'assets/js/member.js' => '980ec9c3b359',
   'assets/js/visits.js' => 'e35b351ef26d',

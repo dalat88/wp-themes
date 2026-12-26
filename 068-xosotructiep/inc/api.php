@@ -134,6 +134,9 @@ function xtt_api_file( string $path, bool $force = false ): string {
 	if ( $force || ! isset( $checked[ $path ] ) ) {
 		$checked[ $path ] = true;
 		$have             = is_file( $file );
+		if ( ! $have && ! $force && time() < (int) ( xtt_api_meta( $file )['retry_at'] ?? 0 ) ) {
+			return '';
+		}
 		if ( ! $have && ! $force && time() - (int) ( xtt_api_meta( $file )['gone'] ?? 0 ) < DAY_IN_SECONDS ) {
 			return '';
 		}
@@ -201,6 +204,10 @@ function xtt_api_refresh( string $path, bool $wait, bool $force = false ): void 
 		return;
 	}
 	$have = is_file( $file );
+	if ( ! $force && ! $have && time() < (int) ( xtt_api_meta( $file )['retry_at'] ?? 0 ) ) {
+		xtt_api_unlock( $lock );
+		return;
+	}
 	if ( $force || ! $have || xtt_api_due( $path, $file ) ) {
 		if ( $have && in_array( xtt_api_route( $path )[0], array( 'region', 'vietlott' ), true ) ) {
 			xtt_api_merge( $path, $file );
@@ -214,7 +221,7 @@ function xtt_api_refresh( string $path, bool $wait, bool $force = false ): void 
 
 function xtt_api_wait_left( float $spent = 0 ): float {
 	static $left = null;
-	$left ??= wp_doing_cron() || 'cli' === PHP_SAPI ? 240.0 : 20.0;
+	$left ??= wp_doing_cron() || 'cli' === PHP_SAPI ? 240.0 : 4.0;
 	return $left -= $spent;
 }
 
@@ -229,7 +236,8 @@ function xtt_api_http( string $path, array $headers = array() ) {
 	);
 	$url = (string) apply_filters( 'xtt_api_url', xtt_api_base() . $path, $path );
 	$res = null;
-	for ( $try = 0; $try < 2; $try++ ) {
+	$attempts = wp_doing_cron() || 'cli' === PHP_SAPI ? 2 : 1;
+	for ( $try = 0; $try < $attempts; $try++ ) {
 		$left = xtt_api_wait_left();
 		if ( $left < 1 ) {
 			break;
@@ -241,7 +249,9 @@ function xtt_api_http( string $path, array $headers = array() ) {
 		if ( 0 !== $code && $code < 500 ) {
 			break;
 		}
-		usleep( 300000 );
+		if ( $try + 1 < $attempts ) {
+			usleep( 300000 );
+		}
 	}
 	return $res;
 }
@@ -540,7 +550,7 @@ function xtt_api_prefetch( array $paths ): void {
 			),
 		);
 	}
-	if ( ! $requests ) {
+	if ( ! $requests || xtt_api_wait_left() < 1 ) {
 		array_map( 'xtt_api_unlock', $locks );
 		return;
 	}
@@ -550,14 +560,16 @@ function xtt_api_prefetch( array $paths ): void {
 		if ( defined( 'CURL_IPRESOLVE_V4' ) ) {
 			$hooks->register( 'curl.before_multi_add', static fn ( $handle ) => curl_setopt( $handle, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4 ) );
 		}
+		$started = microtime( true );
 		$responses = \WpOrg\Requests\Requests::request_multiple(
 			$requests,
 			array(
-				'timeout' => 8,
+				'timeout' => min( 8, xtt_api_wait_left() ),
 				'hooks'   => $hooks,
 				'verify'  => ABSPATH . WPINC . '/certificates/ca-bundle.crt',
 			)
 		);
+		xtt_api_wait_left( microtime( true ) - $started );
 		foreach ( array_keys( $requests ) as $path ) {
 			if ( ( $responses[ $path ] ?? null ) instanceof \WpOrg\Requests\Response && 200 === (int) $responses[ $path ]->status_code ) {
 				$res = array(
@@ -567,6 +579,12 @@ function xtt_api_prefetch( array $paths ): void {
 				);
 				unset( $responses[ $path ] );
 				xtt_api_store( $path, xtt_api_path_file( $path ), $res );
+			} else {
+				// Avoid fetching a failed prefetch again in this request.
+				$file = xtt_api_path_file( $path );
+				$meta = xtt_api_meta( $file );
+				xtt_api_fail( $meta );
+				xtt_api_write( $file . '.meta.json', (string) wp_json_encode( $meta ) );
 			}
 		}
 	} catch ( \Throwable $e ) {
