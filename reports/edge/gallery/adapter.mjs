@@ -88,11 +88,17 @@ export async function resolve(st,route,u,t){
  }
  if(view==='sport-day'||view==='sport-wait'||t.profile==='sports'&&!(st==='274'&&['fixtures','results'].includes(view))&&/^(lich-thi-dau|ket-qua|ty-so)/.test(base)){
   if(item&&!validDate(item))return
-  const prev=new Date(Date.parse(d)-86400000).toISOString().slice(0,10).replaceAll('-','')
   const readDay=key=>source('sports/'+key).then(JSON.parse).catch(()=>null)
-  const [current,prior]=await Promise.all([readDay(day),readDay(prev)])
-  if(!current||current.s!=='sports'||current.ymd!==day)return
-  return sportData(st,current,day,u.searchParams.get('league'),prior?.ymd===prev&&prior.s==='sports'?prior:null,base)
+  const renderDay=async key=>{
+   const iso=key.slice(0,4)+'-'+key.slice(4,6)+'-'+key.slice(6)
+   const prev=new Date(Date.parse(iso)-86400000).toISOString().slice(0,10).replaceAll('-','')
+   const [current,prior,football]=await Promise.all([readDay(key),readDay(prev),scope.sports?.includes('football')?load('football/fixtures/'+key).catch(()=>null):null])
+   if(!current||current.s!=='sports'||current.ymd!==key)return
+   return sportData(st,current,key,u.searchParams.get('league'),prior?.ymd===prev&&prior.s==='sports'?prior:null,base,football,matchPath)
+  }
+  const selected=await renderDay(day)
+  if(selected||item||u.search||!['ket-qua','da-xong'].includes(base))return selected
+  return renderDay(new Date(Date.parse(d)-86400000).toISOString().slice(0,10).replaceAll('-',''))
  }
  if(view==='vl-stats'&&item){
   const code=lottoCode(item)
@@ -286,9 +292,22 @@ export async function resolve(st,route,u,t){
      panels.push('<h2>'+esc(j.meta.name_vi||j.meta.name||id)+' · '+season+'</h2>'+matches(unique,j))
      stamps.push(j.meta.updated_at)
     }
-   }catch{failed.push(id)}
+   }catch{
+    failed.push(id)
+    const cupDay=st==='139'&&id===66?['20261220',1653661]:st==='220'&&id===547?['20261223',1643514]:null
+    if(cupDay&&season===2026&&view==='club-done'){
+     const daily=await load('football/fixtures/'+cupDay[0]).catch(()=>null)
+     const game=daily?.games.find(m=>m.id===cupDay[1]&&m.lg===id&&m.ss===season&&m.sts==='FT'&&m.dt.replaceAll('-','')===cupDay[0]&&[m.h,m.a].includes(scope.team))
+     if(game&&!seen.has(game.id)){
+      seen.add(game.id)
+      club=daily.teams[scope.team][1]
+      panels.push('<h2>'+esc(daily.leagues[id]?.[1]||id)+' · '+season+'</h2>'+matches([game],daily))
+      stamps.push(daily.meta.updated_at)
+     }
+    }
+   }
   }
-  if(panels.length)return {title:club,stamp:stamps.sort()[0],body:panels.join('')+(failed.length?'<p>Thiếu nguồn giải '+failed.map(esc).join(', ')+'</p>':'')}
+  if(panels.length)return {title:club,stamp:stamps.sort()[0],body:panels.join('')+(failed.length?'<p>Chưa đủ dữ liệu cả mùa giải '+failed.map(esc).join(', ')+'</p>':'')}
   return
  }
  if(['league','leagues','standings','scorers','player','players','team','teams','rounds','form','stats','records'].includes(view)&&(item||scope.league||view==='rounds'&&scope.roundLeague)){

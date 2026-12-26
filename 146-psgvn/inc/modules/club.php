@@ -22,6 +22,17 @@ function s279_club(): array
     }
     foreach (s279_club_leagues() as [$league, $year]) {
         $season = s279_fb_league($league, $year);
+        // Fallback by fixture ID only while this cup season has no records.
+        if ($league === 66 && !$season['items'] && (!$year || $year === 2026)) {
+            $daily = s279_fb_day('2026-12-20');
+            foreach ($daily['items'] as $game) {
+                if ($game['id'] === 1653661 && $game['season'] === 2026 &&
+                    (int) $game['league']['id'] === 66 && $game['state'] === 'ft' &&
+                    s279_time('Y-m-d', $game['ts']) === '2026-12-20') {
+                    $season['items'][] = $game;
+                }
+            }
+        }
         $state = $season['state'] === 'ok' || $state['state'] === 'empty' ? $season : $state;
         foreach ($season['items'] as $e) {
             $side = $e['home']['id'] === $id ? 'home' : ($e['away']['id'] === $id ? 'away' : '');

@@ -1,5 +1,5 @@
 import config from './contracts.json' with {type:'json'}
-import {badge} from './market.mjs'
+import {badge,teamLogo,leagueLogo} from './market.mjs'
 export const sites=config.sites
 export const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const cell=(...values)=>'<tr>'+values.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>'
@@ -82,22 +82,39 @@ export function esportsData(st,j,id,day,collect){
  }
  if(rows.length)return {...(id?info:{title:'Esports · '+j.meta.date}),origin:id&&short?'ES_SCHEDULE':'ESPORTS',stamp:j.meta.updated_at,body:table(rows)}
 }
-export function sportData(st,j,day,league,prior,base){
+export function sportData(st,j,day,league,prior,base,football,matchPath){
  if(j.s!=='sports'||j.ymd!==day||!j.data)return
- const scope=st==='299'?['basketball']:st==='195'&&base==='cac-mon-khac'?['basketball','baseball','volleyball','nfl','hockey','handball','afl','rugby']:sites[st].sports||[]
+ const scope=st==='299'?['basketball']:st==='195'&&base==='cac-mon-khac'?['basketball','baseball','volleyball','nfl','hockey','handball']:sites[st].sports||[]
  const blocks=[]
  for(const sport of scope){
   const rows=[]
+  const results=['ket-qua','da-xong'].includes(base)
+  if(sport==='football'&&football?.meta?.date?.replaceAll('-','')===day&&football.games?.length){
+   const marked=new Set()
+   for(const m of football.games){
+    if(m.dt!==football.meta.date||results&&!['FT','AET','PEN','AWD','WO','AOT','AP'].includes(m.sts))continue
+    const name=football.leagues[m.lg]?.[1]
+    if(!name||league&&league!==String(m.lg)&&league!==name)continue
+    const score=Number.isInteger(m.gh)&&Number.isInteger(m.ga)?m.gh+' – '+m.ga:m.sts
+    const crest=marked.has(m.lg)?'':leagueLogo(football,m.lg)
+    marked.add(m.lg)
+    const path='/'+st+'/'+matchPath+'/'+m.lg+'-'+m.id+'-match/'
+    rows.push('<tr data-sport="football" data-event="'+esc(m.id)+'"><td>'+esc(m.tm)+'</td><td>'+crest+esc(name)+'</td><td><a href="'+esc(path)+'">'+teamLogo(football,m.h)+esc(m.home)+' – '+esc(m.away)+teamLogo(football,m.a)+'</a></td><td>'+esc(score)+'</td></tr>')
+   }
+   if(rows.length)blocks.push('<h2>Bóng đá</h2>'+table(rows))
+   continue
+  }
   const merged=new Map()
   for(const src of [prior,j]){
    for(const x of src?.data?.[sport]?.it||[]){
     if(!x.i||x.k!==sport||!Number.isFinite(+x.ts)||vn(x.ts).slice(0,10).replaceAll('-','')!==day)continue
-    if(src===prior&&+x.ts*1000<Date.now()&&!['finished','postponed','cancelled'].includes(x.st))continue
+    if(src===prior&&+x.ts*1000<Date.now()&&!['finished','postponed','cancelled'].includes(x.st)&&!['FT','AET','PEN','AOT','AP','AWD','PST','POST','CANC','ABD','INT','SUSP'].includes(x.ss))continue
     merged.set(String(x.i),x)
    }
   }
   for(const x of [...merged.values()].sort((a,b)=>a.ts-b.ts)){
-   if(['ket-qua','da-xong'].includes(base)&&x.st!=='finished')continue
+   const recorded=sport==='nfl'&&x.st==='unknown'&&!x.ss&&x.sc?.ok&&Number.isInteger(x.sc.h)&&Number.isInteger(x.sc.a)&&x.ts*1000<Date.now()-14*3600000
+   if(results&&x.st!=='finished'&&!['FT','AET','PEN','AOT','AP','AWD','WO'].includes(x.ss)&&!recorded)continue
    if(st==='195'&&sport==='formula-1'){
     if(!x.x?.event||league&&String(x.l?.i)!==league)continue
     rows.push(cell(vn(x.ts),x.x.event,x.x.session,x.x.circuit,x.ss).replace('<tr>','<tr data-sport="formula-1" data-event="'+esc(x.i)+'">'))
@@ -106,7 +123,7 @@ export function sportData(st,j,day,league,prior,base){
    if(st==='299'&&base!=='bong-ro-cac-giai'&&x.l?.n!=='NBA'||x.k!==sport||!x.h?.n||!x.a?.n||!x.l?.n||!x.ts||league&&String(x.l.i)!==league&&x.l.n!==league)continue
    const sc=x.sc
    const value=sc?.ok&&Number.isInteger(sc.h)&&Number.isInteger(sc.a)&&x.ss!=='NS'?sc.h+' – '+sc.a:''
-   rows.push(cell(vn(x.ts).slice(-5),x.l.n,x.h.n+' – '+x.a.n,value||x.ss).replace('<tr>','<tr data-sport="'+esc(sport)+'" data-event="'+esc(x.i)+'">'))
+   rows.push(cell(vn(x.ts).slice(-5),x.l.n,x.h.n+' – '+x.a.n,recorded?value+" (nguồn chưa chốt)":value||x.ss).replace('<tr>','<tr data-sport="'+esc(sport)+'" data-event="'+esc(x.i)+'">'))
   }
   if(rows.length)blocks.push('<h2>'+esc(sportNames[sport]||sport)+'</h2>'+table(rows))
  }
