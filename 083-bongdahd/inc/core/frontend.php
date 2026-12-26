@@ -98,11 +98,11 @@ function s248_asset_version(string $rel): string
   'assets/css/admin.css' => '26885dce8945',
   'assets/css/base.css' => 'fe98b602a6af',
   'assets/css/fonts.css' => 'b35a8acdf5c7',
-  'assets/css/theme.css' => '4502023580e0',
+  'assets/css/theme.css' => '94b7d566c6c8',
   'assets/css/visits.css' => '0bb7f1d165cf',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => '842586404a80',
-  'assets/js/app.js' => 'a743ecb32aef',
+  'assets/js/app.js' => '50dabcdfec49',
   'assets/js/visits.js' => 'e35b351ef26d',
 );
     return $versions[$rel] ?? '';

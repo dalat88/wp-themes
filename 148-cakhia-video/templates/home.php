@@ -6,6 +6,13 @@ $todayList = ckvd_matches_on($today);
 add_action('wp_head', static function () {
     echo '<link rel="preconnect" href="https://i.ytimg.com">';
 }, 2);
+wp_enqueue_script(
+    'ckvd-film',
+    get_stylesheet_directory_uri() . '/assets/js/film.js',
+    [],
+    (string) filemtime(get_stylesheet_directory() . '/assets/js/film.js'),
+    ['in_footer' => true, 'strategy' => 'defer']
+);
 get_header();
 ?>
 <div class="ckvd-wrap ckvd-boardhome">
@@ -31,12 +38,21 @@ usort($clips, static fn($a, $b) => $b['pub'] <=> $a['pub']);
                 if ($index === 0) {
                     $tags->set_attribute('loading', 'eager');
                     $tags->set_attribute('fetchpriority', 'high');
+                    $tags->set_attribute('srcset', implode(', ', [
+                        esc_url_raw($clip['thumb_sm']) . ' 320w',
+                        esc_url_raw($clip['thumb_fb']) . ' 480w',
+                        esc_url_raw($clip['thumb']) . ' 640w',
+                        esc_url_raw($clip['thumb_hq']) . ' 1280w',
+                    ]));
                     $tags->set_attribute('sizes', '(max-width: 850px) 94vw, 620px');
                 } else {
                     $tags->set_attribute('sizes', '(max-width: 850px) 46vw, 300px');
                 }
                 $card = $tags->get_updated_html();
             }
+        }
+        if ($index > 0) {
+            $card = preg_replace('~<img\b[^>]*>~i', '<template data-after-cover>$0</template><noscript>$0</noscript>', $card, 1);
         }
         echo $card;
     }
