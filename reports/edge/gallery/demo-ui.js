@@ -1,24 +1,60 @@
 (()=>{
 const prefix='/'+location.pathname.split('/')[1]+'/'
-const videoSelector='[data-video],[data-yt],[data-ball]'
-const clip=el=>el.closest(videoSelector)||el.closest('[data-clip]')
+const videoSelector='[data-video],[data-yt],[data-ball],[data-clip]'
+const validClip=id=>/^[a-zA-Z0-9_-]{11}$/.test(id||'')
 document.addEventListener('DOMContentLoaded',()=>{
  for(const img of document.querySelectorAll('img[data-youtube]')){
-  const control=img.closest(videoSelector)||img.parentElement.closest('a,button')||img
+  const control=img.closest(videoSelector)||img.closest('a,button')||img
   control.dataset.clip=img.dataset.youtube
-  for(const k of ['data-demo-disabled','aria-disabled','target','title'])control.removeAttribute(k)
-  control.setAttribute('aria-label','Mở YouTube trong tab mới · '+(control.dataset.title||img.alt||'Video'))
-  if(control.tagName==='A')control.href='https://www.youtube.com/watch?v='+img.dataset.youtube
+  for(const k of ['data-demo-disabled','aria-disabled','target','title','disabled','href'])control.removeAttribute(k)
+  control.setAttribute('aria-label','Phát video · '+(control.dataset.title||img.alt||'YouTube'))
+  control.setAttribute('aria-haspopup','dialog')
+  if(control.tagName!=='BUTTON')control.setAttribute('role','button')
   control.tabIndex=0
   control.style.cursor='pointer'
  }
 })
 function openVideo(e){
- const el=clip(e.target)
- const id=el?.dataset.clip||el?.querySelector('img[data-youtube]')?.dataset.youtube
- if(!id||!/^[a-zA-Z0-9_-]{11}$/.test(id))return
+ const el=e.target.closest?.(videoSelector)
+ const id=el?.dataset.clip||el?.querySelector('img[data-youtube]')?.dataset.youtube||el?.dataset.video||el?.dataset.yt
+ if(!validClip(id))return
  e.preventDefault();e.stopImmediatePropagation()
- window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener,noreferrer')
+ if(e.repeat||document.querySelector('dialog[data-demo-player]'))return
+ const dialog=document.createElement('dialog')
+ dialog.dataset.demoPlayer=''
+ dialog.setAttribute('aria-label','Xem video')
+ const host=document.createElement('div');dialog.append(host)
+ const root=host.attachShadow({mode:'open'})
+ const style=document.createElement('style')
+ style.textContent='dialog[data-demo-player]{position:fixed!important;inset:0!important;margin:auto!important;width:min(1080px,96vw,calc((100dvh - 72px)*1.7778))!important;max-width:96vw!important;height:fit-content!important;max-height:98dvh!important;padding:0!important;background:#0c1220!important;color:white!important;border:0!important;border-radius:14px!important;box-shadow:0 20px 80px #0008!important;overflow:hidden!important}dialog[data-demo-player]::backdrop{background:rgba(3,7,18,.88)}'
+ dialog.append(style)
+ root.innerHTML='<style>header{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 16px;font:600 14px/1.4 system-ui}span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}button{border:0;background:#ffffff18;color:white;font:26px/1 system-ui;cursor:pointer;border-radius:50%;width:44px;height:44px}button:hover{background:#ffffff36}iframe{display:block;border:0;width:100%;aspect-ratio:16/9;background:black}</style><header><span></span><button type="button" aria-label="Đóng video" autofocus>×</button></header>'
+ const title=el.dataset.title||el.querySelector('img')?.alt||'Video'
+ root.querySelector('span').textContent=title
+ const frame=document.createElement('iframe')
+ frame.title=title
+ frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
+ frame.allowFullscreen=true
+ frame.referrerPolicy='strict-origin-when-cross-origin'
+ frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0'
+ root.append(frame)
+ const page=document.documentElement,previous=page.style.overflow
+ const close=()=>{
+  if(!dialog.isConnected)return
+  dialog.close()
+  frame.remove();dialog.remove()
+  page.style.overflow=previous
+  el.focus({preventScroll:true})
+ }
+ dialog.addEventListener('cancel',event=>{event.preventDefault();close()})
+ dialog.addEventListener('close',close,{once:true})
+ dialog.addEventListener('click',event=>{
+  if(event.composedPath()[0]===dialog)close()
+ })
+ root.querySelector('button').onclick=close
+ document.body.append(dialog)
+ dialog.showModal()
+ page.style.overflow='hidden'
 }
 window.addEventListener('click',openVideo,true)
 window.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openVideo(e)},true)

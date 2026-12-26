@@ -40,13 +40,14 @@ function decorate(res,site,st){
  return new HTMLRewriter()
   .on('meta[http-equiv="Content-Security-Policy"]',{element(e){
    const policy=e.getAttribute('content')
-   if(policy)e.setAttribute('content',policy.replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com/beacon.min.js/").replace('https://img.383.im','https://img.383.im https://img.1gom.dev'))
+   if(policy)e.setAttribute('content',policy.replace("frame-src 'none'","frame-src https://www.youtube-nocookie.com").replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com/beacon.min.js/").replace('https://img.383.im','https://img.383.im https://img.1gom.dev'))
   }})
   .on('script[src="/assets/d8acb5f3c403b8b8648b586c3ffb012c2d4a9130ea965e435312b8ee1b8fb52b.js"]',{element(e){e.remove()}})
   .on('img[src]',{element(e){
    const src=e.getAttribute('src')
    if(/^https:\/\/img\.383\.im\/(teams|leagues)\/\d+\.webp$/.test(src))e.setAttribute('src',src.replace('img.383.im','img.1gom.dev'))
   }})
+  .on('script[src="/demo-ui.js"]',{element(e){e.setAttribute('src','/demo-ui.js?v=8b33993c6812')}})
   .on('body',{element(e){e.prepend(tools,{html:true})}}).transform(res)
 }
 function stamp(res,label,mode){
