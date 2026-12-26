@@ -69,6 +69,16 @@ def build(env,work,inputs):
  check(len(files)<=20000 and max(p.stat().st_size for p in files)<=25*1024**2,'Workers limit')
  tag=hashlib.sha256(''.join(sha(src/k) for k in ['catalog.json','rights.json','release.py','worker.mjs','catalog.html','bar.html','guide.html','production.jsonc','staging.jsonc']).encode()).hexdigest()
  meta=dict(approved=True,env=env,host=host,release=tag,packages=packages,assets=sorted(assets),demos=sorted(names),pages=sorted(pages),names=names)
+ if env=='production':
+  check(not plan and not packages and not objects,'Static-only cost gate. Review cost before opening any content.')
+  conf={k:conf[k] for k in ('name','compatibility_date','workers_dev','preview_urls')}
+  conf.update(routes=[dict(pattern='demo.1gom.dev/*',zone_name='1gom.dev')],assets=dict(directory='./site',not_found_handling='404-page',html_handling='auto-trailing-slash'))
+  write(work/'wrangler.jsonc',conf)
+  (site/'manifest').mkdir()
+  (site/'manifest/index.html').write_text(json.dumps(dict(release=tag,demos=[],packages={})))
+  (site/'404.html').write_text('<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,nofollow"><title>Chưa phát hành</title><main style="font:18px system-ui;margin:10vw"><h1>Chưa phát hành</h1><a href="/">← Danh mục giao diện</a></main></html>')
+  (site/'_headers').write_text("/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Cache-Control: no-store\n  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'\n/manifest/\n  Content-Type: application/json; charset=utf-8\n")
+  files=list(site.rglob('*.html'))
  write(work/'manifest.json',meta)
  print(host,tag,len(cards),'cards',len(names),'demos',len(packages),'packages',len(files),'static',max(p.stat().st_size for p in files),'max bytes',flush=True)
  return meta,objects
@@ -111,10 +121,21 @@ def main():
   if cmd=='rollback':
    prev=os.environ['ROLLBACK_ID']
    check(re.fullmatch('[a-f0-9-]{36}',prev) and os.environ['ROLLBACK_SCOPE']==host+':'+prev+':'+tag,'rollback scope')
-   shell('rollback',prev,'--message','Restore approved release '+tag)
+   shell('rollback',prev,'--yes','--message','Restore approved release '+tag)
   else:
    if env=='production':
     verify('staging',tag)
+    check(os.getenv('CLOUDFLARE_API_TOKEN'),'token')
+    def cf(path):
+     req=http.Request('https://api.cloudflare.com/client/v4/'+path,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']})
+     return json.load(http.urlopen(req,timeout=20))['result']
+    zones=cf('zones?name=1gom.dev')
+    check(len(zones)==1 and zones[0]['account']['id']==os.environ['CLOUDFLARE_ACCOUNT_ID'],'zone')
+    z='zones/'+zones[0]['id']
+    records=cf(z+'/dns_records?name='+host)
+    check(any(r['proxied'] and r['type'] in ['A','AAAA','CNAME'] for r in records),'proxied DNS required')
+    routes=cf(z+'/workers/routes')
+    check(not any(r.get('script')!='owner-demo-production' and ('demo.1gom.dev' in r['pattern'] or '*.1gom.dev' in r['pattern']) for r in routes),'route conflict')
     check(os.getenv('DNS_CUTOVER')==host+':'+tag,'DNS cutover not approved')
    opts=[]
    if env=='staging':
