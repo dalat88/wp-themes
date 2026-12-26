@@ -1,6 +1,12 @@
 <?php
 defined('ABSPATH') || exit;
 
+add_action('wp_head', static function (): void {
+    if (is_front_page()) {
+        echo '<link rel="preconnect" href="https://i.ytimg.com">';
+    }
+}, 2);
+
 function s248_big_first(array $a, array $b): int
 {
     $top = array_flip(S248_SITE['top_leagues']);
@@ -39,8 +45,8 @@ function s248_clip_name(array $v): string
 function s248_video_card(array $v, string $class = '', string $load = 'lazy'): string
 {
     $name = s248_clip_name($v);
-    $image = $load === 'eager' ? str_replace('mqdefault', 'maxresdefault', $v['image']) : $v['image'];
-    return '<article class="s248-video' . ($class !== '' ? ' ' . esc_attr($class) : '') . '"><button type="button" class="s248-video-open" data-video="' . esc_attr($v['id']) . '" data-title="' . esc_attr($v['title']) . '" aria-label="' . esc_attr('Mở clip ' . $name) . '"><img src="' . esc_url($image) . '" alt="" width="320" height="180" loading="' . $load . '" decoding="async"><span class="s248-video-play">' . s248_icon('play', 20) . '</span><span class="s248-video-time">' . esc_html($v['length']) . '</span></button><div class="s248-video-foot"><h3 class="s248-video-title">' . esc_html($name) . '</h3><time class="s248-video-day" datetime="' . esc_attr(s248_time('c', $v['ts'])) . '">' . esc_html(s248_time('d/m/Y', $v['ts'])) . '</time></div></article>';
+    $image = $load === 'eager' ? str_replace('mqdefault', 'hqdefault', $v['image']) : $v['image'];
+    return '<article class="s248-video' . ($class !== '' ? ' ' . esc_attr($class) : '') . '"><button type="button" class="s248-video-open" data-video="' . esc_attr($v['id']) . '" data-title="' . esc_attr($v['title']) . '" aria-label="' . esc_attr('Mở clip ' . $name) . '"><img src="' . esc_url($image) . '" alt="" width="320" height="180" fetchpriority="' . ($load === 'eager' ? 'high' : 'low') . '" loading="' . $load . '" decoding="async"><span class="s248-video-play">' . s248_icon('play', 20) . '</span><span class="s248-video-time">' . esc_html($v['length']) . '</span></button><div class="s248-video-foot"><h3 class="s248-video-title">' . esc_html($name) . '</h3><time class="s248-video-day" datetime="' . esc_attr(s248_time('c', $v['ts'])) . '">' . esc_html(s248_time('d/m/Y', $v['ts'])) . '</time></div></article>';
 }
 
 function s248_ui_event(array $e): string

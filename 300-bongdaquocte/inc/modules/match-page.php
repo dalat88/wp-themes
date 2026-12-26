@@ -81,7 +81,8 @@ function s258_match_jump(array $parts): string
 function s258_view_match(array $args, string $tail): ?array
 {
     if ($tail === '') {
-        return array('go' => s258_url('live') ?: (s258_url('fixtures') ?: home_url('/')));
+        $list = s258_url('live') ?: s258_url('fixtures');
+        return $list ? array('go' => $list) : null;
     }
     if (!preg_match('/^(\d{1,6})-(\d{1,10})(?:-([a-z0-9-]*))?$/D', $tail, $x)) {
         return null;

@@ -100,3 +100,22 @@ function s114_trips(array $leagues, int $max): array
     usort($out, fn ($a, $b) => $a['items'][0]['ts'] <=> $b['items'][0]['ts']);
     return $out;
 }
+
+// Prioritize the local typefaces used in the first viewport on this homepage.
+add_action('wp_head', static function () {
+    if (!is_front_page()) {
+        return;
+    }
+    $fonts = array(
+        'ibm-plex-latin.woff2',
+        'space-grotesk-latin-ext.woff2',
+        'space-grotesk-latin.woff2',
+        'space-grotesk-vietnamese.woff2',
+        'ibm-plex-vietnamese.woff2',
+        'ibm-plex-latin-ext.woff2',
+    );
+    foreach ($fonts as $font) {
+        $url = get_stylesheet_directory_uri() . '/assets/fonts/' . $font;
+        echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url($url) . '">' . "\n";
+    }
+}, 0);

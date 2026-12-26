@@ -392,7 +392,8 @@ function s142_match_head(array $m): string
 function s142_view_match(array $args, string $tail): ?array
 {
     if ($tail === '') {
-        return array('go' => s142_url('live') ?: (s142_url('fixtures') ?: home_url('/')));
+        $list = s142_url('live') ?: s142_url('fixtures');
+        return $list ? array('go' => $list) : null;
     }
     if (!preg_match('/^(\d{1,6})-(\d{1,10})(?:-([a-z0-9-]*))?$/D', $tail, $x)) {
         return null;
@@ -432,7 +433,8 @@ function s142_view_match(array $args, string $tail): ?array
 function s142_view_team(array $args, string $tail): ?array
 {
     if (!preg_match('/^(\d{1,6})-(\d{1,7})(?:-([a-z0-9-]*))?$/D', $tail, $x)) {
-        return $tail === '' ? array('go' => s142_url('standings') ?: home_url('/')) : null;
+        $list = $tail === '' ? s142_url('standings') : '';
+        return $list ? array('go' => $list) : null;
     }
     $teams = s142_fb_teams((int) $x[1]);
     $id = (int) $x[2];

@@ -298,3 +298,37 @@ add_filter( 'rank_math/sitemap/providers', function ( $providers ) {
 	$providers[] = new CKAR_RM_Sitemap();
 	return $providers;
 } );
+
+// Supply Article metadata only when an SEO plugin is not managing it.
+add_action('wp_head', static function () {
+    if (!is_singular('post') || defined('RANK_MATH_VERSION') || defined('WPSEO_VERSION')
+        || defined('AIOSEO_VERSION') || defined('SEOPRESS_VERSION')) {
+        return;
+    }
+    $post = get_queried_object();
+    if (!$post instanceof WP_Post || post_password_required($post) || !is_post_publicly_viewable($post)) {
+        return;
+    }
+    $url = get_permalink($post);
+    $data = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Article',
+        '@id' => $url . '#article',
+        'mainEntityOfPage' => $url,
+        'headline' => wp_strip_all_tags(get_the_title($post)),
+        'datePublished' => get_the_date(DATE_W3C, $post),
+        'dateModified' => get_the_modified_date(DATE_W3C, $post),
+    ];
+    $author = get_the_author_meta('display_name', $post->post_author);
+    if ($author) {
+        $data['author'] = ['@type' => 'Person', 'name' => $author];
+    }
+    $image = get_the_post_thumbnail_url($post, 'full');
+    if ($image) {
+        $data['image'] = $image;
+    }
+    $json = wp_json_encode($data, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($json) {
+        echo '<script type="application/ld+json">' . $json . '</script>' . "\n";
+    }
+}, 20);

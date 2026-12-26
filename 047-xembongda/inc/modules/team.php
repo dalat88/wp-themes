@@ -4,7 +4,8 @@ defined('ABSPATH') || exit;
 function s242_view_team(array $args, string $tail): ?array
 {
     if (!preg_match('/^(\d{1,6})-(\d{1,7})(?:-([a-z0-9-]*))?$/D', $tail, $x)) {
-        return $tail === '' ? array('go' => s242_url('standings') ?: home_url('/')) : null;
+        $list = $tail === '' ? s242_url('standings') : '';
+        return $list ? array('go' => $list) : null;
     }
     $teams = s242_fb_teams((int) $x[1]);
     $id = (int) $x[2];

@@ -102,7 +102,7 @@ function s248_asset_version(string $rel): string
   'assets/css/visits.css' => '0bb7f1d165cf',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => '842586404a80',
-  'assets/js/app.js' => 'db199d5ab366',
+  'assets/js/app.js' => 'a743ecb32aef',
   'assets/js/visits.js' => 'e35b351ef26d',
 );
     return $versions[$rel] ?? '';

@@ -458,7 +458,8 @@ function s117_match_head(array $m): string
 function s117_view_match(array $args, string $tail): ?array
 {
     if ($tail === '') {
-        return array('go' => s117_url('live') ?: (s117_url('fixtures') ?: home_url('/')));
+        $list = s117_url('live') ?: s117_url('fixtures');
+        return $list ? array('go' => $list) : null;
     }
     if (!preg_match('/^(\d{1,6})-(\d{1,10})(?:-([a-z0-9-]*))?$/D', $tail, $x)) {
         return null;
@@ -498,7 +499,8 @@ function s117_view_match(array $args, string $tail): ?array
 function s117_view_team(array $args, string $tail): ?array
 {
     if (!preg_match('/^(\d{1,6})-(\d{1,7})(?:-([a-z0-9-]*))?$/D', $tail, $x)) {
-        return $tail === '' ? array('go' => s117_url('standings') ?: home_url('/')) : null;
+        $list = $tail === '' ? s117_url('standings') : '';
+        return $list ? array('go' => $list) : null;
     }
     $teams = s117_fb_teams((int) $x[1]);
     $id = (int) $x[2];

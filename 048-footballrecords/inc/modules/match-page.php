@@ -81,7 +81,8 @@ function s288_match_jump(array $parts): string
 function s288_view_match(array $args, string $tail): ?array
 {
     if ($tail === '') {
-        return array('go' => s288_url('live') ?: (s288_url('fixtures') ?: home_url('/')));
+        $list = s288_url('live') ?: s288_url('fixtures');
+        return $list ? array('go' => $list) : null;
     }
     if (!preg_match('/^(\d{1,6})-(\d{1,10})(?:-([a-z0-9-]*))?$/D', $tail, $x)) {
         return null;

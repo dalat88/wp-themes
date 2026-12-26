@@ -261,13 +261,16 @@ document.addEventListener('click', (event) => {
 const lens = document.querySelector('.s248-video-lens img');
 
 if (lens) {
-  const soften = () => {
-    if (lens.naturalWidth > 0 && lens.naturalWidth <= 120) {
-      lens.src = lens.src.replace('maxresdefault', 'hqdefault');
+  const fallback = () => {
+    if (lens.naturalWidth <= 120 && lens.src.includes('/hqdefault.jpg')) {
+      lens.removeEventListener('load', fallback);
+      lens.removeEventListener('error', fallback);
+      lens.src = lens.src.replace('/hqdefault.jpg', '/mqdefault.jpg');
     }
   };
-  lens.addEventListener('load', soften);
+  lens.addEventListener('load', fallback);
+  lens.addEventListener('error', fallback);
   if (lens.complete) {
-    soften();
+    fallback();
   }
 }

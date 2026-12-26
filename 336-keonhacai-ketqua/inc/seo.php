@@ -282,7 +282,8 @@ function knkq_seo(): array
             $s['article'] = function_exists('knkq_post_match_ref') && knkq_post_match_ref($post->ID) ? 'NewsArticle' : 'Article';
             $cats = get_the_category($post->ID);
             $s['section'] = $cats ? $cats[0]->name : '';
-            $s['tags'] = wp_list_pluck((array) get_the_tags($post->ID) ?: array(), 'name');
+            $tags = get_the_tags($post->ID);
+            $s['tags'] = is_array($tags) ? wp_list_pluck($tags, 'name') : array();
             $s['author'] = array('name' => get_the_author_meta('display_name', (int) $post->post_author), 'url' => get_author_posts_url((int) $post->post_author));
             $s['minutes'] = max(1, (int) ceil(count(preg_split('/\s+/u', wp_strip_all_tags($post->post_content), -1, PREG_SPLIT_NO_EMPTY)) / 220));
         } else {

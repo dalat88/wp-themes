@@ -3,6 +3,9 @@ defined( 'ABSPATH' ) || exit;
 $today = wp_date('Y-m-d');
 $live = ckvd_live_matches();
 $todayList = ckvd_matches_on($today);
+add_action('wp_head', static function () {
+    echo '<link rel="preconnect" href="https://i.ytimg.com">';
+}, 2);
 get_header();
 ?>
 <div class="ckvd-wrap ckvd-boardhome">
@@ -11,8 +14,34 @@ get_header();
 <h1>Phòng chiếu bóng đá</h1></div>
 <button type="button" data-open-search class="ckvd-findgame">Tìm trận đấu <span>⌕</span></button>
 </div>
-<?php $clips=array_column(array_merge(ckvd_yt_items('live.json'),ckvd_yt_items('news.json')),null,'id'); usort($clips,fn($a,$b)=>$b['pub']<=>$a['pub']); $clips=array_slice($clips,0,9); ?>
-<section class="ckvd-film"><?php if(!$clips)echo ckvd_groups_html([],'Nguồn video chưa có nội dung.'); foreach($clips as $clip)echo ckvd_video_card($clip); ?></section>
+<?php
+$clips = array_column(array_merge(ckvd_yt_items('live.json'), ckvd_yt_items('news.json')), null, 'id');
+usort($clips, static fn($a, $b) => $b['pub'] <=> $a['pub']);
+?>
+<section class="ckvd-film">
+    <?php
+    if (!$clips) {
+        echo ckvd_groups_html([], 'Nguồn video chưa có nội dung.');
+    }
+    foreach (array_slice($clips, 0, 9) as $index => $clip) {
+        $card = ckvd_video_card($clip);
+        if (class_exists('WP_HTML_Tag_Processor')) {
+            $tags = new WP_HTML_Tag_Processor($card);
+            if ($tags->next_tag('IMG')) {
+                if ($index === 0) {
+                    $tags->set_attribute('loading', 'eager');
+                    $tags->set_attribute('fetchpriority', 'high');
+                    $tags->set_attribute('sizes', '(max-width: 850px) 94vw, 620px');
+                } else {
+                    $tags->set_attribute('sizes', '(max-width: 850px) 46vw, 300px');
+                }
+                $card = $tags->get_updated_html();
+            }
+        }
+        echo $card;
+    }
+    ?>
+</section>
 <a class="ckvd-allgames" href="<?php echo esc_url(home_url('video/')); ?>">Xem thư viện video →</a>
 <div class="ckvd-columns"><?php ckvd_fixture_list($live?:$todayList,$live?'Đang thi đấu':'Lịch hôm nay');get_template_part('parts/side-leagues'); ?></div>
 
