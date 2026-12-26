@@ -2,11 +2,11 @@ import os,sys,json
 from pathlib import Path
 out=Path(sys.argv[1]);mode=sys.argv[2];assert mode in ['review','public']
 review=mode=='review'
-conf=dict(name='gallery-review-339' if review else 'theme',main='worker.mjs',compatibility_date='2026-03-01',workers_dev=review,preview_urls=False,
- vars={'STAGE':mode},assets=dict(directory='./site',binding='SITE',run_worker_first=True if review else ['/feedback','/cover/*'],html_handling='auto-trailing-slash',not_found_handling='none'),
- r2_buckets=[dict(binding='MEDIA',bucket_name='theme-gallery-1gom-339')],
- ratelimits=[dict(name='FORM_LIMIT',namespace_id='33944' if review else '33945',simple=dict(limit=3,period=60))])
+conf=dict(name='theme',main='worker.mjs',compatibility_date='2026-03-01',workers_dev=False,preview_urls=False,
+ vars={'STAGE':mode},assets=dict(directory='./site',binding='SITE',run_worker_first=['/feedback','/cover/*','/parts/*','/download/*'],html_handling='auto-trailing-slash',not_found_handling='none'),
+ ratelimits=[dict(name="DOWNLOAD_LIMIT",namespace_id="33950",simple=dict(limit=6,period=60)),dict(name='DEMO_LIMIT',namespace_id='33948',simple=dict(limit=120,period=60)),dict(name='FORM_LIMIT',namespace_id='33945',simple=dict(limit=3,period=60))])
 if not review:
  conf['routes']=[dict(pattern='demo.1gom.dev',custom_domain=True)]
  conf['send_email']=[dict(name='MAIL',destination_address=os.environ['DEST'])]
+ conf['r2_buckets']=[dict(binding='PACKAGES',bucket_name='data')]
 (out/'wrangler.jsonc').write_text(json.dumps(conf))

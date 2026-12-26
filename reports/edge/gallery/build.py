@@ -27,12 +27,20 @@ def prepare(item):
  return dict(key=k,name=t['name'],group=groups[t['group']],version=t['version'],thumb=render(640,81,site/'thumb'),cover=render(1200,91,out/'media'))
 with concurrent.futures.ThreadPoolExecutor(4) as pool: cards=list(pool.map(prepare,enumerate(zip(mapping,meta),1)))
 assert len({c['cover'] for c in cards})==339
+(out/'keys.json').write_text(json.dumps({c['key']:c['cover'] for c in cards}))
+if '--images-only' in sys.argv:sys.exit(0)
+from routes import build_routes
+build_routes(cards,meta,out)
+shutil.copy(here/'demo.mjs',out/'demo.mjs')
+packages=json.loads((out/'packages.json').read_bytes())
+for c in cards:c['ready']=c['key'][:3] in packages
 html=(here/'index.html').read_text().replace('__CARDS__',json.dumps(cards,ensure_ascii=False).replace('<',r'\u003c'))
 (site/'index.html').write_text(html)
-(site/'_headers').write_text("/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'\n/thumb/*\n  Cache-Control: public,max-age=31536000,immutable\n/manifest/\n  Content-Type: application/json\n")
+(site/'_headers').write_text("/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n  Content-Security-Policy: default-src 'self'; img-src 'self' https://img.1gom.dev; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'\n/thumb/*\n  Cache-Control: public,max-age=31536000,immutable\n/manifest/\n  Content-Type: application/json\n")
 shutil.copy(edge/'guide.html',site/'guide/index.html')
 shutil.copy(here/'worker.mjs',out/'worker.mjs')
 (out/'keys.json').write_text(json.dumps({c['key']:c['cover'] for c in cards}))
-version=sha(html.encode()+(out/'worker.mjs').read_bytes()+(site/'_headers').read_bytes()+(site/'guide/index.html').read_bytes())
-(site/'manifest/index.html').write_text(json.dumps(dict(release=version,covers=339,demos=[],packages={})))
+from assemble import assemble
+version=sha((out/'packages.json').read_bytes()+assemble(here,out)+(out/'routes.json').read_bytes()+(out/'demo.mjs').read_bytes()+html.encode()+(out/'worker.mjs').read_bytes()+(site/'_headers').read_bytes()+(site/'guide/index.html').read_bytes())
+(site/'manifest/index.html').write_text(json.dumps(dict(release=version,covers=339,navigation=339,demos=[t['stt'] for t in meta],static_pages=10908,live='partial',packages=packages)))
 print(version)

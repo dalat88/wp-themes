@@ -1,0 +1,22 @@
+from pathlib import Path
+import os,json,hashlib,shutil
+def assemble(here,out):
+ dest=out/'site/parts'
+ dest.mkdir(exist_ok=True)
+ for h in json.loads((out/'bundles.json').read_bytes())['parts']:
+  b=(out/'objects'/h).read_bytes()
+  assert hashlib.sha256(b).hexdigest()==h
+  (dest/(h+'.bin')).write_bytes(b)
+ tools=Path(os.environ['TOOLS'])
+ pilot=(tools/'hybrid-pilot/live.mjs').read_text()
+ guard="!['localhost','127.0.0.1'].includes(u.hostname)||env.ACCESS!=='LOCAL_PILOT'||"
+ assert guard in pilot
+ pilot=pilot.replace(guard,"!['demo.1gom.dev','127.0.0.1','localhost'].includes(u.hostname)||")
+ pilot+='\nexport {decode,esport,competitions}\n'
+ (out/'pilot.mjs').write_text(pilot)
+ src=(tools/'on-demand/worker.mjs').read_text()
+ (out/'scores.mjs').write_text(src[:src.index('function checkRate')]+'\nexport {scores}\n')
+ (out/'bar.mjs').write_text('export default '+json.dumps((here/'bar.html').read_text()))
+ shutil.copy(here/'adapter.mjs',out)
+ shutil.copy(here/'demo-ui.js',out/'site/demo-ui.js')
+ return b''.join(hashlib.sha256((out/p).read_bytes()).digest() for p in ['bundles.json','pilot.mjs','scores.mjs','bar.mjs','adapter.mjs','site/demo-ui.js'])

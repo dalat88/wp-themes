@@ -1,0 +1,79 @@
+import packages from './packages.json' with {type:'json'}
+import bundles from './bundles.json' with {type:'json'}
+import sites from './routes.json' with {type:'json'}
+import bar from './bar.mjs'
+import pilot from './pilot.mjs'
+import {resolve,FEED} from './adapter.mjs'
+import {scores} from './scores.mjs'
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const headers={'X-Robots-Tag':'noindex,nofollow,noarchive','X-Content-Type-Options':'nosniff','Cache-Control':'no-store','Referrer-Policy':'no-referrer','Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"frame-ancestors 'self'; object-src 'none'; base-uri 'self'"}
+const page=(body,status=200,mode='TOOLBAR')=>new Response(body,{status,headers:{...headers,'X-Demo-Mode':mode}})
+const types={css:'text/css',js:'application/javascript',svg:'image/svg+xml',jpg:'image/jpeg',jpeg:'image/jpeg',woff:'font/woff',woff2:'font/woff2',webp:'image/webp',png:'image/png',ico:'image/x-icon',gif:'image/gif',ttf:'font/ttf'}
+async function read(env,path){
+ const entry=bundles.entries[path]
+ if(!entry)return page(null,404)
+ const [part,offset,length]=entry
+ const asset=path.startsWith('/assets/')
+ const response=await env.SITE.fetch('https://demo.1gom.dev/parts/'+bundles.parts[part]+'.bin',{headers:{Range:'bytes='+offset+'-'+(offset+length-1)}})
+ if(!response.ok)return page(null,503)
+ const body=response.status===206?response.body:new Response((await response.arrayBuffer()).slice(offset,offset+length)).body
+ if(asset)return new Response(body,{headers:{...headers,'Content-Type':types[path.split('.').pop()]||'application/octet-stream','Cache-Control':env.STAGE==='review'?'private,no-store':'public,max-age=31536000,immutable'}})
+ return page(body.pipeThrough(new DecompressionStream('gzip')),200,'STATIC')
+}
+function stamp(res,label,mode){
+ return new HTMLRewriter().on('head',{element(e){e.prepend('<meta name="demo-state" content="'+esc(label)+'">',{html:true})}}).transform(page(res.body,200,mode))
+}
+export async function demo(req,env){
+ const u=new URL(req.url),p=u.pathname
+ if(p.startsWith('/assets/')){
+  if(!bundles.entries[p])return page(null,404)
+  const key=new Request(u.origin+p)
+  if(env.STAGE==='public'){
+   const cached=await caches.default.match(key)
+   if(cached)return cached
+  }
+  const r=await read(env,p)
+  if(r.ok&&env.STAGE==='public')await caches.default.put(key,r.clone()).catch(()=>{})
+  return r
+ }
+ const st=p.slice(1,4),site=sites[st],root='/'+st+'/'
+ if(!site||!/^\/\d{3}(?:\/[a-z0-9_-]+)*\/?$/.test(p)||p.length+u.search.length>420)return page('Không tìm thấy trang',404)
+ if(!p.endsWith('/'))return Response.redirect(u.origin+p+'/'+u.search,308)
+ const route=p.slice(5),base=route.split('/')[0]
+ const scoring=route.match(/^_scores\/(m|7m)\/(\d{8})\/$/)
+ if(/^(wp-|xmlrpc|admin|api$|download|login|register|dang-|tai-khoan|mat-khau|feed$)/.test(base))return page(null,403)
+ const present=!!bundles.entries[p]
+ if(!scoring&&!present&&!/^xo-so-[a-z-]+$/.test(base)&&!(Object.hasOwn(site.paths,base)||site.dynamic.includes(base)||bundles.families[st].includes(base)||['tran-dau','cau-lac-bo','giai-dau','tran','bang-xep-hang'].includes(base)&&route.split('/').length===3))return page('Trang này chưa có bộ hiển thị phù hợp. <a href="'+root+'">Trang chủ</a>',404)
+ const frame=u.searchParams.has('_frame')||req.headers.get('Sec-Fetch-Dest')==='iframe'
+ u.searchParams.delete('_frame')
+ if(!frame&&!scoring){
+  const target=p+u.search+(u.search?'&':'?')+'_frame=1'
+  return page(bar.replace('/#download-__ST__',packages[st]?'/download/'+st+'/':'/#download-__ST__').replaceAll('__ST__',st).replaceAll('__TITLE__',()=>esc(st+' · '+site.name)).replace('__PATH__',()=>esc(target)))
+ }
+ if((!present||u.search||scoring)&&!(await env.DEMO_LIMIT.limit({key:req.headers.get('CF-Connecting-IP')||'unknown'})).success)return page('Vui lòng thử lại sau một phút.',429)
+ if(scoring)return scores({FEED},scoring[2],scoring[1])
+ if(['146','147','336','124','225'].includes(st)){
+  try{
+   const res=await pilot.fetch(new Request(u),{FEED,STATIC:{fetch:input=>read(env,new URL(input).pathname)}})
+   const state=res.headers.get('X-Data-State')
+   if(res.ok&&state&&state!=='STATIC')return stamp(res,state==='API'?'API · Các khối khác dùng bản lưu':'Bản lưu · Nguồn chưa cập nhật',state)
+   await res.body?.cancel()
+  }catch{}
+ }
+ const dated=u.searchParams.has('ngay')||u.searchParams.has('date')
+ const refresh=!present||dated||/^(lich-thi-dau|ket-qua-bong-da|ket-qua|esports)\/$/.test(route)||route.split('/').length>2&&!route.startsWith('category/')
+ let result
+ if(refresh)try{result=await resolve(st,route,u,site)}catch{}
+ if(result||!present||dated){
+  const shell=await read(env,bundles.entries[root+base+'/']?root+base+'/':root)
+  if(!shell.ok)return shell
+  const label=result?'Dữ liệu API · '+result.stamp+' · Khối khác dùng bản lưu':'Chưa có dữ liệu xác minh cho trang này'
+  const content='<section style="margin:1rem auto;padding:16px;width:min(100%,1100px);box-sizing:border-box;overflow-wrap:anywhere"><a href="'+root+'">← '+esc(site.name)+'</a><h1>'+esc(result?.title||label)+'</h1>'
+   +(/^(lich-|ket-qua|esports|xo-so-mien-)/.test(base)?'<label>Chọn ngày <input type="date" onchange="if(this.value)location.href=\''+root+base+'/?ngay=\'+this.value"></label>':'')
+   +(result?.body||'<p>Hãy chọn trang khác từ menu hoặc quay lại trang chủ.</p>')+'</section>'
+  const rw=new HTMLRewriter().on('main',{element(e){e.setInnerContent(content,{html:true})}}).on('title',{element(e){e.setInnerContent(result?.title||label)}})
+  return stamp(rw.transform(shell),label,result?'API_DETAIL':'UNAVAILABLE')
+ }
+ const res=await read(env,p)
+ return res.ok?stamp(res,'Bản lưu 26/12/2026 · Không phải dữ liệu trực tiếp','STATIC'):res
+}

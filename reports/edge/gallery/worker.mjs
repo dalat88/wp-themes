@@ -1,3 +1,5 @@
+import packages from './packages.json' with {type:'json'}
+import {demo} from './demo.mjs'
 import {EmailMessage} from 'cloudflare:email'
 import keys from './keys.json' with {type:'json'}
 
@@ -29,18 +31,27 @@ async function feedback(req,env){
 export default {async fetch(req,env){
  const u=new URL(req.url)
  if(env.STAGE==='review'){
-  const expected='Basic '+btoa('review:'+env.STAGING_ACCESS)
-  if(!env.STAGING_ACCESS||req.headers.get('Authorization')!==expected)return new Response(null,{status:401,headers:{...headers,'WWW-Authenticate':'Basic realm="Review"'}})
+  if(!['localhost','127.0.0.1'].includes(u.hostname))return reply(403)
  }else if(env.STAGE!=='public'||u.hostname!=='demo.1gom.dev'||u.protocol!=='https:')return reply(403)
  if(u.pathname==='/feedback')return feedback(req,env)
  if(!['GET','HEAD'].includes(req.method))return reply(405)
+ const download=u.pathname.match(/^\/download\/(\d{3})\/$/)
+ if(download){
+  const item=packages[download[1]]
+  if(!item||item.status!=='PUBLIC_DISTRIBUTION_READY'||!/^\d{3}-[a-z0-9-]+\.zip$/.test(item.name))return reply(404)
+  if(!(await env.DOWNLOAD_LIMIT.limit({key:req.headers.get('CF-Connecting-IP')||'unknown'})).success)return reply(429)
+  const file=env.STAGE==='review'?await env.SITE.fetch('https://demo.1gom.dev/qa/'+item.name):await env.PACKAGES.get('theme/'+item.name)
+  if(!file)return reply(503)
+  const b=await file.arrayBuffer()
+  if(b.byteLength!==item.size||Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),n=>n.toString(16).padStart(2,'0')).join('')!==item.sha256)return reply(503)
+  return new Response(req.method==='HEAD'?null:b,{headers:{...headers,'Content-Type':'application/zip','Content-Disposition':'attachment; filename="'+item.name+'"','X-SHA256':item.sha256}})
+ }
+ if(u.pathname.startsWith('/assets/')||/^\/\d{3}(?:\/|$)/.test(u.pathname))return demo(req,env)
  const match=u.pathname.match(/^\/cover\/(\d{3}-[a-z0-9-]+)\.webp$/)
  if(match&&Object.hasOwn(keys,match[1])){
-  const name=keys[match[1]]
-  const object=await env.MEDIA.get('covers/'+name)
-  if(!object)return reply(404)
-  return new Response(req.method==='HEAD'?null:object.body,{headers:{...headers,'Cache-Control':env.STAGE==='review'?'private,no-store':'public,max-age=3600','Content-Type':'image/webp','ETag':object.httpEtag}})
+  return Response.redirect('https://img.1gom.dev/screenshot/'+match[1].slice(0,3),302)
  }
+ if(u.pathname.startsWith('/parts/'))return reply(404)
  const page=await env.SITE.fetch(req)
  if(!page.ok)return reply(404)
  return page
