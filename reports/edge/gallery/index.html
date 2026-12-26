@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1GOM — Thư viện giao diện WordPress</title><meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#152333;font:15px/1.5 system-ui,sans-serif}
+nav,main{max-width:1480px;margin:auto;padding:0 4%}header{background:#101e2b;color:white}
+nav,.row,.actions,.filters,.label{display:flex;align-items:center;gap:12px}nav,.row{justify-content:space-between}
+nav{height:68px}nav strong{font-size:23px;font-style:italic;letter-spacing:-1px}nav strong:before{content:'';display:inline-block;width:12px;height:18px;transform:skew(-21deg);border-inline:5px solid #5bf3bb;margin-right:10px}
+nav a{font-size:14px;color:#cbd7df;text-decoration:none}h1{letter-spacing:-.045em;font-size:clamp(26px,3.6vw,46px);line-height:1.15;margin:0}
+.intro{padding:40px 0 24px;flex-wrap:wrap}.count{color:#566577;font-weight:600}
+.filters{position:sticky;top:0;z-index:1;padding:12px 0;background:#f5f6f8;flex-wrap:wrap}
+input,select,textarea,button,a.btn{font:inherit;border:1px solid #d5dee6;background:white;color:inherit;padding:11px 14px;border-radius:10px;min-width:0}
+input[type=search]{flex:1 1 220px}select{flex:0 1 245px}button,a.btn{cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:hover,a.btn:hover{border-color:#048568;color:#03664e}button.primary{background:#0c6957;color:white;border-color:transparent}button.primary:hover{background:#055344}
+:focus-visible{outline:3px solid #27ac92;outline-offset:2px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:12px 0}
+article{background:white;border-radius:17px;box-shadow:0 2px 5px #182a3c0a;border:1px solid #dfe5ea;overflow:hidden}
+.cover{display:block;width:100%;padding:0;border:0;border-radius:0;background:#e0e6eb;overflow:hidden}
+img{width:100%;display:block;aspect-ratio:4/3;object-fit:contain}
+.info{padding:17px}.label{font-size:12px;color:#526173;font-weight:600;flex-wrap:wrap;gap:6px}.label code{font:600 12px ui-monospace,monospace;color:#00745a;overflow-wrap:anywhere}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.03em;margin:8px 0 16px}.actions{gap:6px;flex-wrap:wrap}.actions button{font-size:14px;padding:10px 8px;flex:1 0 auto}.actions button:last-child{border-color:transparent}
+dialog{border:0;border-radius:18px;width:min(92vw,510px);max-height:94dvh;color:inherit;padding:22px}dialog::backdrop{background:#051420bf}
+dialog.wide{width:min(94vw,1020px)}#large{max-height:63dvh;background:#f4f6f9}
+dialog h2{margin:0;font-size:19px}dialog .row{margin-bottom:16px}dialog input,textarea{width:100%;margin:5px 0 14px}
+p{color:#526173;font-size:14px}#end{text-align:center;padding:25px 0 60px}.trap{position:absolute;left:-10000px}
+[hidden]{display:none!important}
+@media(max-width:1100px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:720px){#grid{grid-template-columns:1fr}.intro{padding:24px 0 6px}.filters{gap:7px}.filters>*{font-size:16px;padding:10px}select{flex:1 1 100%}nav{height:58px}.info{padding:14px}.actions button{font-size:13px}dialog{padding:14px}}
+</style></head>
+<body><header><nav><strong>1GOM</strong><a href="/guide/">Hướng dẫn cài đặt ↗</a></nav></header>
+<main><div class="row intro"><h1>Thư viện giao diện WordPress</h1><span class="count" id="total" aria-live="polite"></span></div>
+<div class="filters"><input id="find" aria-label="Tìm giao diện" type="search" placeholder="Tìm theo mã, tên giao diện hoặc chủ đề…"><select id="group" aria-label="Chủ đề"><option value="">Tất cả chủ đề</option></select></div>
+<section id="grid"></section><div id="end"><button id="more">Xem thêm giao diện ↓</button><p id="summary"></p></div></main>
+<dialog id="modal" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Đóng">✕</button></div>
+<section id="preview"><img id="large" alt=""><p>Ảnh giới thiệu của theme. Bản chạy thử trực tiếp chưa mở công khai.</p><div class="actions"><button data-op="download">Tải theme</button><button data-op="feedback">Góp ý sửa</button></div></section>
+<form id="feedback"><p id="hint"></p><label>Email nhận phản hồi<input name="email" maxlength="180" type="email" autocomplete="email" required></label>
+<label>Nội dung<textarea name="message" required minlength="8" maxlength="2000" rows="5"></textarea></label>
+<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<button class="primary" id="send">Gửi tới admin@1gom.dev</button><p id="result" role="status"></p></form></dialog>
+<script>
+const cards=__CARDS__, $=id=>document.getElementById(id),modal=$('modal'),form=$('feedback')
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
+let rows=[],shown=0,active,op
+for(const g of [...new Set(cards.map(t=>t.group))].sort((a,b)=>a.localeCompare(b,'vi'))) $('group').add(new Option(g,g))
+function append(){
+ for(const t of rows.slice(shown,shown+12)){
+  const el=document.createElement('article')
+  el.dataset.key=t.key
+  el.innerHTML='<button class="cover" data-op="preview"><img width="640" height="480" loading="lazy" decoding="async" style="height:auto"></button><div class="info"><div class="label"><code></code><span></span></div><h2></h2><div class="actions"><button class="primary" data-op="preview">Xem demo</button><button data-op="download">Tải theme</button><button data-op="feedback">Góp ý sửa</button></div></div>'
+  const img=el.querySelector('img')
+  img.alt='Ảnh giới thiệu '+t.name
+  img.src='/thumb/'+t.thumb
+  el.querySelector('code').textContent=t.key
+  el.querySelector('span').textContent='· '+t.group
+  el.querySelector('h2').textContent=t.name
+  $('grid').append(el);shown++
+ }
+ $('more').hidden=shown===rows.length
+ $('summary').textContent=shown?shown+' / '+rows.length+' giao diện':'Không tìm thấy giao diện phù hợp.'
+}
+function filter(){
+ const q=plain($('find').value.trim())
+ rows=cards.filter(t=>(!$('group').value||t.group===$('group').value)&&plain(t.key+' '+t.name+' '+t.group).includes(q))
+ $('total').textContent=rows.length+' giao diện'
+ $('grid').replaceChildren();shown=0;append();window.scrollTo(0,0)
+}
+$('find').oninput=$('group').onchange=filter
+$('more').onclick=append
+filter()
+let tick=false
+function moreOnScroll(){
+ if(tick)return
+ tick=true
+ requestAnimationFrame(()=>{
+  tick=false
+  if(shown<rows.length&&$('end').getBoundingClientRect().top<innerHeight+480)append()
+ })
+}
+addEventListener('scroll',moreOnScroll,{passive:true})
+new IntersectionObserver(([v])=>{if(v.isIntersecting&&shown<rows.length)append()},{rootMargin:'650px'}).observe($('end'))
+$('close').onclick=()=>modal.close()
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-op]')
+ if(!btn)return
+ const tile=btn.closest('article')
+ if(tile)active=cards.find(c=>c.key===tile.dataset.key)
+ op=btn.dataset.op
+ const view=op==='preview',download=op==='download'
+ $('heading').textContent=active.key+' · '+active.name
+ modal.classList.toggle('wide',view);$('preview').hidden=!view;form.hidden=view
+ if(view){
+  $('large').alt=active.name
+  $('large').onerror=()=>{$('large').onerror=null;$('large').src='/thumb/'+active.thumb}
+  $('large').src='/cover/'+active.key+'.webp'
+ }else{
+  form.reset();$('result').textContent=''
+  $('hint').textContent=download?'Gói ZIP chưa được phát hành. Gửi yêu cầu để được thông báo khi có bản tải.':'Mô tả trang cần sửa, thiết bị và vấn đề bạn gặp. Mã giao diện sẽ tự đính kèm.'
+  form.elements.message.value=download?'Tôi muốn nhận thông báo khi có bản tải của '+active.key+'.':''
+  $('send').disabled=false
+ }
+ if(!modal.open)modal.showModal()
+})
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const data={...Object.fromEntries(new FormData(form)),key:active.key,op}
+ $('send').disabled=true;$('result').textContent='Đang gửi…'
+ try{
+  const r=await fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(16000)})
+  if(data.key!==active.key||op!==data.op)return
+  if(r.status===204){$('result').textContent='Staging · Đã kiểm tra biểu mẫu, chưa gửi thư.';return}
+  if(r.status!==202)throw Error(r.status===429?'Bạn gửi quá nhanh. Vui lòng thử lại sau một phút.':'Chưa gửi được. Vui lòng kiểm tra nội dung hoặc gửi thư đến admin@1gom.dev.')
+  form.reset();$('result').textContent='Đã gửi yêu cầu cho '+data.key+'. Cảm ơn bạn!'
+ }catch(err){$('send').disabled=false;$('result').textContent=err.name==='TimeoutError'?'Chưa xác nhận được kết quả gửi.':err.message}
+}
+</script></body></html>
