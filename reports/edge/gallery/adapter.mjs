@@ -3,7 +3,7 @@ import routing from './contracts.json' with {type:'json'}
 import fixtureIndex from './fixture-index.json' with {type:'json'}
 import {detail,schedule,fixtureList} from './detail.mjs'
 import {env} from 'cloudflare:workers'
-import {market,isMarket,badge} from './market.mjs'
+import {market,isMarket,badge,leagueLogo,teamLogo} from './market.mjs'
 import {decode,esport,competitions} from './pilot.mjs'
 const pending=new Map(),cache=new Map()
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -84,9 +84,13 @@ export async function resolve(st,route,u,t){
   const j=await load('esports/'+ymd)
   return esportsData(st,j,pair?.[2],ymd)
  }
- if(view==='sport-day'||view==='sport-wait'||t.profile==='sports'&&/^(lich-thi-dau|ket-qua|ty-so)/.test(base)){
+ if(view==='sport-day'||view==='sport-wait'||t.profile==='sports'&&!(st==='274'&&['fixtures','results'].includes(view))&&/^(lich-thi-dau|ket-qua|ty-so)/.test(base)){
   if(item&&!validDate(item))return
-  return sportData(st,JSON.parse(await source('sports/'+day)),day,u.searchParams.get('league'))
+  const prev=new Date(Date.parse(d)-86400000).toISOString().slice(0,10).replaceAll('-','')
+  const readDay=key=>source('sports/'+key).then(JSON.parse).catch(()=>null)
+  const [current,prior]=await Promise.all([readDay(day),readDay(prev)])
+  if(!current||current.s!=='sports'||current.ymd!==day)return
+  return sportData(st,current,day,u.searchParams.get('league'),prior?.ymd===prev&&prior.s==='sports'?prior:null,base)
  }
  if(view==='vl-stats'&&item){
   const code=lottoCode(item)
@@ -146,11 +150,11 @@ export async function resolve(st,route,u,t){
  if(view==='lot-region'&&!base.startsWith('xo-so')&&!base.startsWith('xs')&&/mien-(bac|nam|trung)/.test(base))return resolve(st,'xo-so-mien-'+base.split('mien-')[1]+'/'+item+'/',u,t)
  if((view==='lot-day'||!item&&['lottery','lot-province'].includes(view))&&(!item||validDate(item))){
   const draws=await Promise.all(['mb','mt','mn'].map(async key=>{
-   try{const j=await load('lottery/region/'+key),x=j.items.find(x=>x.d===d)
-    if(x)return (x.ps||[{g:x.pr,i:x.draw_i}]).map(p=>'<h2>'+esc(p.i)+'</h2>'+table(Object.entries(p.g).map(([k,v])=>row(esc(k),esc(v.join(' ')))))).join('')
+   try{const j=await load('lottery/region/'+key),x=j.items.find(x=>x.d===d)||(!item&&!u.search?j.items[0]:null)
+    if(x)return '<h2>'+esc(key.toUpperCase()+' · '+x.d)+'</h2>'+(x.ps||[{g:x.pr,i:x.draw_i}]).map(p=>'<h2>'+esc(p.i)+'</h2>'+table(Object.entries(p.g).map(([k,v])=>row(esc(k),esc(v.join(' ')))))).join('')
    }catch{}
   }))
-  if(draws.some(Boolean))return {title:'Xổ số '+d,stamp:d,body:draws.join(''),origin:'LOTTERY'}
+  if(draws.some(Boolean))return {title:'Xổ số '+(!item&&!u.search?'theo kỳ gần nhất':d),stamp:!item&&!u.search?'Ngày ghi tại từng miền':d,body:draws.join(''),origin:'LOTTERY'}
   return
  }
  if(st==='074'&&base==='lich-v-league'&&(!item||/^vong-\d+$/.test(item))){
@@ -158,14 +162,14 @@ export async function resolve(st,route,u,t){
   if(lg)return schedule(await load('football/leagues/340/'+lg[6]),u,item,root)
  }
  if(isMarket(base))return market(source,base,item,d,root,matchPath,t)
- if((view==='live'||base==='ty-so-truc-tiep')&&!item&&!scope.team&&!scope.league&&!['sports','esports'].includes(t.profile)){
+ if((view==='live'||base==='ty-so-truc-tiep')&&!item&&!scope.team&&!scope.league&&(!['sports','esports'].includes(t.profile)||st==='225'&&base==='ty-so-1gom')){
   const j=await load('football/fixtures/'+day)
   let fresh
   if(d===today())try{const r=await load('football/live');if(isFresh(r)&&r.meta.updated_ts>=j.meta.updated_ts)fresh=r}catch{}
   if(fresh){
    const byId=new Map(j.games.map(m=>[m.id,m]))
    for(const x of fresh.games)byId.set(x.id,x)
-   j.games=[...byId.values()];j.meta=fresh.meta
+   j.games=[...byId.values()];j.leagues={...j.leagues,...fresh.leagues};j.teams={...j.teams,...fresh.teams};j.meta=fresh.meta
   }
   const live=j.games.filter(m=>['1H','2H','HT','ET','BT','P','LIVE'].includes(m.sts))
   const other=j.games.filter(m=>!live.includes(m))
@@ -173,7 +177,7 @@ export async function resolve(st,route,u,t){
   const html=block('Đang đá lúc ghi nhận',live)||'<p>Không có trận đang đá trong bản ghi này.</p>'
   return data(j,'Tỷ số · '+d,'<p>Cập nhật '+esc(j.meta.updated_at)+'</p>'+html+block('Các trận khác trong ngày',other))
  }
- const matches=games=>table(games.map(m=>row(esc(m.dt),link(root+matchPath+'/'+m.lg+'-'+m.id+'-'+slug(m.home+' vs '+m.away)+'/',m.home+' – '+m.away),esc(score(m)),esc(m.sts))))
+ const matches=(games,j)=>table(games.map(m=>row(esc(m.dt),leagueLogo(j,m.lg)+teamLogo(j,m.h)+link(root+matchPath+'/'+m.lg+'-'+m.id+'-'+slug(m.home+' vs '+m.away)+'/',m.home+' – '+m.away)+teamLogo(j,m.a),esc(score(m)),esc(m.sts))))
  if(/^(xo-so|xsmb|xsmn|xsmt|ket-qua-xo-so|vietlott)/.test(base)){
   if(base==='vietlott'){
    const code=item.replaceAll('-',''),ky=last.match(/^ky-(\d{4,9})$/)?.[1]
@@ -207,7 +211,7 @@ export async function resolve(st,route,u,t){
   if(!x)return
   return data(j,'Xổ số '+(rg||j.id).toUpperCase()+' · '+x.d,(x.ps||[{g:x.pr,i:x.draw_i}]).map(p=>'<h3>'+esc(p.i)+'</h3>'+table(Object.entries(p.g).map(([k,v])=>row(esc(k.toUpperCase()),esc(v.join(' · ')))))).join(''))
  }
- if(['sports','vietlott','lottery_results','lottery_statistics'].includes(t.profile)&&!['match','league','leagues','standings','team'].includes(view)&&st!=='274')return
+ if(!(st==='056'&&['fixtures','results'].includes(view))&&['sports','vietlott','lottery_results','lottery_statistics'].includes(t.profile)&&!['match','league','leagues','standings','team'].includes(view)&&st!=='274')return
  if((view==='match'||!view&&/tran|match|^soi-keo$/.test(base))&&item){
   const id=item.match(/(?:^|-)(\d{6,10})(?:-|$)/)?.[1]
   if(!id)return
@@ -220,6 +224,7 @@ export async function resolve(st,route,u,t){
    for(const path of ['football/live','football/fixtures/'+day]){
     try{
      const listing=await load(path)
+     if(path==='football/live'&&!isFresh(listing))continue
      const match=listing.games.find(x=>String(x.id)===id)
      if(!match)continue
      league=match.lg
@@ -261,7 +266,9 @@ export async function resolve(st,route,u,t){
  }
  if(['club-next','club-done','club-table'].includes(view)&&scope.team&&!item){
   const list=await seasons()
-  for(const pair of scope.leagues.slice(0,5)){
+  const panels=[],seen=new Set(),stamps=[],failed=[]
+  let club=''
+  for(const pair of scope.leagues){
    const [id,season]=Array.isArray(pair)?pair:[pair,list.find(l=>l[0]===pair)?.[6]]
    try{
     const j=await load('football/leagues/'+id+'/'+season)
@@ -271,12 +278,18 @@ export async function resolve(st,route,u,t){
      continue
     }
     const list=j.games.filter(m=>[m.h,m.a].includes(scope.team)&&(view==='club-done'?['FT','AET','PEN']:['NS','TBD']).includes(m.sts))
-    if(list.length)return data(j,j.teams[scope.team][1],matches(list))
-   }catch{}
+    const unique=list.filter(m=>!seen.has(m.id)&&seen.add(m.id))
+    if(unique.length){
+     club=j.teams[scope.team][1]
+     panels.push('<h2>'+esc(j.meta.name_vi||j.meta.name||id)+' · '+season+'</h2>'+matches(unique,j))
+     stamps.push(j.meta.updated_at)
+    }
+   }catch{failed.push(id)}
   }
+  if(panels.length)return {title:club,stamp:stamps.sort()[0],body:panels.join('')+(failed.length?'<p>Thiếu nguồn giải '+failed.map(esc).join(', ')+'</p>':'')}
   return
  }
- if(['league','leagues','standings','scorers','player','players','team','teams','rounds','form','stats','records'].includes(view)&&(item||scope.league)){
+ if(['league','leagues','standings','scorers','player','players','team','teams','rounds','form','stats','records'].includes(view)&&(item||scope.league||view==='rounds'&&scope.roundLeague)){
   const team=view==='team',tableView=view==='standings'
   const pair=item.match(/^(\d+)-(\d+)(?:-|$)/),round=item.match(/^vong-(\d+)$/)
   const list=await seasons()
@@ -324,19 +337,19 @@ export async function resolve(st,route,u,t){
   const games=j.games.filter(m=>(!team||[m.h,m.a].includes(+pair[2]))&&(view!=='rounds'||!item||roundSlug(m.rd)===item))
   if(!games.length)return
   if(view==='stats'||view==='records'){
-   const done=games.filter(m=>Number.isInteger(m.gh)&&Number.isInteger(m.ga)&&['FT','AET','PEN'].includes(m.sts))
+   const done=games.filter(m=>Number.isInteger(m.gh)&&Number.isInteger(m.ga)&&['FT','AET','PEN','AWD','WO'].includes(m.sts))
    if(!done.length)return
    const goals=m=>m.gh+m.ga,high=Math.max(...done.map(goals))
-   return data(j,name+' · '+year,table([row('Trận đã kết thúc',done.length),row('Tổng bàn thắng',done.reduce((x,m)=>x+goals(m),0))])+'<h2>Trận nhiều bàn nhất</h2>'+matches(done.filter(m=>goals(m)===high)))
+   return data(j,name+' · '+year,table([row('Trận đã kết thúc',done.length),row('Tổng bàn thắng',done.reduce((x,m)=>x+goals(m),0))])+'<h2>Trận nhiều bàn nhất</h2>'+matches(done.filter(m=>goals(m)===high),j))
   }
-  return data(j,(team?j.teams[pair[2]][1]:name)+' · '+year,badge('leagues',id,32)+(team?badge('teams',pair[2],32):'')+matches(games))
+  return data(j,(team?j.teams[pair[2]][1]:name)+' · '+year,badge('leagues',id,32)+(team?badge('teams',pair[2],32):'')+matches(games,j))
  }
  if((['fixtures','results'].includes(view)||!view&&/^(lich-thi-dau|ket-qua-bong-da|ket-qua|ty-so)/.test(base))&&!scope.team&&!scope.league&&(!item||validDate(item))){
   const j=await load('football/fixtures/'+day)
-  const all=(view==='results'||base.startsWith('ket-qua'))?j.games.filter(m=>['FT','AET','PEN'].includes(m.sts)):j.games
+  const all=(view==='results'||base.startsWith('ket-qua'))?j.games.filter(m=>['FT','AET','PEN','AWD','WO'].includes(m.sts)):j.games
   const filter=u.searchParams.get('league')
   const games=all.filter(m=>!filter||String(m.lg)===filter)
-  if(!games.length)return
+  if(!games.length)return data(j,(t.paths[base]||'Bóng đá')+' · '+d,'<p>'+(all.length?'Không có trận thuộc bộ lọc đã chọn.':j.games.length?'Chưa có trận kết thúc trong ngày đã chọn.':'Nguồn chưa ghi nhận trận trong ngày đã chọn.')+'</p>')
   return data(j,(t.paths[base]||'Bóng đá')+' · '+d,filterLinks(all.map(m=>({...m,lgName:j.leagues[m.lg]?.[5]||j.leagues[m.lg]?.[1]})),root,base+'/',d)+fixtureList(j,games,root,matchPath))
  }
 }

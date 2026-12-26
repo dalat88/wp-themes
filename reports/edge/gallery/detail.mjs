@@ -1,4 +1,4 @@
-import {badge} from './market.mjs'
+import {badge,teamLogo,leagueLogo,footballImage} from './market.mjs'
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const date=v=>v.split('-').reverse().join('/')
 const period=x=>x.replace('Regular Season - ','Vòng ')
@@ -10,9 +10,9 @@ const translate={'Yellow Card':'Thẻ vàng','Red Card':'Thẻ đỏ','Own Goal'
 const rows=(j,k)=>Array.isArray(j[k])&&Array.isArray(j.schema[k])?j[k].map(r=>Object.fromEntries(j.schema[k].map((v,i)=>[v,r[i]]))):[]
 export function detail(j,m,root,origin){
  const team=id=>j.teams[id]?.[1]||''
- const club=id=>'<a href="'+root+'cau-lac-bo/'+m.lg+'-'+id+'-doi/">'+badge('teams',id,48)+esc(team(id))+'</a>'
+ const club=id=>'<a href="'+root+'cau-lac-bo/'+m.lg+'-'+id+'-doi/">'+teamLogo(j,id,48)+esc(team(id))+'</a>'
  const state=({NS:'Chưa diễn ra',FT:'Kết thúc',HT:'Nghỉ giữa hiệp','1H':'Hiệp 1','2H':'Hiệp 2',PST:'Hoãn',AET:'Hết hiệp phụ',PEN:'Kết thúc luân lưu'})[m.sts]||m.stl
- const body=['<div class="scoreline"><p>'+badge('leagues',m.lg,23)+esc(j.league[5]||j.league[1])+' · '+esc(period(m.rd||''))+'</p><div class="pair">'+club(m.h)+'<strong>'+esc(score(m))+'</strong>'+club(m.a)+'</div><p>'+esc([state,valid(m.el)?m.el+'′':'',valid(m.hth)&&valid(m.hta)?'H1 '+m.hth+' – '+m.hta:''].filter(Boolean).join(' · '))+'</p><p>'+esc([date(m.dt),m.tm,j.venue?.[1]||m.vid,m.rf].filter(Boolean).join(' · '))+'</p></div>']
+ const body=['<div class="scoreline"><p>'+leagueLogo(j,m.lg)+esc(j.league[5]||j.league[1])+' · '+esc(period(m.rd||''))+'</p><div class="pair">'+club(m.h)+'<strong>'+esc(score(m))+'</strong>'+club(m.a)+'</div><p>'+esc([state,valid(m.el)?m.el+'′':'',valid(m.hth)&&valid(m.hta)?'H1 '+m.hth+' – '+m.hta:''].filter(Boolean).join(' · '))+'</p><p>'+esc([date(m.dt),m.tm,j.venue?.[1]||m.vid,m.rf].filter(Boolean).join(' · '))+'</p></div>']
  const summary=origin==='LIVE'||origin==='FIXTURES'||origin==='SEASON'
  body.push('<p data-source="'+origin+'">'+(summary?(origin==='LIVE'?'Tỷ số trực tiếp':origin==='FIXTURES'?'Lịch thi đấu':'Lịch mùa giải'):'Chi tiết trận')+' · '+esc(j.meta.updated_at||m.dt)+'</p>')
  if(summary){
@@ -33,8 +33,8 @@ export function detail(j,m,root,origin){
  if(squad.length)add(label,'<div class="teamsheet">'+[m.h,m.a].map(id=>{
  const f=formations.find(x=>x.tid===id)
  return '<div><b>'+esc(team(id))+'</b>'+(key==='xi'&&f?'<p>'+esc([f.formation,f.coach_name].filter(Boolean).join(' · '))+'</p>':'')+squad.filter(x=>x.tid===id).map(x=>{
- const rating=players.find(r=>r.tid===id&&r.pid===x.pid)?.rating
- return '<p>'+esc([x.num,x.name,rating?rating+' điểm':''].filter(Boolean).join(' · '))+'</p>'}).join('')+'</div>'}).join('')+'</div>')
+ const player=players.find(r=>r.tid===id&&r.pid===x.pid),rating=player?.rating
+ return '<p>'+footballImage('players',x.pid,player?.photo,26)+esc([x.num,x.name,rating?rating+' điểm':''].filter(Boolean).join(' · '))+'</p>'}).join('')+'</div>'}).join('')+'</div>')
  }
  const standings=j.standings_mini
  if(standings?.season===m.ss&&Array.isArray(standings.schema)){
@@ -72,7 +72,7 @@ export function schedule(j,u,item,root){
  const url=path+active+'/'
  const filter='<div class="filters"><select aria-label="Vòng đấu" onchange="location.href=this.value">'+rounds.map(n=>opt(path+n+'/','Vòng '+n,n===active)).join('')+'</select><select aria-label="Ngày thi đấu" onchange="location.href=this.value">'+opt(url,'Cả vòng',!day)+dates.map(d=>opt(url+'?ngay='+d,date(d),day===d)).join('')+'</select></div>'
  if(!rounds.includes(active)||day&&!dates.includes(day))return {title:'Lịch V-League',stamp:j.meta.updated_at,body:styles+'<div class="matchbox">Ngày hoặc vòng này không có trận. '+filter+'</div>'}
- const cards=dates.filter(d=>!day||d===day).map(d=>'<h2>'+date(d)+'</h2>'+subset.filter(m=>m.dt===d).map(m=>'<a data-game="'+m.id+'" class="pair" style="padding:14px 0;border-bottom:1px solid #8995ae44" href="'+root+'tran-dau/340-'+m.id+'-match/"><span>'+badge('teams',m.h,28)+esc(m.home)+'</span><strong>'+esc(score(m))+'</strong><span>'+badge('teams',m.a,28)+esc(m.away)+'</span></a>').join('')).join('')
+ const cards=leagueLogo(j,340)+dates.filter(d=>!day||d===day).map(d=>'<h2>'+date(d)+'</h2>'+subset.filter(m=>m.dt===d).map(m=>'<a data-game="'+m.id+'" class="pair" style="padding:14px 0;border-bottom:1px solid #8995ae44" href="'+root+'tran-dau/340-'+m.id+'-match/"><span>'+badge('teams',m.h,28)+esc(m.home)+'</span><strong>'+esc(score(m))+'</strong><span>'+badge('teams',m.a,28)+esc(m.away)+'</span></a>').join('')).join('')
  return {title:'V-League · Vòng '+active,stamp:j.meta.updated_at,body:styles+'<div class="matchbox">'+filter+cards+'</div>'}
 }
 
@@ -83,6 +83,6 @@ export function fixtureList(j,games,root,base){
  const lg=j.leagues?.[m.lg]
  const state=({FT:'Hết giờ',HT:'Giữa H',NS:'Sắp đá',PST:'Hoãn',CANC:'Hủy',TBD:'Chờ giờ'})[m.sts]||(Number.isInteger(m.el)?m.el+'′':m.sts)
  const href=root+base+'/'+m.lg+'-'+m.id+'-match/'
- return '<a class="fixture-link" href="'+esc(href)+'"><time>'+esc(m.tm)+'<small>'+esc(state)+'</small></time><span><small>'+esc(lg?.[5]||lg?.[1]||period(m.rd||''))+'</small><span>'+esc(m.home)+'</span><span>'+esc(m.away)+'</span></span><b><small aria-hidden="true">&nbsp;</small><span>'+(valid(m.gh)?m.gh:'–')+'</span><span>'+(valid(m.ga)?m.ga:'–')+'</span></b></a>'
+ return '<a class="fixture-link" href="'+esc(href)+'"><time>'+esc(m.tm)+'<small>'+esc(state)+'</small></time><span><small>'+leagueLogo(j,m.lg)+esc(lg?.[5]||lg?.[1]||period(m.rd||''))+'</small><span>'+teamLogo(j,m.h)+esc(m.home)+'</span><span>'+teamLogo(j,m.a)+esc(m.away)+'</span></span><b><small aria-hidden="true">&nbsp;</small><span>'+(valid(m.gh)?m.gh:'–')+'</span><span>'+(valid(m.ga)?m.ga:'–')+'</span></b></a>'
  }).join('')+'</div>'
 }

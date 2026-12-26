@@ -47,7 +47,7 @@ function decorate(res,site,st){
    const src=e.getAttribute('src')
    if(/^https:\/\/img\.383\.im\/(teams|leagues)\/\d+\.webp$/.test(src))e.setAttribute('src',src.replace('img.383.im','img.1gom.dev'))
   }})
-  .on('script[src="/demo-ui.js"]',{element(e){e.setAttribute('src','/demo-ui.js?v=8b33993c6812')}})
+  .on('script[src="/demo-ui.js"]',{element(e){e.setAttribute('src','/demo-ui.js?v=3746a6c9601a')}})
   .on('body',{element(e){e.prepend(tools,{html:true})}}).transform(res)
 }
 function stamp(res,label,mode){
@@ -83,13 +83,13 @@ async function render(req,env,u,p,st,site){
  if(!p.endsWith('/'))return Response.redirect(u.origin+p+'/'+u.search,308)
  const route=p.slice(5),base=route.split('/')[0]
  const scoring=route.match(/^_scores\/(m|7m)\/(\d{8})\/$/)
- if(/^(wp-|xmlrpc|admin|api$|download|login|register|dang-|tai-khoan|mat-khau|feed$)/.test(base))return page(null,403)
+ if(!(routeView(st,base)==='live'&&/^dang-da(-hom-nay)?$/.test(base))&&/^(wp-|xmlrpc|admin|api$|download|login|register|dang-|tai-khoan|mat-khau|feed$)/.test(base))return page(null,403)
  const present=!!bundles.entries[p],view=routeView(st,base)
  if(!scoring&&!present&&!/^xo-so-[a-z-]+$/.test(base)&&!(Object.hasOwn(contracts[st].views,base)||Object.hasOwn(site.paths,base)||site.dynamic.includes(base)||bundles.families[st].includes(base)||['tran-dau','cau-lac-bo','giai-dau','tran','bang-xep-hang'].includes(base)&&route.split('/').length===3))return page('Trang này chưa có bộ hiển thị phù hợp. <a href="'+root+'">Trang chủ</a>',404)
  u.searchParams.delete('_frame')
   if((!present||u.search||scoring||isMarket(base))&&!(await env.DEMO_LIMIT.limit({key:req.headers.get('CF-Connecting-IP')||'unknown'})).success)return page('Vui lòng thử lại sau một phút.',429)
  if(scoring)return scores({FEED},scoring[2],scoring[1])
- if(!['match','stream','es-match','team','rounds','player'].includes(view)&&!isMarket(base)&&['146','147','336','124','225'].includes(st)){
+ if(!['match','stream','es-match','team','rounds','player','club-next','club-done'].includes(view)&&!isMarket(base)&&['146','147','336','124','225'].includes(st)){
   try{
    const res=await pilot.fetch(new Request(u),{FEED,STATIC:{fetch:input=>read(env,new URL(input).pathname)}})
    const state=res.headers.get('X-Data-State')

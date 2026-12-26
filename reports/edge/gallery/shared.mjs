@@ -64,7 +64,7 @@ export function esportsData(st,j,id,day){
  const rows=[]
  let info,short=false
  for(const r of id?[j.matches[id]]:Object.values(j.matches)){
-  if(!r||id&&String(r[0])!==id)continue
+  if(!r||id&&String(r[0])!==id||!id&&(!Number.isFinite(+r[2])||vn(r[2]).slice(0,10).replaceAll('-','')!==day))continue
   const vg=j.videogames[r[7]],lg=j.leagues[r[9]]
   if(!accept(vg?.[2],lg?.[1])||!Number(r[2]))continue
   const teams=(r[14]||[]).map(k=>j.actors[k]).filter(x=>x?.[2])
@@ -77,17 +77,26 @@ export function esportsData(st,j,id,day){
  }
  if(rows.length)return {...(id?info:{title:'Esports · '+j.meta.date}),origin:id&&short?'ES_SCHEDULE':'ESPORTS',stamp:j.meta.updated_at,body:table(rows)}
 }
-export function sportData(st,j,day,league){
+export function sportData(st,j,day,league,prior,base){
  if(j.s!=='sports'||j.ymd!==day||!j.data)return
- const scope=st==='299'?['basketball']:sites[st].sports||Object.keys(sportNames)
+ const scope=st==='299'?['basketball']:st==='195'&&base==='cac-mon-khac'?['basketball','baseball','volleyball','nfl','hockey','handball','afl','rugby']:sites[st].sports||[]
  const blocks=[]
  for(const sport of scope){
   const rows=[]
-  for(const x of j.data[sport]?.it||[]){
-   if(st==='299'&&x.l?.n!=='NBA'||x.k!==sport||!x.h?.n||!x.a?.n||!x.l?.n||!x.ts||league&&String(x.l.i)!==league)continue
+  const merged=new Map()
+  for(const src of [prior,j]){
+   for(const x of src?.data?.[sport]?.it||[]){
+    if(!x.i||x.k!==sport||!Number.isFinite(+x.ts)||vn(x.ts).slice(0,10).replaceAll('-','')!==day)continue
+    if(src===prior&&+x.ts*1000<Date.now()&&!['finished','postponed','cancelled'].includes(x.st))continue
+    merged.set(String(x.i),x)
+   }
+  }
+  for(const x of [...merged.values()].sort((a,b)=>a.ts-b.ts)){
+   if(['ket-qua','da-xong'].includes(base)&&x.st!=='finished')continue
+   if(st==='299'&&base!=='bong-ro-cac-giai'&&x.l?.n!=='NBA'||x.k!==sport||!x.h?.n||!x.a?.n||!x.l?.n||!x.ts||league&&String(x.l.i)!==league&&x.l.n!==league)continue
    const sc=x.sc
    const value=sc?.ok&&Number.isInteger(sc.h)&&Number.isInteger(sc.a)&&x.ss!=='NS'?sc.h+' – '+sc.a:''
-   rows.push(cell(vn(x.ts).slice(-5),x.l.n,x.h.n+' – '+x.a.n,value||x.ss))
+   rows.push(cell(vn(x.ts).slice(-5),x.l.n,x.h.n+' – '+x.a.n,value||x.ss).replace('<tr>','<tr data-sport="'+esc(sport)+'" data-event="'+esc(x.i)+'">'))
   }
   if(rows.length)blocks.push('<h2>'+esc(sportNames[sport]||sport)+'</h2>'+table(rows))
  }

@@ -63,8 +63,8 @@ const info=t=>{const el=panel()?.querySelector('#state');if(el)el.textContent=t}
 document.addEventListener('error',e=>{
  const img=e.target
  if(!(img instanceof HTMLImageElement))return
- if(img.dataset.badgeTried){img.style.visibility='hidden';return}
- if(/^https:\/\/img\.1gom\.dev\/(teams|leagues)\/\d+\.webp$/.test(img.src)){
+ if(img.dataset.badgeTried){img.dataset.imageStatus='IMAGE_LOAD_ERROR';img.hidden=true;return}
+ if(/^https:\/\/img\.1gom\.dev\/(?:teams|leagues|players|venues|flags)\/[a-z0-9-]+\.webp$/.test(img.src)){
   img.dataset.badgeTried='1'
   img.src=img.src.replace('img.1gom.dev','img.383.im')
  }

@@ -274,16 +274,16 @@ async function handle(req,env){
   active=true
  }else if(st==='225'&&['','esports/'].includes(route)){
   const next=new Date(Date.parse(day)+86400000).toISOString().slice(0,10)
-  const sources=await Promise.all([day,next].map(d=>load('esports/'+d.replaceAll('-','')).catch(()=>null)))
+  const sources=await Promise.all((route?[day]:[day,next]).map(d=>load('esports/'+d.replaceAll('-','')).catch(()=>null)))
   if(!sources.some(Boolean))fail(503,'Chưa đọc được nguồn')
   if(sources.includes(null))notes.push(['esports','PARTIAL'])
-  const games=[...new Map(sources.filter(Boolean).flatMap(esport).reverse().map(x=>[x.id,x])).values()].sort((a,b)=>a.ts-b.ts)
+  const games=[...new Map(sources.filter(Boolean).flatMap(esport).filter(x=>!route||Number.isFinite(+x.ts)&&new Date(+x.ts*1000+25200000).toISOString().slice(0,10)===day).reverse().map(x=>[x.id,x])).values()].sort((a,b)=>a.ts-b.ts)
   const list=a=>'<ul class="goar-handbook-catalog">'+(a.map(x=>'<li class="goar-es-lineitem" data-es-id="'+x.id+'"><small>'+clean(x.meta)+'</small><strong>'+clean(x.title)+'</strong></li>').join('')||'<li>Chưa có trận phù hợp</li>')+'</ul>'
   const order=['running','not_started','finished']
   games.sort((a,b)=>order.indexOf(a.state)-order.indexOf(b.state)||(a.state==='finished'?b.ts-a.ts:a.ts-b.ts))
   const groups=route?[['running','Đang đấu'],['not_started','Sắp đấu'],['finished','Kết quả hôm nay']]:[['running','Đang đấu'],...new Map(games.map(x=>[x.game,x.name]))]
   const section=groups.map(([key,label],i)=>{
-   const a=games.filter(x=>x.state===key||(x.game===key&&x.state!=='running')).slice(0,route?100:8)
+   const a=games.filter(x=>x.state===key||(x.game===key&&x.state!=='running')).slice(0,route?games.length:8)
    if(!a.length)return ''
    return '<section class="goar-shelf"'+(!route&&i?' id="game-'+(i-1)+'"':'')+'><header class="goar-shelf-capline"><h2>'+clean(label)+'</h2></header><div class="goar-shelf-core">'+list(a)+'</div></section>'
   }).join('')
