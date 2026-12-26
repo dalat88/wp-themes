@@ -17,3 +17,9 @@ Dùng Python 3.11+, FontTools, Brotli, ImageMagick, Node và Wrangler đã đăn
 Trạng thái STATIC dùng HTML lưu, API và API_DETAIL cập nhật phần được hỗ trợ, UNAVAILABLE báo thiếu dữ liệu. Không coi phản hồi 200 là đủ bằng chứng API toàn bộ. Giới hạn tốc độ theo IP, không cho khách chỉ định upstream. Khi cập nhật cần kiểm cả API, 404, thao tác UI, menu, fallback, ngày và hash ZIP.
 
 Kiểm tra sau sửa tỷ lệ và BXH ngày 26/12/2026 bằng market-test.cjs review rồi market-test.cjs public từ thư mục bằng chứng. Đối chiếu ngày ở dòng đầu 7M, thao tác chuyển ngày, logo giải và đội đã giải mã, CSP và cảnh báo sandbox. Toolbar dùng Shadow DOM trên trang trực tiếp. Adapter chỉ đọc JSON hợp lệ theo contract từ binding PACKAGES của bucket data, sau đó dùng api.383.im khi thiếu bản mới. Không đồng bộ ZIP hoặc ghi dataset vào R2 khi sửa renderer.
+
+## Shared Live · RC Local 26/12/2026
+
+Dùng assemble.py cùng contracts.json và fixture-index.json đã đối chiếu với route WordPress. Hai tệp chứa cấu hình định tuyến và ID, không chứa nội dung trận. fixture-index.py chỉ trích xuất một phần từ cache, không ghi đè chỉ mục phát hành bằng kết quả chưa đối chiếu. Khi đổi catalog, xác minh lại ID giải, hai đội, ngày và mùa theo nguồn trước khi thay chỉ mục.
+
+Kiểm tra Local qua qa.py review all, qa.py review và verify-live.py với thư mục bằng chứng. API_SUMMARY bao gồm lịch, cache còn hiệu lực, thông tin đang đấu hoặc bảng mùa trước. Đọc nhãn thời gian trên từng khối. Chỉ dùng bản sạch để phát hành sau khi duyệt, không đưa site/samples, cache, tệp kiểm thử hoặc dữ liệu gốc lên GitHub. Chỉ mục và nội dung API tách riêng. Không chạy upload.py hoặc distribute.py để cập nhật bộ đọc.

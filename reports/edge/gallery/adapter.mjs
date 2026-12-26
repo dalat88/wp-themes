@@ -1,3 +1,7 @@
+import {roundSlug,calendarYears,sites,routeView,leagueId,event,esportsData,sportData,lottoCode,lottery,filterLinks} from './shared.mjs'
+import routing from './contracts.json' with {type:'json'}
+import fixtureIndex from './fixture-index.json' with {type:'json'}
+import {detail,schedule,fixtureList} from './detail.mjs'
 import {env} from 'cloudflare:workers'
 import {market,isMarket,badge} from './market.mjs'
 import {decode,esport,competitions} from './pilot.mjs'
@@ -6,14 +10,14 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const today=()=>new Date(Date.now()+25200000).toISOString().slice(0,10)
 const validDate=x=>/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('đ','d').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
-const contract=/^(football\/(live|leagues|odds\/(live|\d{8})|fixtures\/\d{8}|match\/\d{1,6}\/\d{5,10}|leagues\/\d{1,6}\/20\d\d|standings\/\d{1,6})|esports\/\d{8}|lottery\/(province\/[a-z-]{3,30}|region\/(mb|mn|mt)|vietlott\/(keno|mega645|power655|lotto535|max3d|max3dpro|bingo18)(?:\/\d{4,9})?))$/
+const contract=/^(sports\/\d{8}|football\/(live|video\/(all|livestream)|leagues|odds\/(live|\d{8})|fixtures\/\d{8}|match\/\d{1,6}\/\d{5,10}|leagues\/\d{1,6}\/20\d\d|standings\/\d{1,6})|esports\/\d{8}|lottery\/(province\/[a-z-]{3,30}|region\/(mb|mn|mt)|vietlott\/(keno|mega645|power655|lotto535|max3d|max3dpro|bingo18)(?:\/\d{4,9})?))$/
 export async function source(key){
  if(!contract.test(key))throw Error('contract')
  const hit=cache.get(key)
  if(hit&&hit.until>Date.now())return hit.body
  if(!pending.has(key))pending.set(key,(async()=>{
  const url='https://api.383.im/'+key+'.json'
- const ttl=key.endsWith('live')?15:/fixtures|odds|match|esports|lottery/.test(key)?45:300
+ const ttl=key.endsWith('live')||key.includes('/video/')?15:/fixtures|odds|match|esports|lottery/.test(key)?45:300
  // Only the validated sports key can reach the existing data bucket.
  let body
  if(env.PACKAGES){
@@ -21,7 +25,7 @@ export async function source(key){
    const file=await env.PACKAGES.get(key+'.json',{onlyIf:{uploadedAfter:new Date(Date.now()-ttl*1000)}})
    if(file?.body&&file.size<10000000){
     const raw=await file.text(),data=JSON.parse(raw)
-    if(data.meta?.sport===key.split('/')[0]||key.startsWith('lottery/')&&data.schema==='lottery')body=raw
+    if(key.startsWith('sports/')&&data.s==='sports'||key.startsWith('football/video/')&&data.schema==='livestream'||data.meta?.sport===key.split('/')[0]||key.startsWith('lottery/')&&['lottery','lottery_province_v1'].includes(data.schema))body=raw
    }
   }catch{}
  }
@@ -31,9 +35,11 @@ export async function source(key){
  body=await r.text()
  }
  if(body.length>10000000||body[0]!=='{')throw Error('body')
+ const checked=JSON.parse(body)
+ if(!checked||checked.error||Array.isArray(checked))throw Error('invalid feed')
  if(body.length<1300000){
   if(cache.size>=12)cache.delete(cache.keys().next().value)
-  cache.set(key,{body,until:Date.now()+Math.min(ttl,30)*1000})
+  cache.set(key,{body,fallbackUntil:Date.now()+ttl*1000,until:Date.now()+Math.min(ttl,30)*1000})
  }
  return body
  })().finally(()=>pending.delete(key)))
@@ -45,6 +51,7 @@ export const FEED={async fetch(input){
  catch{return new Response(null,{status:503})}
 }}
 async function load(key){return decode(key,JSON.parse(await source(key)))}
+const isFresh=j=>Number.isFinite(j.meta?.updated_ts)&&Math.abs(Date.now()-j.meta.updated_ts*1000)<180000
 const score=m=>[m.gh,m.ga].every(Number.isInteger)?m.gh+' – '+m.ga:m.tm
 const link=(p,t)=>'<a href="'+esc(p)+'">'+esc(t)+'</a>'
 const row=(...a)=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
@@ -62,8 +69,110 @@ export async function resolve(st,route,u,t){
  const day=d.replaceAll('-','')
  const data=(j,title,body)=>({title,body,stamp:j.meta?.updated_at||j.updated_at||d})
  const paths=[...t.dynamic,...Object.keys(t.paths)]
- const matchPath=paths.find(x=>/^(tran-dau|chi-tiet-tran|match|thong-tin-tran|dien-bien-tran)(-1gom)?$/.test(x))||'tran-dau'
+ const view=routeView(st,base),scope=sites[st]
+ const matchPath=Object.keys(scope.views).find(k=>scope.views[k]==='match')||paths.find(x=>/^(tran-dau|chi-tiet-tran|match|thong-tin-tran|dien-bien-tran)(-1gom)?$/.test(x))||'tran-dau'
+ if(view==='stream'&&item&&!validDate(item)){
+  const info=await event(source,item)
+  if(info||base!=='truc-tiep-bong-da'||!fixtureIndex[item.split('-').at(-1)])return info
+  return resolve(st,'tran-dau/'+item+'/',u,t)
+ }
+ if(view==='es-match'||view==='es-day'||view==='es-results'||t.profile==='esports'&&base==='esports'){
+  const pair=item.match(/^(\d{8})-(\d{4,12})(?:-|$)/)
+  if(item&&!validDate(item)&&!pair)return
+  const ymd=pair?.[1]||day
+  if(!validDate(ymd.replace(/(....)(..)(..)/,'$1-$2-$3')))return
+  const j=await load('esports/'+ymd)
+  return esportsData(st,j,pair?.[2],ymd)
+ }
+ if(view==='sport-day'||view==='sport-wait'||t.profile==='sports'&&/^(lich-thi-dau|ket-qua|ty-so)/.test(base)){
+  if(item&&!validDate(item))return
+  return sportData(st,JSON.parse(await source('sports/'+day)),day,u.searchParams.get('league'))
+ }
+ if(view==='vl-stats'&&item){
+  const code=lottoCode(item)
+  if(!code)return
+  const j=JSON.parse(await source('lottery/vietlott/'+code))
+  if(j.schema!=='lottery'||j.id!==code)return
+  const counts=new Map(),list=j.items.slice(0,30)
+  for(const x of list)for(const n of x.numbers||Object.values(x.pr||{}).flat()){
+   if(/^\d+$/.test(String(n)))counts.set(n,(counts.get(n)||0)+1)
+  }
+  if(counts.size)return data(j,'Tần suất '+code.toUpperCase(),'<p>'+list.length+' kỳ trong nguồn</p>'+table([...counts].sort().map(([n,k])=>row(esc(n),k))))
+  return
+ }
+ if(['vl-game','vl-list'].includes(view)||base==='vietlott'||item==='vietlott'){
+  const chain=route.split('/').filter(Boolean)
+  const code=chain.map(lottoCode).find(Boolean),ky=chain.at(-1)?.match(/^ky-(\d{4,9})$/)?.[1]
+  if(!code&&chain.at(-1)==='vietlott'){
+   const parts=await Promise.all(['mega645','power655'].map(k=>lottery(source,k)))
+   if(parts.every(Boolean))return {stamp:parts[0].stamp,title:'Vietlott',body:parts.map(x=>'<h2>'+esc(x.title)+'</h2>'+x.body).join(''),origin:'DRAW'}
+  }
+  if(!code||chain.some(x=>x.startsWith('ky-'))&&!ky)return
+  return lottery(source,code,ky)
+ }
+ if((view==='lotstats'||view==='lot-stats'||base==='thong-ke-xo-so'||base==='thong-ke'&&t.profile.startsWith('lottery'))&&item&&/^[a-z-]{3,30}$/.test(item)){
+  const kind=item.match(/^(tong|dau-duoi|chan-le|lo-gan|giai-dac-biet|lo-roi|tan-suat)-/)?.[1]
+  const area=kind?item.slice(kind.length+1):item
+  const rg=({'mien-bac':'mb','mien-trung':'mt','mien-nam':'mn'})[area]
+  const j=JSON.parse(await source('lottery/'+(rg?'region/'+rg:'province/'+area)))
+  if(j.id!==(rg||area)||!j.items?.length)return
+  const count=new Map(),list=j.items.slice(0,30),lines=[]
+  let prev
+  for(const [i,draw] of list.entries()){
+   const numbers=[]
+   for(const obj of draw.ps||[{g:draw.pr||draw.g}])for(const [level,values] of Object.entries(obj.g||{})){
+    if(kind==='giai-dac-biet'&&level!=='db')continue
+    for(const n of values)if(/^\d{2,}$/.test(String(n)))numbers.push(String(n))
+   }
+   const pairs=numbers.map(n=>n.slice(-2))
+   if(kind==='giai-dac-biet'){if(numbers.length)lines.push(row(esc(draw.d),numbers.join(' · ')));continue}
+   if(kind==='lo-roi'){
+    const both=prev?.filter(k=>pairs.includes(k))
+    if(both?.length)lines.push(row(esc(list[i-1].d)+' / '+esc(draw.d),[...new Set(both)].join(' · ')))
+    prev=pairs;continue
+   }
+   for(const k of pairs){
+    if(kind==='lo-gan'){if(!count.has(k))count.set(k,i);continue}
+    const keys=kind==='tong'?[(+k[0]+ +k[1])%10]:kind==='dau-duoi'?['Đầu '+k[0],'Đuôi '+k[1]]:kind==='chan-le'?[+k%2?'Lẻ':'Chẵn']:[k]
+    for(const key of keys)count.set(key,(count.get(key)||0)+1)
+   }
+  }
+  const label=({'tong':'Tổng hai số cuối theo hàng đơn vị','dau-duoi':'Đầu đuôi','chan-le':'Chẵn lẻ','lo-gan':'Số kỳ từ lần xuất hiện gần nhất','giai-dac-biet':'Giải đặc biệt','lo-roi':'Số lặp hai kỳ liên tiếp'})[kind]||'Tần suất hai số cuối'
+  if(count.size||lines.length)return data(j,label+' · '+area,'<p>'+list.length+' kỳ gần nhất trong nguồn</p>'+table(lines.length?lines:[...count].sort().map(([k,n])=>row(esc(k),n))))
+  return
+ }
+ if(view==='lottery'&&item&&base!=='xo-so')return resolve(st,'xo-so/'+item+'/',u,t)
+ if(view==='lot-province'&&item&&base!=='xo-so'&&/^[a-z-]{3,30}$/.test(item))return resolve(st,'xo-so/'+item+'/',u,t)
+ if(view==='lot-region'&&!base.startsWith('xo-so')&&!base.startsWith('xs')&&/mien-(bac|nam|trung)/.test(base))return resolve(st,'xo-so-mien-'+base.split('mien-')[1]+'/'+item+'/',u,t)
+ if((view==='lot-day'||!item&&['lottery','lot-province'].includes(view))&&(!item||validDate(item))){
+  const draws=await Promise.all(['mb','mt','mn'].map(async key=>{
+   try{const j=await load('lottery/region/'+key),x=j.items.find(x=>x.d===d)
+    if(x)return (x.ps||[{g:x.pr,i:x.draw_i}]).map(p=>'<h2>'+esc(p.i)+'</h2>'+table(Object.entries(p.g).map(([k,v])=>row(esc(k),esc(v.join(' ')))))).join('')
+   }catch{}
+  }))
+  if(draws.some(Boolean))return {title:'Xổ số '+d,stamp:d,body:draws.join(''),origin:'LOTTERY'}
+  return
+ }
+ if(st==='074'&&base==='lich-v-league'&&(!item||/^vong-\d+$/.test(item))){
+  const lg=(await seasons()).find(x=>x[0]===340)
+  if(lg)return schedule(await load('football/leagues/340/'+lg[6]),u,item,root)
+ }
  if(isMarket(base))return market(source,base,item,d,root,matchPath,t)
+ if((view==='live'||base==='ty-so-truc-tiep')&&!item&&!scope.team&&!scope.league&&!['sports','esports'].includes(t.profile)){
+  const j=await load('football/fixtures/'+day)
+  let fresh
+  if(d===today())try{const r=await load('football/live');if(isFresh(r)&&r.meta.updated_ts>=j.meta.updated_ts)fresh=r}catch{}
+  if(fresh){
+   const byId=new Map(j.games.map(m=>[m.id,m]))
+   for(const x of fresh.games)byId.set(x.id,x)
+   j.games=[...byId.values()];j.meta=fresh.meta
+  }
+  const live=j.games.filter(m=>['1H','2H','HT','ET','BT','P','LIVE'].includes(m.sts))
+  const other=j.games.filter(m=>!live.includes(m))
+  const block=(title,list)=>list.length?'<h2>'+title+' ('+list.length+')</h2>'+fixtureList(j,list,root,matchPath):''
+  const html=block('Đang đá lúc ghi nhận',live)||'<p>Không có trận đang đá trong bản ghi này.</p>'
+  return data(j,'Tỷ số · '+d,'<p>Cập nhật '+esc(j.meta.updated_at)+'</p>'+html+block('Các trận khác trong ngày',other))
+ }
  const matches=games=>table(games.map(m=>row(esc(m.dt),link(root+matchPath+'/'+m.lg+'-'+m.id+'-'+slug(m.home+' vs '+m.away)+'/',m.home+' – '+m.away),esc(score(m)),esc(m.sts))))
  if(/^(xo-so|xsmb|xsmn|xsmt|ket-qua-xo-so|vietlott)/.test(base)){
   if(base==='vietlott'){
@@ -91,57 +200,143 @@ export async function resolve(st,route,u,t){
    const province=base==='xo-so'?item:base.replace(/^xo-so-/,'')
    if(!/^[a-z-]{3,30}$/.test(province))return
    j=JSON.parse(await source('lottery/province/'+province))
-   if(j.schema!=='lottery'||j.type!=='province'||j.id!==province)return
+   if(!['lottery','lottery_province_v1'].includes(j.schema)||j.type!=='province'||j.id!==province)return
    const draw=find(j.items)
    if(draw)x={d:draw.d,pr:draw.g,draw_i:province}
   }
   if(!x)return
   return data(j,'Xổ số '+(rg||j.id).toUpperCase()+' · '+x.d,(x.ps||[{g:x.pr,i:x.draw_i}]).map(p=>'<h3>'+esc(p.i)+'</h3>'+table(Object.entries(p.g).map(([k,v])=>row(esc(k.toUpperCase()),esc(v.join(' · ')))))).join(''))
  }
- if(t.profile==='esports'&&!/^(xo-so|giai-dau|bang-xep-hang|tran-dau-1gom)/.test(base)){
-  const date=/^\d{8}-/.test(item)?item.slice(0,8):day
-  const j=await load('esports/'+date)
-  const game=({'029':'dota-2','057':'cs-go','213':'league-of-legends','243':'valorant','262':'mlbb','043':'league-of-legends','259':'league-of-legends'})[st]
-  const gameId=item.match(/^\d{8}-(\d+)/)?.[1]
-  const games=esport(j).filter(x=>(!game||x.game===game)&&(!gameId||String(x.id)===gameId)&&(st!=='043'||/\bLPL\b/i.test(x.meta))&&(st!=='259'||/\bLCK\b/i.test(x.meta)))
-  if(!games.length)return
-  return data(j,gameId?'Chi tiết trận Esports':'Esports · '+d,table(games.map(x=>row(esc(x.meta),link(root+'tran/'+date+'-'+x.id+'-esports/',x.title),esc(x.state)))))
- }
- if(['sports','vietlott','lottery_results','lottery_statistics'].includes(t.profile))return
- if(/tran|match|^soi-keo$/.test(base)&&item){
-  const ids=item.match(/(?:^|-)(\d{1,6})-(\d{5,10})(?:-|$)/)
-  let league=ids?.[1],id=ids?.[2]
-  if(!ids){
-   id=item.match(/(?:^|-)(\d{6,10})(?:-|$)/)?.[1]
-   if(!id)return
-   const f=await load('football/fixtures/'+day)
-   league=f.games.find(x=>String(x.id)===id)?.lg
+ if(['sports','vietlott','lottery_results','lottery_statistics'].includes(t.profile)&&!['match','league','leagues','standings','team'].includes(view)&&st!=='274')return
+ if((view==='match'||!view&&/tran|match|^soi-keo$/.test(base))&&item){
+  const id=item.match(/(?:^|-)(\d{6,10})(?:-|$)/)?.[1]
+  if(!id)return
+  const pair=item.match(/^(\d{1,6})-(\d{6,10})(?:-|$)/)
+  const ref=fixtureIndex[id]
+  if(pair&&ref&&+pair[1]!==ref[0])return
+  let league=ref?.[0]||Number(pair?.[1])
+  let known
+  if(!league){
+   for(const path of ['football/live','football/fixtures/'+day]){
+    try{
+     const listing=await load(path)
+     const match=listing.games.find(x=>String(x.id)===id)
+     if(!match)continue
+     league=match.lg
+     if(path.includes('/fixtures/'))known=listing
+     break
+    }catch{}
+   }
   }
-  if(!league)return
-  const j=await load('football/match/'+league+'/'+id),m=j.games[0]
-  if(st==='336'&&![m.h,m.a].includes(42)||st==='147'&&+league!==39)return
-  return data(j,m.home+' – '+m.away,'<h2>'+esc(score(m))+'</h2><p>'+[m.dt,m.tm,m.sts,m.rd,m.rf].filter(Boolean).map(esc).join(' · ')+'</p>'+link(root+'giai-dau/'+league+'-giai/','Giải đấu')+' · '+link(root+'cau-lac-bo/'+league+'-'+m.h+'-doi/',m.home)+' · '+link(root+'cau-lac-bo/'+league+'-'+m.a+'-doi/',m.away))
+  const linked=scope.linkedGames?.includes(id)
+  if(!league||!linked&&scope.league&&league!==scope.league)return
+  const verify=m=>m&&m.id===+id&&m.lg===league&&(!ref||m.h===ref[1]&&m.a===ref[2])&&(linked||!scope.team||[m.h,m.a].includes(scope.team))
+  const detailKey='football/match/'+league+'/'+id
+  const render=(j,m,origin)=>({...data(j,m.home+' – '+m.away,detail(j,m,root,origin)),origin})
+  try{
+   const j=await load(detailKey),m=j.games[0]
+   if(verify(m))return render(j,m,'MATCH')
+  }catch{}
+  const keys=[]
+  if(!ref?.[3]||ref[3]===today().replaceAll('-',''))keys.push('football/live')
+  if(ref?.[3]||!ref)keys.push('football/fixtures/'+(ref?.[3]||day))
+  if(ref?.[4])keys.push('football/leagues/'+league+'/'+ref[4])
+  for(const key of keys){
+   try{
+    const feed=key.includes('/fixtures/')&&known||await load(key),m=feed.games.find(verify)
+    if(key==='football/live'&&!isFresh(feed))continue
+    if(!m)continue
+    const lg=feed.leagues?.[league]||[league,feed.meta.name||'Giải '+league,null,null,null,feed.meta.name_vi]
+    return render({...feed,league:lg},m,key==='football/live'?'LIVE':key.startsWith('football/fixtures/')?'FIXTURES':'SEASON')
+   }catch{}
+  }
+  const saved=cache.get(detailKey)
+  if(saved?.fallbackUntil>Date.now()){
+   try{
+    const j=decode(detailKey,JSON.parse(saved.body)),m=j.games[0]
+    if(verify(m))return render(j,m,'CACHE')
+   }catch{}
+  }
+  return
  }
- if(item&&/giai|bxh|bang-xep|bang-diem|thu-hang|vi-tri|cau-lac-bo|^doi(-bong)?$|club|^team$/.test(base)){
-  const team=/cau-lac-bo|^doi(-bong)?$|club|^team$/.test(base)
-  const nums=item.match(/\b\d+\b/g)||[]
-  const leagues=await seasons()
-  const lg=leagues.find(x=>nums.length?x[0]===+nums[0]:[slug(x[1]),slug(x[8]),competitions[x[0]]?.[0].replace(/-\d+$/,'')].includes(item))
-  if(!lg||team&&!nums[1]||st==='147'&&lg[0]!==39)return
-  const year=lg[6],id=lg[0]
-  if(/bxh|bang-xep|bang-diem|thu-hang|vi-tri/.test(base)){
+ if(['club-next','club-done','club-table'].includes(view)&&scope.team&&!item){
+  const list=await seasons()
+  for(const pair of scope.leagues.slice(0,5)){
+   const [id,season]=Array.isArray(pair)?pair:[pair,list.find(l=>l[0]===pair)?.[6]]
+   try{
+    const j=await load('football/leagues/'+id+'/'+season)
+    if(view==='club-table'){
+     const g=j.standings?.find(g=>g.some(row=>row[1]===scope.team))
+     if(g)return data(j,j.meta.name,table(g.map(r=>row(esc(r[0]),esc(j.teams[r[1]]?.[1]),esc(r[9])))))
+     continue
+    }
+    const list=j.games.filter(m=>[m.h,m.a].includes(scope.team)&&(view==='club-done'?['FT','AET','PEN']:['NS','TBD']).includes(m.sts))
+    if(list.length)return data(j,j.teams[scope.team][1],matches(list))
+   }catch{}
+  }
+  return
+ }
+ if(['league','leagues','standings','scorers','player','players','team','teams','rounds','form','stats','records'].includes(view)&&(item||scope.league)){
+  const team=view==='team',tableView=view==='standings'
+  const pair=item.match(/^(\d+)-(\d+)(?:-|$)/),round=item.match(/^vong-(\d+)$/)
+  const list=await seasons()
+  const lg=view==='rounds'?list.find(l=>l[0]===scope.roundLeague):!item&&scope.league?list.find(l=>l[0]===scope.league):leagueId(st,item,list,view,routing.aliases)
+  if(!lg||team&&!pair||scope.league&&lg[0]!==scope.league&&!item)return
+  const id=lg[0],name=lg[8]||lg[1]
+  let year=lg[6]
+  const standings=(j,groups)=>data(j,'Bảng xếp hạng · '+name+' '+year,badge('leagues',id,36)+groups.map(g=>table([row('#','CLB','Trận','HS','Điểm'),...g.map(r=>row(esc(r[0]),badge('teams',r[1],24)+link(root+'cau-lac-bo/'+id+'-'+r[1]+'-doi/',j.teams[r[1]]?.[1]||r[1]),esc(r[2]),esc(r[8]),esc(r[9])))] )).join(''))
+  let previous
+  if(tableView)try{
    const j=await load('football/standings/'+id),groups=j.seasons[year]
-   if(!groups)return
-   return data(j,'Bảng xếp hạng · '+(lg[8]||lg[1])+' '+year,badge('leagues',id,36)+groups.map(g=>table([row('#','CLB','Trận','HS','Điểm'),...g.map(r=>row(esc(r[0]),badge('teams',r[1],24)+link(root+'cau-lac-bo/'+id+'-'+r[1]+'-doi/',j.teams[r[1]][1]),esc(r[2]),esc(r[8]),esc(r[9])))] )).join(''))
+   if(groups?.some(g=>g.length))return standings(j,groups)
+   const last=Object.keys(j.seasons).filter(k=>/^20\d\d$/.test(k)&&+k<year&&j.seasons[k]?.some(g=>g.length)).sort().pop()
+   if(last)previous=()=>{
+    year=+last
+    const result=standings(j,j.seasons[last])
+    return {...result,origin:'ARCHIVE',season:year,provider:'football/standings/'+id,title:'Mùa đã lưu · '+result.title}
+   }
+  }catch{}
+  let j
+  for(const season of calendarYears(lg)){
+   try{
+    const current=await load('football/leagues/'+id+'/'+season)
+    if(!current.games?.length&&!current.standings?.length)continue
+    j=current;year=season;break
+   }catch{}
   }
-  const j=await load('football/leagues/'+id+'/'+year)
-  const games=team?j.games.filter(m=>[m.h,m.a].includes(+nums[1])):j.games
+  if(tableView)return j?.standings?.some(g=>g.length)?standings(j,j.standings):previous?.()
+  if(!j)return
+  if(['player','players','scorers'].includes(view)){
+   const players=j.topscorers?.filter(r=>view!=='player'||pair&&+pair[2]===r[0])
+   if(!players?.length||j.schema.topscorers[12]!=='goals')return
+   return data(j,name+' · '+year,table([row('Cầu thủ','Đội','Bàn','Kiến tạo'),...players.map(r=>row(...[r[1],r[8],r[12],r[13]].map(esc)))]))
+  }
+  if(view==='teams'){
+   const ids=new Set(j.games.flatMap(m=>[m.h,m.a]))
+   if(!ids.size)return
+   return data(j,name,table([...ids].map(t=>row(badge('teams',t),esc(j.teams[t][1])))))
+  }
+  if(view==='form'){
+   const rows=j.standings?.flat().filter(r=>r[10])
+   if(!rows?.length)return
+   return data(j,name+' · Phong độ',table(rows.map(r=>row(esc(j.teams[r[1]]?.[1]),esc(r[10])))))
+  }
+  const games=j.games.filter(m=>(!team||[m.h,m.a].includes(+pair[2]))&&(view!=='rounds'||!item||roundSlug(m.rd)===item))
   if(!games.length)return
-  return data(j,(team?j.teams[nums[1]][1]:lg[8]||lg[1])+' · '+year,badge('leagues',id,32)+(team?badge('teams',nums[1],32):'')+matches(games))
+  if(view==='stats'||view==='records'){
+   const done=games.filter(m=>Number.isInteger(m.gh)&&Number.isInteger(m.ga)&&['FT','AET','PEN'].includes(m.sts))
+   if(!done.length)return
+   const goals=m=>m.gh+m.ga,high=Math.max(...done.map(goals))
+   return data(j,name+' · '+year,table([row('Trận đã kết thúc',done.length),row('Tổng bàn thắng',done.reduce((x,m)=>x+goals(m),0))])+'<h2>Trận nhiều bàn nhất</h2>'+matches(done.filter(m=>goals(m)===high)))
+  }
+  return data(j,(team?j.teams[pair[2]][1]:name)+' · '+year,badge('leagues',id,32)+(team?badge('teams',pair[2],32):'')+matches(games))
  }
- if(/^(lich-|ket-qua|ty-so|truc-tiep-bong-da)/.test(base)&&!['football_club','football_league','football_national'].includes(t.profile)&&(!item||validDate(item))){
+ if((['fixtures','results'].includes(view)||!view&&/^(lich-thi-dau|ket-qua-bong-da|ket-qua|ty-so)/.test(base))&&!scope.team&&!scope.league&&(!item||validDate(item))){
   const j=await load('football/fixtures/'+day)
-  const games=base.startsWith('ket-qua')?j.games.filter(m=>['FT','AET','PEN'].includes(m.sts)):j.games
-  return data(j,(t.paths[base]||'Bóng đá')+' · '+d,matches(games))
+  const all=(view==='results'||base.startsWith('ket-qua'))?j.games.filter(m=>['FT','AET','PEN'].includes(m.sts)):j.games
+  const filter=u.searchParams.get('league')
+  const games=all.filter(m=>!filter||String(m.lg)===filter)
+  if(!games.length)return
+  return data(j,(t.paths[base]||'Bóng đá')+' · '+d,filterLinks(all.map(m=>({...m,lgName:j.leagues[m.lg]?.[5]||j.leagues[m.lg]?.[1]})),root,base+'/',d)+fixtureList(j,games,root,matchPath))
  }
 }

@@ -1,3 +1,5 @@
+import {routeView,sites as contracts} from './shared.mjs'
+import videos from './videos.json' with {type:'json'}
 import {isMarket} from './market.mjs'
 import packages from './packages.json' with {type:'json'}
 import bundles from './bundles.json' with {type:'json'}
@@ -19,7 +21,18 @@ async function read(env,path){
  if(!response.ok)return page(null,503)
  const body=response.status===206?response.body:new Response((await response.arrayBuffer()).slice(offset,offset+length)).body
  if(asset)return new Response(body,{headers:{...headers,'Content-Type':types[path.split('.').pop()]||'application/octet-stream','Cache-Control':env.STAGE==='review'?'private,no-store':'public,max-age=31536000,immutable'}})
- return page(body.pipeThrough(new DecompressionStream('gzip')),200,'STATIC')
+ const html=page(body.pipeThrough(new DecompressionStream('gzip')),200,'STATIC')
+ const ids=videos.index[path]
+ if(!ids)return html
+ let pos=0
+ return new HTMLRewriter().on('img[src="data:,"]',{element(el){
+  const id=ids[pos++]
+  if(!id||!videos.ready[id])return
+  el.removeAttribute('srcset')
+  el.setAttribute('src','/video-covers/'+id+'.jpg')
+  el.setAttribute('data-youtube',id)
+  el.setAttribute('loading','lazy')
+ }}).transform(html)
 }
 function decorate(res,site,st){
  if(!res.ok||!res.headers.get('content-type')?.includes('text/html'))return res
@@ -29,6 +42,7 @@ function decorate(res,site,st){
    const policy=e.getAttribute('content')
    if(policy)e.setAttribute('content',policy.replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com/beacon.min.js/").replace('https://img.383.im','https://img.383.im https://img.1gom.dev'))
   }})
+  .on('script[src="/assets/d8acb5f3c403b8b8648b586c3ffb012c2d4a9130ea965e435312b8ee1b8fb52b.js"]',{element(e){e.remove()}})
   .on('img[src]',{element(e){
    const src=e.getAttribute('src')
    if(/^https:\/\/img\.383\.im\/(teams|leagues)\/\d+\.webp$/.test(src))e.setAttribute('src',src.replace('img.383.im','img.1gom.dev'))
@@ -57,17 +71,24 @@ export async function demo(req,env){
 }
 async function render(req,env,u,p,st,site){
  const root='/'+st+'/'
- if(!site||!/^\/\d{3}(?:\/[a-z0-9_-]+)*\/?$/.test(p)||p.length+u.search.length>420)return page('Không tìm thấy trang',404)
+ if(p.includes('%')){
+  try{
+   const decoded=decodeURIComponent(p)
+   if(!/^\/\d{3}\/(?:[\p{L}\p{M}0-9_-]+\/)*$/u.test(decoded)||decoded.split('/').length!==p.split('/').length)return page(null,404)
+   p=decoded
+  }catch{return page(null,404)}
+ }
+ if(!site||!/^\/\d{3}(?:\/[\p{L}\p{M}0-9_-]+)*\/?$/u.test(p)||p.length+u.search.length>420)return page('Không tìm thấy trang',404)
  if(!p.endsWith('/'))return Response.redirect(u.origin+p+'/'+u.search,308)
  const route=p.slice(5),base=route.split('/')[0]
  const scoring=route.match(/^_scores\/(m|7m)\/(\d{8})\/$/)
  if(/^(wp-|xmlrpc|admin|api$|download|login|register|dang-|tai-khoan|mat-khau|feed$)/.test(base))return page(null,403)
- const present=!!bundles.entries[p]
- if(!scoring&&!present&&!/^xo-so-[a-z-]+$/.test(base)&&!(Object.hasOwn(site.paths,base)||site.dynamic.includes(base)||bundles.families[st].includes(base)||['tran-dau','cau-lac-bo','giai-dau','tran','bang-xep-hang'].includes(base)&&route.split('/').length===3))return page('Trang này chưa có bộ hiển thị phù hợp. <a href="'+root+'">Trang chủ</a>',404)
+ const present=!!bundles.entries[p],view=routeView(st,base)
+ if(!scoring&&!present&&!/^xo-so-[a-z-]+$/.test(base)&&!(Object.hasOwn(contracts[st].views,base)||Object.hasOwn(site.paths,base)||site.dynamic.includes(base)||bundles.families[st].includes(base)||['tran-dau','cau-lac-bo','giai-dau','tran','bang-xep-hang'].includes(base)&&route.split('/').length===3))return page('Trang này chưa có bộ hiển thị phù hợp. <a href="'+root+'">Trang chủ</a>',404)
  u.searchParams.delete('_frame')
   if((!present||u.search||scoring||isMarket(base))&&!(await env.DEMO_LIMIT.limit({key:req.headers.get('CF-Connecting-IP')||'unknown'})).success)return page('Vui lòng thử lại sau một phút.',429)
  if(scoring)return scores({FEED},scoring[2],scoring[1])
- if(!isMarket(base)&&['146','147','336','124','225'].includes(st)){
+ if(!['match','stream','es-match','team','rounds','player'].includes(view)&&!isMarket(base)&&['146','147','336','124','225'].includes(st)){
   try{
    const res=await pilot.fetch(new Request(u),{FEED,STATIC:{fetch:input=>read(env,new URL(input).pathname)}})
    const state=res.headers.get('X-Data-State')
@@ -76,19 +97,20 @@ async function render(req,env,u,p,st,site){
   }catch{}
  }
  const dated=u.searchParams.has('ngay')||u.searchParams.has('date')
- const refresh=isMarket(base)||!present||dated||/^(lich-thi-dau|ket-qua-bong-da|ket-qua|esports)\/$/.test(route)||route.split('/').length>2&&!route.startsWith('category/')
+ const refresh=/^(xo-so-mien-(bac|trung|nam)|xsmb|xsmt|xsmn)$/.test(base)||(base&&['es-day','fixtures','results','sport-day','lot-day','lottery','lot-province','vl-game','club-next','club-done','rounds','live'].includes(view))||(base==='ty-so-truc-tiep'&&site.profile==='operator_information')||(st==='074'&&base==='lich-v-league')||isMarket(base)||!present||dated||/^(lich-thi-dau|ket-qua-bong-da|ket-qua|esports)\/$/.test(route)||route.split('/').length>2&&!route.startsWith('category/')
  let result
  if(refresh)try{result=await resolve(st,route,u,site)}catch{}
+
  if(result||!present||dated){
   const shell=await read(env,bundles.entries[root+base+'/']?root+base+'/':root)
   if(!shell.ok)return shell
-  const label=result?'Dữ liệu API · '+result.stamp+' · Khối khác dùng bản lưu':'Chưa có dữ liệu xác minh cho trang này'
+  const label=result?(result.origin==='ARCHIVE'?'Bảng mùa trước · ':result.origin==='CACHE'?'Bản lưu gần nhất · ':['FIXTURES','SEASON','ES_SCHEDULE'].includes(result.origin)?'Lịch đã ghi nhận · ':'Dữ liệu API · ')+result.stamp+' · Khối khác dùng bản lưu':'Chưa có dữ liệu xác minh cho trang này'
   const content='<section style="margin:1rem auto;padding:16px;width:min(100%,1100px);min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere"><a href="'+root+'">← '+esc(site.name)+'</a><h1>'+esc(result?.title||label)+'</h1>'
-   +(/^(lich-|ket-qua|esports|xo-so-mien-)/.test(base)?'<label>Chọn ngày <input type="date" onchange="if(this.value)location.href=\''+root+base+'/?ngay=\'+this.value"></label>':'')
+   +(!['rounds','club-next','club-done'].includes(view)&&base!=='lich-v-league'&&/^(lich-|ket-qua|esports|xo-so-mien-)/.test(base)?'<label>Chọn ngày <input type="date" onchange="if(this.value)location.href=\''+root+base+'/?ngay=\'+this.value"></label>':'')
    +(result?.body||'<p>Hãy chọn trang khác từ menu hoặc quay lại trang chủ.</p>')+'</section>'
   const rw=new HTMLRewriter().on('main',{element(e){e.setInnerContent(content,{html:true})}}).on('title',{element(e){e.setInnerContent(result?.title||label)}})
-  if(result)rw.on('.m7-topline-h',{element(e){e.setInnerContent(result.title)}})
-  return stamp(rw.transform(shell),label,result?'API_DETAIL':'UNAVAILABLE')
+  if(result)rw.on('[data-page-h1]',{element(e){e.setInnerContent(result.title)}}).on('.m7-topline-h',{element(e){e.setInnerContent(result.title)}})
+  return stamp(rw.transform(shell),label,result?(['FIXTURES','SEASON','ES_SCHEDULE','LIVE','CACHE','ARCHIVE'].includes(result.origin)?'API_SUMMARY':'API_DETAIL'):'UNAVAILABLE')
  }
  const res=await read(env,p)
  return res.ok?stamp(res,'Bản lưu 26/12/2026 · Không phải dữ liệu trực tiếp','STATIC'):res

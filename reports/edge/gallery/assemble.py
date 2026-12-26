@@ -14,6 +14,10 @@ def assemble(here,out):
  pilot=pilot.replace(guard,"!['demo.1gom.dev','127.0.0.1','localhost'].includes(u.hostname)||")
  assert pilot.count("main=detail(st,title,groups.map")==1 and pilot.count("clean(j.teams[r[1]][1])")==1
  pilot="import {badge} from './market.mjs'\n"+pilot.replace("main=detail(st,title,groups.map","main=detail(st,title,badge('leagues',id,36)+groups.map").replace("clean(j.teams[r[1]][1])","badge('teams',r[1],24)+clean(j.teams[r[1]][1])")
+ import subprocess,sys
+ subprocess.run([sys.executable,str(here/'thumbnails.py'),str(out)],check=True)
+ for part in ['shared.mjs','contracts.json','fixture-index.json']:shutil.copy(here/part,out)
+ shutil.copy(here/'detail.mjs',out)
  shutil.copy(here/'market.mjs',out)
  pilot+='\nexport {decode,esport,competitions}\n'
  (out/'pilot.mjs').write_text(pilot)
@@ -22,4 +26,4 @@ def assemble(here,out):
  (out/'bar.mjs').write_text('export default '+json.dumps((here/'bar.html').read_text()))
  shutil.copy(here/'adapter.mjs',out)
  shutil.copy(here/'demo-ui.js',out/'site/demo-ui.js')
- return b''.join(hashlib.sha256((out/p).read_bytes()).digest() for p in ['market.mjs','bundles.json','pilot.mjs','scores.mjs','bar.mjs','adapter.mjs','site/demo-ui.js'])
+ return b''.join(hashlib.sha256((out/p).read_bytes()).digest() for p in ['shared.mjs','contracts.json','fixture-index.json','detail.mjs','videos.json','market.mjs','bundles.json','pilot.mjs','scores.mjs','bar.mjs','adapter.mjs','site/demo-ui.js'])
