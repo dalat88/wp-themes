@@ -31,7 +31,7 @@ function svbx_stream_events(?array $feed): array {
             return '';
         }
         $origin = (string) $hosts[$host];
-        if (in_array(basename($file), ['1792261121Jon3i.png', '250px-Incheon_Heungkuk_Life_Pink_Spiders_logo.png'], true)) {
+        if (in_array(basename($file), ['big_1792261121Jon3i.png', '1792261121Jon3i.png', '250px-Incheon_Heungkuk_Life_Pink_Spiders_logo.png'], true)) {
             return '';
         }
         return $origin . $dir . rawurlencode($file);

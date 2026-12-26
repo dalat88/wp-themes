@@ -46,7 +46,10 @@ function ckts_lv_url( $v, $feed ) {
 
 function ckts_lv_img( $v, $kind, $feed ) {
     $url = ckts_lv_image_url( $v, $kind, $feed );
-    if ( 'VOID_Masters_2026.jpg' === basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ) ) {
+    if ( in_array( basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ), [
+        'VOID_Masters_2026.jpg',
+        '3800f094b0bb8ac1e4ad737b9adf27f505f2dfc3d7ec49cf373c1bdf48.webp',
+    ], true ) ) {
         return '';
     }
     return $url;

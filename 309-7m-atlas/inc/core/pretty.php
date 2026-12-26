@@ -309,12 +309,12 @@ function svat_pretty_open(string $tag): string
         $quoted = $a[2][0] === '"' || $a[2][0] === "'";
         $value = $quoted ? substr($a[2], 1, -1) : $a[2];
         $key = strtolower($a[1]);
+        if (isset(SVAT_PRETTY_LIST_ATTRS[$key])) {
+            $value = trim(preg_replace('/[ \t\r\n\f]+/', ' ', $value));
+        }
         // SVG permits whitespace before a command. Keep numeric tokens intact.
         if ($name === 'path' && $key === 'd' && strlen($value) > 640) {
             $value = preg_replace('/(.{320,640}?)(?=[MmLlHhVvCcSsQqTtAaZz])/', "$1\n  ", $value);
-        }
-        if (isset(SVAT_PRETTY_LIST_ATTRS[$key])) {
-            $value = trim(preg_replace('/[ \t\r\n\f]+/', ' ', $value));
         }
         if (($key === 'class' && $value === '') || ($name === 'link' && $key === 'media' && $value === 'all')) {
             continue;
@@ -447,12 +447,24 @@ function svat_pretty_inline(SVAT_Pretty_Node $n, string $html, int $depth): stri
     foreach ($n->kids as $k) {
         $out .= svat_pretty_inline($k, $html, $depth);
     }
-    // Break inside opening tags so adjacent inline elements stay adjacent in the DOM.
-    $open = $n->open;
-    if (strlen($out) > 480 && $n->close !== '' && !str_contains($open, "\n")) {
-        $open = substr($open, 0, -1) . "\n" . str_repeat(SVAT_PRETTY_INDENT, $depth + 1) . '>';
+    if (strlen($out) > 680 && !$n->hasraw) {
+        $out = svat_pretty_wrap_inline($out, str_repeat(SVAT_PRETTY_INDENT, $depth + 1));
     }
+    $open = $n->open;
     return $open . (!empty($n->svg) || $n->box ? trim($out) : $out) . $n->close;
+}
+
+// Newlines inside tags do not create text nodes between adjacent inline elements.
+function svat_pretty_wrap_inline(string $markup, string $pad): string
+{
+    if (str_contains($markup, "\n") || str_contains($markup, '<script') || str_contains($markup, '<style')) {
+        return $markup;
+    }
+    return preg_replace_callback(
+        '~<(?:[^<>"\']|"[^"]*"|\'[^\']*\')+>~',
+        static fn ($m) => preg_replace('/^<([a-zA-Z][a-zA-Z0-9:-]*) /', '<$1' . "\n" . $pad, $m[0]),
+        $markup
+    ) ?? $markup;
 }
 
 function svat_pretty_comment(string $comment): string
@@ -1004,6 +1016,14 @@ function svat_pretty_children(SVAT_Pretty_Node $n, string $html, int $depth): st
             $pieces[] = array(svat_pretty_inline($k, $html, $kd), $k->t === 'text');
         }
         $piece = implode('', array_column($pieces, 0));
+        if (strlen($piece) > 680 && !$n->hasraw && !str_contains($piece, "\n")) {
+            foreach ($pieces as $index => [$part, $text]) {
+                if (!$text) {
+                    $pieces[$index][0] = svat_pretty_wrap_inline($part, $kpad . SVAT_PRETTY_INDENT);
+                }
+            }
+            $piece = implode('', array_column($pieces, 0));
+        }
         if (!$glued) {
             $lines[] = svat_pretty_words($pieces, $kpad);
         } elseif ($ui === 0 && !$lead) {
