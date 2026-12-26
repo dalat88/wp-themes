@@ -1,7 +1,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT||process.env.HOME+'/Public/theme/app/public/brand/generator/node_modules/playwright-core')
 const fs=require('fs')
 const sites={'146':'154-7m','147':'155-ngoaihanganh','336':'347-arsenalvn','124':'131-xsmb','225':'235-1gom-arena'}
-const cases={'146':['','truc-tiep-bong-da/','lich-thi-dau-bong-da/?ngay=2026-12-27','ket-qua-bong-da/','tran-dau/aston-villa-vs-leeds-39-1557527/','giai-dau/ngoai-hang-anh-39/'],'147':['','bang-xep-hang/','cau-lac-bo/39-42-arsenal/','lich-thi-dau/'],'336':['','tran-dau/39-1557529-crystal-palace-vs-arsenal/','bang-xep-hang/'],'124':['','xo-so-mien-bac/','xo-so-mien-bac/ngay-23-12-2026/'],'225':['','esports/']}
+const cases={'146':['','truc-tiep-bong-da/','lich-thi-dau-bong-da/?ngay=2026-12-27','ket-qua-bong-da/','tran-dau/aston-villa-vs-leeds-39-1557527/','giai-dau/ngoai-hang-anh-39/','bang-xep-hang/ngoai-hang-anh-39/'],'147':['','bang-xep-hang/','cau-lac-bo/39-42-arsenal/','lich-thi-dau/'],'336':['','tran-dau/39-1557529-crystal-palace-vs-arsenal/','bang-xep-hang/'],'124':['','xo-so-mien-bac/','xo-so-mien-bac/ngay-23-12-2026/'],'225':['','esports/']}
 const base='http://127.0.0.1:24895'
 async function run(){
  const browser=await chromium.launch({args:['--no-proxy-server']}),results=[]

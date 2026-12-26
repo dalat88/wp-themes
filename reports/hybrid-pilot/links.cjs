@@ -7,6 +7,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||process.env.HOME+'/Public/theme
  const cases=[
  ['146/truc-tiep-bong-da/','a[data-mid][href]','[data-fixture]'],
  ['146/lich-thi-dau-bong-da/','.m7-days-item:nth-child(2)','[data-matchlist]'],
+ ['146/','a[href="/146/bang-xep-hang/ngoai-hang-anh-39/"]:visible','tr[data-team]'],
  ['147/bang-xep-hang/','a.s261-byname[href]','.s261-table'],
  ['336/','a.s273-depart[href]','[data-fixture]'],
  ['124/xo-so-mien-bac/','.smb-switches a[href*="ngay-"]','.smb-class-db'],

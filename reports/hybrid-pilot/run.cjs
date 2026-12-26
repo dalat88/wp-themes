@@ -17,7 +17,7 @@ async function feed(req){
  calls[k]=(calls[k]||0)+1
  if(outage)return new Response(null,{status:503})
  const local=/^(lottery\/region\/mb|esports\/\d{8})\.json$/.test(k)
- if(!local&&!/^football\/(live|fixtures\/\d{8}|leagues\/(39|2)\/2026|standings\/(39|2)|match\/\d{1,6}\/\d{5,10})\.json$/.test(k))return new Response(null,{status:403})
+ if(!local&&!/^football\/(live|fixtures\/\d{8}|leagues\/\d{1,6}\/202[67]|standings\/\d{1,6}|match\/\d{1,6}\/\d{5,10})\.json$/.test(k))return new Response(null,{status:403})
  try{
   let body,mode
   if(local){

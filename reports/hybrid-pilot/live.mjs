@@ -1,5 +1,6 @@
 // Local pilot only. No outbound URL can be supplied by a visitor.
 const ids={'146':'154','147':'155','336':'347','124':'131','225':'235'}
+const competitions={"39":["ngoai-hang-anh-39",2026,"LKBTS"],"140":["vdqg-tay-ban-nha-140",2026,"LKBTS"],"135":["vdqg-y-135",2026,"LKBTS"],"61":["vdqg-phap-61",2026,"LKBTS"],"340":["v-league-1-340",2026,"LKB"],"17":["cup-c1-chau-a-17",2026,"LKBTS"],"40":["hang-nhat-anh-40",2026,"LKBTS"],"144":["vdqg-bi-144",2026,"LKBTS"],"188":["vdqg-uc-188",2026,"LKBTS"],"296":["vdqg-thai-lan-296",2026,"LKBTS"],"726":["sultan-cup-726",2026,"LK"],"186":["vdqg-algeria-186",2026,"LKBTS"],"417":["vdqg-bahrain-417",2026,"LKB"],"398":["vdqg-bangladesh-398",2027,"LKB"],"386":["vdqg-bo-bien-nga-386",2026,"B"],"410":["vdqg-campuchia-410",2026,"LKBTS"],"424":["vdqg-chdc-congo-424",2026,"B"],"844":["vdqg-congo-844",2026,"B"],"363":["vdqg-ethiopia-363",2026,"LKB"],"570":["vdqg-ghana-570",2026,"LKB"],"274":["vdqg-indonesia-274",2026,"LKBTS"],"584":["vdqg-libya-584",2026,"B"],"762":["vdqg-mauritania-762",2026,"LKB"],"403":["vdqg-senegal-403",2026,"LKB"],"402":["vdqg-sudan-402",2027,"B"],"425":["vdqg-syria-425",2026,"LKB"],"202":["vdqg-tunisia-202",2026,"LKBTS"],"110":["ngoai-hang-xu-wales-110",2026,"LKB"],"94":["vdqg-bo-dao-nha-94",2026,"LKBTS"],"1252":["premier-league-u22-1252",2026,"LKB"],"95":["hang-nhi-bo-dao-nha-95",2026,"LKBTS"],"233":["vdqg-ai-cap-233",2026,"LKBTS"],"78":["vdqg-duc-78",2026,"LKBTS"]}
 const pool=new Map(),pending=new Map(),backoff=new Map()
 const clean=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('đ','d').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
@@ -81,7 +82,7 @@ function schedule(j,games){
  return [...groups].map(([id,ms])=>{
  const league=j.leagues?.[id]||[],name=league[5]||league[1]||j.meta.name_vi||j.meta.name
  const teams=(m,k,side)=>'<span class="m7-match-team m7-is-'+side+'"><span class="m7-logo m7-logo-22 m7-logo-team"><img src="https://img.383.im/teams/'+m[k]+'.webp" width="22" height="22" loading="lazy" alt=""></span><span class="m7-match-name">'+clean(m[side])+'</span></span>'
- return '<section class="m7-card m7-league" data-league data-search="'+slug(name)+'"><header class="m7-league-head"><button class="m7-league-toggle" data-collapse aria-expanded="true"><span class="m7-league-name"><small>'+clean(league[6]||league[2])+'</small><b>'+clean(name)+'</b></span><span class="m7-league-count">'+ms.length+'</span></button>'+(id===39?'<a href="/146/giai-dau/ngoai-hang-anh-39/">Giải đấu</a>':'')+'</header><div class="m7-league-body">'+ms.map(m=>{
+ return '<section class="m7-card m7-league" data-league data-search="'+slug(name)+'"><header class="m7-league-head"><button class="m7-league-toggle" data-collapse aria-expanded="true"><span class="m7-league-name"><small>'+clean(league[6]||league[2])+'</small><b>'+clean(name)+'</b></span><span class="m7-league-count">'+ms.length+'</span></button>'+(competitions[id]?'<span class="m7-league-links">'+(competitions[id][2].includes('B')?'<a href="/146/bang-xep-hang/'+competitions[id][0]+'/">BXH</a>':'')+(competitions[id][2].includes('L')?'<a href="/146/giai-dau/'+competitions[id][0]+'/">Giải đấu</a>':'')+'</span>':'')+'</header><div class="m7-league-body">'+ms.map(m=>{
  const state=playing(m)?'live':finished(m)?'done':'upcoming'
  return '<a href="'+url('146',m)+'" class="m7-match m7-is-'+state+'" data-mid="'+m.id+'" data-state="'+state+'"><span class="m7-match-status" data-status><span data-label>'+clean(playing(m)?m.sts+' '+m.el:finished(m)?m.sts:m.sts==='NS'?m.tm:m.sts)+'</span></span>'+teams(m,'h','home')+'<span class="m7-match-score" data-score><b data-gh>'+clean(m.gh)+'</b><i>'+ (Number.isInteger(m.gh)?'–':'vs')+'</i><b data-ga>'+clean(m.ga)+'</b></span>'+teams(m,'a','away')+'<span class="m7-match-ht" data-ht>'+clean(Number.isInteger(m.hth)?m.hth+'-'+m.hta:'')+'</span></a>'
  }).join('')+'</div></section>'
@@ -130,7 +131,17 @@ async function handle(req,env){
  const league=/^giai-dau\/(39-ngoai-hang-anh|ngoai-hang-anh-39)\/$/.test(route)
  const football=['146','147','336'].includes(st)
  const season=()=>load('football/leagues/39/2026')
- if(football&&match){
+ const comp=st==='146'&&route.match(/^(giai-dau|bang-xep-hang)\/([a-z0-9-]+)-(\d+)\/$/)
+ if(comp){
+  const id=+comp[3],scope=competitions[id],rank=comp[1]==='bang-xep-hang'
+  if(!scope||scope[0]!==comp[2]+'-'+comp[3]||!scope[2].includes(rank?'B':'L'))fail(404,'Giải chưa xác minh')
+  const year=scope[1],j=await load(rank?'football/standings/'+id:'football/leagues/'+id+'/'+year)
+  title=(rank?'Bảng xếp hạng ':'')+(j.meta.name_vi||j.meta.name)+' · '+year
+  if(rank){
+   const groups=j.seasons[year];if(!groups?.length)fail(404,'Chưa có bảng đúng mùa')
+   main=detail(st,title,groups.map(a=>'<table class="m7-table"><thead><tr><th>#</th><th>Đội</th><th>ST</th><th>HS</th><th>Đ</th></tr></thead><tbody>'+a.map(r=>'<tr data-team="'+Number(r[1])+'"><td>'+clean(r[0])+'</td><td>'+clean(j.teams[r[1]][1])+'</td><td>'+clean(r[2])+'</td><td>'+clean(r[8])+'</td><td class="m7-is-pts">'+clean(r[9])+'</td></tr>').join('')+'</tbody></table>').join(''))
+  }else main=detail(st,title,schedule(j,j.games))
+ }else if(football&&match){
   const [,lg,id]=match
   if(st==='147'&&lg!=='39')fail(404,'Sai giải')
   const j=await load('football/match/'+lg+'/'+id)
@@ -183,7 +194,7 @@ async function handle(req,env){
    resolveAnchor=(a,body)=>{
     if(!a.includes('m7-upnext-item'))return
     const pair=Array.from(body.matchAll(/teams\/(\d+)[.]webp/g),x=>+x[1])
-    const found=games.filter(m=>m.h===pair[0]&&m.a===pair[1])
+    const found=[...index.values()].filter(m=>m.h===pair[0]&&m.a===pair[1])
     if(found.length===1)return url(st,found[0])
    }
   }
@@ -299,14 +310,22 @@ async function handle(req,env){
  }
  if(!active)return status(shell.body,state)
  // The snapshot guard runs in the head. Allow only links in this response handled by this pilot.
+ if(st==='146')for(const [id,[key,,cap]] of Object.entries(competitions)){
+  if(cap.includes('B'))rw.on('[data-panel="bxh-'+id+'"] a.m7-widget-more',{element(e){link(e,'/146/bang-xep-hang/'+key+'/')}})
+ }
  const html=(await rw.transform(shell).text()).replace(/<a\b([^>]*data-demo-disabled[^>]*)>([\s\S]*?)<\/a>/g,(raw,attrs,body)=>{
-  const target=resolveAnchor(attrs,body)
+  let target=resolveAnchor(attrs,body)
+  if(st==='146'&&!target&&attrs.includes('outside_dynamic')){
+   const hint=slug(body.replace(/<[^>]+>/g,' ').trim())
+   const item=Object.values(competitions).find(([key,,cap])=>cap.includes('L')&&key.replace(/-\d+$/,'')===hint)
+   if(item)target='/146/giai-dau/'+item[0]+'/'
+  }
   if(!target)return raw
   return '<a'+attrs.replace(/\s(?:role|aria-disabled|aria-label|tabindex|data-demo-disabled|title)="[^"]*"/g,'')+' href="'+target+'">'+body+'</a>'
  }),paths=new Set()
  for(const [,href] of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)){
   const k=href.split('?')[0]
-  if(k.startsWith(root)&&/^(?:tran-dau|cau-lac-bo|giai-dau|xo-so-mien-bac)\/[a-z0-9-]+\/$/.test(k.slice(5)))paths.add(k)
+  if(k.startsWith(root)&&/^(?:tran-dau|cau-lac-bo|giai-dau|bang-xep-hang|xo-so-mien-bac)\/[a-z0-9-]+\/$/.test(k.slice(5)))paths.add(k)
  }
  return status(html.replace(/(<script type="application\/json" id="demo-routes">)([^<]+)(<\/script>)/,(_,a,data,b)=>a+JSON.stringify([...new Set([...JSON.parse(data),...paths])])+b),state)
  }catch(error){
