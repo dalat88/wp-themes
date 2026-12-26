@@ -17,7 +17,7 @@ function s248_view_team(array $args, string $tail): ?array
         foreach (s248_fb_table((int) $x[1])['items'] as $group) {
             foreach ($group['rows'] as $row) {
                 if ($row['team']['id'] === $id) {
-                    return array('title' => $row['team']['name'], 'lead' => '', 'html' => '<div class="s248-crew-head">' . s248_logo($row['team'], 84) . '<div><h2>' . esc_html($row['team']['name']) . '</h2></div></div>' . s248_gap('Chưa có lịch đấu', 'Nguồn mới có bảng xếp hạng của đội ở giải này, chưa có lịch từng trận.') . s248_rank_table($group, (int) $x[1], 0, false), 'index' => false, 'ttl' => 900);
+                    return array('title' => $row['team']['name'], 'lead' => '', 'desc' => $row['team']['name'] . ' — ' . $group['name'], 'html' => '<div class="s248-crew-head">' . s248_logo($row['team'], 84) . '<div><h2>' . esc_html($row['team']['name']) . '</h2></div></div>' . s248_gap('Chưa có lịch đấu', 'Nguồn mới có bảng xếp hạng của đội ở giải này, chưa có lịch từng trận.') . s248_rank_table($group, (int) $x[1], 0, false), 'index' => false, 'ttl' => 900);
                 }
             }
         }

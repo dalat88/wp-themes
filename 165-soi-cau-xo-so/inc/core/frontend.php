@@ -102,7 +102,7 @@ function s159_asset_version(string $rel): string
   'assets/css/visits.css' => 'c9940abb0256',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => '8022df0d7a2e',
-  'assets/js/app.js' => 'fc16a50a1632',
+  'assets/js/app.js' => '3fc515afdb1b',
   'assets/js/visits.js' => 'e35b351ef26d',
 );
     return $versions[$rel] ?? '';

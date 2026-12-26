@@ -7,7 +7,7 @@ $stats = s162_vl_stats('mega645', 100);
 $rows = array_map(fn ($d) => array($d['ky'], s162_weekday($d['day']) . ', ' . s162_time('d/m/Y', s162_day_ts($d['day'])), $d['numbers'], s162_money($d['jackpots'][0] ?? 0), $d['url']), $list['items']);
 ?>
 <?php if ($draw) : ?>
-    <section class="s162-holder s162-show" data-cage="<?php echo esc_attr((string) wp_json_encode($rows)); ?>">
+    <section class="s162-holder s162-show" data-cage="<?php echo esc_attr((string) wp_json_encode($rows, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)); ?>">
         <div class="s162-show-say">
             <h1>Kết quả Mega 6/45</h1>
             <p class="s162-show-when" aria-live="polite">Kỳ <a href="<?php echo esc_url($draw['url']); ?>" data-cage-ky>#<?php echo esc_html($draw['ky']); ?></a> <span data-cage-day><?php echo esc_html(s162_weekday($draw['day']) . ', ' . s162_time('d/m/Y', s162_day_ts($draw['day']))); ?></span></p>

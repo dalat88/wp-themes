@@ -19,7 +19,7 @@ add_action('wp_enqueue_scripts', static function () {
         'rest' => esc_url_raw(rest_url('7m-tieu-diem/v1/')),
         'today' => svtd_day(),
     ]);
-    if (svtd_route() === 'stream') {
+    if (svtd_route() === 'stream' && svtd_can_play_stream()) {
         wp_enqueue_script('m7-hls', "$uri/assets/vendor/hls.light.js", [], null, ['strategy' => 'defer', 'in_footer' => true]);
     }
 }, 20);

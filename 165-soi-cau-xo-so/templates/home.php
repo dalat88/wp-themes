@@ -13,7 +13,7 @@ $claims = array(
     'lon' => array('Đề lộn kiểu gì cũng có mặt', 'Đảo hai số cuối giải đặc biệt rồi dò ở kỳ sau.'),
     'ghep' => array('Ghép đầu giải đặc biệt với đuôi giải nhất', 'Chữ số đầu của giải đặc biệt đứng trước, chữ số cuối của giải nhất đứng sau.'),
 );
-$line = implode(' ', array_map(fn ($d) => $d['day'] . ':' . implode('', $d['tails']), $t['draws']));
+$line = implode("\n", array_map(fn ($d) => $d['day'] . ':' . implode('', $d['tails']), $t['draws']));
 $mine = count(array_filter($t['draws'], fn ($d) => in_array('68', $d['tails'], true)));
 $posts = (string) get_permalink((int) get_option('page_for_posts'));
 ?>

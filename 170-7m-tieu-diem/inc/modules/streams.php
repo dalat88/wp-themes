@@ -9,6 +9,11 @@ const SVTD_SPORT_LABELS = [
 
 const SVTD_STREAM_LIVE_CODES = ['LIVE', '1H', '2H', 'HT', 'ET', 'P'];
 
+function svtd_can_play_stream(): bool {
+    // A URL in the upstream schedule is not a playback licence.
+    return (bool) apply_filters('svtd_stream_playback_authorized', false);
+}
+
 function svtd_stream_events(?array $feed): array {
     if (!$feed) {
         return [];
@@ -21,7 +26,15 @@ function svtd_stream_events(?array $feed): array {
             return '';
         }
         [$host, $dir] = $paths[$kind][$ref[0]];
-        return isset($hosts[$host]) ? $hosts[$host] . $dir . rawurlencode((string) $ref[1]) : '';
+        $file = (string) ($ref[1] ?? '');
+        if (!isset($hosts[$host]) || $file === '' || strpbrk($file, '?#') !== false || preg_match('/%3[fF]/', $file)) {
+            return '';
+        }
+        $origin = (string) $hosts[$host];
+        if (in_array(basename($file), ['1792261121Jon3i.png', '250px-Incheon_Heungkuk_Life_Pink_Spiders_logo.png'], true)) {
+            return '';
+        }
+        return $origin . $dir . rawurlencode($file);
     };
     $resolve = static fn ($dict, $ref) => is_array($ref) ? $ref : (($dict[$ref] ?? null) ?: []);
 

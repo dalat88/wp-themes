@@ -19,7 +19,7 @@ add_action('wp_enqueue_scripts', static function () {
         'rest' => esc_url_raw(rest_url('7m-stats/v1/')),
         'today' => svst_day(),
     ]);
-    if (svst_route() === 'stream') {
+    if (svst_route() === 'stream' && svst_can_play_stream()) {
         wp_enqueue_script('m7-hls', "$uri/assets/vendor/hls.light.js", [], null, ['strategy' => 'defer', 'in_footer' => true]);
     }
 }, 20);

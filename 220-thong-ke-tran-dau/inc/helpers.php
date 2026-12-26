@@ -66,6 +66,11 @@ function s126_number($value, int $decimals = 0): string
 function s126_image(string $folder, string $file): string
 {
     $id = pathinfo($file, PATHINFO_FILENAME);
+    // Verified missing team badges. Retry the origin after the negative cache expires.
+    if ($folder === 'teams' && in_array($id, array('28736', '28742'), true)
+        && time() < strtotime('2027-01-02 UTC')) {
+        return '';
+    }
     return preg_match('/^[a-z0-9-]{1,40}$/i', $id) ? S126_MEDIA . $folder . '/' . strtolower($id) . '.webp' : '';
 }
 

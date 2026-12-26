@@ -45,6 +45,14 @@ function ckbx_lv_url( $v, $feed ) {
 }
 
 function ckbx_lv_img( $v, $kind, $feed ) {
+    $url = ckbx_lv_image_url( $v, $kind, $feed );
+    if ( 'VOID_Masters_2026.jpg' === basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ) ) {
+        return '';
+    }
+    return $url;
+}
+
+function ckbx_lv_image_url( $v, $kind, $feed ) {
 	if ( is_string( $v ) ) {
 		return preg_match( '#^https?://#i', $v ) ? $v : '';
 	}

@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-const S244_PRETTY_INDENT = '    ';
+const S244_PRETTY_INDENT = '  ';
 
 const S244_PRETTY_WIDTH = 160;
 
@@ -309,6 +309,10 @@ function s244_pretty_open(string $tag): string
         $quoted = $a[2][0] === '"' || $a[2][0] === "'";
         $value = $quoted ? substr($a[2], 1, -1) : $a[2];
         $key = strtolower($a[1]);
+        // SVG permits whitespace before a command. Keep numeric tokens intact.
+        if ($name === 'path' && $key === 'd' && strlen($value) > 640) {
+            $value = preg_replace('/(.{320,640}?)(?=[MmLlHhVvCcSsQqTtAaZz])/', "$1\n  ", $value);
+        }
         if (isset(S244_PRETTY_LIST_ATTRS[$key])) {
             $value = trim(preg_replace('/[ \t\r\n\f]+/', ' ', $value));
         }
@@ -443,7 +447,12 @@ function s244_pretty_inline(S244_Pretty_Node $n, string $html, int $depth): stri
     foreach ($n->kids as $k) {
         $out .= s244_pretty_inline($k, $html, $depth);
     }
-    return $n->open . (!empty($n->svg) || $n->box ? trim($out) : $out) . $n->close;
+    // Break inside opening tags so adjacent inline elements stay adjacent in the DOM.
+    $open = $n->open;
+    if (strlen($out) > 480 && $n->close !== '' && !str_contains($open, "\n")) {
+        $open = substr($open, 0, -1) . "\n" . str_repeat(S244_PRETTY_INDENT, $depth + 1) . '>';
+    }
+    return $open . (!empty($n->svg) || $n->box ? trim($out) : $out) . $n->close;
 }
 
 function s244_pretty_comment(string $comment): string

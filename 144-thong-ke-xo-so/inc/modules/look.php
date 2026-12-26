@@ -1,6 +1,14 @@
 <?php
 defined('ABSPATH') || exit;
 
+add_action('wp_enqueue_scripts', static function () {
+    if (!is_front_page()) {
+        return;
+    }
+    wp_enqueue_style('s157-homeclub', s157_theme_file_url('assets/css/home.css'), array('s157-base'), null);
+    wp_enqueue_script('s157-homeclub', s157_theme_file_url('assets/js/home.js'), array('s157-app'), null, array('in_footer' => true, 'strategy' => 'defer'));
+}, 119);
+
 function s157_ui_post(array $p): string
 {
     return '<article class="s157-record"><time datetime="' . esc_attr(s157_time('c', $p['ts'])) . '"><b>' . esc_html(s157_time('d', $p['ts'])) . '</b>' . esc_html(s157_time('m/Y', $p['ts'])) . '</time><h3><a href="' . esc_url($p['url']) . '">' . esc_html($p['title']) . '</a></h3><span>' . esc_html($p['cat']) . '</span></article>';
@@ -88,7 +96,7 @@ function s157_day_line(string $region, int $many = 100): string
         }
         $out[] = $draw['day'] . ':' . $tails;
     }
-    return implode(' ', $out);
+    return implode("\n", $out);
 }
 
 function s157_field_big(array $s): string

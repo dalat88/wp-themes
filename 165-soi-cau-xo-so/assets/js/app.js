@@ -130,7 +130,7 @@ if (document.querySelector('[data-until]')) {
 
   const own = document.querySelector('[data-own]');
   if (own) {
-    const rows = own.dataset.draws.split(' ').map((line) => line.split(':')[1].match(/\d\d/g));
+    const rows = own.dataset.draws.trim().split(/\s+/).map((line) => line.split(':')[1].match(/\d\d/g));
     const input = own.querySelector('[data-own-input]');
     const strip = own.querySelector('[data-own-strip]');
     const test = () => {

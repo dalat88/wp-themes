@@ -1,6 +1,14 @@
 <?php
 defined('ABSPATH') || exit;
 
+add_action('wp_enqueue_scripts', static function () {
+    if (!is_front_page()) {
+        return;
+    }
+    wp_enqueue_style('s162-local', s162_theme_file_url('assets/css/home.css'), array('s162-base'), null);
+    wp_enqueue_script('s162-local', s162_theme_file_url('assets/js/home.js'), array('s162-app'), null, array('in_footer' => true, 'strategy' => 'defer'));
+}, 119);
+
 function s162_ui_post(array $p): string
 {
     return '<article class="s162-leaf"><a href="' . esc_url($p['url']) . '"><span class="s162-leaf-ball" aria-hidden="true">' . esc_html(s162_time('d', $p['ts'])) . '</span><h3>' . esc_html($p['title']) . '</h3><p>' . esc_html($p['cat']) . '<time datetime="' . esc_attr(s162_time('c', $p['ts'])) . '">' . esc_html(s162_time('d/m/Y', $p['ts'])) . '</time></p></a></article>';

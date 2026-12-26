@@ -90,7 +90,7 @@ get_header();
         </nav>
         <div class="m7-watch">
             <div class="m7-watch-player">
-                <?php if ($streams) : ?>
+                <?php if ($streams && svli_can_play_stream()) : ?>
                     <div class="m7-hls-box" data-sport="<?php echo esc_attr((string) ($e['sport'] ?? '')); ?>">
                         <div class="m7-hls-frame">
                             <video class="m7-hls" data-hls="<?php echo esc_url($streams[0]['src']); ?>" poster="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/img/og-default.jpg'); ?>" controls controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline muted autoplay
@@ -116,7 +116,9 @@ get_header();
                         </div>
                     <?php endif; ?>
                 <?php else :
-                    svli_empty('Luồng phát sẽ mở khi trận đấu bắt đầu (' . svli_time($e['ts'], 'H:i d/m') . ').', '📺');
+                    svli_empty(svli_can_play_stream()
+                        ? 'Luồng phát sẽ mở khi trận đấu bắt đầu (' . svli_time($e['ts'], 'H:i d/m') . ').'
+                        : 'Chưa xác minh quyền phát sóng.', '📺');
                 endif; ?>
 
                 <div class="m7-card m7-watch-info m7-is-bar">

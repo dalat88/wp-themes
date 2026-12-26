@@ -98,11 +98,13 @@ function s162_asset_version(string $rel): string
   'assets/css/admin.css' => 'e89ca9769e75',
   'assets/css/base.css' => 'f33a0a957883',
   'assets/css/fonts.css' => '8573b771c9b3',
-  'assets/css/theme.css' => '6b97a3f83a29',
+  'assets/css/home.css' => 'beab74d65a91',
+  'assets/css/theme.css' => '6f31b45ee8ca',
   'assets/css/visits.css' => 'd54144d0599d',
   'assets/js/a11y.js' => '9e0c305c939b',
   'assets/js/admin.js' => '8a974c03cc39',
-  'assets/js/app.js' => 'ad914e8adc34',
+  'assets/js/app.js' => '3bab49914692',
+  'assets/js/home.js' => '4fd005d71670',
   'assets/js/visits.js' => 'e35b351ef26d',
 );
     return $versions[$rel] ?? '';
