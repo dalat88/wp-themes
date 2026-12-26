@@ -1,6 +1,15 @@
 (()=>{
 const prefix='/'+location.pathname.split('/')[1]+'/'
-const info=t=>{if(parent!==window)parent.postMessage({notice:t},location.origin)}
+const panel=()=>document.querySelector('demo-toolbar')?.shadowRoot
+const info=t=>{const el=panel()?.querySelector('#state');if(el)el.textContent=t}
+document.addEventListener('error',e=>{
+ const img=e.target
+ if(!(img instanceof HTMLImageElement)||img.dataset.badgeTried)return
+ if(/^https:\/\/img\.1gom\.dev\/(teams|leagues)\/\d+\.webp$/.test(img.src)){
+  img.dataset.badgeTried='1'
+  img.src=img.src.replace('img.1gom.dev','img.383.im')
+ }
+},true)
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')
  if(!a)return
@@ -17,6 +26,15 @@ document.addEventListener('submit',e=>{
 },true)
 navigator.sendBeacon=()=>false
 document.addEventListener('DOMContentLoaded',()=>{
+ const shadow=panel()
+ const btn=shadow?.querySelector('#fold')
+ if(btn)btn.onclick=()=>{
+  const mini=shadow.querySelector('nav').classList.toggle('mini')
+  btn.textContent=mini?'▼ 1GOM':'▲'
+  btn.setAttribute('aria-expanded',String(!mini))
+  btn.setAttribute('aria-label',mini?'Mở thanh công cụ':'Thu gọn thanh công cụ')
+ }
+ if(btn)btn.disabled=false
  const data=document.querySelector('meta[name="demo-state"]')
  info(data?.content||'Bản lưu · Không phải dữ liệu trực tiếp')
  document.querySelectorAll('[data-demo-disabled]').forEach(a=>a.title='Chức năng cần WordPress hoặc nguồn ngoài')

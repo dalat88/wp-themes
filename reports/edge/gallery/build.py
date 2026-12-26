@@ -36,7 +36,7 @@ packages=json.loads((out/'packages.json').read_bytes())
 for c in cards:c['ready']=c['key'][:3] in packages
 html=(here/'index.html').read_text().replace('__CARDS__',json.dumps(cards,ensure_ascii=False).replace('<',r'\u003c'))
 (site/'index.html').write_text(html)
-(site/'_headers').write_text("/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n  Content-Security-Policy: default-src 'self'; img-src 'self' https://img.1gom.dev; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'\n/thumb/*\n  Cache-Control: public,max-age=31536000,immutable\n/manifest/\n  Content-Type: application/json\n")
+(site/'_headers').write_text("/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n  Content-Security-Policy: default-src 'self'; img-src 'self' https://img.1gom.dev; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com/beacon.min.js/; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'\n/thumb/*\n  Cache-Control: public,max-age=31536000,immutable\n/manifest/\n  Content-Type: application/json\n")
 shutil.copy(edge/'guide.html',site/'guide/index.html')
 shutil.copy(here/'worker.mjs',out/'worker.mjs')
 (out/'keys.json').write_text(json.dumps({c['key']:c['cover'] for c in cards}))

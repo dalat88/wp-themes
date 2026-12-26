@@ -7,6 +7,7 @@ const mode=process.argv[2],host=mode==='review'?'http://127.0.0.1:24906':'https:
  for(const [st,width] of [['001',1440],['003',390],['146',1440],['124',390],['225',1440],['339',390]]){
  const p=await b.newPage({viewport:{width,height:900}})
  const errors=[]
+ p.on('console',m=>{if(/sandbox|Content Security Policy|script-src/.test(m.text()))errors.push(m.text().slice(0,95))})
  p.on('pageerror',e=>errors.push(e.message.slice(0,90)))
  p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(host))errors.push([r.status(),new URL(r.url()).pathname])})
  try{
@@ -14,13 +15,13 @@ const mode=process.argv[2],host=mode==='review'?'http://127.0.0.1:24906':'https:
  await p.fill('#find',st+'-')
  await p.click('[data-key^="'+st+'-"] a.primary',{timeout:6000})
  await p.waitForSelector('#fold',{timeout:8000})
- const iframe=p.frameLocator('iframe')
+ const iframe=p
  await iframe.locator('main').first().waitFor({timeout:18000})
  await p.click('#fold');assert.equal(await p.getAttribute('#fold','aria-expanded'),'false')
  await p.click('#fold')
  await p.waitForTimeout(600)
  await p.screenshot({path:mode+'-'+st+'.png'})
- const f=p.frames()[1]
+ const f=p
  const check=await f.evaluate(()=>[document.styleSheets.length,document.documentElement.scrollWidth-innerWidth])
  const a=await f.evaluate(st=>{
  const el=[...document.querySelectorAll('nav a[href],main a[href]')].find(el=>el.pathname.startsWith('/'+st+'/')&&el.pathname.length>5&&el.getBoundingClientRect().width>0&&!el.hasAttribute('data-demo-disabled'))

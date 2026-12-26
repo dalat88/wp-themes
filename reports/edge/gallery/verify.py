@@ -15,7 +15,7 @@ for p in ['/340/','/000/','/review/','/release/','/download/340/','/qa/005-bongd
  read(p,404)
 for p in ['/001/wp-admin/','/001/wp-json/']:read(p,403)
 for st in ['001','146','339']:
- assert b'<iframe' in read('/'+st+'/')
+ assert b'<demo-toolbar>' in read('/'+st+'/')
  if st in m['packages']:
   assert hashlib.sha256(read('/download/'+st+'/')).hexdigest()==m['packages'][st]['sha256']
 print('OK',m['release'],len(m['demos']),len(m['packages']))

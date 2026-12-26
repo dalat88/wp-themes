@@ -1,20 +1,35 @@
+import {env} from 'cloudflare:workers'
+import {market,isMarket,badge} from './market.mjs'
 import {decode,esport,competitions} from './pilot.mjs'
 const pending=new Map(),cache=new Map()
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const today=()=>new Date(Date.now()+25200000).toISOString().slice(0,10)
 const validDate=x=>/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('đ','d').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
-const contract=/^(football\/(live|leagues|fixtures\/\d{8}|match\/\d{1,6}\/\d{5,10}|leagues\/\d{1,6}\/20\d\d|standings\/\d{1,6})|esports\/\d{8}|lottery\/(province\/[a-z-]{3,30}|region\/(mb|mn|mt)|vietlott\/(keno|mega645|power655|lotto535|max3d|max3dpro|bingo18)(?:\/\d{4,9})?))$/
+const contract=/^(football\/(live|leagues|odds\/(live|\d{8})|fixtures\/\d{8}|match\/\d{1,6}\/\d{5,10}|leagues\/\d{1,6}\/20\d\d|standings\/\d{1,6})|esports\/\d{8}|lottery\/(province\/[a-z-]{3,30}|region\/(mb|mn|mt)|vietlott\/(keno|mega645|power655|lotto535|max3d|max3dpro|bingo18)(?:\/\d{4,9})?))$/
 export async function source(key){
  if(!contract.test(key))throw Error('contract')
  const hit=cache.get(key)
  if(hit&&hit.until>Date.now())return hit.body
  if(!pending.has(key))pending.set(key,(async()=>{
  const url='https://api.383.im/'+key+'.json'
- const ttl=key.endsWith('live')?15:/fixtures|match|esports|lottery/.test(key)?45:300
+ const ttl=key.endsWith('live')?15:/fixtures|odds|match|esports|lottery/.test(key)?45:300
+ // Only the validated sports key can reach the existing data bucket.
+ let body
+ if(env.PACKAGES){
+  try{
+   const file=await env.PACKAGES.get(key+'.json',{onlyIf:{uploadedAfter:new Date(Date.now()-ttl*1000)}})
+   if(file?.body&&file.size<10000000){
+    const raw=await file.text(),data=JSON.parse(raw)
+    if(data.meta?.sport===key.split('/')[0]||key.startsWith('lottery/')&&data.schema==='lottery')body=raw
+   }
+  }catch{}
+ }
+ if(!body){
  const r=await fetch(url,{headers:{Accept:'application/json','User-Agent':'1GOM-Release-Verification/1.0'},redirect:'manual',signal:AbortSignal.timeout(5800),cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':ttl,'404':60,'500-599':0}}})
  if(!r.ok||Number(r.headers.get('Content-Length'))>10000000)throw Error('feed')
- const body=await r.text()
+ body=await r.text()
+ }
  if(body.length>10000000||body[0]!=='{')throw Error('body')
  if(body.length<1300000){
   if(cache.size>=12)cache.delete(cache.keys().next().value)
@@ -48,6 +63,7 @@ export async function resolve(st,route,u,t){
  const data=(j,title,body)=>({title,body,stamp:j.meta?.updated_at||j.updated_at||d})
  const paths=[...t.dynamic,...Object.keys(t.paths)]
  const matchPath=paths.find(x=>/^(tran-dau|chi-tiet-tran|match|thong-tin-tran|dien-bien-tran)(-1gom)?$/.test(x))||'tran-dau'
+ if(isMarket(base))return market(source,base,item,d,root,matchPath,t)
  const matches=games=>table(games.map(m=>row(esc(m.dt),link(root+matchPath+'/'+m.lg+'-'+m.id+'-'+slug(m.home+' vs '+m.away)+'/',m.home+' – '+m.away),esc(score(m)),esc(m.sts))))
  if(/^(xo-so|xsmb|xsmn|xsmt|ket-qua-xo-so|vietlott)/.test(base)){
   if(base==='vietlott'){
@@ -116,12 +132,12 @@ export async function resolve(st,route,u,t){
   if(/bxh|bang-xep|bang-diem|thu-hang|vi-tri/.test(base)){
    const j=await load('football/standings/'+id),groups=j.seasons[year]
    if(!groups)return
-   return data(j,'Bảng xếp hạng · '+(lg[8]||lg[1])+' '+year,groups.map(g=>table([row('#','CLB','Trận','HS','Điểm'),...g.map(r=>row(esc(r[0]),link(root+'cau-lac-bo/'+id+'-'+r[1]+'-doi/',j.teams[r[1]][1]),esc(r[2]),esc(r[8]),esc(r[9])))] )).join(''))
+   return data(j,'Bảng xếp hạng · '+(lg[8]||lg[1])+' '+year,badge('leagues',id,36)+groups.map(g=>table([row('#','CLB','Trận','HS','Điểm'),...g.map(r=>row(esc(r[0]),badge('teams',r[1],24)+link(root+'cau-lac-bo/'+id+'-'+r[1]+'-doi/',j.teams[r[1]][1]),esc(r[2]),esc(r[8]),esc(r[9])))] )).join(''))
   }
   const j=await load('football/leagues/'+id+'/'+year)
   const games=team?j.games.filter(m=>[m.h,m.a].includes(+nums[1])):j.games
   if(!games.length)return
-  return data(j,(team?j.teams[nums[1]][1]:lg[8]||lg[1])+' · '+year,matches(games))
+  return data(j,(team?j.teams[nums[1]][1]:lg[8]||lg[1])+' · '+year,badge('leagues',id,32)+(team?badge('teams',nums[1],32):'')+matches(games))
  }
  if(/^(lich-|ket-qua|ty-so|truc-tiep-bong-da)/.test(base)&&!['football_club','football_league','football_national'].includes(t.profile)&&(!item||validDate(item))){
   const j=await load('football/fixtures/'+day)
