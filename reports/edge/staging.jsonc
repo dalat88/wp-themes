@@ -1,0 +1,43 @@
+{
+  "name": "owner-demo-staging",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-03-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "staging-demo.1gom.dev",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./site",
+    "binding": "SITE",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "theme-demo-assets-staging"
+    },
+    {
+      "binding": "PACKAGES",
+      "bucket_name": "theme-private-packages-staging"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "DOWNLOAD_LIMIT",
+      "namespace_id": "33903",
+      "simple": {
+        "limit": 6,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "TARGET": "staging"
+  }
+}

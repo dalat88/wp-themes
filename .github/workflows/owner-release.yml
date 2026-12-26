@@ -1,0 +1,61 @@
+name: 1GOM release
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [staging, production]
+        required: true
+      operation:
+        type: choice
+        options: [validate, verify, deploy, rollback]
+        required: true
+      digest:
+        description: Approved release SHA-256 for writes
+        type: string
+      previous:
+        description: Version ID for rollback
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: owner-demo-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'dalat88/wp-themes' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Fetch only release source at the event commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- reports/edge
+          npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund wrangler@4.176.0
+          echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Check release and perform requested operation
+        working-directory: reports/edge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_DIR: ${{ runner.temp }}/approved
+          REQUEST_SHA: ${{ inputs.digest }}
+          APPROVED_SHA: ${{ inputs.target == 'production' && vars.PRODUCTION_SHA || inputs.target == 'staging' && vars.STAGING_SHA || '' }}
+          ROLLBACK_ID: ${{ inputs.previous }}
+          ROLLBACK_SCOPE: ${{ vars.ROLLBACK_SCOPE }}
+          DNS_CUTOVER: ${{ vars.DNS_CUTOVER }}
+          STAGING_ACCESS: ${{ inputs.operation != 'validate' && secrets.STAGING_ACCESS || '' }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ (inputs.operation == 'deploy' || inputs.operation == 'rollback') && secrets.CLOUDFLARE_API_TOKEN || '' }}
+          OP: ${{ inputs.operation }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          mkdir -p "$INPUT_DIR"
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then unset CLOUDFLARE_API_TOKEN; fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then unset CLOUDFLARE_ACCOUNT_ID; fi
+          python3 release.py "$OP" "$TARGET"

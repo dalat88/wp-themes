@@ -1,0 +1,31 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>1GOM · Thư viện giao diện</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f6fa;color:#19243a;font:16px system-ui}header{background:#12223d;color:white}main,nav{max-width:1280px;padding:22px 4%;margin:auto}nav,section,footer,aside{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav b{color:#52edcd;letter-spacing:2px}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-1.5px;margin:14px 0 22px}input,select,button,a,span{font:inherit;border:0;border-radius:10px;padding:12px;text-decoration:none;color:inherit;max-width:100%}input,select{border:1px solid #dae0eb;flex:1 1 230px}button,a{cursor:pointer}a{background:#1661da;color:white}nav a{background:#253955}button{background:#eef2fb}button:disabled{opacity:.5}section{margin-bottom:20px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}article{background:white;border:1px solid #e1e6ee;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}figure{margin:0;height:164px;background:linear-gradient(130deg,#142641,#29577a);display:grid;place-items:center;color:#a5f8e0;font:bold 52px system-ui;letter-spacing:-2px}img{width:100%;height:164px;object-fit:contain}aside,footer{padding:16px}h2{font-size:19px;margin:0 16px;overflow-wrap:anywhere}small,p{color:#536179}footer{margin-top:auto;font-size:14px;justify-content:flex-start}span{background:#eff2f6;color:#536179}#pager{margin-top:24px;justify-content:center}
+</style>
+<header><nav><b>1GOM / DEMO</b><a href="/guide/">Hướng dẫn cài đặt ↗</a></nav></header>
+<main><h1>Thư viện giao diện WordPress</h1><section><input type="search" aria-label="Tìm giao diện" placeholder="Nhập STT hoặc tên giao diện"><select aria-label="Nhóm chức năng"><option value="">Tất cả nhóm chức năng</option></select></section><p aria-live="polite"></p><div id="grid"></div><section id="pager"><button>← Trước</button><strong></strong><button>Sau →</button></section></main>
+<script>
+const data=__ROWS__,q=document.querySelector('input'),group=document.querySelector('select'),[prev,next]=document.querySelectorAll('button'),grid=document.querySelector('#grid')
+for(const name of [...new Set(data.map(t=>t.group))].sort())group.add(new Option(name,name))
+let page=0
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
+function render(){
+ const a=data.filter(t=>(!group.value||group.value===t.group)&&norm(t.stt+' '+t.name).includes(norm(q.value.trim())))
+ document.querySelector('p').textContent=a.length+' giao diện · '+a.filter(t=>t.demo).length+' bản xem thử · '+a.filter(t=>t.pkg).length+' bản tải xuống'
+ grid.replaceChildren()
+ for(const t of a.slice(page*18,page*18+18)){
+ const card=document.createElement('article')
+ card.innerHTML='<figure></figure><aside><small></small><small></small></aside><h2></h2><footer></footer>'
+ const f=card.querySelector('figure')
+ f.textContent='#'+t.stt
+ if(t.shots){const img=new Image();img.loading='lazy';img.alt=t.name;const pick=()=>img.src=t.shots[innerWidth<600?1:0];pick();f.replaceChildren(img);const btn=document.createElement('button');btn.textContent='Đổi ảnh máy tính / di động';btn.onclick=()=>img.src=img.src.endsWith(t.shots[0])?t.shots[1]:t.shots[0];card.append(btn)}
+ card.querySelector('h2').textContent=t.name
+ card.querySelector('small').textContent=t.stt+' · '+t.group
+ card.querySelector('small:last-child').textContent='v'+t.version+' · '+(t.size/1048576).toFixed(2)+' MiB'
+ for(const [ok,label,url]of [[t.demo,'Xem demo','/'+t.stt+'/'],[t.pkg,'Tải ZIP','/download/'+t.stt+'/']]){
+ const link=document.createElement(ok?'a':'span');link.textContent=ok?label:label+' · Chưa phát hành';if(ok)link.href=url;card.querySelector('footer').append(link)}
+ grid.append(card)}
+ prev.disabled=!page;next.disabled=(page+1)*18>=a.length;document.querySelector('strong').textContent=a.length?(page+1)+' / '+Math.ceil(a.length/18):'Không có kết quả'
+}
+q.oninput=group.onchange=()=>{page=0;render()};prev.onclick=()=>{page--;render();scrollTo(0,0)};next.onclick=()=>{page++;render();scrollTo(0,0)};render()
+</script></html>
