@@ -133,6 +133,12 @@ def main():
     check(len(zones)==1 and zones[0]['account']['id']==os.environ['CLOUDFLARE_ACCOUNT_ID'],'zone')
     z='zones/'+zones[0]['id']
     records=cf(z+'/dns_records?name='+host)
+    if not records:
+     records=[r for r in cf(z+'/dns_records?name=%2A.1gom.dev') if r['name']=='*.1gom.dev']
+     check(records,'Missing wildcard DNS')
+     old=http.build_opener(NoRedirect).open(http.Request('https://'+host+'/',headers={'User-Agent':'1GOM-Release-Verification/1.0'}),timeout=20)
+     check(old.status==200 and old.headers.get('cf-ray') and old.headers.get('server','').lower()=='cloudflare','DNS proxy not confirmed for exact host')
+     print('Proxied wildcard verified for exact route',host)
     check(any(r['proxied'] and r['type'] in ['A','AAAA','CNAME'] for r in records),'proxied DNS required')
     routes=cf(z+'/workers/routes')
     check(not any(r.get('script')!='owner-demo-production' and ('demo.1gom.dev' in r['pattern'] or '*.1gom.dev' in r['pattern']) for r in routes),'route conflict')
