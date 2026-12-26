@@ -1214,6 +1214,11 @@ function generate_xoso_native_canonical( $canonical ) {
 add_filter( 'get_canonical_url', 'generate_xoso_native_canonical', 200 );
 
 function generate_xoso_archive_canonical_url() {
+	// The group directory links to ten topic pages, separate from the searchable dictionary.
+	if ( 'dream-groups' === get_query_var( 'xu_directory' ) && ! is_404() ) {
+		return home_url( '/so-mo/nhom/' );
+	}
+
 	$paged = max( 1, absint( get_query_var( 'paged' ) ) );
 	$url = '';
 	if ( is_front_page() || is_home() ) {
