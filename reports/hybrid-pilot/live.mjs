@@ -240,11 +240,12 @@ async function handle(req,env){
   }
   active=true
  }else if(st==='124'&&/^(xo-so-mien-bac\/(ngay-\d\d-\d\d-\d{4}\/)?)?$/.test(route)){
-  const j=await load('lottery/region/mb'),d=route.match(/ngay-([0-9-]+)/)?.[1]||u.searchParams.get('date')
+  const j=await load('lottery/region/mb'),requested=u.searchParams.get('ngay')||u.searchParams.get('date')
+  const d=route.match(/ngay-([0-9-]+)/)?.[1]||(/^\d{4}-\d{2}-\d{2}$/.test(requested)?requested.split('-').reverse().join('-'):requested)
   const item=d?j.items.find(i=>i.d===d.split('-').reverse().join('-')):j.items[0]
   if(!item?.pr)fail(404,'Không có kỳ quay này')
   const prefix='section.smb-slate-mb[data-latest]',dt=item.d.split('-').reverse().join('-')
-  if(!shell.ok)shell=await env.STATIC.fetch('https://static/124/xo-so-mien-bac/')
+  if(d||!shell.ok)shell=await env.STATIC.fetch('https://static/124/xo-so-mien-bac/')
   check(['db','g1','g2','g3','g4','g5','g6','g7'].every((k,i)=>item.pr[k]?.length===[1,1,2,6,4,6,3,4][i]&&item.pr[k].every(n=>/^\d+$/.test(n))),'Kỳ quay chưa đủ số')
   rw.on(prefix,{element(e){e.setAttribute('data-date',item.d)}})
   rw.on(prefix+' .smb-slate-title a',{element(e){link(e,'/124/xo-so-mien-bac/ngay-'+dt+'/');e.setInnerContent('XSMB '+dt)}})

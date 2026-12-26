@@ -349,6 +349,15 @@ export async function resolve(st,route,u,t){
  if((['fixtures','results'].includes(view)||!view&&/^(lich-thi-dau|ket-qua-bong-da|ket-qua|ty-so)/.test(base))&&!scope.team&&!scope.league&&(!item||validDate(item))){
   const j=await load('football/fixtures/'+day)
   const all=(view==='results'||base.startsWith('ket-qua'))?j.games.filter(m=>['FT','AET','PEN','AWD','WO'].includes(m.sts)):j.games
+  // Match the WP results landing page. An explicit selection must never change days.
+  if(view==='results'&&!all.length&&!item&&!['league','date','ngay'].some(k=>u.searchParams.has(k))){
+   const prior=new URL(u)
+   prior.searchParams.set('ngay',new Date(Date.parse(d)-86400000).toISOString().slice(0,10))
+   try{
+    const recent=await resolve(st,route,prior,t)
+    if(recent?.body?.includes('fixture-link'))return recent
+   }catch{}
+  }
   const filter=u.searchParams.get('league')
   const games=all.filter(m=>!filter||String(m.lg)===filter)
   if(!games.length)return data(j,(t.paths[base]||'Bóng đá')+' · '+d,'<p>'+(all.length?'Không có trận thuộc bộ lọc đã chọn.':j.games.length?'Chưa có trận kết thúc trong ngày đã chọn.':'Nguồn chưa ghi nhận trận trong ngày đã chọn.')+'</p>')
