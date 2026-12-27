@@ -114,5 +114,5 @@ async function render(req,env,u,p,st,site){
   return stamp(rw.transform(shell),label,result?(['FIXTURES','SEASON','ES_SCHEDULE','LIVE','CACHE','ARCHIVE'].includes(result.origin)?'API_SUMMARY':'API_DETAIL'):'UNAVAILABLE')
  }
  const res=await read(env,p)
- return res.ok?stamp(res,'Bản lưu 26/12/2026 · Không phải dữ liệu trực tiếp','STATIC'):res
+ return res.ok?stamp(res,'Bản lưu '+(bundles.captured?.[p]||'26/12/2026')+' · Không phải dữ liệu trực tiếp','STATIC'):res
 }

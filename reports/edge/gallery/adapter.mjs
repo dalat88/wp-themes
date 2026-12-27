@@ -1,4 +1,4 @@
-import {windowData,roundSlug,calendarYears,sites,routeView,leagueId,event,esportsData,sportData,lottoCode,lottery,filterLinks} from './shared.mjs'
+import {seasonView,windowData,roundSlug,calendarYears,sites,routeView,leagueId,event,esportsData,sportData,lottoCode,lottery,filterLinks} from './shared.mjs'
 import routing from './contracts.json' with {type:'json'}
 import fixtureIndex from './fixture-index.json' with {type:'json'}
 import {detail,schedule,fixtureList} from './detail.mjs'
@@ -76,6 +76,12 @@ export async function resolve(st,route,u,t){
   if(info||base!=='truc-tiep-bong-da'||!fixtureIndex[item.split('-').at(-1)])return info
   return resolve(st,'tran-dau/'+item+'/',u,t)
  }
+ const seasonal=['043','213','243','259'].includes(st)
+ const archive=()=>seasonView(st,view,d,()=>env.SITE.fetch('https://local/es-season-'+st+'.json').then(r=>r.json()),key=>source(key).then(JSON.parse)).catch(()=>null)
+ if(seasonal&&!item&&['es-results','es-leagues','es-teams'].includes(view)&&!u.searchParams.has('league')){
+  const result=await archive()
+  if(result)return result
+ }
  if(['es-results','es-leagues','es-teams','sport-stats'].includes(view)&&!item)
   return windowData(st,view,d,key=>source(key).then(JSON.parse),u.searchParams.get('league'))
  if(view==='es-match'||view==='es-day'||t.profile==='esports'&&base==='esports'){
@@ -84,7 +90,7 @@ export async function resolve(st,route,u,t){
   const ymd=pair?.[1]||day
   if(!validDate(ymd.replace(/(....)(..)(..)/,'$1-$2-$3')))return
   const j=await load('esports/'+ymd)
-  return esportsData(st,j,pair?.[2],ymd)
+  return esportsData(st,j,pair?.[2],ymd)||(!item&&seasonal&&view==='es-day'?await archive():undefined)
  }
  if(view==='sport-day'||view==='sport-wait'||t.profile==='sports'&&!(st==='274'&&['fixtures','results'].includes(view))&&/^(lich-thi-dau|ket-qua|ty-so)/.test(base)){
   if(item&&!validDate(item))return

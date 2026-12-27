@@ -3,6 +3,8 @@ import os,json,hashlib,shutil
 def assemble(here,out):
  from verified_badges import prepare
  prepare(out/'site')
+ from es_archive import prepare as seasons
+ seasons(out/'site')
  dest=out/'site/parts'
  dest.mkdir(exist_ok=True)
  for h in json.loads((out/'bundles.json').read_bytes())['parts']:
@@ -28,4 +30,4 @@ def assemble(here,out):
  (out/'bar.mjs').write_text('export default '+json.dumps((here/'bar.html').read_text()))
  shutil.copy(here/'adapter.mjs',out)
  shutil.copy(here/'demo-ui.js',out/'site/demo-ui.js')
- return b''.join(hashlib.sha256((out/p).read_bytes()).digest() for p in ['shared.mjs','contracts.json','fixture-index.json','detail.mjs','videos.json','market.mjs','bundles.json','pilot.mjs','scores.mjs','bar.mjs','adapter.mjs','site/demo-ui.js'])
+ return b''.join(hashlib.sha256((out/p).read_bytes()).digest() for p in ['shared.mjs','contracts.json','fixture-index.json','detail.mjs','videos.json','market.mjs','bundles.json','pilot.mjs','scores.mjs','bar.mjs','adapter.mjs','site/demo-ui.js',*sorted((out/'site').glob('es-season-*.json'))])
