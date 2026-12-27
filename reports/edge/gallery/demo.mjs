@@ -114,5 +114,26 @@ async function render(req,env,u,p,st,site){
   return stamp(rw.transform(shell),label,result?(['FIXTURES','SEASON','ES_SCHEDULE','LIVE','CACHE','ARCHIVE'].includes(result.origin)?'API_SUMMARY':'API_DETAIL'):'UNAVAILABLE')
  }
  const res=await read(env,p)
- return res.ok?stamp(res,'Bản lưu '+(bundles.captured?.[p]||'26/12/2026')+' · Không phải dữ liệu trực tiếp','STATIC'):res
+ if(!res.ok)return res
+ const captured=bundles.captured?.[p]
+ const label='Bản lưu'+(captured?' '+captured:'')+' · Không phải dữ liệu trực tiếp'
+ // Keep filter keys and the captured score. Qualify old match states in place.
+ const marked=new HTMLRewriter()
+  .on('main [data-state="live"], main [class*="-is-live"], main [data-status="live"]',{
+   element(e){
+    if(e.hasAttribute('data-recorded-state'))return
+    e.setAttribute('data-recorded-state','true')
+    const title=e.getAttribute('aria-label')
+    if(title)e.setAttribute('aria-label',label+' · '+title.replace(/Trực tiếp|đang đấu/gi,'lúc ghi nhận'))
+    e.prepend('<small data-recorded-label style="display:block;grid-column:1/-1;flex-basis:100%;font-size:12px;line-height:1.45;white-space:normal">'+esc(label)+'</small>',{html:true})
+   }
+  })
+  .on('main [data-state="live"], main [class*="-is-live"], main [data-status="live"]',{
+   text(t){
+    if(!t.text.trim()||t.text.includes('{'))return
+    const value=t.text.replace(/^(\s*)(?:đang live|live|trực tiếp|đang đấu)(\s*)$/iu,'$1Lúc ghi nhận$2').replace(/đang đấu|đang diễn ra/giu,'đang đấu lúc ghi nhận')
+    if(value!==t.text)t.replace(value)
+   }
+  })
+ return stamp(marked.transform(res),label,'STATIC')
 }

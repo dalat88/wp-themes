@@ -1,0 +1,55 @@
+{
+  "name": "theme",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-03-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "STAGE": "public"
+  },
+  "assets": {
+    "directory": "./site",
+    "binding": "SITE",
+    "run_worker_first": [
+      "/feedback",
+      "/cover/*",
+      "/parts/*",
+      "/download/*",
+      "/es-season-*"
+    ],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "ratelimits": [
+    {
+      "name": "DOWNLOAD_LIMIT",
+      "namespace_id": "33950",
+      "simple": {
+        "limit": 6,
+        "period": 60
+      }
+    },
+    {
+      "name": "DEMO_LIMIT",
+      "namespace_id": "33948",
+      "simple": {
+        "limit": 120,
+        "period": 60
+      }
+    },
+    {
+      "name": "FORM_LIMIT",
+      "namespace_id": "33945",
+      "simple": {
+        "limit": 3,
+        "period": 60
+      }
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PACKAGES",
+      "bucket_name": "data"
+    }
+  ]
+}
