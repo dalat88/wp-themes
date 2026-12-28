@@ -101,6 +101,10 @@ document.addEventListener('DOMContentLoaded',()=>{
 const native=window.fetch.bind(window)
 window.fetch=(input,opts)=>{
  const url=new URL(input?.url||input,location.href)
+ if(url.origin==='https://pzhgifbkllliv.vcdn.cloud' && !url.username && !url.password &&
+    /^(GET|HEAD)$/i.test(opts?.method||input?.method||'GET')){
+  return native(input,{...opts,credentials:'omit',mode:'cors',referrerPolicy:'no-referrer'})
+ }
  if(url.origin===location.origin&&url.pathname.startsWith(prefix)&&/^\/\d{3}\/wp-json\/[a-z0-9-]+\/v1\/scores$/.test(url.pathname)){
   const d=(url.searchParams.get('d')||'').replaceAll('-','')
   if(/^\d{8}$/.test(d))return native(prefix+'_scores/'+(url.pathname.includes('/7m/')?'7m/':'m/')+d+'/')
