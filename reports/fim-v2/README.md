@@ -1,13 +1,7 @@
-# FIM / Movies / Streaming
+# FIM / Movies / Streaming · 2.0.0
 
-Phạm vi Local. Giữ nguyên 339 mục gốc (338 KEEP, 205 cần xác minh). ID 351–362 và slug 351-fim-002 đến 362-fim-013 dành cho nhóm riêng. Không trộn số hiệu mẫu với ID blog. manifest.json đi kèm ghi SHA-256 theo từng cây file. Registry phụ được tạo bởi v2/wp-build.py từ fim-studio. Giữ các ID này khi phát triển batch khác.
+Bộ 12 child GeneratePress 351–362 ở wp-content/themes. official.json chứa metadata và hash, checksums.sha256 dùng tại gốc themes, registry.json nối 339 mục gốc với 12 FIM. manifest.json giữ tham chiếu ban đầu cho trình dựng Local, không phải phê duyệt public. Không chỉnh theme-ids.json hoặc manifest đóng băng 339.
 
-## Tái tạo trong lab đã cài GeneratePress
+Khôi phục thư mục báo cáo này tại .theme-work/theme-src/fim-v2 bên cạnh families/_core và lib/structure.php hiện có. Dùng bản official.json để tạo lại .theme-work/live-center/fim-registry.json nếu bị thiếu. Chạy npm run build trong fim-studio, tạo ảnh chụp bằng QA HTML trên máy rồi chạy python3 build.py để tạo .local/wp-stage. Không ghi đè theme chính thức bằng bản dựng chưa so sánh. CSS, JS, logo và bộ đọc PHP đến từ Studio. Dùng Core templates.php của Factory. Không kích hoạt trình nhập bài và các hook tự sửa nội dung khi đổi theme. Kiểm tra cấu trúc bằng structure_errors của Factory.
 
-Từ fim-studio chạy npm run build và npm run build:wp rồi python3 v2/wp-build.py --verify. Bản preview không dùng switch_theme, không chạy import và không đưa dữ liệu vào wp_posts. Core templates.php được lấy từ theme-src/families/_core. Preview dùng preview.php qua MU plugin và đọc các khóa HTTPS GET đúng thư mục của FIM. Giữ WP_HTTP_BLOCK_EXTERNAL và giới hạn ngoại lệ đúng nhánh GET fim_theme. Không sao chép wp-config hoặc secret.
-
-Chạy python3 integrate-local.py trong đúng lab nếu đã dựng lại live-center từ mẫu ban đầu. Script chỉ nối menu, preview và allowlist trên lab. Preview Local tại http://127.0.0.1:24720/?fim_group=1 cần Studio cổng 5277. Dùng loopback, không đặt iframe này lên mạng. Các theme cũ vẫn theo registry.json và manifest gốc.
-
-## Hoàn tác và bàn giao
-
-Dùng python3 integrate-local.py --undo để gỡ thay đổi ở catalog, tc.php, MU và allowlist. Giữ nguyên gói child để đối chiếu. Tắt Studio sau khi dừng preview. Nguồn nhóm trong theme-src/fim-v2, các child trong live-center/site/wp-content/themes. Khi chuyển sang repo wp-themes cần đối chiếu lại ID và luồng đóng gói của Owner Center. Không ghi đè manifest 339 hay dùng file Local làm Worker public. Xác nhận quyền nội dung cho phạm vi demo trước khi phát hành.
+Preview Local dùng bản sao child đã đối chiếu trong live-center/site/wp-content/themes. Dùng integrate-local.py --check, sau đó integrate-local.py trong lab hiện có, không áp dụng vào website công khai. --undo --check liệt kê số tệp hoàn tác trước khi chạy --undo. Không lấy cấu hình hay cơ sở dữ liệu multisite đưa vào Git. Ảnh chụp chỉ lưu Local và phải tạo lại khi restore. Không sao lưu ảnh phim. Phục hồi child có thể dùng lại source trong wp-themes mà không cần Studio hoặc Core khác lúc chạy.
